@@ -115,14 +115,18 @@ export const Captions: React.FC<{caps: Cap[]; accent: string}> = ({caps, accent}
   const words: {w: string; k: boolean}[] = [];
   cap.show.split('**').forEach((part, i) => part.split(' ').filter(Boolean).forEach((w) => {
     if (/^[.,!?:;)]+$/.test(w) && words.length && part[0] !== ' ') words[words.length - 1].w += w;
+    // satuan menempel ke angka sebelumnya ("Rp147,5 juta", "10 tahun") supaya tidak terpisah ke potongan lain
+    else if (/^(juta|ribu|miliar|triliun|tahun|bulan|hari|persen|jt|rb)[.,!?]*$/i.test(w) && words.length && /\d/.test(words[words.length - 1].w))
+      words[words.length - 1].w += ' ' + w;
     else words.push({w, k: i % 2 === 1});
   }));
   // potong jadi kelompok maksimal 3 kata, putus setelah tanda baca; kata kunci panjang (angka) boleh sendiri
   const chunks: {w: string; k: boolean}[][] = []; let cur: {w: string; k: boolean}[] = [];
   words.forEach((o) => {
+    // putus sebelum kata yang membuat potongan terlalu panjang (> 15 huruf), supaya tetap satu baris
+    if (cur.length && cur.map((x) => x.w).join(' ').length + 1 + o.w.length > 15) { chunks.push(cur); cur = []; }
     cur.push(o);
-    const len = cur.map((x) => x.w).join(' ').length;
-    if (cur.length >= 3 || /[.,!?:;]$/.test(o.w) || len > 16) { chunks.push(cur); cur = []; }
+    if (cur.length >= 3 || /[.,!?:;]$/.test(o.w)) { chunks.push(cur); cur = []; }
   });
   if (cur.length) chunks.push(cur);
   const lens = chunks.map((c) => c.map((x) => x.w).join(' ').length + 3); const tot = lens.reduce((a, b) => a + b, 0);
