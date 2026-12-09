@@ -1,2 +1,27 @@
 # Riset peer (reel dengan interaksi per 1.000 pengikut tertinggi)
 
+- @finfolkmoney (2026-12-01, 5.72/1k): Anggota keluarga Rothschild dan Rockefeller pernah bersekolah di tempat yang sama di Swiss. Namanya Institut Le Rosey, sekolah berasrama yan
+- @finfolkmoney (2026-12-05, 4.75/1k): When ya?
+- @finfolkmoney (2026-12-04, 4.66/1k): Definisi kartu kredit orang have, nih.
+- @finfolkmoney (2026-12-02, 4.39/1k): BTS dijadwalkan tampil di Stadion Utama Gelora Bung Karno, Jakarta, pada 26, 27, dan 29 Desember 2026 dalam tur dunia ARIRANG. Tiket untuk k
+- @finfolkmoney (2026-11-30, 4.07/1k): Prototipe mobil terbang tanpa sayap menjalani uji terbang perdana di Changsha, Provinsi Hunan, China. Dalam rekaman uji coba, kendaraan ini 
+- @finfolkmoney (2026-11-28, 3.78/1k): Gerai jual beli emas baru bermunculan di sejumlah daerah. 
+- @finfolkmoney (2026-11-26, 3.66/1k): Siap-siap harga barang di akhir tahun bakal naik lagi!
+- @finfolkmoney (2026-11-27, 2.51/1k): Hallmar Ventures menawarkan kesempatan pendanaan bisnis hingga Rp10 miliar melalui Acceleration Program. 
+- @finansialku_com (2026-11-22, 2.28/1k): Ada yang mau nambahin? 
+- @zapfinance (2026-09-08, 1.17/1k): Cara biar financial planning berhasil? 
+- @finfolkmoney (2026-12-09, 1.17/1k): Ini cara Jepang mengubah umbi beracun jadi mi yang menembus pasar dunia.
+- @finfolkmoney (2026-12-08, 0.64/1k): Merasa ditolak di butik mewah justru bisa bikin sebagian pembeli makin tertarik. Reaksi ini lebih mungkin muncul ketika mereka sudah lama me
+- @zapfinance (2026-09-20, 0.46/1k): Sebelum menentukan war tiket yang mana, ini minZ spill cara ngitungnya buat #Zapfriends V.I.P yang mau nonton konser Bigbang. Semua kamu bis
+- @zapfinance (2026-11-27, 0.34/1k): Di balik setiap mimpi yang tumbuh, selalu ada guru yang pernah percaya. Di balik setiap langkah, ada pengajar yang tak lelah berbagi ilmu da
+- @zapfinance (2026-09-17, 0.25/1k): Mau mulai investasi tapi masih bingung? 👀
+- @zapfinance (2026-08-24, 0.25/1k): Investasi bukan soal cepat cuan, tapi soal strategi & konsistensi. ✨
+- @zapfinance (2026-12-07, 0.22/1k): Untuk kamu yang mau mulai mengelola keuangan dengan lebih baik, tapi nggak tahu harus belajar dari mana?
+- @zapfinance (2026-11-16, 0.19/1k): Masak apa ya kira-kira? Ada yang bisa tebak #Zapfriends??😉
+- @zapfinance (2026-11-03, 0.16/1k): Downgrading in this economy itu sangat TERHORMAT. 
+- @finansialku_com (2026-11-14, 0.11/1k): Ada kota kalian nggak nih?
+- @finansialku_com (2026-11-26, 0.03/1k): Biar nggak panik, Minku kasih saran ya 👇
+- @finansialku_com (2026-12-08, 0.01/1k): Lagi ngejar yang mana nih? 🧐
+- @finansialku_com (2026-11-18, 0.01/1k): Ketemu di versi terbaik = perpaduan epik ✨
+- @finansialku_com (2026-12-07, 0.0/1k): Tahun 2026 rasanya udah kayak roller coaster ya?  Nah, jangan sampai pas masuk 2027 nanti, kamu malah clueless dan cuma mengandalkan “lihat 
+- @finansialku_com (2026-12-05, 0.0/1k): 2026 udah penuh tantangan, jangan sampai 2027 kamu dimulai tanpa persiapan 💪
