@@ -22,7 +22,7 @@ try:
     if not ig.aktif():
         hasil["instagram"] = "IG_TOKEN kosong"
     else:
-        a = ig.akun(); hasil["instagram"] = f"OK @{a.get('username')} id {a.get('user_id')}"
+        a = ig.akun(); hasil["instagram"] = f"OK ({ig.jenis()}) @{a.get('username')} id {a.get('user_id')}"
         try:
             lim = ig._req("GET", f"{a['user_id']}/content_publishing_limit", {"fields": "quota_usage,config"})
             hasil["instagram_posting"] = f"OK {lim}"

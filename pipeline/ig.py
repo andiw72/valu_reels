@@ -13,7 +13,9 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
-API = os.environ.get("IG_API", "https://graph.instagram.com/v25.0")
+API_IG = "https://graph.instagram.com/v25.0"     # token Instagram Login (IGAA...)
+API_FB = "https://graph.facebook.com/v25.0"      # token Facebook Login for Business / pengguna sistem (EAA...)
+IG_USER_ID = os.environ.get("IG_USER_ID", "17841463869121663")  # @valu.id (ID publik akun, bukan rahasia)
 SUPA = "https://ombpfrcphvcfkmytgrih.supabase.co"
 SUPA_KEY = "sb_publishable_NO1kvExavFNtoIx70hYeEg_ERCnrLxp"
 
@@ -42,7 +44,13 @@ def aktif():
     return bool(os.environ.get("IG_TOKEN", "").strip())
 
 
-def _req(method, path, params=None, base=API):
+def jenis():
+    """'fb' untuk token Facebook (EAA...), selain itu 'ig'."""
+    return "fb" if token().startswith("EAA") else "ig"
+
+
+def _req(method, path, params=None, base=None):
+    base = base or (API_FB if jenis() == "fb" else API_IG)
     params = {**(params or {}), "access_token": token()}
     q = urllib.parse.urlencode(params)
     url = f"{base}/{path}" if path else base
@@ -58,6 +66,9 @@ def _req(method, path, params=None, base=API):
 
 
 def akun():
+    if jenis() == "fb":
+        d = _req("GET", IG_USER_ID, {"fields": "id,username"})
+        return {"user_id": d["id"], "username": d.get("username")}
     return _req("GET", "me", {"fields": "user_id,username"})
 
 
@@ -108,6 +119,9 @@ def umur_jam(r):
 
 def perpanjang():
     t = token()
+    if jenis() == "fb":
+        print("token Facebook (pengguna sistem): tidak kedaluwarsa, tidak perlu diperpanjang")
+        return False
     r = _req("GET", "refresh_access_token", {"grant_type": "ig_refresh_token"}, base="https://graph.instagram.com")
     baru = r["access_token"]
     if os.environ.get("ARSIP_TOKEN"):
