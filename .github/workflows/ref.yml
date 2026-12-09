@@ -1,0 +1,17 @@
+name: ref
+# Baca info reel referensi (oEmbed) dari link Instagram. Tidak menulis apa pun.
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: "Link Instagram, pisahkan dengan spasi"
+        required: true
+jobs:
+  ref:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      IG_TOKEN: ${{ secrets.IG_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 pipeline/ref.py ${{ inputs.url }}
