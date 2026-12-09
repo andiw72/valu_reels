@@ -14,7 +14,7 @@ import json, os, sys, time, urllib.error, urllib.request
 BAWAAN = "gemini-4-hydrogen,gemini-3.8-flash,gemini-3.5-flash-lite,gemini-3.1-flash-lite"
 MODELS = [m.strip() for m in os.environ.get("GEMINI_MODELS", BAWAAN).split(",") if m.strip()]
 URL = "https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent"
-LANJUT = {404, 429, 500, 502, 503, 504}
+LANJUT = {403, 404, 429, 500, 502, 503, 504}  # 403: model tertentu tidak diizinkan untuk kunci ini, coba model lain
 
 
 def _panggil(model, body, key):
