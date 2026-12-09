@@ -29,7 +29,7 @@ export const Hook: React.FC<TplProps> = ({d, caps, t, fps, accent, first}) => {
 // ------------------------------------------------------------------ angka: hitung naik ke satu angka, opsional batang komposisi
 export const Angka: React.FC<TplProps> = ({d, caps, t, fps, accent}) => {
   const c0 = caps[0] ?? {at: 0, sp: 1};
-  const p = prog(t, c0.at, c0.at + Math.max(0.8, c0.sp * 0.8));
+  const p = prog(t, c0.at, c0.at + 1.1); // hitung naik cepat (1,1 dtk) supaya angka akhir terlihat saat diucapkan
   const v = (d.dari ?? 0) + ((d.nilai ?? 0) - (d.dari ?? 0)) * p;
   const txt = p >= 1 ? d.teks : fmtAngka(v, d.fmt ?? 'num', p >= 1 ? d.dec ?? 0 : 0);
   const k = springAt(t, c0.at, fps);
