@@ -1,0 +1,36 @@
+name: terbit
+# Terbitkan ulang hasil produksi yang sudah ada di Release (mis. hasil uji tanpa posting) ke Instagram.
+on:
+  workflow_dispatch:
+    inputs:
+      id:
+        description: "ID reel, mis. 2026-12-09-a (tag Release reel-<id>)"
+        required: true
+permissions:
+  contents: write
+concurrency:
+  group: produksi
+  cancel-in-progress: false
+jobs:
+  terbit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      IG_TOKEN: ${{ secrets.IG_TOKEN }}
+      ARSIP_TOKEN: ${{ secrets.ARSIP_TOKEN }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Ambil hasil dari Release
+        run: |
+          mkdir -p "out/${{ inputs.id }}"
+          gh release download "reel-${{ inputs.id }}" -D "out/${{ inputs.id }}" -R "$GITHUB_REPOSITORY"
+      - name: Terbit
+        run: python3 pipeline/terbit.py "out/${{ inputs.id }}"
+      - name: Simpan riwayat
+        run: |
+          git config user.name valu-reels-bot; git config user.email actions@users.noreply.github.com
+          git add data && git commit -q -m "riwayat: terbit ${{ inputs.id }}" || exit 0
+          git pull -q --rebase && git push -q
