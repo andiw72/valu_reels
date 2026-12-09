@@ -41,7 +41,10 @@ def url_media(od, meta):
     sh("git", "add", nama, cwd=d)
     sh("git", "-c", "user.name=valu-reels-bot", "-c", "user.email=actions@users.noreply.github.com", "commit", "-q", "-m", "media " + nama, cwd=d)
     remote = sh("git", "remote", "get-url", "origin", cwd=ROOT)
-    sh("git", "push", "-q", "-f", remote, "media:media", cwd=d)
+    # kredensial checkout Actions ada di config repo utama (extraheader), bukan di repo sementara
+    hdr = subprocess.run(["git", "config", "--get", "http.https://github.com/.extraheader"], cwd=ROOT, text=True,
+                         capture_output=True).stdout.strip()
+    sh("git", *(["-c", f"http.https://github.com/.extraheader={hdr}"] if hdr else []), "push", "-q", "-f", remote, "media:media", cwd=d)
     return f"https://raw.githubusercontent.com/{REPO}/media/{nama}"
 
 
