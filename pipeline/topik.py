@@ -358,13 +358,11 @@ def harga_wajar(rng, db=None, hindari=()):
             {"label": "FCFE" if bank else "Fair PER", "nilai": kedua, "teks": rp(kedua), "warna": "abu"},
             {"label": "Wajar", "nilai": f, "teks": rp(f), "warna": "hijau" if gap > 0 else "emas", "sorot": True}]
     adeg2 = ({"tpl": "angka", "data": {"label": "cara 2: FCFE (khusus bank)", "nilai": kedua, "teks": rp(kedua), "fmt": "rp",
-                                       "sub": "arus kas untuk pemegang saham, didiskonto 15%"}, "n": 2, "warna": "biru",
-              "arah": f"Kalimat 1: cara kedua untuk bank pakai arus kas ke pemegang saham (FCFE), hasilnya sekitar {rp(kedua)}. "
-                      "Kalimat 2: penjelasan singkat bahwa laba yang bisa dibagikan didiskonto 15% per tahun."} if bank else
+                                       "sub": "arus kas untuk pemegang saham, didiskonto 15%"}, "n": 1, "warna": "biru",
+              "arah": f"Satu kalimat: cara kedua khusus bank, arus kas ke pemegang saham (FCFE), hasilnya sekitar {rp(kedua)}."} if bank else
              {"tpl": "angka", "data": {"label": "cara 2: Fair PER", "nilai": kedua, "teks": rp(kedua), "fmt": "rp",
-                                       "sub": f"EPS normal {rp(eps_n)} x PER {per}"}, "n": 2, "warna": "biru",
-              "arah": f"Kalimat 1: cara kedua, laba per saham normal sekitar {rp(eps_n)} dikali PER wajar {per}. "
-                      f"Kalimat 2: hasilnya sekitar {rp(kedua)}."})
+                                       "sub": f"EPS normal {rp(eps_n)} x PER {per}"}, "n": 1, "warna": "biru",
+              "arah": f"Satu kalimat: cara kedua, laba per saham normal {rp(eps_n)} dikali PER wajar {per}, hasilnya sekitar {rp(kedua)}."})
     return {
         "topik": "harga_wajar", "kode": k, "judul": f"Harga wajar {k}",
         "fakta": {"kode": k, "harga": rp(p), "bvps": rp(bvps), "roe_normal": num(rn, 1) + "%", "coe": "15%", "g": "3%",
@@ -374,9 +372,9 @@ def harga_wajar(rng, db=None, hindari=()):
             {"tpl": "hook", "data": {"kicker": f"{k} sekarang", "big": rp(p), "sub": "harga wajarnya berapa?"}, "n": 2, "warna": "biru",
              "arah": f"Kalimat 1: harga {k} sekarang {rp(p)}. Kalimat 2: tanya, harga wajarnya berapa? Kita hitung."},
             {"tpl": "angka", "data": {"label": "cara 1: Fair ROE", "nilai": froe, "teks": rp(froe), "fmt": "rp",
-                                      "sub": f"BVPS {rp(bvps)} x (ROE {num(rn, 1)}% - 3) / (15 - 3)"}, "n": 2, "warna": "biru",
-             "arah": f"Kalimat 1: cara pertama, nilai buku per saham {rp(bvps)} dikali selisih ROE normal {num(rn, 1)}% dengan pertumbuhan 3%, "
-                     f"dibagi selisih biaya modal 15% dengan 3%. Kalimat 2: hasilnya sekitar {rp(froe)}."},
+                                      "sub": f"BVPS {rp(bvps)} x (ROE {num(rn, 1)}% - 3) / (15 - 3)"}, "n": 1, "warna": "biru",
+             "arah": f"Satu kalimat pendek: cara pertama dari nilai buku dan ROE normal {num(rn, 1)}%, hasilnya sekitar {rp(froe)}. "
+                     "Rumus lengkap sudah tampil di layar, jangan dibacakan."},
             adeg2,
             {"tpl": "banding", "data": {"judul": f"{k}, data {asof}", "rows": rows}, "n": 2, "warna": "hijau" if gap > 0 else "emas",
              "arah": f"Kalimat 1: rata-rata kedua cara, harga wajar model sekitar {rp(f)}. Kalimat 2: harga sekarang {num(abs(gap), 0)}% {posisi} "

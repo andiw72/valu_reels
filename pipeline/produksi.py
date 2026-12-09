@@ -35,7 +35,8 @@ def pilih(tgl, slot, paksa=None):
     else:
         baru = [r["topik_dasar"] for r in riw[-4:]]
         nama = belajar.pilih("topik", [t for t in topik.TOPIK if t != "harga_wajar" and t not in baru])
-    gaya = belajar.pilih("gaya", list(naskah.GAYA_HOOK))
+    # harga wajar: hook angka/tanya saja ("banyak orang salah soal harga X" terdengar seperti menilai saham)
+    gaya = belajar.pilih("gaya", ["angka", "tanya"] if nama == "harga_wajar" else list(naskah.GAYA_HOOK))
     sv = belajar.pilih("suara", ["Puck", "Fenrir", "Charon", "Orus"])
     hindari = {r.get("kode") for r in riw[-12:] if r.get("kode")}
     return nama, gaya, sv, hindari

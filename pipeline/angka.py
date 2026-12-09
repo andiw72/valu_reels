@@ -79,6 +79,8 @@ SINGKAT = {"th": "tahun", "thn": "tahun", "bln": "bulan", "hr": "hari", "HP": "h
 def ucap(show):
     """Teks subtitle (boleh ada **tebal**) menjadi teks narasi untuk TTS, semua angka ditulis dengan kata."""
     t = show.replace("**", "").replace("±", "sekitar ").replace("≈", "sekitar ").replace("×", " kali ")
+    t = re.sub(r"(?<=[\d%])\s?[-−]\s?(?=\d)", " dikurangi ", t)  # 15,7%-3% -> dikurangi
+    t = re.sub(r"(?<=[\d%])\s?[:/÷]\s?(?=\d)", " dibagi ", t)
     t = re.sub(r"/\s*(bulan|bln)\b", " per bulan", t)
     t = re.sub(r"/\s*(tahun|th|thn)\b", " per tahun", t)
     t = re.sub(r"/\s*hari\b", " per hari", t)

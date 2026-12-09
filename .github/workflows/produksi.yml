@@ -88,4 +88,4 @@ jobs:
       - name: Simpan hasil (diagnosis)
         if: always() && steps.cek.outputs.lewat != '1'
         uses: actions/upload-artifact@v4
-        with: { name: "hasil-${{ steps.cek.outputs.id }}", path: "out/*/meta.json", retention-days: 14, if-no-files-found: ignore }
+        with: { name: "hasil-${{ steps.cek.outputs.id }}", path: "out/*/*", retention-days: 7, if-no-files-found: ignore }

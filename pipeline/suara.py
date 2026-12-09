@@ -24,7 +24,8 @@ TTS_MODELS = [m.strip() for m in os.environ.get(
     "TTS_MODELS", "gemini-3.8-flash-tts,gemini-3.8-flash-lite-tts,gemini-3.1-flash-tts-preview,gemini-2.5-flash-preview-tts").split(",") if m.strip()]
 API = "https://generativelanguage.googleapis.com/v1beta"
 GAYA = ("Indonesian male voice-over (Jakarta accent) for a short personal-finance Reel. Energetic, warm and confident, like a friend "
-        "sharing a surprising fact. Conversational, natural rhythm, slightly fast pace, smile in the voice. Pronounce every number clearly.")
+        "sharing a surprising fact. Conversational, natural rhythm, fast pace with no long pauses, smile in the voice. "
+        "Pronounce every number clearly.")
 SUARA_BAWAAN = "Puck"
 
 
@@ -120,7 +121,7 @@ def poles(y, sr):
     _ff(["-i", "/tmp/v_in.wav", "-ar", str(SR), "-ac", "1", "-af",
          "silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.03,areverse,"
          "silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.08,areverse,"
-         "highpass=f=70,equalizer=f=160:t=q:w=0.9:g=1.5,equalizer=f=400:t=q:w=1.3:g=-1.5,equalizer=f=3500:t=q:w=1:g=1.5,"
+         "atempo=1.08,adeclick=window=55:overlap=75,highpass=f=70,lowpass=f=15500,equalizer=f=160:t=q:w=0.9:g=1.5,equalizer=f=400:t=q:w=1.3:g=-1.5,equalizer=f=3500:t=q:w=1:g=1.5,"
          "acompressor=threshold=-20dB:ratio=2.5:attack=6:release=120:makeup=2", "/tmp/v_out.wav"])
     z = sf.read("/tmp/v_out.wav", dtype="float32")[0]
     n = int(0.006 * SR)
@@ -197,4 +198,4 @@ def mix(vo, timing, out, musik=None, vol_musik=0.14):
     fade = np.minimum(1, np.arange(N) / (0.25 * SR)) * np.clip((N - np.arange(N)) / (1.2 * SR), 0, 1)
     y = vo / (np.abs(vo).max() + 1e-9) * 0.9 + m * vol_musik * duck * fade + fx * 0.6
     sf.write("/tmp/mix.wav", (y / max(1, np.abs(y).max())).astype(np.float32), SR)
-    _ff(["-i", "/tmp/mix.wav", "-af", "loudnorm=I=-14:TP=-1.5:LRA=9", "-ar", str(SR), out])
+    _ff(["-i", "/tmp/mix.wav", "-af", "adeclick=window=55:overlap=75,loudnorm=I=-14:TP=-1.5:LRA=9", "-ar", str(SR), out])
