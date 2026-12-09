@@ -43,7 +43,7 @@ def tanya(prompt, as_json=False, models=None, temperature=0.2):
                 galat.append(f"{m}: jawaban kosong")
                 break
             except urllib.error.HTTPError as e:
-                galat.append(f"{m}: HTTP {e.code}")
+                galat.append(f"{m}: HTTP {e.code} {e.read()[:300].decode('utf-8', 'replace')}")
                 if e.code not in LANJUT:
                     raise RuntimeError("Gemini menolak permintaan: " + "; ".join(galat)) from None
                 if e.code >= 500 and coba == 0:
