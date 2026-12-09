@@ -1,0 +1,18 @@
+name: cek
+# Cek koneksi secret (Gemini, Instagram, Supabase). Tidak menulis dan tidak memposting.
+on:
+  workflow_dispatch:
+jobs:
+  cek:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      IG_TOKEN: ${{ secrets.IG_TOKEN }}
+      ARSIP_TOKEN: ${{ secrets.ARSIP_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q numpy soundfile num2words
+      - run: python3 pipeline/cek.py
