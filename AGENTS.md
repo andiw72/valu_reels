@@ -1,0 +1,36 @@
+# AGENTS.md — valu_reels
+
+Pipeline Reels Instagram @valu.id (edukasi keuangan pribadi, tanpa wajah). Berjalan di GitHub Actions tanpa Claude.
+Claude dipakai manual untuk mengembangkan visual, audio, template, dan topik (keputusan pemilik 9 Des 2026).
+
+## Aturan
+- Bahasa: Indonesia. Gaya jawaban di chat: ultracave. Dokumen, kode, commit ditulis normal.
+- Posting otomatis 2 Reel per hari tanpa persetujuan manual (keputusan pemilik 9 Des 2026). Senin, Rabu, Jumat slot a = harga wajar.
+- Angka di video hanya dari rumus (`pipeline/topik.py`) atau data model valu.id (Supabase IHSG, baca publik). Gemini hanya menulis kalimat;
+  `pipeline/naskah.py` menolak naskah dengan angka yang tidak ada di fakta. JANGAN menambah jalur yang membuat AI mengarang angka.
+- Harga wajar: edukasi cara menghitung, tanpa kata beli, jual, murah, mahal, rekomendasi. Selalu disclaimer "Bukan rekomendasi".
+- Tanpa promosi di video: tidak menyebut merek, aplikasi, situs, link, atau link di bio.
+- Gagal QA (flicker, klik audio, loudness, spek, suara tidak jelas) = tidak terbit.
+- Rahasia hanya di GitHub Secrets: `GEMINI_API_KEY`, `IG_TOKEN`, `ARSIP_TOKEN`. Repo ini publik.
+- Musik latar dibuat sendiri (`pipeline/musik.py`), bebas lisensi. JANGAN menaruh musik atau aset berlisensi pihak lain di repo.
+- Suara: Gemini TTS. Model VITS Wikidepia tidak dipakai (lisensinya melarang penggunaan komersial).
+
+## Peta
+| Bagian | Isi |
+|---|---|
+| `remotion/` | Template video berbasis data (`src/tpl.tsx`: hook, angka, banding, daftar, mitos, cta), `src/kit.tsx` area aman dan subtitle |
+| `pipeline/topik.py` | Bank topik + kalkulator angka + rencana adegan; `harga_wajar` membaca data model valu.id |
+| `pipeline/naskah.py` | Prompt Gemini + validasi (angka, panjang, kata terlarang) |
+| `pipeline/suara.py` | Gemini TTS per kalimat, cek kejelasan ASR (galat huruf <= 12%), mix musik + SFX, -14 LUFS |
+| `pipeline/produksi.py` | Orkestrasi satu reel sampai mp4 lolos QA |
+| `pipeline/terbit.py` | GitHub Release (arsip) + posting Instagram (bila `IG_TOKEN` ada) + `data/riwayat.jsonl` |
+| `pipeline/belajar.py`, `ig.py` | Insight mingguan, skor, bobot pilihan (`data/bobot.json`), `data/playbook.md` untuk penulis naskah |
+| `docs/checklist-tampilan.md` | Area aman Instagram dan aturan tampilan (dari tinjauan pemilik) |
+
+## Jadwal
+- `produksi`: 11:17 dan 18:17 WIB (+ cadangan 40 menit). Manual: Actions, produksi, Run workflow (posting bawaan mati).
+- `belajar`: Senin 07:07 WIB (perpanjang token, insight, bobot, laporan `data/laporan.md`).
+
+## Cara kerja yang diharapkan
+1. Ubah template atau topik: render contoh lokal, lihat beberapa frame, cek area aman.
+2. Catat perubahan di `docs/log.md` dengan tanggal.

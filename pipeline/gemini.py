@@ -1,0 +1,69 @@
+#!/usr/bin/env python3
+"""gemini: panggil Gemini API (tier gratis) dengan urutan model cadangan. Salinan dari repo valu.id (scripts/gemini.py).
+python3 gemini.py PROMPT_FILE [OUT_FILE] [--json]
+
+Env:
+  GEMINI_API_KEY  wajib (GitHub secret; jangan ditulis di repo)
+  GEMINI_MODELS   opsional, dipisah koma; bawaan sama dengan combo VansRouter:
+                  gemini-4-hydrogen, gemini-3.8-flash, gemini-3.5-flash-lite, gemini-3.1-flash-lite
+Model berikutnya dicoba bila model sekarang kena batas kuota (429), sibuk (500/503),
+tidak dikenal (404), atau jaringan gagal. Galat lain (400, 401, 403) langsung berhenti.
+"""
+import json, os, sys, time, urllib.error, urllib.request
+
+BAWAAN = "gemini-4-hydrogen,gemini-3.8-flash,gemini-3.5-flash-lite,gemini-3.1-flash-lite"
+MODELS = [m.strip() for m in os.environ.get("GEMINI_MODELS", BAWAAN).split(",") if m.strip()]
+URL = "https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent"
+LANJUT = {404, 429, 500, 502, 503, 504}
+
+
+def _panggil(model, body, key):
+    req = urllib.request.Request(URL.format(m=model), data=json.dumps(body).encode(), method="POST",
+                                 headers={"Content-Type": "application/json", "x-goog-api-key": key})
+    with urllib.request.urlopen(req, timeout=240) as f:
+        r = json.load(f)
+    parts = r["candidates"][0]["content"]["parts"]
+    return "".join(p.get("text", "") for p in parts if not p.get("thought"))
+
+
+def tanya(prompt, as_json=False, models=None, temperature=0.2):
+    """Kembalikan (model_yang_menjawab, teks). RuntimeError bila semua model gagal."""
+    key = os.environ["GEMINI_API_KEY"]
+    body = {"contents": [{"role": "user", "parts": [{"text": prompt}]}],
+            "generationConfig": {"temperature": temperature}}
+    if as_json:
+        body["generationConfig"]["responseMimeType"] = "application/json"
+    galat = []
+    for m in models or MODELS:
+        for coba in range(2):
+            try:
+                teks = _panggil(m, body, key)
+                if teks.strip():
+                    return m, teks
+                galat.append(f"{m}: jawaban kosong")
+                break
+            except urllib.error.HTTPError as e:
+                galat.append(f"{m}: HTTP {e.code}")
+                if e.code not in LANJUT:
+                    raise RuntimeError("Gemini menolak permintaan: " + "; ".join(galat)) from None
+                if e.code >= 500 and coba == 0:
+                    time.sleep(8)
+                    continue
+                break
+            except (urllib.error.URLError, TimeoutError, KeyError, IndexError, ValueError) as e:
+                galat.append(f"{m}: {type(e).__name__}")
+                break
+    raise RuntimeError("semua model gagal: " + "; ".join(galat))
+
+
+if __name__ == "__main__":
+    a = sys.argv[1:]
+    if not a:
+        sys.exit(__doc__)
+    model, teks = tanya(open(a[0]).read(), as_json="--json" in a)
+    out = [x for x in a[1:] if not x.startswith("--")]
+    if out:
+        open(out[0], "w").write(teks)
+    else:
+        print(teks)
+    print("model:", model, file=sys.stderr)

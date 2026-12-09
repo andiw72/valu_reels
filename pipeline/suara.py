@@ -1,0 +1,200 @@
+"""Suara: narasi per kalimat dengan Gemini TTS, cek kejelasan dengan ASR (Whisper small ONNX), susun waktu adegan,
+lalu mix dengan musik (ducking), SFX halus, dan loudnorm -14 LUFS.
+
+Env: GEMINI_API_KEY, TTS_MODELS (opsional), ASR_DIR (folder sherpa-onnx-whisper-small), MUSIK (mp3 latar).
+"""
+import base64
+import io
+import json
+import os
+import subprocess
+import time
+import urllib.error
+import urllib.request
+
+import numpy as np
+import soundfile as sf
+
+import angka
+
+SR = 48000
+LEAD, FIRST_LEAD, GAP, TAIL = 0.18, 0.04, 0.34, 0.4
+MAKS_WER = 0.12  # galat huruf (CER) maksimal
+TTS_MODELS = [m.strip() for m in os.environ.get(
+    "TTS_MODELS", "gemini-3.8-flash-tts,gemini-3.8-flash-lite-tts,gemini-3.1-flash-tts-preview,gemini-2.5-flash-preview-tts").split(",") if m.strip()]
+API = "https://generativelanguage.googleapis.com/v1beta"
+GAYA = ("Indonesian male voice-over (Jakarta accent) for a short personal-finance Reel. Energetic, warm and confident, like a friend "
+        "sharing a surprising fact. Conversational, natural rhythm, slightly fast pace, smile in the voice. Pronounce every number clearly.")
+SUARA_BAWAAN = "Puck"
+
+
+# ------------------------------------------------------------------ Gemini TTS
+def _cari_audio(o):
+    """Cari data audio base64 di jawaban JSON (bentuk Interactions API maupun generateContent)."""
+    if isinstance(o, dict):
+        for k in ("output_audio", "inlineData", "inline_data", "audio"):
+            if k in o:
+                r = _cari_audio(o[k])
+                if r:
+                    return r
+        d = o.get("data")
+        if isinstance(d, str) and len(d) > 1000:
+            return d, o.get("mime_type") or o.get("mimeType") or ""
+        for v in o.values():
+            r = _cari_audio(v)
+            if r:
+                return r
+    elif isinstance(o, list):
+        for v in o:
+            r = _cari_audio(v)
+            if r:
+                return r
+    return None
+
+
+def _post(url, body, extra=None):
+    h = {"Content-Type": "application/json", "x-goog-api-key": os.environ["GEMINI_API_KEY"], **(extra or {})}
+    req = urllib.request.Request(url, data=json.dumps(body).encode(), headers=h, method="POST")
+    with urllib.request.urlopen(req, timeout=180) as f:
+        return json.load(f)
+
+
+def _pcm(raw, mime):
+    if raw[:4] == b"RIFF":
+        y, sr = sf.read(io.BytesIO(raw), dtype="float32")
+        return (y if y.ndim == 1 else y.mean(1)), sr
+    sr = 24000
+    if "rate=" in mime:
+        try:
+            sr = int(mime.split("rate=")[1].split(";")[0])
+        except ValueError:
+            pass
+    return np.frombuffer(raw, "<i2").astype(np.float32) / 32768, sr
+
+
+def tts(teks, suara=SUARA_BAWAAN, gaya=GAYA):
+    """Kembalikan (audio float32, sr, model). Mencoba Interactions API lalu generateContent untuk tiap model."""
+    galat = []
+    for m in TTS_MODELS:
+        tries = [
+            (f"{API}/interactions", {"model": m, "input": [{"type": "user_input", "content": [
+                {"type": "text", "text": teks, "annotations": [{"type": "speech_metadata", "style": gaya}]}]}],
+                "response_format": {"type": "audio"}, "generation_config": {"speech_config": [{"voice": suara}]}},
+             {"Api-Revision": "2026-05-20"}),
+            (f"{API}/models/{m}:generateContent", {"contents": [{"role": "user", "parts": [{"text":
+                f"Synthesize speech only. Director's notes: {gaya}\nTRANSCRIPT (Indonesian, read exactly):\n{teks}"}]}],
+                "generationConfig": {"responseModalities": ["AUDIO"], "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": suara}}}}},
+             None),
+        ]
+        for url, body, extra in tries:
+            for k in range(2):
+                try:
+                    r = _cari_audio(_post(url, body, extra))
+                    if not r:
+                        galat.append(f"{m}: tanpa audio")
+                        break
+                    y, sr = _pcm(base64.b64decode(r[0]), r[1])
+                    return y, sr, m
+                except urllib.error.HTTPError as e:
+                    galat.append(f"{m} {url.rsplit('/', 1)[-1][:20]}: HTTP {e.code} {e.read()[:160]!r}")
+                    if e.code in (500, 503) and k == 0:
+                        time.sleep(6)
+                        continue
+                    if e.code == 429:
+                        time.sleep(20)
+                    break
+                except (urllib.error.URLError, TimeoutError, ValueError, KeyError) as e:
+                    galat.append(f"{m}: {type(e).__name__}")
+                    break
+    raise RuntimeError("TTS gagal: " + " | ".join(galat[-6:]))
+
+
+# ------------------------------------------------------------------ pemrosesan audio
+def _ff(args):
+    subprocess.run(["ffmpeg", "-v", "error", "-y", *args], check=True)
+
+
+def poles(y, sr):
+    """Resample 48 kHz, potong hening tepi, EQ ruang bicara + kompresor ringan."""
+    sf.write("/tmp/v_in.wav", y, sr)
+    _ff(["-i", "/tmp/v_in.wav", "-ar", str(SR), "-ac", "1", "-af",
+         "silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.03,areverse,"
+         "silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.08,areverse,"
+         "highpass=f=70,equalizer=f=160:t=q:w=0.9:g=1.5,equalizer=f=400:t=q:w=1.3:g=-1.5,equalizer=f=3500:t=q:w=1:g=1.5,"
+         "acompressor=threshold=-20dB:ratio=2.5:attack=6:release=120:makeup=2", "/tmp/v_out.wav"])
+    z = sf.read("/tmp/v_out.wav", dtype="float32")[0]
+    n = int(0.006 * SR)
+    if len(z) > 2 * n:
+        z[:n] *= np.linspace(0, 1, n); z[-n:] *= np.linspace(1, 0, n)
+    return z
+
+
+def kalimat(show, suara, log):
+    """Satu kalimat subtitle -> audio terbaik (WER terendah dari maksimal 3 take)."""
+    import asr
+    say = angka.ucap(show); best = None
+    for k in range(3):
+        y, sr, m = tts(say, suara)
+        p = poles(y, sr)
+        h = asr.transkrip(p, SR); w = asr.wer(say, h)
+        if best is None or w < best[0]:
+            best = (w, p, h, m)
+        if w <= 0.04:
+            break
+    log.append({"show": show, "say": say, "asr": best[2], "wer": round(best[0], 3), "model": best[3], "dur": round(len(best[1]) / SR, 2)})
+    if best[0] > MAKS_WER:
+        raise RuntimeError(f"suara tidak jelas (WER {best[0]:.2f}): {say!r} -> {best[2]!r}")
+    return best[1]
+
+
+def susun(adegan_kalimat, suara):
+    """adegan_kalimat: [[show, ...], ...]. Kembalikan (vo float32, timing [{dur, caps}], log)."""
+    timing, klip, t0, log = [], [], 0.0, []
+    for i, ks in enumerate(adegan_kalimat):
+        t = FIRST_LEAD if i == 0 else LEAD; caps = []
+        for show in ks:
+            a = kalimat(show, suara, log); d = len(a) / SR
+            caps.append({"at": round(t, 3), "sp": round(d, 3), "show": show}); klip.append((t0 + t, a)); t += d + GAP
+        dur = t - GAP + TAIL
+        for j, c in enumerate(caps):
+            c["dur"] = round((caps[j + 1]["at"] if j + 1 < len(caps) else dur) - c["at"], 3)
+        timing.append({"dur": round(dur, 3), "caps": caps}); t0 += round(dur, 3)
+    N = int(t0 * SR) + 1; vo = np.zeros(N, np.float32)
+    for s, a in klip:
+        i = int(s * SR); vo[i:i + len(a)] += a[:N - i]
+    return vo, timing, log
+
+
+def _sfx(kind, rng):
+    if kind == "whoosh":
+        n = int(0.5 * SR); k = np.linspace(0, 1, n)
+        x = np.convolve(rng.standard_normal(n), np.ones(40) / 40, "same"); x = np.convolve(x, np.ones(12) / 12, "same")
+        return (x / (np.abs(x).max() + 1e-9) * np.sin(np.pi * k ** 0.7) ** 3 * 0.22).astype(np.float32)
+    n = int(0.16 * SR); q = np.arange(n) / SR
+    return (np.sin(2 * np.pi * 660 * q * (1 + 0.2 * np.exp(-q * 30))) * np.exp(-q * 22) * np.minimum(1, q / 0.004) * 0.1).astype(np.float32)
+
+
+def mix(vo, timing, out, musik=None, vol_musik=0.14):
+    N = len(vo); tot = N / SR
+    rng = np.random.default_rng(11); fx = np.zeros(N, np.float32); t0 = 0.0
+    for i, sc in enumerate(timing):
+        if i > 0:
+            w = _sfx("whoosh", rng); j = int(max(0, t0 - 0.55) * SR); fx[j:j + len(w)] += w[:N - j]
+        for c in sc["caps"][1:]:
+            p = _sfx("pop", rng); j = int(max(0, t0 + c["at"] - 0.22) * SR); fx[j:j + len(p)] += p[:N - j]
+        t0 += sc["dur"]
+    m = np.zeros(N, np.float32)
+    musik = musik or os.environ.get("MUSIK")
+    if musik and os.path.exists(musik):
+        _ff(["-stream_loop", "-1", "-i", musik, "-t", str(tot + 1), "-af", "equalizer=f=2500:t=q:w=1.2:g=-7,equalizer=f=1200:t=q:w=1:g=-3",
+             "-ac", "1", "-ar", str(SR), "/tmp/m.wav"])
+        m = sf.read("/tmp/m.wav", dtype="float32")[0]; m = np.pad(m, (0, max(0, N - len(m))))[:N]; m /= np.abs(m).max() + 1e-9
+    look = int(0.3 * SR); lvl = np.abs(np.concatenate([vo[look:], np.zeros(look, np.float32)]))
+    env = np.zeros(N, np.float32); e = 0.0; ga, gr = np.exp(-64 / (0.15 * SR)), np.exp(-64 / (0.9 * SR))
+    for i in range(0, N, 64):
+        v = float(lvl[i:i + 64].max()); e = ga * e + (1 - ga) * v if v > e else gr * e + (1 - gr) * v; env[i:i + 64] = e
+    duck = 1 - 0.75 * np.clip(env / 0.05, 0, 1)
+    fade = np.minimum(1, np.arange(N) / (0.25 * SR)) * np.clip((N - np.arange(N)) / (1.2 * SR), 0, 1)
+    y = vo / (np.abs(vo).max() + 1e-9) * 0.9 + m * vol_musik * duck * fade + fx * 0.6
+    sf.write("/tmp/mix.wav", (y / max(1, np.abs(y).max())).astype(np.float32), SR)
+    _ff(["-i", "/tmp/mix.wav", "-af", "loudnorm=I=-14:TP=-1.5:LRA=9", "-ar", str(SR), out])

@@ -1,0 +1,112 @@
+"""Naskah: Gemini menulis kalimat narasi/subtitle dan caption dari `bahan` (topik.py). Angka hanya boleh dari fakta.
+
+Keluaran: {"adegan": [["kalimat", ...], ...], "caption": "..."} yang sudah lolos validasi. Gagal 3 kali: RuntimeError.
+"""
+import json
+import re
+
+import angka
+import gemini
+
+GAYA_HOOK = {
+    "angka": "Kalimat pertama langsung menyebut angka paling mengejutkan dari fakta.",
+    "tanya": "Kalimat pertama berupa pertanyaan langsung ke penonton ('kamu ...?').",
+    "salah": "Kalimat pertama menyebut kesalahan umum ('Banyak orang salah soal ...', 'Jangan ... dulu').",
+    "kontras": "Kalimat pertama membandingkan dua hal yang kontras dalam satu kalimat pendek.",
+}
+LARANG_UMUM = ["valu", "link", "bio", "aplikasi", "download", "unduh", "promo", "dijamin", "pasti untung", "cuan pasti"]
+LARANG_SAHAM = ["beli", "jual", "murah", "mahal", "rekomendasi", "undervalued", "overvalued", "target harga", "saatnya", "borong"]
+
+
+def prompt(bahan, gaya, playbook=""):
+    rencana = [{"adegan": i + 1, "template": a["tpl"], "jumlah_kalimat": a["n"], "arahan": a["arah"]} for i, a in enumerate(bahan["adegan"])]
+    return f"""Kamu penulis naskah Reels Instagram keuangan pribadi berbahasa Indonesia untuk akun edukasi tanpa wajah.
+Gaya: santai, energik, seperti teman yang jago keuangan bercerita. Pakai "kamu". Kalimat pendek, mudah diucapkan, enak didengar.
+Penonton: pekerja muda Indonesia. Tujuan: penonton bertahan sampai akhir, menyimpan, membagikan, dan berkomentar.
+
+TOPIK: {bahan['judul']}
+FAKTA (satu-satunya sumber angka; tulis angka PERSIS seperti di sini, boleh versi singkat yang juga ada di sini):
+{json.dumps(bahan['fakta'], ensure_ascii=False, indent=1)}
+
+GAYA HOOK: {GAYA_HOOK[gaya]}
+Kalimat pertama maksimal 8 kata dan harus membuat penasaran dalam 1 detik.
+
+RENCANA ADEGAN (ikuti jumlah kalimat per adegan dengan tepat):
+{json.dumps(rencana, ensure_ascii=False, indent=1)}
+
+ATURAN KALIMAT:
+- Tiap kalimat 3 sampai 12 kata, maksimal 65 karakter, satu ide.
+- Tandai 1 sampai 3 kata kunci per kalimat dengan **tebal** (misalnya angka penting).
+- Angka hanya dari FAKTA. Jangan membuat angka, persen, tahun, atau nominal baru. Bilangan kecil 1 sampai 12 untuk urutan boleh.
+- Tulis angka dengan format Indonesia seperti di FAKTA (Rp8.124.000, Rp2,1 juta, 16,7 tahun, 6%).
+- Dilarang menyebut merek, aplikasi, situs, link, atau "link di bio". Dilarang menjanjikan hasil.
+- Jangan pakai emoji di kalimat.
+{('CATATAN DARI DATA PERFORMA SEBELUMNYA:' + chr(10) + playbook) if playbook else ''}
+
+CAPTION: 2 sampai 4 baris pendek (boleh 1 sampai 2 emoji), baris terakhir pertanyaan ajakan komentar, lalu satu baris disclaimer:
+"{bahan['disclaimer']}", lalu hashtag: {' '.join(bahan['hashtag'])}. Angka di caption juga hanya dari FAKTA.
+
+Jawab JSON saja: {{"adegan": [["kalimat 1", "kalimat 2"], ...], "caption": "..."}}"""
+
+
+def izin(bahan):
+    z = set()
+    for v in bahan["fakta"].values():
+        z.update(angka.angka_dalam(str(v)))
+    for a in bahan["adegan"]:
+        z.update(angka.angka_dalam(json.dumps(a["data"], ensure_ascii=False)))
+    z.update({2025.0, 2026.0, 2027.0, 15.0, 30.0, 50.0, 20.0, 100.0})
+    return z
+
+
+def periksa(bahan, hasil):
+    salah = []
+    ad = hasil.get("adegan")
+    if not isinstance(ad, list) or len(ad) != len(bahan["adegan"]):
+        return [f"jumlah adegan harus {len(bahan['adegan'])}"]
+    z = izin(bahan)
+    larang = LARANG_UMUM + (LARANG_SAHAM if bahan["topik"] == "harga_wajar" else [])
+    for i, (a, ks) in enumerate(zip(bahan["adegan"], ad)):
+        if not isinstance(ks, list) or len(ks) != a["n"]:
+            salah.append(f"adegan {i + 1} harus tepat {a['n']} kalimat")
+            continue
+        for k in ks:
+            polos = k.replace("**", "")
+            if len(polos) > 70 or len(polos.split()) < 2:
+                salah.append(f"kalimat terlalu panjang/pendek: {polos!r}")
+            if k.count("**") % 2:
+                salah.append(f"tanda ** tidak berpasangan: {k!r}")
+            if any(re.search(r"(?<![\w])" + re.escape(w), polos.lower()) for w in larang):
+                salah.append(f"kata terlarang di: {polos!r}")
+            if re.search(r"[\U0001F300-\U0001FAFF]", polos):
+                salah.append(f"emoji di kalimat: {polos!r}")
+            for v in angka.angka_sah(polos, z):
+                salah.append(f"angka {angka.num(v, 2)} tidak ada di FAKTA: {polos!r}")
+    if ad and ad[0] and len(ad[0][0].replace("**", "").split()) > 9:
+        salah.append("kalimat pertama lebih dari 8 kata")
+    cap = hasil.get("caption") or ""
+    if not cap.strip():
+        salah.append("caption kosong")
+    for v in angka.angka_sah(cap.split("#")[0], z):
+        salah.append(f"angka {angka.num(v, 2)} di caption tidak ada di FAKTA")
+    if any(w in cap.lower() for w in ("link", "bio", "aplikasi")):
+        salah.append("caption menyebut link/bio/aplikasi")
+    return salah
+
+
+def tulis(bahan, gaya, playbook="", coba=3):
+    p = prompt(bahan, gaya, playbook); catatan = []
+    for i in range(coba):
+        model, teks = gemini.tanya(p + ("\n\nPERBAIKI kesalahan sebelumnya:\n- " + "\n- ".join(catatan) if catatan else ""),
+                                   as_json=True, temperature=0.8)
+        try:
+            h = json.loads(teks)
+        except json.JSONDecodeError:
+            catatan = ["jawaban bukan JSON valid"]
+            continue
+        catatan = periksa(bahan, h)
+        if not catatan:
+            h["model"] = model
+            return h
+        print("naskah ditolak:", catatan[:5], flush=True)
+    raise RuntimeError("naskah gagal validasi: " + "; ".join(catatan[:5]))

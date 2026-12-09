@@ -1,0 +1,91 @@
+name: produksi
+# Produksi dan posting otomatis 2 Reel per hari (keputusan pemilik 9 Des 2026: tanpa persetujuan manual).
+# Slot a 11:17 WIB (Sen/Rab/Jum = harga wajar), slot b 18:17 WIB. Cadangan 40 menit kemudian, berhenti bila slot sudah terbit.
+on:
+  schedule:
+    - cron: "17 4 * * *"
+    - cron: "57 4 * * *"
+    - cron: "17 11 * * *"
+    - cron: "57 11 * * *"
+  workflow_dispatch:
+    inputs:
+      topik:
+        description: "Paksa topik (kosong = otomatis). Contoh: harga_wajar, checklist, cicilan_flat"
+        default: ""
+      slot:
+        description: "a atau b (kosong = sesuai jam WIB)"
+        default: ""
+      posting:
+        description: "Posting ke Instagram (bila IG_TOKEN ada)"
+        type: boolean
+        default: false
+permissions:
+  contents: write
+concurrency:
+  group: produksi
+  cancel-in-progress: false
+jobs:
+  reel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      IG_TOKEN: ${{ (github.event_name == 'schedule' || inputs.posting) && secrets.IG_TOKEN || '' }}
+      ARSIP_TOKEN: ${{ secrets.ARSIP_TOKEN }}
+      GH_TOKEN: ${{ github.token }}
+      ASR_DIR: ${{ github.workspace }}/.asr/sherpa-onnx-whisper-small
+      TZ: Asia/Jakarta
+    steps:
+      - uses: actions/checkout@v4
+      - name: Cek slot
+        id: cek
+        run: |
+          SLOT="${{ inputs.slot }}"; [ -z "$SLOT" ] && { [ "$(date +%H)" -lt 15 ] && SLOT=a || SLOT=b; }
+          ID="$(date +%F)-$SLOT"; echo "slot=$SLOT" >> "$GITHUB_OUTPUT"; echo "id=$ID" >> "$GITHUB_OUTPUT"
+          if [ "${{ github.event_name }}" = "schedule" ] && grep -q "\"id\": \"$ID\"" data/riwayat.jsonl 2>/dev/null; then
+            echo "lewat=1" >> "$GITHUB_OUTPUT"; echo "$ID sudah ada"; fi
+      - uses: actions/setup-python@v5
+        if: steps.cek.outputs.lewat != '1'
+        with: { python-version: "3.12", cache: pip, cache-dependency-path: pipeline/requirements.txt }
+      - uses: actions/setup-node@v4
+        if: steps.cek.outputs.lewat != '1'
+        with: { node-version: "22", cache: npm, cache-dependency-path: remotion/package-lock.json }
+      - name: Pasang alat
+        if: steps.cek.outputs.lewat != '1'
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          pip install -q -r pipeline/requirements.txt
+          cd remotion && npm ci --no-audit --no-fund && npx remotion browser ensure
+      - name: Model ASR (cache)
+        if: steps.cek.outputs.lewat != '1'
+        uses: actions/cache@v4
+        with: { path: .asr, key: whisper-small-int8-v1 }
+      - name: Unduh model ASR
+        if: steps.cek.outputs.lewat != '1'
+        run: |
+          if [ ! -f "$ASR_DIR/small-tokens.txt" ]; then
+            mkdir -p .asr && cd .asr
+            curl -sSL -o w.tar.bz2 https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-whisper-small.tar.bz2
+            tar xjf w.tar.bz2 --wildcards '*/small-encoder.int8.onnx' '*/small-decoder.int8.onnx' '*/small-tokens.txt' && rm w.tar.bz2
+          fi
+          ls -la "$ASR_DIR"
+      - name: Produksi
+        id: prod
+        if: steps.cek.outputs.lewat != '1'
+        run: |
+          ARGS="--slot ${{ steps.cek.outputs.slot }}"
+          [ -n "${{ inputs.topik }}" ] && ARGS="$ARGS --topik ${{ inputs.topik }}"
+          python3 pipeline/produksi.py $ARGS
+      - name: Terbit
+        if: steps.cek.outputs.lewat != '1'
+        run: python3 pipeline/terbit.py "${{ steps.prod.outputs.dir }}"
+      - name: Simpan riwayat
+        if: steps.cek.outputs.lewat != '1'
+        run: |
+          git config user.name valu-reels-bot; git config user.email actions@users.noreply.github.com
+          git add data && git commit -q -m "riwayat: ${{ steps.cek.outputs.id }}" || exit 0
+          for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done
+      - name: Simpan hasil (diagnosis)
+        if: always() && steps.cek.outputs.lewat != '1'
+        uses: actions/upload-artifact@v4
+        with: { name: "hasil-${{ steps.cek.outputs.id }}", path: "out/*/meta.json", retention-days: 14, if-no-files-found: ignore }

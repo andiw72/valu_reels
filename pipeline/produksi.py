@@ -1,0 +1,105 @@
+"""Produksi satu reel dari awal sampai mp4 yang lolos QA.
+
+python3 pipeline/produksi.py [--slot a|b] [--topik NAMA] [--tanggal YYYY-MM-DD] [--keluar out]
+
+Langkah: pilih topik/gaya/suara (bobot belajar), hitung angka (topik.py), naskah (Gemini), suara (Gemini TTS + ASR),
+render Remotion, QA. Keluaran di out/<id>/: video.mp4, cover.jpg, caption.txt, meta.json.
+"""
+import argparse
+import datetime as dt
+import json
+import os
+import shutil
+import subprocess
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
+sys.path.insert(0, HERE)
+import belajar  # noqa: E402
+import naskah  # noqa: E402
+import qa  # noqa: E402
+import musik  # noqa: E402
+import suara  # noqa: E402
+import topik  # noqa: E402
+
+WIB = dt.timezone(dt.timedelta(hours=7))
+HARI_WAJAR = {0, 2, 4}  # Senin, Rabu, Jumat: slot a = harga wajar (keputusan pemilik 9 Des 2026)
+
+
+def pilih(tgl, slot, paksa=None):
+    riw = belajar.riwayat()
+    if paksa:
+        nama = paksa
+    elif tgl.weekday() in HARI_WAJAR and slot == "a":
+        nama = "harga_wajar"
+    else:
+        baru = [r["topik_dasar"] for r in riw[-4:]]
+        nama = belajar.pilih("topik", [t for t in topik.TOPIK if t != "harga_wajar" and t not in baru])
+    gaya = belajar.pilih("gaya", list(naskah.GAYA_HOOK))
+    sv = belajar.pilih("suara", ["Puck", "Fenrir", "Charon", "Orus"])
+    hindari = {r.get("kode") for r in riw[-12:] if r.get("kode")}
+    return nama, gaya, sv, hindari
+
+
+def render(spec, rid, out_mp4):
+    rem = os.path.join(ROOT, "remotion")
+    props = os.path.join("/tmp", f"{rid}-props.json")
+    json.dump({"spec": spec}, open(props, "w"), ensure_ascii=False)
+    cmd = ["npx", "remotion", "render", "src/index.ts", "Reel", out_mp4, f"--props={props}", "--concurrency=" + os.environ.get("CONC", "2"),
+           "--log=error", "--crf=18", "--audio-codec=aac", "--audio-bitrate=192k"]
+    if os.environ.get("CHROME"):
+        cmd += [f"--browser-executable={os.environ['CHROME']}"]
+    if os.environ.get("GL"):
+        cmd += [f"--gl={os.environ['GL']}"]
+    subprocess.run(cmd, cwd=rem, check=True)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--slot", default=None); ap.add_argument("--topik"); ap.add_argument("--tanggal"); ap.add_argument("--keluar", default="out")
+    a = ap.parse_args()
+    now = dt.datetime.now(WIB)
+    tgl = dt.date.fromisoformat(a.tanggal) if a.tanggal else now.date()
+    slot = a.slot or ("a" if now.hour < 15 else "b")
+    rid = f"{tgl.isoformat()}-{slot}"
+    nama, gaya, sv, hindari = pilih(tgl, slot, a.topik)
+    seed = int(tgl.strftime("%Y%m%d")) * 10 + (1 if slot == "a" else 2)
+    kw = {"hindari": hindari} if nama == "harga_wajar" else {}
+    bahan = topik.buat(nama, seed, **kw)
+    print(f"[{rid}] topik {bahan['topik']} | gaya {gaya} | suara {sv}", flush=True)
+
+    nk = naskah.tulis(bahan, gaya, belajar.playbook())
+    print("[naskah]", json.dumps(nk["adegan"], ensure_ascii=False), flush=True)
+
+    pub = os.path.join(ROOT, "remotion", "public"); os.makedirs(pub, exist_ok=True)
+    vo, timing, log = suara.susun(nk["adegan"], sv)
+    mus = os.environ.get("MUSIK")
+    if not mus:  # musik latar buatan sendiri (bebas lisensi), variasi per reel
+        import soundfile as sf
+        mus = f"/tmp/{rid}-musik.wav"; sf.write(mus, musik.buat(len(vo) / suara.SR + 2, seed), musik.SR)
+    suara.mix(vo, timing, os.path.join(pub, f"{rid}.wav"), musik=mus)
+    print("[suara]", json.dumps([(x["wer"], x["dur"]) for x in log]), flush=True)
+
+    scenes = [{"tpl": ad["tpl"], "data": ad["data"], "warna": ad.get("warna", "hijau"), **tm} for ad, tm in zip(bahan["adegan"], timing)]
+    spec = {"id": rid, "fps": 30, "audio": f"{rid}.wav", "disclaimer": bahan["disclaimer"], "scenes": scenes,
+            "glow": "#10B981" if scenes[0]["warna"] == "hijau" else "#F59E0B"}
+    od = os.path.join(ROOT, a.keluar, rid); shutil.rmtree(od, ignore_errors=True); os.makedirs(od)
+    mp4 = os.path.join(od, "video.mp4")
+    render(spec, rid, mp4)
+    hasil_qa = qa.periksa(mp4)
+    print("[qa]", json.dumps(hasil_qa), flush=True)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", "1.2", "-i", mp4, "-frames:v", "1", "-q:v", "3", os.path.join(od, "cover.jpg")], check=True)
+    open(os.path.join(od, "caption.txt"), "w").write(nk["caption"].strip() + "\n")
+    meta = {"id": rid, "tanggal": tgl.isoformat(), "slot": slot, "topik": bahan["topik"], "topik_dasar": nama, "kode": bahan.get("kode"),
+            "gaya": gaya, "suara": sv, "durasi": hasil_qa["durasi"], "naskah": nk["adegan"], "model_naskah": nk.get("model"),
+            "suara_log": log, "qa": hasil_qa, "caption": nk["caption"], "spec": spec}
+    json.dump(meta, open(os.path.join(od, "meta.json"), "w"), ensure_ascii=False, indent=1)
+    if hasil_qa["salah"]:
+        sys.exit("QA gagal: " + "; ".join(hasil_qa["salah"]))
+    print(f"[selesai] {od}", flush=True)
+    if os.environ.get("GITHUB_OUTPUT"):
+        open(os.environ["GITHUB_OUTPUT"], "a").write(f"id={rid}\ndir={od}\n")
+
+
+if __name__ == "__main__":
+    main()

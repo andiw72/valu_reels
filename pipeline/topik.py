@@ -1,0 +1,406 @@
+"""Bank topik. Tiap topik menghitung angkanya sendiri (rumus di sini, bukan dari AI) dan menyusun rencana adegan:
+template, data visual, jumlah kalimat, dan arahan isi kalimat. Gemini hanya menulis kalimatnya (naskah.py).
+
+Kunci keluaran `bahan`:
+  topik, judul, fakta (teks angka yang boleh dipakai), adegan [{tpl, data, n, arah, warna}], disclaimer, hashtag
+"""
+import math
+import random
+
+from angka import durasi, durasi_label, num, pct, rp, rp_label, rp_singkat
+
+HASHTAG_DASAR = ["#keuanganpribadi", "#literasikeuangan", "#valuid"]
+
+
+def _fv(bulanan, th, r):
+    i, n = r / 12, int(round(th * 12))
+    return bulanan * n if i == 0 else bulanan * ((1 + i) ** n - 1) / i
+
+
+def _bulan_ke_target(target, bulanan, r):
+    if r == 0:
+        return target / bulanan
+    i = r / 12
+    return math.log(1 + target * i / bulanan) / math.log(1 + i)
+
+
+def _cta(tanya, ketik):
+    return {"tpl": "cta", "data": {"tanya": tanya, "ketik": ketik}, "n": 1,
+            "arah": f"Ajak penonton menjawab di komentar: '{tanya}'. Satu kalimat pendek, sebut 'tulis di komen'.", "warna": "hijau"}
+
+
+# ------------------------------------------------------------------ topik berangka
+def cicilan_flat(rng):
+    barang, harga = rng.choice([("HP baru", 6e6), ("laptop", 9e6), ("HP baru", 4.5e6), ("motor", 22e6), ("TV", 5e6)])
+    r = rng.choice([0.0195, 0.0225, 0.0249, 0.0295]); n = rng.choice([12, 12, 18, 24])
+    cic = harga / n + harga * r; total = cic * n; bunga = total - harga
+    lo, hi = 0.0, 1.0
+    for _ in range(100):  # bunga efektif per bulan (anuitas setara)
+        m = (lo + hi) / 2
+        lo, hi = (m, hi) if harga < cic * (1 - (1 + m) ** -n) / m else (lo, m)
+    ef = round(lo * 100); eft = ef * 12
+    pr = num(r * 100, 2)
+    return {
+        "topik": "cicilan_flat", "judul": f"Bunga cicilan {pr}% sebulan",
+        "fakta": {"barang": barang, "harga": rp(harga), "harga_singkat": rp_singkat(harga), "bunga_flat": pr + "% per bulan",
+                  "tenor": f"{n} bulan", "cicilan_per_bulan": rp(cic), "total_bayar": rp(total), "total_bunga": rp_singkat(bunga),
+                  "bunga_efektif": f"±{ef}% per bulan", "bunga_efektif_tahun": f"±{eft}% per tahun"},
+        "adegan": [
+            {"tpl": "hook", "data": {"kicker": "bunga cuma", "big": pr + "%", "strike": True, "kicker2": "aslinya", "big2": f"±{ef}%",
+                                     "sub": "per bulan"}, "n": 2, "warna": "emas",
+             "arah": f"Kalimat 1: tawaran cicilan '{pr}% sebulan' terdengar kecil. Kalimat 2: kalau dihitung, bunga aslinya ±{ef}% per bulan."},
+            {"tpl": "angka", "data": {"label": "total bayar", "nilai": total, "teks": rp(total), "fmt": "rp",
+                                      "sub": f"{barang} {rp(harga)}, cicil {n}x",
+                                      "bagian": [{"label": "Harga", "nilai": harga, "teks": rp_label(harga), "warna": "biru"},
+                                                 {"label": "Bunga", "nilai": bunga, "teks": rp_label(bunga), "warna": "emas"}]},
+             "n": 2, "warna": "emas", "arah": f"Kalimat 1: {barang} {rp(harga)} dicicil {n} kali, totalnya {rp(total)}. "
+                                                f"Kalimat 2: bunganya saja {rp_singkat(bunga)}."},
+            {"tpl": "mitos", "data": {"mitos": "Bunga dihitung dari sisa utang", "fakta": "Bunga flat dihitung dari harga awal, padahal utangmu terus turun"},
+             "n": 2, "warna": "biru", "arah": "Kalimat 1: banyak yang kira bunga dihitung dari sisa utang. Kalimat 2: bunga flat tetap dihitung dari harga awal, "
+                                              f"makanya efektifnya ±{eft}% per tahun."},
+            _cta("Bunga cicilanmu berapa persen?", f"{pr}% sebulan"),
+        ],
+        "disclaimer": "Ilustrasi bunga flat, tanpa biaya admin. Bukan nasihat keuangan.",
+        "hashtag": ["#cicilan", "#paylater"] + HASHTAG_DASAR,
+    }
+
+
+def target_tabungan(rng):
+    target = rng.choice([50e6, 100e6, 100e6, 200e6]); r = 0.06
+    setoran = sorted(rng.sample([500e3, 1e6, 1.5e6, 2e6, 3e6, 5e6], 4))
+    rows = []
+    for s in setoran:
+        b = _bulan_ke_target(target, s, r)
+        rows.append({"label": rp_label(s), "nilai": b, "teks": durasi_label(b), "warna": "emas" if b > 60 else "hijau"})
+    rows[-1]["sorot"] = True
+    b0, b1 = _bulan_ke_target(target, setoran[0], 0), _bulan_ke_target(target, setoran[0], r)
+    return {
+        "topik": "target_tabungan", "judul": f"{rp_singkat(target)} pertama",
+        "fakta": {"target": rp(target), "target_singkat": rp_singkat(target), "return": "6% per tahun",
+                  **{f"setor_{i}": f"{rp_singkat(s)} per bulan = {durasi(_bulan_ke_target(target, s, r))}" for i, s in enumerate(setoran)},
+                  "tanpa_investasi_setoran_terkecil": durasi(b0), "dengan_investasi_setoran_terkecil": durasi(b1)},
+        "adegan": [
+            {"tpl": "hook", "data": {"kicker": "target", "big": rp(target), "sub": "lebih cepat, caranya?"}, "n": 2, "warna": "hijau",
+             "arah": f"Kalimat 1: mau {rp_singkat(target)} pertama lebih cepat? Kalimat 2: kuncinya ternyata besar setoran, bukan return."},
+            {"tpl": "banding", "data": {"judul": f"setoran per bulan, return 6%", "rows": rows}, "n": 3, "warna": "hijau",
+             "arah": "Bacakan baris paling atas, satu di tengah, dan baris terbawah (yang disorot), dengan durasinya. Tiga kalimat."},
+            {"tpl": "angka", "data": {"label": f"setor {rp_singkat(setoran[0])}/bulan", "nilai": b0 / 12, "teks": durasi(b0), "fmt": "num",
+                                      "dec": 1, "sub": f"tanpa investasi; dengan 6%: {durasi(b1)}"}, "n": 2, "warna": "emas",
+             "arah": f"Kalimat 1: tanpa investasi, setoran {rp_singkat(setoran[0])} butuh {durasi(b0)}. Kalimat 2: dengan return 6% jadi {durasi(b1)}; "
+                     "di awal, setoran lebih berpengaruh."},
+            _cta("Setoranmu per bulan berapa?", rp_label(setoran[1])),
+        ],
+        "disclaimer": "Ilustrasi matematis, return 6%/th majemuk bulanan. Bukan jaminan.",
+        "hashtag": ["#nabung", "#investasipemula"] + HASHTAG_DASAR,
+    }
+
+
+def jajan_harian(rng):
+    apa, x = rng.choice([("kopi kekinian", 25e3), ("jajan online", 30e3), ("kopi", 20e3), ("ongkir dan jajan", 35e3)])
+    th = rng.choice([5, 10]); setahun = x * 365; bulanan = x * 30; fv = _fv(bulanan, th, 0.06); pokok = bulanan * th * 12
+    return {
+        "topik": "jajan_harian", "judul": f"{apa} {rp_singkat(x)} sehari",
+        "fakta": {"jajan": apa, "per_hari": rp(x), "per_hari_singkat": rp_singkat(x), "setahun": rp(setahun), "per_bulan": rp(bulanan),
+                  "tahun": f"{th} tahun", "diinvestasikan": rp(fv), "diinvestasikan_singkat": rp_singkat(fv), "setoran_total": rp_singkat(pokok)},
+        "adegan": [
+            {"tpl": "hook", "data": {"kicker": f"{apa} sehari", "big": rp(x), "sub": "kecil? coba hitung"}, "n": 2, "warna": "emas",
+             "arah": f"Kalimat 1: {apa} {rp_singkat(x)} sehari kelihatan kecil. Kalimat 2: coba kita hitung."},
+            {"tpl": "angka", "data": {"label": "setahun", "nilai": setahun, "teks": rp(setahun), "fmt": "rp", "sub": f"{rp_singkat(x)} x 365 hari"},
+             "n": 2, "warna": "emas", "arah": f"Kalimat 1: setahun jadi {rp(setahun)}. Kalimat 2: kalimat penegas singkat, tanpa angka baru."},
+            {"tpl": "banding", "data": {"judul": f"{th} tahun, {rp_label(bulanan)}/bulan", "rows": [
+                {"label": "Habis", "nilai": 0.0001, "teks": "Rp0", "warna": "abu"},
+                {"label": "Ditabung", "nilai": pokok, "teks": rp_label(pokok), "warna": "biru"},
+                {"label": "Investasi 6%", "nilai": fv, "teks": rp_label(fv), "warna": "hijau", "sorot": True}]}, "n": 2, "warna": "hijau",
+             "arah": f"Kalimat 1: kalau {rp_singkat(bulanan)} per bulan itu diinvestasikan 6% selama {th} tahun. Kalimat 2: hasilnya sekitar {rp_singkat(fv)}."},
+            _cta("Pengeluaran kecil harianmu apa?", "kopi tiap pagi"),
+        ],
+        "disclaimer": "Ilustrasi 30 hari/bulan, return 6%/th. Bukan jaminan hasil.",
+        "hashtag": ["#hematpangkal", "#nabung"] + HASHTAG_DASAR,
+    }
+
+
+def inflasi(rng):
+    uang = rng.choice([10e6, 50e6, 100e6]); p = 0.03
+    rows = [{"label": "Sekarang", "nilai": uang, "teks": rp_label(uang), "warna": "hijau"}]
+    for th in (10, 20):
+        v = uang / (1 + p) ** th
+        rows.append({"label": f"{th} tahun", "nilai": v, "teks": rp_label(v), "warna": "emas"})
+    v20 = uang / (1 + p) ** 20
+    return {
+        "topik": "inflasi", "judul": "Uang diam di rekening",
+        "fakta": {"uang": rp(uang), "uang_singkat": rp_singkat(uang), "inflasi": "3% per tahun",
+                  "nilai_10_tahun": rows[1]["teks"].replace(" jt", " juta"), "nilai_20_tahun": rp_singkat(v20)},
+        "adegan": [
+            {"tpl": "hook", "data": {"kicker": "uang diam di rekening", "big": rp(uang), "sub": "nilainya pelan-pelan turun"}, "n": 2, "warna": "emas",
+             "arah": f"Kalimat 1: {rp_singkat(uang)} disimpan saja, jumlahnya tetap. Kalimat 2: tapi daya belinya turun tiap tahun."},
+            {"tpl": "banding", "data": {"judul": "daya beli, inflasi 3%/th", "rows": rows}, "n": 2, "warna": "emas",
+             "arah": f"Kalimat 1: dengan inflasi 3% per tahun, 10 tahun lagi daya belinya tinggal sekitar {rows[1]['teks'].replace(' jt', ' juta')}. "
+                     f"Kalimat 2: 20 tahun lagi tinggal sekitar {rp_singkat(v20)}."},
+            {"tpl": "daftar", "data": {"judul": "biar tidak tergerus", "items": [
+                {"t": "Pisahkan dana darurat"}, {"t": "Sisanya jangan cuma diam"}, {"t": "Pilih instrumen sesuai tujuan"}]}, "n": 3, "warna": "hijau",
+             "arah": "Tiga kalimat pendek, satu per poin daftar, tanpa angka dan tanpa menyebut produk tertentu."},
+            _cta("Uang daruratmu disimpan di mana?", "tabungan biasa"),
+        ],
+        "disclaimer": "Ilustrasi inflasi 3%/th tetap. Bukan nasihat keuangan.",
+        "hashtag": ["#inflasi"] + HASHTAG_DASAR,
+    }
+
+
+def dana_darurat(rng):
+    e = rng.choice([3e6, 4e6, 5e6, 6e6])
+    rows = [{"label": "Lajang", "nilai": 3 * e, "teks": rp_label(3 * e), "warna": "hijau"},
+            {"label": "Menikah", "nilai": 6 * e, "teks": rp_label(6 * e), "warna": "hijau"},
+            {"label": "Ada anak", "nilai": 9 * e, "teks": rp_label(9 * e), "warna": "emas"},
+            {"label": "Freelance", "nilai": 12 * e, "teks": rp_label(12 * e), "warna": "emas", "sorot": True}]
+    return {
+        "topik": "dana_darurat", "judul": "Dana darurat idealmu",
+        "fakta": {"pengeluaran": rp(e) + " per bulan", "lajang": "3x pengeluaran = " + rp_singkat(3 * e), "menikah": "6x = " + rp_singkat(6 * e),
+                  "ada_anak": "9x = " + rp_singkat(9 * e), "freelance": "12x = " + rp_singkat(12 * e)},
+        "adegan": [
+            {"tpl": "hook", "data": {"kicker": "pengeluaran per bulan", "big": rp(e), "sub": "dana daruratmu harus berapa?"}, "n": 2, "warna": "hijau",
+             "arah": f"Kalimat 1: pengeluaranmu {rp_singkat(e)} sebulan. Kalimat 2: dana daruratmu idealnya berapa?"},
+            {"tpl": "banding", "data": {"judul": "patokan umum", "rows": rows}, "n": 3, "warna": "hijau",
+             "arah": "Tiga kalimat: lajang 3 kali pengeluaran, menikah 6 kali, freelance 12 kali, sebut nominalnya. Sebut ini patokan umum."},
+            {"tpl": "daftar", "data": {"judul": "simpan di tempat yang", "items": [{"t": "Mudah dicairkan"}, {"t": "Nilainya stabil"},
+                                                                                   {"t": "Terpisah dari rekening harian"}]}, "n": 3, "warna": "hijau",
+             "arah": "Tiga kalimat pendek tentang syarat tempat menyimpan dana darurat, satu per poin, tanpa menyebut produk."},
+            _cta("Dana daruratmu sudah berapa kali pengeluaran?", "baru 2x"),
+        ],
+        "disclaimer": "Patokan umum, sesuaikan kondisimu. Bukan nasihat keuangan.",
+        "hashtag": ["#danadarurat"] + HASHTAG_DASAR,
+    }
+
+
+def mulai_umur(rng):
+    s = rng.choice([500e3, 1e6]); r = 0.06; akhir = 55
+    a, b = rng.choice([(25, 35), (22, 32), (25, 30)])
+    fa, fb = _fv(s, akhir - a, r), _fv(s, akhir - b, r)
+    return {
+        "topik": "mulai_umur", "judul": f"Mulai umur {a} vs {b}",
+        "fakta": {"setoran": rp_singkat(s) + " per bulan", "return": "6% per tahun", "sampai_umur": str(akhir),
+                  f"mulai_{a}": rp_singkat(fa), f"mulai_{b}": rp_singkat(fb), "selisih": rp_singkat(fa - fb)},
+        "adegan": [
+            {"tpl": "hook", "data": {"kicker": "telat mulai", "big": f"{b - a} tahun", "sub": "bedanya bisa ratusan juta"}, "n": 2, "warna": "emas",
+             "arah": f"Kalimat 1: telat mulai investasi {b - a} tahun, apa bedanya? Kalimat 2: ternyata selisihnya besar."},
+            {"tpl": "banding", "data": {"judul": f"{rp_label(s)}/bulan sampai umur {akhir}", "rows": [
+                {"label": f"Mulai {a}", "nilai": fa, "teks": rp_label(fa), "warna": "hijau", "sorot": True},
+                {"label": f"Mulai {b}", "nilai": fb, "teks": rp_label(fb), "warna": "emas"}]}, "n": 2, "warna": "hijau",
+             "arah": f"Kalimat 1: {rp_singkat(s)} per bulan dari umur {a} sampai {akhir} jadi sekitar {rp_singkat(fa)}. "
+                     f"Kalimat 2: mulai umur {b} cuma sekitar {rp_singkat(fb)}."},
+            {"tpl": "angka", "data": {"label": "selisihnya", "nilai": fa - fb, "teks": rp(fa - fb), "fmt": "rp", "sub": "padahal setorannya sama"},
+             "n": 2, "warna": "hijau", "arah": f"Kalimat 1: selisihnya {rp_singkat(fa - fb)}. Kalimat 2: waktu adalah modal terbesar."},
+            _cta("Kamu mulai investasi umur berapa?", f"umur {a}"),
+        ],
+        "disclaimer": "Ilustrasi return 6%/th majemuk bulanan. Bukan jaminan hasil.",
+        "hashtag": ["#investasipemula"] + HASHTAG_DASAR,
+    }
+
+
+def anggaran_503020(rng):
+    g = rng.choice([4e6, 5e6, 6e6, 8e6, 10e6])
+    rows = [{"label": "Kebutuhan", "nilai": 0.5 * g, "teks": rp_label(0.5 * g), "warna": "biru"},
+            {"label": "Keinginan", "nilai": 0.3 * g, "teks": rp_label(0.3 * g), "warna": "emas"},
+            {"label": "Tabungan", "nilai": 0.2 * g, "teks": rp_label(0.2 * g), "warna": "hijau", "sorot": True}]
+    return {
+        "topik": "anggaran_503020", "judul": f"Gaji {rp_singkat(g)} dibagi ke mana",
+        "fakta": {"gaji": rp(g), "gaji_singkat": rp_singkat(g), "kebutuhan_50": rp_singkat(0.5 * g), "keinginan_30": rp_singkat(0.3 * g),
+                  "tabungan_20": rp_singkat(0.2 * g), "tabungan_setahun": rp_singkat(0.2 * g * 12)},
+        "adegan": [
+            {"tpl": "hook", "data": {"kicker": "gaji sebulan", "big": rp(g), "sub": "habis sebelum akhir bulan?"}, "n": 2, "warna": "emas",
+             "arah": f"Kalimat 1: gaji {rp_singkat(g)} tapi selalu habis? Kalimat 2: coba aturan 50 30 20."},
+            {"tpl": "banding", "data": {"judul": "aturan 50/30/20", "rows": rows}, "n": 3, "warna": "hijau",
+             "arah": "Tiga kalimat: 50% kebutuhan, 30% keinginan, 20% tabungan, masing-masing dengan nominalnya."},
+            {"tpl": "angka", "data": {"label": "tabungan setahun", "nilai": 0.2 * g * 12, "teks": rp(0.2 * g * 12), "fmt": "rp",
+                                      "sub": "kalau disiplin tiap bulan"}, "n": 2, "warna": "hijau",
+             "arah": f"Kalimat 1: setahun terkumpul {rp_singkat(0.2 * g * 12)}. Kalimat 2: kuncinya sisihkan di awal, bukan sisa."},
+            _cta("Gajimu habis paling banyak buat apa?", "makan di luar"),
+        ],
+        "disclaimer": "Aturan praktis, sesuaikan kondisimu. Bukan nasihat keuangan.",
+        "hashtag": ["#atur keuangan".replace(" ", ""), "#budgeting"] + HASHTAG_DASAR,
+    }
+
+
+def kpr_tenor(rng):
+    P = rng.choice([300e6, 500e6, 750e6]); r = 0.08
+    rows = []
+    for th in (10, 15, 20):
+        i, n = r / 12, th * 12; pay = P * i / (1 - (1 + i) ** -n); rows.append((th, pay, pay * n - P))
+    return {
+        "topik": "kpr_tenor", "judul": f"KPR {rp_singkat(P)}: 10 vs 20 tahun",
+        "fakta": {"pinjaman": rp_singkat(P), "bunga": "8% per tahun (ilustrasi tetap)",
+                  **{f"tenor_{th}": f"cicilan {rp_singkat(p)}/bulan, total bunga {rp_singkat(b)}" for th, p, b in rows}},
+        "adegan": [
+            {"tpl": "hook", "data": {"kicker": "pinjaman kpr", "big": rp(P), "sub": "pilih 10 atau 20 tahun?"}, "n": 2, "warna": "biru",
+             "arah": f"Kalimat 1: KPR {rp_singkat(P)}, pilih tenor 10 atau 20 tahun? Kalimat 2: cicilan kecil belum tentu murah."},
+            {"tpl": "banding", "data": {"judul": "total bunga, 8%/th", "rows": [
+                {"label": f"{th} tahun", "nilai": b, "teks": rp_label(b), "warna": "hijau" if th == 10 else "emas", "sorot": th == 20}
+                for th, p, b in rows]}, "n": 3, "warna": "emas",
+             "arah": "Tiga kalimat: total bunga tenor 10, 15, dan 20 tahun dengan nominalnya."},
+            {"tpl": "angka", "data": {"label": "cicilan 20 tahun", "nilai": rows[2][1], "teks": rp(rows[2][1]), "fmt": "rp",
+                                      "sub": f"10 tahun: {rp(rows[0][1])}/bulan"}, "n": 2, "warna": "emas",
+             "arah": f"Kalimat 1: tenor 20 tahun cicilannya {rp_singkat(rows[2][1])} per bulan, lebih ringan. Kalimat 2: tapi total bunganya "
+                     f"{rp_singkat(rows[2][2])}, jauh lebih besar dari 10 tahun."},
+            _cta("Kamu pilih tenor berapa tahun?", "15 tahun"),
+        ],
+        "disclaimer": "Ilustrasi bunga tetap 8%/th, tanpa biaya lain. Bukan nasihat keuangan.",
+        "hashtag": ["#kpr", "#rumahpertama"] + HASHTAG_DASAR,
+    }
+
+
+# ------------------------------------------------------------------ topik checklist dan mitos (tanpa angka hitungan)
+CHECKLIST = {
+    "akhir_bulan": ("5 hal sebelum gajian berikutnya", ["Catat sisa saldo", "Cek tagihan minggu depan", "Hentikan langganan tak terpakai",
+                                                       "Sisihkan tabungan di awal", "Tentukan batas jajan"]),
+    "sebelum_cicilan": ("Sebelum ambil cicilan", ["Hitung total bayar", "Cek bunga efektif", "Bandingkan dengan nabung dulu",
+                                                 "Cek denda telat bayar", "Pastikan cicilan tidak berat"]),
+    "pinjol_ilegal": ("Tanda pinjol ilegal", ["Tidak terdaftar di OJK", "Minta akses kontak dan galeri", "Bunga dan biaya tidak jelas",
+                                             "Menawarkan lewat SMS atau WA pribadi", "Penagihan disertai ancaman"]),
+    "awal_tahun": ("Cek keuangan awal tahun", ["Hitung total aset dan utang", "Cari 3 pengeluaran terbesar", "Matikan langganan tak terpakai",
+                                              "Cek dana darurat", "Tulis 1 target keuangan"]),
+    "gaji_pertama": ("Gaji pertama, lakukan ini", ["Bayar kewajiban dulu", "Sisihkan tabungan otomatis", "Mulai dana darurat",
+                                                  "Catat pengeluaran sebulan", "Hindari cicilan konsumtif"]),
+}
+MITOS = [
+    ("Bunga 0% pasti gratis", "Sering ada biaya admin atau harga barang lebih mahal"),
+    ("Investasi harus nunggu kaya", "Bisa mulai dari nominal kecil, yang penting rutin"),
+    ("Nabung saja sudah cukup", "Tabungan tanpa imbal hasil bisa kalah oleh inflasi"),
+    ("Kartu kredit pasti bikin utang", "Bermasalah kalau tagihan tidak dibayar penuh"),
+    ("Dana darurat boleh dipakai liburan", "Dana darurat hanya untuk kejadian tak terduga"),
+    ("Gaji naik pasti makin kaya", "Kalau gaya hidup ikut naik, sisa uang tetap sama"),
+]
+
+
+def checklist(rng):
+    k = rng.choice(list(CHECKLIST)); judul, items = CHECKLIST[k]
+    return {
+        "topik": "checklist_" + k, "judul": judul, "fakta": {"daftar": "; ".join(items)},
+        "adegan": [
+            {"tpl": "hook", "data": {"kicker": "simpan dulu", "big": judul.split(",")[0] if len(judul) < 24 else f"{len(items)} langkah",
+                                     "sub": judul if len(judul) >= 24 else None}, "n": 1, "warna": "hijau",
+             "arah": f"Satu kalimat pembuka yang membuat penasaran tentang '{judul}', ajak simpan video ini."},
+            {"tpl": "daftar", "data": {"judul": judul, "items": [{"t": t} for t in items]}, "n": len(items), "warna": "hijau",
+             "arah": f"{len(items)} kalimat pendek, satu per poin daftar secara berurutan, mulai dengan 'Satu,', 'Dua,' dst. Tanpa angka lain."},
+            _cta("Nomor berapa yang paling susah?", "nomor 3"),
+        ],
+        "disclaimer": "Informasi umum. Bukan nasihat keuangan.",
+        "hashtag": ["#checklistkeuangan"] + HASHTAG_DASAR,
+    }
+
+
+def mitos_fakta(rng):
+    m, f = rng.choice(MITOS)
+    return {
+        "topik": "mitos_fakta", "judul": m, "fakta": {"mitos": m, "fakta": f},
+        "adegan": [
+            {"tpl": "hook", "data": {"kicker": "banyak yang percaya", "big": "MITOS?", "sub": m}, "n": 1, "warna": "emas",
+             "arah": f"Satu kalimat: banyak yang percaya '{m}'. Benar nggak?"},
+            {"tpl": "mitos", "data": {"mitos": m, "fakta": f}, "n": 2, "warna": "biru",
+             "arah": f"Kalimat 1: ulang mitosnya singkat. Kalimat 2: faktanya: {f}."},
+            _cta("Mitos apa lagi yang pernah kamu dengar?", "asuransi buang uang"),
+        ],
+        "disclaimer": "Informasi umum. Bukan nasihat keuangan.",
+        "hashtag": ["#mitoskeuangan"] + HASHTAG_DASAR,
+    }
+
+
+# ------------------------------------------------------------------ harga wajar (data model valu.id, 3x seminggu)
+PER_KEL = {"A": None, "B": 5, "C": 8, "D": 6, "E": 6}
+SUPA = "https://ombpfrcphvcfkmytgrih.supabase.co"
+SUPA_KEY = "sb_publishable_NO1kvExavFNtoIx70hYeEg_ERCnrLxp"  # kunci publik (baca saja), sama dengan web valu.id
+
+
+def emiten_db():
+    """Data emiten dari Supabase valu.id/IHSG (baca publik). {kode: data}."""
+    import json, urllib.parse, urllib.request
+    out, off = {}, 0
+    while True:
+        q = urllib.parse.urlencode({"koleksi": "eq.emiten", "select": "id,data", "order": "id", "limit": 500, "offset": off})
+        r = urllib.request.Request(f"{SUPA}/rest/v1/dok?{q}", headers={"apikey": SUPA_KEY, "Authorization": "Bearer " + SUPA_KEY})
+        with urllib.request.urlopen(r, timeout=60) as f:
+            rows = json.load(f)
+        out.update({x["id"]: x["data"] or {} for x in rows})
+        if len(rows) < 500:
+            return out
+        off += 500
+
+
+def calon_wajar(db, hindari=()):
+    """Emiten likuid dengan data model lengkap; urut nilai transaksi (adv) terbesar."""
+    c = []
+    for k, d in db.items():
+        try:
+            p, f, b, rn, fr = (float(d.get(x) or 0) for x in ("p", "f", "bvps", "rn", "froe"))
+        except (TypeError, ValueError):
+            continue
+        pair = d.get("fcfe") if d.get("fam") == "A" else d.get("fper")
+        if min(p, f, b, fr) <= 0 or not pair or not (3 < rn <= 30) or k in hindari or (d.get("cur") or "IDR") != "IDR":
+            continue
+        c.append((float(d.get("adv") or 0), k))
+    return [k for _, k in sorted(c, reverse=True)]
+
+
+def harga_wajar(rng, db=None, hindari=()):
+    db = db or emiten_db()
+    calon = calon_wajar(db, hindari)[:40]
+    if not calon:
+        raise RuntimeError("tidak ada emiten dengan data harga wajar lengkap")
+    k = rng.choice(calon[:25]); d = db[k]
+    p, f, bvps, rn, froe = (float(d[x]) for x in ("p", "f", "bvps", "rn", "froe"))
+    bank = d.get("fam") == "A"
+    kedua = float(d["fcfe"] if bank else d["fper"])
+    eps_n = rn * bvps / 100
+    per = None if bank else max(1, round(kedua / eps_n))
+    gap = (f / p - 1) * 100
+    posisi = "di bawah" if gap > 0 else "di atas"
+    asof = str(d.get("asof") or "").split(" ")[0]
+    rows = [{"label": "Harga kini", "nilai": p, "teks": rp(p), "warna": "biru"},
+            {"label": "Fair ROE", "nilai": froe, "teks": rp(froe), "warna": "abu"},
+            {"label": "FCFE" if bank else "Fair PER", "nilai": kedua, "teks": rp(kedua), "warna": "abu"},
+            {"label": "Wajar", "nilai": f, "teks": rp(f), "warna": "hijau" if gap > 0 else "emas", "sorot": True}]
+    adeg2 = ({"tpl": "angka", "data": {"label": "cara 2: FCFE (khusus bank)", "nilai": kedua, "teks": rp(kedua), "fmt": "rp",
+                                       "sub": "arus kas untuk pemegang saham, didiskonto 15%"}, "n": 2, "warna": "biru",
+              "arah": f"Kalimat 1: cara kedua untuk bank pakai arus kas ke pemegang saham (FCFE), hasilnya sekitar {rp(kedua)}. "
+                      "Kalimat 2: penjelasan singkat bahwa laba yang bisa dibagikan didiskonto 15% per tahun."} if bank else
+             {"tpl": "angka", "data": {"label": "cara 2: Fair PER", "nilai": kedua, "teks": rp(kedua), "fmt": "rp",
+                                       "sub": f"EPS normal {rp(eps_n)} x PER {per}"}, "n": 2, "warna": "biru",
+              "arah": f"Kalimat 1: cara kedua, laba per saham normal sekitar {rp(eps_n)} dikali PER wajar {per}. "
+                      f"Kalimat 2: hasilnya sekitar {rp(kedua)}."})
+    return {
+        "topik": "harga_wajar", "kode": k, "judul": f"Harga wajar {k}",
+        "fakta": {"kode": k, "harga": rp(p), "bvps": rp(bvps), "roe_normal": num(rn, 1) + "%", "coe": "15%", "g": "3%",
+                  "fair_roe": rp(froe), ("fcfe" if bank else "fair_per"): rp(kedua), **({} if bank else {"eps_normal": rp(eps_n), "per": str(per)}),
+                  "harga_wajar": rp(f), "selisih": f"{num(abs(gap), 0)}% {posisi} harga wajar", "data_per": asof},
+        "adegan": [
+            {"tpl": "hook", "data": {"kicker": f"{k} sekarang", "big": rp(p), "sub": "harga wajarnya berapa?"}, "n": 2, "warna": "biru",
+             "arah": f"Kalimat 1: harga {k} sekarang {rp(p)}. Kalimat 2: tanya, harga wajarnya berapa? Kita hitung."},
+            {"tpl": "angka", "data": {"label": "cara 1: Fair ROE", "nilai": froe, "teks": rp(froe), "fmt": "rp",
+                                      "sub": f"BVPS {rp(bvps)} x (ROE {num(rn, 1)}% - 3) / (15 - 3)"}, "n": 2, "warna": "biru",
+             "arah": f"Kalimat 1: cara pertama, nilai buku per saham {rp(bvps)} dikali selisih ROE normal {num(rn, 1)}% dengan pertumbuhan 3%, "
+                     f"dibagi selisih biaya modal 15% dengan 3%. Kalimat 2: hasilnya sekitar {rp(froe)}."},
+            adeg2,
+            {"tpl": "banding", "data": {"judul": f"{k}, data {asof}", "rows": rows}, "n": 2, "warna": "hijau" if gap > 0 else "emas",
+             "arah": f"Kalimat 1: rata-rata kedua cara, harga wajar model sekitar {rp(f)}. Kalimat 2: harga sekarang {num(abs(gap), 0)}% {posisi} "
+                     "harga wajar model. Jangan pakai kata beli, jual, murah, mahal, atau rekomendasi."},
+            _cta("Emiten apa yang mau dihitung berikutnya?", "TLKM" if k != "TLKM" else "BBRI"),
+        ],
+        "disclaimer": "Hitungan model sederhana. Bukan rekomendasi beli/jual.",
+        "hashtag": ["#hargawajar", "#saham", "#valuasisaham", "#investasisaham", "#valuid"],
+    }
+
+
+TOPIK = {"cicilan_flat": cicilan_flat, "target_tabungan": target_tabungan, "jajan_harian": jajan_harian, "inflasi": inflasi,
+         "dana_darurat": dana_darurat, "mulai_umur": mulai_umur, "anggaran_503020": anggaran_503020, "kpr_tenor": kpr_tenor,
+         "checklist": checklist, "mitos_fakta": mitos_fakta, "harga_wajar": harga_wajar}
+
+
+def buat(nama, seed, **kw):
+    b = TOPIK[nama](random.Random(seed), **kw)
+    for a in b["adegan"]:  # hapus kunci kosong
+        a["data"] = {k: v for k, v in a["data"].items() if v is not None}
+    return b
+
+
+if __name__ == "__main__":
+    import json, sys
+    for n in (sys.argv[1:] or TOPIK):
+        print(json.dumps(buat(n, 1), ensure_ascii=False)[:600], "\n")

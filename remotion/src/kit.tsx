@@ -1,0 +1,160 @@
+// Komponen bersama reel @valu.id. Aturan tampilan: docs/checklist-tampilan.md (area aman Instagram, teks minimal 28 px,
+// tanpa CSS filter supaya bebas glitch, angka besar dibatasi lebar 780 px).
+import React from 'react';
+import {AbsoluteFill, Easing, Img, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
+
+export const C = {
+  bg: '#0A0E14', text: '#F4F5F7', sub: '#B4BCC6', dim: '#6B7280', line: 'rgba(255,255,255,0.05)',
+  hijau: '#10B981', emas: '#F59E0B', biru: '#5B8FD6', merah: '#EF4444', card: 'rgba(255,255,255,0.05)', cardBorder: 'rgba(255,255,255,0.12)',
+};
+export type Warna = 'hijau' | 'emas' | 'biru' | 'merah' | 'abu';
+export const warna = (w?: string) => (w === 'emas' ? C.emas : w === 'biru' ? C.biru : w === 'merah' ? C.merah : w === 'abu' ? C.dim : C.hijau);
+
+export const W = 1080, H = 1920;
+// Area kerja aman (HP 19,5:9 memotong ~96 px kiri-kanan; tombol IG di kanan y 1040-1480; UI bawah dari y 1380)
+export const Z = {x0: 120, x1: 960, y0: 250, y1: 1040, capY0: 1080, capY1: 1340, capX1: 850};
+export const CX = (Z.x0 + Z.x1) / 2; // 540
+export const VW = Z.x1 - Z.x0; // 840
+export const FONT = 'Inter, system-ui, sans-serif';
+export const MAXW = 780; // lebar maksimal angka/judul besar
+
+export type Cap = {at: number; dur: number; sp: number; show: string};
+
+export const useT = () => useCurrentFrame() / useVideoConfig().fps;
+export const prog = (t: number, a: number, b: number, ease = Easing.out(Easing.cubic)) =>
+  interpolate(t, [a, b], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: ease});
+export const springAt = (t: number, at: number, fps: number, cfg: {damping?: number; stiffness?: number; mass?: number} = {}) =>
+  spring({frame: Math.round((t - at) * fps), fps, config: {damping: 14, mass: 0.8, stiffness: 140, ...cfg}});
+
+/** Ukuran huruf supaya teks satu baris muat di lebar w (perkiraan lebar glyph Inter tebal). */
+export const fit = (s: string, w: number, max: number, min = 28, k = 0.6) =>
+  Math.max(min, Math.min(max, Math.floor(w / Math.max(1, [...s].length * k))));
+
+/** Saat elemen ke-i dari n muncul, disebar merata ke kalimat adegan. */
+export const revealAt = (caps: Cap[], i: number, n: number) => {
+  if (!caps.length) return 0;
+  const k = Math.min(caps.length - 1, Math.floor((i * caps.length) / Math.max(1, n)));
+  return caps[k].at + (n > caps.length ? ((i * caps.length) / n - k) * caps[k].sp : 0);
+};
+
+export const Background: React.FC<{glow: string; glow2?: string}> = ({glow, glow2 = C.hijau}) => {
+  const t = useT();
+  const drift = (t * 6) % 90;
+  const gx = 50 + 18 * Math.sin(t * 0.25), gy = 30 + 8 * Math.cos(t * 0.2);
+  const hx = 50 - 20 * Math.sin(t * 0.18 + 1), hy = 70 + 6 * Math.sin(t * 0.22);
+  return (
+    <AbsoluteFill style={{background: `linear-gradient(180deg, #0B1220 0%, ${C.bg} 55%, #07090D 100%)`}}>
+      <AbsoluteFill style={{background: `radial-gradient(ellipse 55% 35% at ${gx}% ${gy}%, ${glow}26 0%, ${glow}00 70%)`}} />
+      <AbsoluteFill style={{background: `radial-gradient(ellipse 50% 30% at ${hx}% ${hy}%, ${glow2}18 0%, ${glow2}00 70%)`}} />
+      <svg width={W} height={H} style={{position: 'absolute'}}>
+        <defs>
+          <pattern id="grid" width="90" height="90" patternUnits="userSpaceOnUse" patternTransform={`translate(0 ${drift})`}>
+            <path d="M 90 0 L 0 0 0 90" fill="none" stroke={C.line} strokeWidth="1.2" />
+          </pattern>
+        </defs>
+        <rect width={W} height={H} fill="url(#grid)" />
+      </svg>
+      <Img src={staticFile('grain.png')} style={{position: 'absolute', width: W, height: H, opacity: 0.85}} />
+      <AbsoluteFill style={{background: 'radial-gradient(ellipse 80% 65% at 50% 40%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.7) 100%)'}} />
+    </AbsoluteFill>
+  );
+};
+
+/** Teks satu baris di tengah area kerja; ukuran otomatis supaya tidak terpotong. */
+export const Big: React.FC<{y: number; text: string; max: number; color?: string; weight?: number; opacity?: number; scale?: number;
+  glow?: boolean; spacing?: number; w?: number; strike?: number; size?: number}> = ({
+  y, text, max, color = C.text, weight = 900, opacity = 1, scale = 1, glow = false, spacing = 0, w = MAXW, strike = 0, size: sz,
+}) => {
+  const size = sz ?? fit(text, w, max);
+  return (
+    <div style={{position: 'absolute', left: CX - w / 2, width: w, top: y - size * 0.6, textAlign: 'center', fontFamily: FONT, fontSize: size,
+      fontWeight: weight, color, opacity, letterSpacing: spacing, lineHeight: 1.2, whiteSpace: 'nowrap', transform: `scale(${scale})`,
+      transformOrigin: '50% 60%', textShadow: glow ? `0 0 ${size * 0.3}px ${color}66` : undefined, fontVariantNumeric: 'tabular-nums'}}>
+      <span style={{position: 'relative', display: 'inline-block'}}>
+        {text}
+        {strike > 0 && <span style={{position: 'absolute', left: '-4%', top: '52%', height: Math.max(6, size * 0.07), width: `${108 * strike}%`,
+          background: C.emas, borderRadius: 6, transform: 'rotate(-4deg)', transformOrigin: 'left center'}} />}
+      </span>
+    </div>
+  );
+};
+
+/** Label kecil berhuruf kapital (minimal 30 px). */
+export const Kicker: React.FC<{y: number; text: string; color?: string; opacity?: number}> = ({y, text, color = C.sub, opacity = 1}) => (
+  <div style={{position: 'absolute', left: Z.x0, width: VW, top: y - 20, textAlign: 'center', fontFamily: FONT, fontSize: fit(text, VW, 34, 28, 0.72),
+    fontWeight: 800, letterSpacing: 4, color, opacity}}>{text.toUpperCase()}</div>
+);
+
+/** Paragraf pendek di tengah, maksimal 2 baris. */
+export const Para: React.FC<{y: number; text: string; size?: number; color?: string; weight?: number; opacity?: number; w?: number}> = ({
+  y, text, size = 56, color = C.text, weight = 800, opacity = 1, w = VW,
+}) => {
+  const s = Math.max(34, Math.min(size, Math.floor((w * 2) / Math.max(1, text.length * 0.55))));
+  return (
+    <div style={{position: 'absolute', left: CX - w / 2, width: w, top: y, textAlign: 'center', fontFamily: FONT, fontSize: s, fontWeight: weight,
+      color, opacity, lineHeight: 1.18}}>{text}</div>
+  );
+};
+
+export const Stamp: React.FC<{x: number; y: number; k: number; color: string; children: React.ReactNode; rot?: number; size?: number}> = ({x, y, k, color, children, rot = -8, size = 46}) => {
+  if (k <= 0) return null;
+  const s = interpolate(k, [0, 1], [2.0, 1]);
+  return (
+    <div style={{position: 'absolute', left: x, top: y, transform: `translate(-50%,-50%) rotate(${rot}deg) scale(${s})`, opacity: Math.min(1, k * 1.6),
+      border: `5px solid ${color}`, color, borderRadius: 14, padding: '6px 22px', fontFamily: FONT, fontWeight: 900, fontSize: size, letterSpacing: 4,
+      background: `${color}1f`, whiteSpace: 'nowrap'}}>{children}</div>
+  );
+};
+
+/** Subtitle karaoke di pita aman (x 120-850, y 1080-1340), maksimal 2 baris. */
+export const Captions: React.FC<{caps: Cap[]; accent: string}> = ({caps, accent}) => {
+  const t = useT();
+  const cap = caps.find((c) => t >= c.at && t < c.at + c.dur);
+  if (!cap) return null;
+  const words: {w: string; k: boolean}[] = [];
+  cap.show.split('**').forEach((part, i) => part.split(' ').filter(Boolean).forEach((w) => {
+    // tanda baca setelah kata tebal ("**Rp2 juta**.") menempel ke kata sebelumnya, bukan jadi kata sendiri
+    if (/^[.,!?:;)]+$/.test(w) && words.length && part[0] !== ' ') words[words.length - 1].w += w;
+    else words.push({w, k: i % 2 === 1});
+  }));
+  const plain = words.map((o) => o.w).join(' ');
+  const bw = Z.capX1 - Z.x0;
+  const size = Math.max(40, Math.min(54, Math.floor((bw * 2) / Math.max(1, plain.length * 0.56))));
+  const lens = words.map((o) => o.w.length + 2); const tot = lens.reduce((a, b) => a + b, 0);
+  let acc = 0; const at = lens.map((l) => { const v = cap.at + (acc / tot) * cap.sp * 0.9; acc += l; return v; });
+  const out = interpolate(t, [cap.at + cap.dur - 0.08, cap.at + cap.dur], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  return (
+    <div style={{position: 'absolute', left: Z.x0, width: bw, top: Z.capY0, height: Z.capY1 - Z.capY0, display: 'flex', flexWrap: 'wrap',
+      justifyContent: 'center', alignContent: 'center', gap: '2px 12px', fontFamily: FONT, fontSize: size, fontWeight: 800, lineHeight: 1.2, opacity: out}}>
+      {words.map((o, i) => {
+        // kata sudah tampil sejak awal (redup), menyala saat diucapkan: penonton bisa membaca duluan
+        const k = interpolate(t, [at[i], at[i] + 0.1], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+        const pop = o.k ? interpolate(t, [at[i], at[i] + 0.1, at[i] + 0.25], [1, 1.08, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}) : 1;
+        return (
+          <span key={i} style={{color: o.k ? accent : C.text, opacity: 0.45 + 0.55 * k, display: 'inline-block', transform: `scale(${pop})`,
+            textShadow: '0 4px 14px #000'}}>{o.w}</span>
+        );
+      })}
+    </div>
+  );
+};
+
+export const XFADE = 0.25;
+export const SceneShell: React.FC<{dur: number; last?: boolean; first?: boolean; children: React.ReactNode}> = ({dur, last = false, first = false, children}) => {
+  const f = useCurrentFrame(); const {fps} = useVideoConfig();
+  const end = dur * fps, x = XFADE * fps;
+  const inK = first ? 1 : interpolate(f, [0, x], [0, 1], {extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic)});
+  const outK = last ? interpolate(f, [end - 12, end], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})
+    : interpolate(f, [end, end + x], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  const zoom = interpolate(f, [0, end + x], [1.0, 1.025]);
+  return (
+    <AbsoluteFill style={{opacity: inK * outK, transform: `translateY(${(1 - inK) * 24}px) scale(${zoom})`, transformOrigin: '50% 35%'}}>
+      {children}
+    </AbsoluteFill>
+  );
+};
+
+export const fmtAngka = (v: number, fmt: string, dec = 0) => {
+  const s = v.toLocaleString('id-ID', {minimumFractionDigits: dec, maximumFractionDigits: dec});
+  return fmt === 'rp' ? 'Rp' + s : fmt === 'pct' ? s + '%' : s;
+};
