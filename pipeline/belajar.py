@@ -59,7 +59,14 @@ def pilih(dimensi, calon, rng=random):
 
 
 def playbook():
-    return open(PLAYBOOK).read().strip()[:1500] if os.path.exists(PLAYBOOK) else ""
+    out = open(PLAYBOOK).read().strip()[:1500] if os.path.exists(PLAYBOOK) else ""
+    pj = os.path.join(DATA, "peers.json")
+    if os.path.exists(pj):  # hook peer dengan interaksi tertinggi: tiru polanya, jangan salin
+        top = json.load(open(pj)).get("reel", [])[:8]
+        if top:
+            out += "\nHook reel akun keuangan lain yang paling banyak interaksinya (tiru pola, jangan salin kata-katanya):\n" + \
+                "\n".join(f"- {r['hook'][:100]}" for r in top)
+    return out
 
 
 def skor(ins, durasi, median_reach):

@@ -24,6 +24,10 @@ jobs:
       - name: Insight dan bobot
         if: env.IG_TOKEN != ''
         run: python3 pipeline/belajar.py insight
+      - name: Riset peer
+        if: env.IG_TOKEN != ''
+        continue-on-error: true
+        run: python3 pipeline/peers.py
       - name: Simpan
         run: |
           git config user.name valu-reels-bot; git config user.email actions@users.noreply.github.com

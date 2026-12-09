@@ -95,8 +95,12 @@ def main():
             "gaya": gaya, "suara": sv, "durasi": hasil_qa["durasi"], "naskah": nk["adegan"], "model_naskah": nk.get("model"),
             "suara_log": log, "qa": hasil_qa, "caption": nk["caption"], "spec": spec}
     json.dump(meta, open(os.path.join(od, "meta.json"), "w"), ensure_ascii=False, indent=1)
-    if hasil_qa["salah"]:
-        sys.exit("QA gagal: " + "; ".join(hasil_qa["salah"]))
+    # Keputusan pemilik 9 Des 2026: posting tidak perlu terlalu ketat. Yang memblokir hanya cacat berat
+    # (spek salah, durasi di luar batas, flicker > 2 frame, klik > 5); cacat ringan dicatat di meta.
+    berat = [x for x in hasil_qa["salah"] if x.startswith(("spek", "durasi")) or
+             (x.startswith("flicker") and hasil_qa["flicker"] > 2) or (x.startswith("klik") and hasil_qa["klik"] > 5)]
+    if berat:
+        sys.exit("QA gagal: " + "; ".join(berat))
     print(f"[selesai] {od}", flush=True)
     if os.environ.get("GITHUB_OUTPUT"):
         open(os.environ["GITHUB_OUTPUT"], "a").write(f"id={rid}\ndir={od}\n")
