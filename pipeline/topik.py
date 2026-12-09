@@ -391,8 +391,46 @@ TOPIK = {"cicilan_flat": cicilan_flat, "target_tabungan": target_tabungan, "jaja
          "checklist": checklist, "mitos_fakta": mitos_fakta, "harga_wajar": harga_wajar}
 
 
+TOKOH = [  # persona cerita (fiktif); kerja dipilih sesuai topik
+    {"nama": "Raka", "baju": "#1F8A70", "kulit": 0, "rambut": 0}, {"nama": "Dinda", "baju": "#C2410C", "kulit": 1, "jilbab": "#3F6E8C"},
+    {"nama": "Bima", "baju": "#2563EB", "kulit": 2, "rambut": 1, "kacamata": True}, {"nama": "Sari", "baju": "#7C3AED", "kulit": 1, "jilbab": "#475569"},
+    {"nama": "Andi", "baju": "#0F766E", "kulit": 3, "rambut": 2}, {"nama": "Nadia", "baju": "#BE185D", "kulit": 0, "jilbab": "#1F2937"},
+    {"nama": "Fajar", "baju": "#4D7C0F", "kulit": 2, "rambut": 0}, {"nama": "Putri", "baju": "#0369A1", "kulit": 1, "jilbab": "#7C2D3E"},
+]
+KERJA = {"cicilan_flat": ["karyawan", "kasir", "ojol"], "target_tabungan": ["karyawan", "guru"], "jajan_harian": ["karyawan", "mahasiswa"],
+         "inflasi": ["karyawan", "freelancer"], "dana_darurat": ["freelancer", "karyawan"], "mulai_umur": ["karyawan", "fresh graduate"],
+         "anggaran_503020": ["fresh graduate", "karyawan"], "kpr_tenor": ["karyawan", "PNS"], "harga_wajar": ["investor pemula", "karyawan"],
+         "mitos_fakta": ["karyawan", "mahasiswa"]}
+LATAR = {"harga_wajar": "kantor", "kpr_tenor": "kantor", "jajan_harian": "kedai", "cicilan_flat": "kamar"}
+PROP = {"cicilan_flat": {"jenis": "hp", "teks": "Tagihan cicilan jatuh tempo"}, "jajan_harian": {"jenis": "hp", "teks": "Pesanan kopi diterima"},
+        "anggaran_503020": {"jenis": "amplop", "teks": "GAJI"}, "dana_darurat": {"jenis": "hp", "teks": "Saldo tinggal sedikit"},
+        "target_tabungan": {"jenis": "kalender", "teks": "TARGET"}, "mulai_umur": {"jenis": "kalender", "teks": "UMUR"},
+        "kpr_tenor": {"jenis": "amplop", "teks": "KPR"}, "inflasi": {"jenis": "amplop", "teks": "TABUNGAN"}}
+
+
+def jadikan_cerita(b, rng):
+    """Adegan pertama (hook) diceritakan lewat tokoh di latar hangat (gaya referensi pemilik 9 Des 2026)."""
+    a = b["adegan"][0]
+    if a["tpl"] != "hook":
+        return b
+    dasar = b["topik"].split("_")[0] if b["topik"].startswith("checklist") else b["topik"]
+    tk = dict(rng.choice(TOKOH)); tk["umur"] = rng.choice([23, 25, 27, 29, 31, 34]); tk["kerja"] = rng.choice(KERJA.get(dasar, ["karyawan"]))
+    d = a["data"]
+    kartu = {"label": d.get("kicker"), "nilai": d.get("big")}
+    if d.get("big2"):
+        kartu.update(coret=bool(d.get("strike")), nilai2=d["big2"], label2=d.get("kicker2"), at2=1)
+    a["tpl"] = "cerita"
+    a["data"] = {"tokoh": tk, "kartu": kartu, "eks": ["datar", "kaget" if d.get("big2") else "bingung", "senang"], "prop": PROP.get(dasar)}
+    a["arah"] = (f"Ceritakan lewat tokoh fiktif {tk['nama']}, {tk['umur']} tahun, {tk['kerja']} (sebut namanya di kalimat 1). " + a["arah"])
+    b["fakta"]["tokoh"] = f"{tk['nama']}, {tk['umur']} tahun, {tk['kerja']} (fiktif)"
+    b["latar"] = LATAR.get(dasar, rng.choice(["kamar", "kedai", "kantor"]))
+    return b
+
+
 def buat(nama, seed, **kw):
-    b = TOPIK[nama](random.Random(seed), **kw)
+    rng = random.Random(seed)
+    b = TOPIK[nama](rng, **kw)
+    b = jadikan_cerita(b, rng)
     for a in b["adegan"]:  # hapus kunci kosong
         a["data"] = {k: v for k, v in a["data"].items() if v is not None}
     return b

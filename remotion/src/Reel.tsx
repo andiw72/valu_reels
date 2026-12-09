@@ -4,9 +4,10 @@ import {AbsoluteFill, Audio, Sequence, cancelRender, continueRender, delayRender
 import {loadFont} from '@remotion/fonts';
 import {Background, C, Cap, Captions, FONT, SceneShell, VW, XFADE, Z, fit, warna} from './kit';
 import {TPL} from './tpl';
+import {Latar} from './tokoh';
 
 export type Scene = {tpl: string; dur: number; caps: Cap[]; data: any; warna?: string};
-export type Spec = {id: string; fps: number; scenes: Scene[]; audio: string; disclaimer?: string; glow?: string};
+export type Spec = {id: string; fps: number; scenes: Scene[]; audio: string; disclaimer?: string; glow?: string; latar?: string};
 
 const WEIGHTS: [string, string][] = [['500', 'Medium'], ['600', 'SemiBold'], ['700', 'Bold'], ['800', 'ExtraBold'], ['900', 'Black']];
 
@@ -28,7 +29,13 @@ export const Reel: React.FC<{spec: Spec}> = ({spec}) => {
   const disc = spec.disclaimer ?? '';
   return (
     <AbsoluteFill>
-      <Background glow={spec.glow ?? C.hijau} glow2={warna(S[idx].warna)} />
+      {spec.latar ? (() => {
+        // latar adegan hangat: terang saat adegan cerita, diredupkan di adegan data supaya kartu terbaca (transisi halus 0,4 dtk)
+        const r = (i: number) => (S[i].tpl === 'cerita' ? 0 : 0.66);
+        const tIn = tAbs - starts[idx]; const prev = idx > 0 ? r(idx - 1) : r(idx);
+        const redup = prev + (r(idx) - prev) * Math.min(1, Math.max(0, tIn / 0.4));
+        return <Latar jenis={spec.latar} t={tAbs} redup={redup} />;
+      })() : <Background glow={spec.glow ?? C.hijau} glow2={warna(S[idx].warna)} />}
       {S.map((sc, i) => {
         const last = i === S.length - 1;
         return (

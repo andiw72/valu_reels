@@ -6,6 +6,7 @@ Claude dipakai manual untuk mengembangkan visual, audio, template, dan topik (ke
 ## Aturan
 - Bahasa: Indonesia. Gaya jawaban di chat: ultracave. Dokumen, kode, commit ditulis normal.
 - Posting otomatis 2 Reel per hari tanpa persetujuan manual (keputusan pemilik 9 Des 2026). Senin, Rabu, Jumat slot a = harga wajar.
+- Autopilot: pengembangan kreatif boleh langsung dipakai di produksi; hasil tidak perlu dikirim ke chat (pemilik memantau di Instagram).
 - Angka di video hanya dari rumus (`pipeline/topik.py`) atau data model valu.id (Supabase IHSG, baca publik). Gemini hanya menulis kalimat;
   `pipeline/naskah.py` menolak naskah dengan angka yang tidak ada di fakta. JANGAN menambah jalur yang membuat AI mengarang angka.
 - Harga wajar: edukasi cara menghitung, tanpa kata beli, jual, murah, mahal, rekomendasi. Selalu disclaimer "Bukan rekomendasi".
@@ -18,7 +19,7 @@ Claude dipakai manual untuk mengembangkan visual, audio, template, dan topik (ke
 ## Peta
 | Bagian | Isi |
 |---|---|
-| `remotion/` | Template video berbasis data (`src/tpl.tsx`: hook, angka, banding, daftar, mitos, cta), `src/kit.tsx` area aman dan subtitle |
+| `remotion/` | Template video berbasis data (`src/tpl.tsx`: cerita, hook, angka, banding, daftar, mitos, cta), `src/tokoh.tsx` tokoh dan latar SVG, `src/kit.tsx` area aman dan subtitle |
 | `pipeline/topik.py` | Bank topik + kalkulator angka + rencana adegan; `harga_wajar` membaca data model valu.id |
 | `pipeline/naskah.py` | Prompt Gemini + validasi (angka, panjang, kata terlarang) |
 | `pipeline/suara.py` | Gemini TTS per kalimat, cek kejelasan ASR (galat huruf <= 12%), mix musik + SFX, -14 LUFS |

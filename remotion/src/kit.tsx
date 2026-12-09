@@ -106,35 +106,40 @@ export const Stamp: React.FC<{x: number; y: number; k: number; color: string; ch
   );
 };
 
-/** Subtitle karaoke di pita aman (x 120-850, y 1080-1340), maksimal 2 baris. */
+/** Subtitle potongan pendek (1-3 kata) seperti referensi pemilik 9 Des 2026: besar, putih, berganti mengikuti ucapan.
+ *  Pita aman x 120-850, y 1080-1340. Kata kunci (**tebal**) berwarna aksen. */
 export const Captions: React.FC<{caps: Cap[]; accent: string}> = ({caps, accent}) => {
   const t = useT();
   const cap = caps.find((c) => t >= c.at && t < c.at + c.dur);
   if (!cap) return null;
   const words: {w: string; k: boolean}[] = [];
   cap.show.split('**').forEach((part, i) => part.split(' ').filter(Boolean).forEach((w) => {
-    // tanda baca setelah kata tebal ("**Rp2 juta**.") menempel ke kata sebelumnya, bukan jadi kata sendiri
     if (/^[.,!?:;)]+$/.test(w) && words.length && part[0] !== ' ') words[words.length - 1].w += w;
     else words.push({w, k: i % 2 === 1});
   }));
-  const plain = words.map((o) => o.w).join(' ');
-  const bw = Z.capX1 - Z.x0;
-  const size = Math.max(40, Math.min(54, Math.floor((bw * 2) / Math.max(1, plain.length * 0.56))));
-  const lens = words.map((o) => o.w.length + 2); const tot = lens.reduce((a, b) => a + b, 0);
-  let acc = 0; const at = lens.map((l) => { const v = cap.at + (acc / tot) * cap.sp * 0.9; acc += l; return v; });
-  const out = interpolate(t, [cap.at + cap.dur - 0.08, cap.at + cap.dur], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  // potong jadi kelompok maksimal 3 kata, putus setelah tanda baca; kata kunci panjang (angka) boleh sendiri
+  const chunks: {w: string; k: boolean}[][] = []; let cur: {w: string; k: boolean}[] = [];
+  words.forEach((o) => {
+    cur.push(o);
+    const len = cur.map((x) => x.w).join(' ').length;
+    if (cur.length >= 3 || /[.,!?:;]$/.test(o.w) || len > 16) { chunks.push(cur); cur = []; }
+  });
+  if (cur.length) chunks.push(cur);
+  const lens = chunks.map((c) => c.map((x) => x.w).join(' ').length + 3); const tot = lens.reduce((a, b) => a + b, 0);
+  let acc = 0; const at = lens.map((l) => { const v = cap.at + (acc / tot) * cap.sp; acc += l; return v; });
+  let idx = 0; at.forEach((v, i) => { if (t >= v - 0.02) idx = i; });
+  const ch = chunks[idx]; const k = interpolate(t, [at[idx], at[idx] + 0.08], [0.85, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  const txt = ch.map((x) => x.w).join(' ');
+  const bw = Z.capX1 - Z.x0; const size = Math.max(52, Math.min(84, Math.floor(bw / Math.max(1, txt.length * 0.56))));
+  const out = interpolate(t, [cap.at + cap.dur - 0.06, cap.at + cap.dur], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
   return (
     <div style={{position: 'absolute', left: Z.x0, width: bw, top: Z.capY0, height: Z.capY1 - Z.capY0, display: 'flex', flexWrap: 'wrap',
-      justifyContent: 'center', alignContent: 'center', gap: '2px 12px', fontFamily: FONT, fontSize: size, fontWeight: 800, lineHeight: 1.2, opacity: out}}>
-      {words.map((o, i) => {
-        // kata sudah tampil sejak awal (redup), menyala saat diucapkan: penonton bisa membaca duluan
-        const k = interpolate(t, [at[i], at[i] + 0.1], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
-        const pop = o.k ? interpolate(t, [at[i], at[i] + 0.1, at[i] + 0.25], [1, 1.08, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}) : 1;
-        return (
-          <span key={i} style={{color: o.k ? accent : C.text, opacity: 0.45 + 0.55 * k, display: 'inline-block', transform: `scale(${pop})`,
-            textShadow: '0 4px 14px #000'}}>{o.w}</span>
-        );
-      })}
+      justifyContent: 'center', alignContent: 'center', gap: '0 16px', fontFamily: FONT, fontSize: size, fontWeight: 900, lineHeight: 1.1,
+      opacity: out, transform: `scale(${k})`, transformOrigin: '50% 50%'}}>
+      {ch.map((o, i) => (
+        <span key={i} style={{color: o.k ? accent : C.text, textShadow: '0 0 2px #000, 0 3px 0 #000, 0 6px 18px rgba(0,0,0,0.8)',
+          WebkitTextStroke: '2px rgba(0,0,0,0.55)', paintOrder: 'stroke fill'}}>{o.w}</span>
+      ))}
     </div>
   );
 };

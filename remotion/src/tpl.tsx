@@ -3,6 +3,7 @@
 import React from 'react';
 import {interpolate} from 'remotion';
 import {Big, C, Cap, CX, FONT, Kicker, MAXW, Para, Stamp, VW, Z, fit, fmtAngka, prog, revealAt, springAt, warna} from './kit';
+import {Ekspresi, Tokoh} from './tokoh';
 
 export type TplProps = {d: any; caps: Cap[]; t: number; dur: number; accent: string; fps: number; first: boolean};
 
@@ -165,4 +166,85 @@ export const Cta: React.FC<TplProps> = ({d, caps, t, fps, accent}) => {
   );
 };
 
-export const TPL: Record<string, React.FC<TplProps>> = {hook: Hook, angka: Angka, banding: Banding, daftar: Daftar, mitos: Mitos, cta: Cta};
+
+// ------------------------------------------------------------------ cerita: tokoh di latar hangat + label nama + kartu angka + properti
+const Prop: React.FC<{p: any; k: number; t: number; accent: string}> = ({p, k, t, accent}) => {
+  if (!p || k <= 0) return null;
+  const y = 905 - 8 * Math.sin(t * 2);
+  const base: React.CSSProperties = {position: 'absolute', left: 760, top: y, transform: `translate(-50%,-100%) scale(${0.6 + 0.4 * k}) rotate(${(1 - k) * 12}deg)`,
+    opacity: Math.min(1, k * 1.5), fontFamily: FONT};
+  if (p.jenis === 'hp') return (
+    <div style={{...base, width: 190, height: 340, borderRadius: 30, background: '#14171C', border: '6px solid #2A2F38', boxSizing: 'border-box', padding: 14}}>
+      <div style={{color: C.text, fontSize: 40, fontWeight: 900, textAlign: 'center', marginTop: 18}}>07.00</div>
+      {p.teks && <div style={{marginTop: 26, background: 'rgba(255,255,255,0.92)', borderRadius: 14, padding: '10px 12px', fontSize: 24, fontWeight: 800,
+        color: '#10151C', lineHeight: 1.15}}>{p.teks}</div>}
+    </div>);
+  if (p.jenis === 'amplop') return (
+    <div style={{...base, width: 260, height: 170, borderRadius: 12, background: '#F1E3C4', boxSizing: 'border-box', overflow: 'hidden'}}>
+      <svg width="260" height="170" style={{position: 'absolute'}}><path d="M0 0 L130 95 L260 0" fill="#E2CFA6" stroke="#C9B07E" strokeWidth="4" /></svg>
+      <div style={{position: 'absolute', bottom: 16, width: '100%', textAlign: 'center', fontSize: 34, fontWeight: 900, color: '#2A1A0E'}}>{p.teks}</div>
+    </div>);
+  if (p.jenis === 'kalender') return (
+    <div style={{...base, width: 200, height: 210, borderRadius: 16, background: '#F4F5F7', overflow: 'hidden'}}>
+      <div style={{background: accent, height: 54}} />
+      <div style={{fontSize: fit(p.teks || '', 180, 64, 30, 0.62), fontWeight: 900, color: '#10151C', textAlign: 'center', marginTop: 34}}>{p.teks}</div>
+    </div>);
+  return null;
+};
+
+export const Cerita: React.FC<TplProps> = ({d, caps, t, fps, accent}) => {
+  const tk = d.tokoh || {};
+  const i = Math.max(0, caps.findIndex((c, j) => t >= c.at && (j === caps.length - 1 || t < caps[j + 1].at)));
+  const eks: Ekspresi = (d.eks || [])[i] || (i === 0 ? 'datar' : 'kaget');
+  const bicara = caps.some((c) => t >= c.at && t < c.at + c.sp);
+  const kIn = springAt(t, 0, fps, {damping: 12});
+  const lab = springAt(t, 0.25, fps);
+  const kr = d.kartu; const kAt = kr ? at(caps, kr.at ?? 0) : 0; const kk = kr ? springAt(t, kAt + 0.1, fps) : 0;
+  const k2At = kr && kr.nilai2 ? at(caps, kr.at2 ?? 1) : 1e9; const s2 = prog(t, k2At, k2At + 0.35); const kk2 = springAt(t, k2At + 0.15, fps, {damping: 11});
+  const pr = d.prop; const kp = pr ? springAt(t, at(caps, pr.at ?? 1) + 0.1, fps) : 0;
+  return (
+    <>
+      <div style={{position: 'absolute', left: 0, top: 0, width: 1080, height: 1920, transform: `translateY(${(1 - kIn) * 40}px)`}}>
+        <Tokoh x={CX - 40} y={905} s={0.86} t={t} eks={eks} bicara={bicara} baju={tk.baju} kulit={tk.kulit} rambut={tk.rambut}
+          kacamata={tk.kacamata} jilbab={tk.jilbab} />
+      </div>
+      <svg width="1080" height="160" style={{position: 'absolute', left: 0, top: 880}}>
+        <defs><linearGradient id="mj" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#8A5530" /><stop offset="1" stopColor="#4A2A16" /></linearGradient></defs>
+        <rect width="1080" height="160" fill="url(#mj)" /><rect width="1080" height="12" fill="rgba(255,255,255,0.14)" />
+      </svg>
+      <Prop p={pr} k={kp} t={t} accent={accent} />
+      {tk.nama && (
+        <div style={{position: 'absolute', left: Z.x0, top: 812, transform: `translateX(${(1 - lab) * -40}px) rotate(-2deg)`, opacity: Math.min(1, lab * 1.5),
+          background: '#F4F5F7', border: `4px solid ${accent}`, borderRadius: 12, padding: '8px 18px', fontFamily: FONT, fontSize: 30, fontWeight: 900,
+          color: '#10151C', letterSpacing: 1, whiteSpace: 'nowrap'}}>
+          {tk.nama.toUpperCase()}<span style={{color: '#5B6470'}}>{tk.umur ? ` · ${tk.umur} TH` : ''}{tk.kerja ? ` · ${tk.kerja.toUpperCase()}` : ''}</span>
+        </div>
+      )}
+      {kr && kk > 0 && (
+        <div style={{position: 'absolute', left: Z.x0, top: 280, width: VW, display: 'flex', justifyContent: 'center', transform: `scale(${0.7 + 0.3 * kk})`,
+          opacity: Math.min(1, kk * 1.5)}}>
+          <div style={{background: 'rgba(10,14,20,0.82)', border: '2px solid rgba(255,255,255,0.14)', borderRadius: 18, padding: '18px 30px', fontFamily: FONT,
+            textAlign: 'center', minWidth: 420}}>
+            {kr.label && <div style={{fontSize: 30, fontWeight: 800, color: C.sub, letterSpacing: 3}}>{kr.label.toUpperCase()}</div>}
+            <div style={{display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 26}}>
+              <div style={{position: 'relative', display: 'inline-block', fontSize: kr.nilai2 ? fit(kr.nilai, 320, 104) : fit(kr.nilai, 700, 120), fontWeight: 900,
+                color: kr.nilai2 ? C.text : accent, opacity: 1 - 0.45 * s2, fontVariantNumeric: 'tabular-nums'}}>
+                {kr.nilai}
+                {kr.coret && s2 > 0 && <span style={{position: 'absolute', left: '-4%', top: '50%', height: 9, width: `${108 * s2}%`, background: C.emas,
+                  borderRadius: 6, transform: 'rotate(-4deg)', transformOrigin: 'left center'}} />}
+              </div>
+              {kr.nilai2 && kk2 > 0 && <>
+                <div style={{fontSize: 60, fontWeight: 900, color: C.sub, opacity: Math.min(1, kk2)}}>→</div>
+                <div style={{textAlign: 'center'}}>
+                  {kr.label2 && <div style={{fontSize: 26, fontWeight: 800, color: accent, letterSpacing: 3}}>{kr.label2.toUpperCase()}</div>}
+                  <div style={{fontSize: fit(kr.nilai2, 320, 120), fontWeight: 900, color: accent, transform: `scale(${kk2})`}}>{kr.nilai2}</div>
+                </div></>}
+            </div>
+          </div>
+        </div>
+      )}
+    </>
+  );
+};
+
+export const TPL: Record<string, React.FC<TplProps>> = {cerita: Cerita, hook: Hook, angka: Angka, banding: Banding, daftar: Daftar, mitos: Mitos, cta: Cta};

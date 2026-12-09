@@ -6,3 +6,11 @@
 - Gemini menulis kalimat; angka divalidasi terhadap fakta hasil rumus. Gemini TTS per kalimat, cek ASR, musik buatan sendiri.
 - Posting otomatis bila secret `IG_TOKEN` ada; belajar mingguan dari insight (skip 3 detik, rasio tonton, share+save, reach).
 - Data awal: 3 reel manual 9 Des 2026 dicatat di `data/riwayat.jsonl`.
+
+## 9 Des 2026 malam — gaya cerita (referensi pemilik)
+- Referensi pemilik (2 reel): tokoh kartun/3D, latar hangat (kedai, kamar malam), properti kecil, subtitle 1-3 kata, grafik di dalam adegan.
+- Baru `remotion/src/tokoh.tsx`: tokoh SVG (ekspresi datar, senang, bingung, kaget, sedih; mulut bergerak saat bicara; kedip; jilbab/kacamata)
+  dan latar SVG (kamar, kedai, kantor). Template `cerita`: tokoh + label nama + kartu angka (coret lalu nilai baru) + properti (HP, amplop, kalender).
+- Adegan pertama tiap topik otomatis jadi `cerita` dengan tokoh fiktif (`pipeline/topik.py` `jadikan_cerita`); adegan data memakai latar yang diredupkan.
+- Subtitle diganti potongan 1-3 kata, 52-84 px, putih dengan garis tepi.
+- Mode autopilot (keputusan pemilik 9 Des 2026): posting tanpa persetujuan, hasil tidak dikirim ke chat; pemilik memantau di Instagram.
