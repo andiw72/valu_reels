@@ -131,20 +131,29 @@ def poles(y, sr):
 
 
 def kalimat(show, suara, log):
-    """Satu kalimat subtitle -> audio terbaik (WER terendah dari maksimal 3 take)."""
+    """Satu kalimat subtitle -> audio terbaik (galat ASR terendah). 3 take dengan suara utama, lalu 2 take cadangan
+    (suara lain). Galat <= MAKS_WER lolos; sampai 0,3 tetap dipakai dan dicatat (keputusan pemilik: posting tidak terlalu ketat);
+    di atas 0,3 video dibatalkan."""
     import asr
     say = angka.ucap(show); best = None
-    for k in range(3):
-        y, sr, m = tts(say, suara)
+    for k, sv in enumerate([suara, suara, suara, "Charon" if suara != "Charon" else "Puck", "Orus" if suara != "Orus" else "Fenrir"]):
+        try:
+            y, sr, m = tts(say, sv)
+        except RuntimeError as e:
+            print("tts gagal:", str(e)[:160]); continue
         p = poles(y, sr)
         h = asr.transkrip(p, SR); w = asr.wer(say, h)
         if best is None or w < best[0]:
             best = (w, p, h, m)
-        if w <= 0.04:
+        if w <= 0.04 or (k >= 2 and best[0] <= MAKS_WER):
             break
+    if best is None:
+        raise RuntimeError(f"TTS gagal total: {say!r}")
     log.append({"show": show, "say": say, "asr": best[2], "wer": round(best[0], 3), "model": best[3], "dur": round(len(best[1]) / SR, 2)})
-    if best[0] > MAKS_WER:
+    if best[0] > 0.3:
         raise RuntimeError(f"suara tidak jelas (WER {best[0]:.2f}): {say!r} -> {best[2]!r}")
+    if best[0] > MAKS_WER:
+        print(f"peringatan: suara kurang jelas (WER {best[0]:.2f}): {say!r} -> {best[2]!r}")
     return best[1]
 
 

@@ -35,7 +35,9 @@ RENCANA ADEGAN (ikuti jumlah kalimat per adegan dengan tepat):
 {json.dumps(rencana, ensure_ascii=False, indent=1)}
 
 ATURAN KALIMAT:
-- Tiap kalimat 3 sampai 12 kata, maksimal 65 karakter, satu ide.
+- Tiap kalimat 3 sampai 12 kata, maksimal 65 karakter, satu ide, tata bahasa wajar seperti diucapkan orang Indonesia sehari-hari.
+  Contoh pembuka yang baik: "Fajar jajan online **Rp30 ribu** tiap hari." Contoh buruk: "Jajan online Rp30 ribu Fajar kecil tapi membengkak."
+- Hindari kata yang mudah salah dengar saat diucapkan cepat; pilih kata sederhana.
 - Tandai 1 sampai 3 kata kunci per kalimat dengan **tebal** (misalnya angka penting).
 - Angka hanya dari FAKTA. Jangan membuat angka, persen, tahun, atau nominal baru. Bilangan kecil 1 sampai 12 untuk urutan boleh.
 - Tulis angka dengan format Indonesia seperti di FAKTA (Rp8.124.000, Rp2,1 juta, 16,7 tahun, 6%).
