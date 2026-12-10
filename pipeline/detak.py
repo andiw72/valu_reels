@@ -39,6 +39,11 @@ def jatuh_tempo(now):
     if k.hour % 2:
         k -= dt.timedelta(hours=1)
     out.append(("komentar.yml", k, {"dry": "false"}))
+    d = now.replace(minute=47, second=0, microsecond=0)  # diagnosa views tiap 3 jam di menit ke-47
+    if d > now:
+        d -= dt.timedelta(hours=1)
+    d -= dt.timedelta(hours=d.hour % 3)
+    out.append(("diagnosa.yml", d, {}))
     senin = dt.datetime.combine(hari - dt.timedelta(days=hari.weekday()), dt.time(7, 7), WIB)
     if senin <= now:
         out.append(("belajar.yml", senin, {}))

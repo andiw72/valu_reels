@@ -45,7 +45,13 @@ def pilih(tgl, slot, paksa=None):
             if nama == "checklist" and mm["nama"].startswith(("Harbolnas", "promo")):
                 kw = {"pilih": "checkout_promo"}
         else:
-            nama = belajar.pilih("topik", [t for t in topik.TOPIK if t not in ("harga_wajar", "tren") and t not in baru])
+            jeda = {}  # topik yang dijeda diagnosa views (distribusi rendah), lihat pipeline/diagnosa.py
+            try:
+                jeda = json.load(open(os.path.join(ROOT, "data", "diagnosa.json"))).get("hindari_topik", {})
+            except (OSError, ValueError):
+                pass
+            calon = [t for t in topik.TOPIK if t not in ("harga_wajar", "tren") and t not in baru and jeda.get(t, "") < tgl.isoformat()]
+            nama = belajar.pilih("topik", calon or [t for t in topik.TOPIK if t not in ("harga_wajar", "tren")])
     # harga wajar: hook angka/tanya saja ("banyak orang salah soal harga X" terdengar seperti menilai saham)
     gaya = belajar.pilih("gaya", ["angka", "tanya"] if nama == "harga_wajar" else list(naskah.GAYA_HOOK))
     sv = belajar.pilih("suara", ["Puck", "Fenrir", "Charon", "Orus"])

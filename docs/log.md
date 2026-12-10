@@ -68,3 +68,8 @@
   `data/pola.md` dan AGENTS.md: ambil prinsip, jangan tiru hook/judul/premis/visual khas akun lain. Posting tambahan 11 Des 15:10 = harga_waktu.
 - Cover: latar biru tua bergradasi palet valu.id (pemilik: jangan putih).
 - Cover gaya grid gelap (rujukan pemilik @venturewise.id, prinsip saja): latar biru tua valu.id, label seri, judul kapital besar dengan aksen mint, adegan memenuhi bagian bawah dan memudar ke latar.
+- Diagnosa views otomatis (`pipeline/diagnosa.py`, workflow `diagnosa` tiap 3 jam lewat detak): cuplikan insight per umur
+  (`data/snapshot.jsonl`), pembanding pada umur yang sama, turun = views < 60% median. Akar masalah: hook (skip 3 detik),
+  retensi (porsi ditonton), nilai (simpan+bagikan), distribusi. Tindakan otomatis 7 hari di `data/diagnosa.json`: batas kata
+  kalimat pertama/lainnya (naskah.py), arahan ke penulis naskah (playbook), topik dijeda (produksi.py). Laporan `data/diagnosa.md`.
+  Kasus awal 10 Des: hook (JPFA, skip 59%) dan retensi (checklist 2027, ditonton 21%).

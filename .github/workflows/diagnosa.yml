@@ -1,0 +1,31 @@
+name: diagnosa
+# Tiap 3 jam (dipicu detak): cuplikan insight reel per umur, deteksi penurunan views, akar masalah, dan tindakan otomatis
+# untuk produksi berikutnya (data/diagnosa.json, data/diagnosa.md). Lihat pipeline/diagnosa.py.
+on:
+  schedule:
+    - cron: "47 */3 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: data-commit
+  cancel-in-progress: false
+jobs:
+  diagnosa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      IG_TOKEN: ${{ secrets.IG_TOKEN }}
+      ARSIP_TOKEN: ${{ secrets.ARSIP_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Diagnosa
+        if: env.IG_TOKEN != ''
+        run: python3 pipeline/diagnosa.py
+      - name: Simpan
+        run: |
+          git config user.name valu-reels-bot; git config user.email actions@users.noreply.github.com
+          git add data && git commit -q -m "diagnosa: $(date -u +%FT%H)" || exit 0
+          for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done

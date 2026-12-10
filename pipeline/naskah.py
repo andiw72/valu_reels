@@ -8,6 +8,20 @@ import re
 import angka
 import gemini
 
+
+def _diag():
+    """Batas kalimat dari diagnosa views otomatis (pipeline/diagnosa.py); bawaan 8 dan 12 kata."""
+    import os
+    f = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "diagnosa.json")
+    try:
+        d = json.load(open(f))
+        return int(d.get("kalimat1_maks_kata", 8)), int(d.get("kalimat_maks_kata", 12))
+    except (OSError, ValueError):
+        return 8, 12
+
+
+K1, KN = _diag()
+
 GAYA_HOOK = {
     "angka": "Kalimat pertama langsung menyebut angka paling mengejutkan dari fakta.",
     "tanya": "Kalimat pertama berupa pertanyaan langsung ke penonton ('kamu ...?').",
@@ -33,13 +47,13 @@ FAKTA (satu-satunya sumber angka; tulis angka PERSIS seperti di sini, boleh vers
 {json.dumps(bahan['fakta'], ensure_ascii=False, indent=1)}
 
 GAYA HOOK: {GAYA_HOOK[gaya]}
-Kalimat pertama maksimal 8 kata dan harus membuat penasaran dalam 1 detik.
+Kalimat pertama maksimal {K1} kata dan harus membuat penasaran dalam 1 detik.
 
 RENCANA ADEGAN (ikuti jumlah kalimat per adegan dengan tepat):
 {json.dumps(rencana, ensure_ascii=False, indent=1)}
 
 ATURAN KALIMAT:
-- Tiap kalimat 3 sampai 12 kata, maksimal 65 karakter, satu ide, tata bahasa wajar seperti diucapkan orang Indonesia sehari-hari.
+- Tiap kalimat 3 sampai {KN} kata, maksimal 65 karakter, satu ide, tata bahasa wajar seperti diucapkan orang Indonesia sehari-hari.
   Contoh pembuka yang baik: "Fajar jajan online **Rp30 ribu** tiap hari." Contoh buruk: "Jajan online Rp30 ribu Fajar kecil tapi membengkak."
 - Hindari kata yang mudah salah dengar saat diucapkan cepat; pilih kata sederhana.
 - Tandai 1 sampai 3 kata kunci per kalimat dengan **tebal** (misalnya angka penting).
@@ -90,8 +104,8 @@ def periksa(bahan, hasil):
                 salah.append(f"emoji di kalimat: {polos!r}")
             for v in angka.angka_sah(polos, z):
                 salah.append(f"angka {angka.num(v, 2)} tidak ada di FAKTA: {polos!r}")
-    if ad and ad[0] and len(ad[0][0].replace("**", "").split()) > 9:
-        salah.append("kalimat pertama lebih dari 8 kata")
+    if ad and ad[0] and len(ad[0][0].replace("**", "").split()) > K1 + 1:
+        salah.append(f"kalimat pertama lebih dari {K1} kata")
     jc = (hasil.get("judul_cover") or "").replace("**", "")
     if not jc or len(jc) > 48 or angka.angka_sah(jc, z):
         salah.append("judul_cover kosong, terlalu panjang (> 48 huruf), atau angkanya tidak ada di FAKTA")

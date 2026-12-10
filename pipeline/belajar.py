@@ -61,6 +61,11 @@ def pilih(dimensi, calon, rng=random):
 def playbook():
     out = open(PLAYBOOK).read().strip()[:1500] if os.path.exists(PLAYBOOK) else ""
     pj = os.path.join(DATA, "peers.json")
+    dg = os.path.join(DATA, "diagnosa.json")
+    if os.path.exists(dg):  # arahan aktif dari diagnosa penurunan views (otomatis, kedaluwarsa 7 hari)
+        ar = json.load(open(dg)).get("arahan") or []
+        if ar:
+            out += "\nPerbaikan aktif dari diagnosa views terbaru (wajib diikuti):\n" + "\n".join(f"- {a}" for a in ar)
     pola = os.path.join(DATA, "pola.md")
     if os.path.exists(pola):  # pola viral dari bedah referensi (manual, tetap)
         out += "\n" + open(pola).read().strip()[:1200]
