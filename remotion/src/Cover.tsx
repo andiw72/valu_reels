@@ -1,33 +1,52 @@
-// Cover reel (1080x1920) bergaya tipografi rapi dan seragam untuk grid profil (rujukan pemilik: @typemotion.id).
-// Teks penting di tengah 3:4 (y 300-1620) supaya tetap utuh saat grid memotong.
+// Cover reel (1080x1920) seragam untuk grid profil, gaya rujukan pemilik @typemotion.id (10 Des 2026):
+// latar krem, potongan adegan video dalam kartu bersudut, judul hitam tebal dengan kata kunci berwarna dan titik, label seri.
+// Semua isi penting di y 300-1620 supaya utuh saat grid profil memotong ke 3:4.
 import React, {useEffect, useState} from 'react';
-import {AbsoluteFill, cancelRender, continueRender, delayRender, staticFile} from 'remotion';
+import {AbsoluteFill, Img, cancelRender, continueRender, delayRender, staticFile} from 'remotion';
 import {loadFont} from '@remotion/fonts';
-import {C, FONT, warna} from './kit';
+import {FONT, warna} from './kit';
 
-export type CoverProps = {judul: string; seri: string; warna?: string; no?: string};
+export type CoverProps = {judul: string; seri: string; warna?: string; no?: string; gambar?: string};
 
-export const Cover: React.FC<CoverProps> = ({judul, seri, warna: w, no}) => {
+const KREM = '#F6F0E4', TINTA = '#14161A';
+
+export const Cover: React.FC<CoverProps> = ({judul, seri, warna: w, no, gambar}) => {
   const [h] = useState(() => delayRender('fonts'));
   useEffect(() => {
     Promise.all([['800', 'ExtraBold'], ['900', 'Black']].map(([wt, n]) => loadFont({family: 'Inter', url: staticFile(`fonts/Inter-${n}.otf`), weight: wt})))
       .then(() => continueRender(h)).catch((e) => cancelRender(e));
   }, [h]);
-  const acc = warna(w);
-  const parts = judul.split('**');
-  const polos = judul.replace(/\*\*/g, '');
-  const size = Math.max(96, Math.min(150, Math.floor(820 * 3.2 / Math.max(1, polos.length * 0.58) / 1.0)));
+  // aksen lebih gelap supaya terbaca di latar krem
+  const acc = w === 'hijau' ? '#0E9F6E' : w === 'biru' ? '#2F6FC4' : w === 'merah' ? '#DC3A2C' : '#E8590C';
+  let teks = judul.trim();
+  if (!teks.includes('**')) {  // tanpa penanda: dua kata terakhir jadi aksen
+    const k = teks.split(' '); teks = k.length > 2 ? `${k.slice(0, -2).join(' ')} **${k.slice(-2).join(' ')}**` : `**${teks}**`;
+  }
+  if (!/[.!?]$/.test(teks.replace(/\*\*$/, ''))) teks = teks.endsWith('**') ? teks.slice(0, -2) + '.**' : teks + '.';
+  const parts = teks.split('**');
+  const polos = teks.replace(/\*\*/g, '');
+  const size = Math.max(84, Math.min(140, Math.floor(2900 / Math.max(10, polos.length))));
   return (
-    <AbsoluteFill style={{background: 'linear-gradient(170deg, #0F2240 0%, #0A0E14 60%, #07090D 100%)', fontFamily: FONT}}>
-      <div style={{position: 'absolute', left: 0, top: 0, width: 1080, height: 1920,
-        background: `radial-gradient(ellipse 70% 40% at 50% 45%, ${acc}22 0%, ${acc}00 70%)`}} />
-      <div style={{position: 'absolute', left: 130, right: 130, top: 640, height: 10, width: 120, background: acc, borderRadius: 5}} />
-      <div style={{position: 'absolute', left: 130, top: 560, fontSize: 40, fontWeight: 800, letterSpacing: 6, color: acc}}>{seri.toUpperCase()}</div>
-      <div style={{position: 'absolute', left: 130, right: 110, top: 690, fontSize: size, fontWeight: 900, lineHeight: 1.04, color: C.text,
-        letterSpacing: -2}}>
-        {parts.map((p, i) => <span key={i} style={{color: i % 2 ? acc : C.text}}>{p}</span>)}
+    <AbsoluteFill style={{background: KREM, fontFamily: FONT}}>
+      <div style={{position: 'absolute', left: 80, top: 300, fontSize: 40, fontWeight: 900, color: TINTA, letterSpacing: -1}}>
+        valu<span style={{color: acc}}>.</span>id
       </div>
-      {no && <div style={{position: 'absolute', left: 130, top: 1500, fontSize: 34, fontWeight: 800, color: C.sub, letterSpacing: 3}}>{no}</div>}
+      <div style={{position: 'absolute', right: 80, top: 302, fontSize: 26, fontWeight: 800, color: TINTA, letterSpacing: 2,
+        border: `3px solid ${TINTA}`, borderRadius: 999, padding: '6px 20px'}}>{(no || 'EDUKASI').toUpperCase()}</div>
+      <div style={{position: 'absolute', left: 80, right: 80, top: 380, height: 700, borderRadius: 40, overflow: 'hidden',
+        background: '#0F2240', boxShadow: '0 18px 40px rgba(20,22,26,0.18)'}}>
+        {gambar
+          ? <Img src={gambar} style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: '50% 32%'}} />
+          : <div style={{width: '100%', height: '100%', background: `radial-gradient(ellipse 70% 60% at 50% 45%, ${warna(w)}55 0%, #0F2240 70%)`}} />}
+      </div>
+      <div style={{position: 'absolute', left: 80, right: 80, top: 1130, fontSize: size, fontWeight: 900, lineHeight: 1.02, color: TINTA,
+        letterSpacing: -3}}>
+        {parts.map((p, i) => <span key={i} style={{color: i % 2 ? acc : TINTA}}>{p}</span>)}
+      </div>
+      <div style={{position: 'absolute', left: 80, top: 1545, display: 'flex', gap: 16, alignItems: 'center'}}>
+        <div style={{background: acc, color: '#FFFFFF', fontSize: 30, fontWeight: 800, borderRadius: 10, padding: '6px 18px'}}>{seri}</div>
+        <div style={{fontSize: 28, fontWeight: 800, color: '#8A8172'}}>tonton sampai akhir</div>
+      </div>
     </AbsoluteFill>
   );
 };

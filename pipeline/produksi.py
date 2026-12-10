@@ -108,10 +108,16 @@ def main():
     render(spec, rid, mp4)
     hasil_qa = qa.periksa(mp4)
     print("[qa]", json.dumps(hasil_qa), flush=True)
-    seri = {"harga_wajar": "harga wajar", "tren": "lagi rame", "checklist": "checklist", "mitos_fakta": "mitos vs fakta"}.get(nama, "hitung-hitungan")
+    seri = {"harga_wajar": "harga wajar", "tren": "lagi rame", "checklist": "checklist", "mitos_fakta": "mitos vs fakta",
+            "per_detik": "andai-andai", "gaji_habis": "relate", "untung_jualan": "bongkar usaha"}.get(nama, "hitung-hitungan")
     try:  # cover tipografi seragam untuk grid profil
-        cp = os.path.join("/tmp", f"{rid}-cover.json")
-        json.dump({"judul": nk.get("judul_cover") or bahan["judul"], "seri": seri, "warna": scenes[0]["warna"]}, open(cp, "w"), ensure_ascii=False)
+        import base64
+        cp = os.path.join("/tmp", f"{rid}-cover.json"); fj = os.path.join("/tmp", f"{rid}-frame.jpg")
+        t_fr = max(0.6, min(timing[0]["dur"] * 0.6, timing[0]["dur"] - 0.3))  # potongan adegan pembuka (tokoh + kartu angka)
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{t_fr:.2f}", "-i", mp4, "-frames:v", "1", "-vf", "scale=720:-2", "-q:v", "4", fj], check=True)
+        gambar = "data:image/jpeg;base64," + base64.b64encode(open(fj, "rb").read()).decode()
+        json.dump({"judul": nk.get("judul_cover") or bahan["judul"], "seri": seri, "warna": scenes[0]["warna"], "gambar": gambar,
+                   "no": bahan.get("kode") or "edukasi"}, open(cp, "w"), ensure_ascii=False)
         cmd = ["npx", "remotion", "still", "src/index.ts", "Cover", os.path.join(od, "cover.png"), f"--props={cp}", "--log=error"]
         if os.environ.get("CHROME"):
             cmd += [f"--browser-executable={os.environ['CHROME']}"]

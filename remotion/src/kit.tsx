@@ -141,8 +141,11 @@ export const Captions: React.FC<{caps: Cap[]; accent: string}> = ({caps, accent}
       justifyContent: 'center', alignContent: 'center', gap: '0 16px', fontFamily: FONT, fontSize: size, fontWeight: 900, lineHeight: 1.1,
       opacity: out, transform: `scale(${k})`, transformOrigin: '50% 50%'}}>
       {ch.map((o, i) => (
-        <span key={i} style={{color: o.k ? accent : C.text, textShadow: '0 0 2px #000, 0 3px 0 #000, 0 6px 18px rgba(0,0,0,0.8)',
-          WebkitTextStroke: '2px rgba(0,0,0,0.55)', paintOrder: 'stroke fill'}}>{o.w}</span>
+        o.k
+          // kata kunci: kotak berwarna di belakang teks (pola referensi viral 10 Des 2026)
+          ? <span key={i} style={{color: accent === C.merah ? '#FFFFFF' : '#0A0E14', background: accent, padding: '0 14px', borderRadius: 12, boxShadow: '0 6px 18px rgba(0,0,0,0.45)'}}>{o.w}</span>
+          : <span key={i} style={{color: C.text, textShadow: '0 0 2px #000, 0 3px 0 #000, 0 6px 18px rgba(0,0,0,0.8)',
+            WebkitTextStroke: '2px rgba(0,0,0,0.55)', paintOrder: 'stroke fill'}}>{o.w}</span>
       ))}
     </div>
   );
