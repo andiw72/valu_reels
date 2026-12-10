@@ -15,7 +15,7 @@ WIB = dt.timezone(dt.timedelta(hours=7))
 REPO = os.environ.get("GITHUB_REPOSITORY", "andiw72/valu_reels")
 BATAS = 5.6 * 3600  # detik, sebelum batas job 6 jam
 # (tanggal, jam, menit, slot, topik): pengganti reel 10 Des yang dihapus pemilik; setelah reset kuota TTS 15:00 WIB
-EKSTRA = [("2026-12-11", 15, 10, "c", "per_detik")]
+EKSTRA = [("2026-12-11", 15, 10, "c", "harga_waktu")]
 
 
 def gh(*a):

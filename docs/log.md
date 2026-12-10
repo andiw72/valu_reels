@@ -62,3 +62,7 @@
 - Render manual dari sesi Claude tidak bisa membuat Release (ditolak): file dikirim ke branch `kiriman` (kiriman/<id>/), lalu workflow
   `terbit` dengan input kiriman=true.
 - Detak: produksi gagal diulang tiap 60 menit sampai 10 jam setelah jatuh tempo; slot dianggap selesai bila id ada di riwayat.
+- Anti-duplikat (pemilik 10 Des 2026 malam: referensi untuk belajar, bukan ditiru): `per_detik` diganti `harga_waktu` (harga barang
+  dalam menit/jam kerja), `gaji_habis` jadi sudut "kamu urutan terakhir" (bayar diri sendiri dulu), `untung_jualan` jadi "omzet vs isi
+  kantong" dengan produk lain. Cover pakai palet valu.id (mint ke biru, latar putih kebiruan, bingkai gradasi), bukan krem/oranye.
+  `data/pola.md` dan AGENTS.md: ambil prinsip, jangan tiru hook/judul/premis/visual khas akun lain. Posting tambahan 11 Des 15:10 = harga_waktu.

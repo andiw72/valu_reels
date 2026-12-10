@@ -10,6 +10,8 @@ Claude dipakai manual untuk mengembangkan visual, audio, template, dan topik (ke
 - Angka di video hanya dari rumus (`pipeline/topik.py`) atau data model valu.id (Supabase IHSG, baca publik). Gemini hanya menulis kalimat;
   `pipeline/naskah.py` menolak naskah dengan angka yang tidak ada di fakta. JANGAN menambah jalur yang membuat AI mengarang angka.
 - Harga wajar: edukasi cara menghitung, tanpa kata beli, jual, murah, mahal, rekomendasi. Selalu disclaimer "Bukan rekomendasi".
+- Referensi akun lain hanya bahan belajar prinsip (pemilik 10 Des 2026): jangan meniru hook, kalimat, judul, premis, tokoh, atau
+  identitas visual khas mereka. Topik dan cover memakai sudut dan palet valu.id sendiri.
 - Tanpa promosi di video: tidak menyebut merek, aplikasi, situs, link, atau link di bio.
 - Gagal QA (flicker, klik audio, loudness, spek, suara tidak jelas) = tidak terbit.
 - Rahasia hanya di GitHub Secrets: `GEMINI_API_KEY`, `IG_TOKEN`, `ARSIP_TOKEN`, `TIKTOK_CLIENT_KEY`, `TIKTOK_CLIENT_SECRET`. Repo ini publik.

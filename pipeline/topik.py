@@ -462,33 +462,35 @@ def tren(rng, data=None):
 
 
 # ------------------------------------------------------------------ pola referensi viral (10 Des 2026)
-def per_detik(rng):
-    """Andai dibayar per detik (pola @cedapcedup): angka membesar per menit/jam/hari, lalu balik ke gaji per jam kerja."""
-    x = rng.choice([1000, 1000, 500, 100]); gaji = rng.choice([4.5e6, 5e6, 6e6, 7e6])
-    jam, hari, th = x * 3600, x * 86400, x * 86400 * 365
-    hari_m = 1e9 / x / 86400; per_jam_kerja = gaji / (22 * 8)
+def harga_waktu(rng):
+    """Harga barang dalam menit/jam kerja (sudut sendiri, 10 Des 2026): gaji -> nilai 1 jam kerja -> jajan dan barang dalam waktu kerja."""
+    gaji = rng.choice([4.5e6, 5e6, 6e6, 7e6]); jam = gaji / (22 * 8); menit = jam / 60
+    kecil = rng.sample([("kopi kekinian", 25e3), ("ongkir dan jajan online", 40e3), ("tiket nonton plus camilan", 75e3), ("makan siang di mal", 60e3)], 2)
+    besar = rng.choice([("HP baru", 6e6), ("liburan singkat", 4e6), ("sepatu lari", 1.5e6)])
+    mk = [(n, h, h / menit) for n, h in kecil]; jb = besar[1] / jam; hb = jb / 8
     return {
-        "topik": "per_detik", "judul": f"Dibayar {rp(x)} per detik",
-        "fakta": {"per_detik": rp(x), "per_menit": rp(x * 60), "per_jam": rp(jam), "per_jam_singkat": rp_singkat(jam), "per_hari": rp(hari),
-                  "per_hari_singkat": rp_singkat(hari), "setahun": rp_singkat(th), "target": "Rp1 miliar", "hari_ke_1_miliar": f"{num(hari_m, 1)} hari",
-                  "gaji_bulanan": rp_singkat(gaji), "gaji_per_jam_kerja": rp(per_jam_kerja), "jam_kerja": "22 hari x 8 jam"},
+        "topik": "harga_waktu", "judul": "Harga dalam jam kerja",
+        "fakta": {"gaji": rp_singkat(gaji), "jam_kerja": "22 hari x 8 jam", "per_jam": rp(jam), "per_jam_singkat": rp_singkat(jam),
+                  "per_menit": rp(menit), **{f"menit_{i}": f"{n} {rp_singkat(h)} = {num(m)} menit kerja" for i, (n, h, m) in enumerate(mk)},
+                  "barang_besar": f"{besar[0]} {rp_singkat(besar[1])} = {num(jb)} jam kerja = {num(hb, 1)} hari kerja"},
         "adegan": [
-            {"tpl": "hook", "data": {"kicker": "kalau dibayar per detik", "big": rp(x), "sub": "tiap detik, bahkan saat tidur"}, "n": 2, "warna": "emas",
-             "arah": f"Kalimat 1: bayangkan tiap detik saldo kamu nambah {rp(x)}, bahkan saat tidur. Kalimat 2: kelihatan kecil, coba hitung."},
-            {"tpl": "daftar", "data": {"judul": f"{rp(x)} per detik", "items": [{"t": "per menit", "s": rp(x * 60)}, {"t": "per jam", "s": rp(jam)},
-                                                                               {"t": "per hari", "s": rp(hari)}, {"t": "setahun", "s": rp_singkat(th)}]},
-             "n": 3, "warna": "emas", "arah": f"Tiga kalimat pendek: per jam {rp_singkat(jam)}, per hari {rp_singkat(hari)}, setahun {rp_singkat(th)}."},
-            {"tpl": "angka", "data": {"label": "sampai Rp1 miliar", "nilai": hari_m, "teks": f"{num(hari_m, 1)} hari", "fmt": "num", "dec": 1,
-                                      "sub": "tanpa kerja, tanpa lembur"}, "n": 1, "warna": "hijau",
-             "arah": f"Satu kalimat: Rp1 miliar cuma butuh {num(hari_m, 1)} hari."},
-            {"tpl": "angka", "data": {"label": f"gaji {rp_singkat(gaji)} kalau dihitung per jam kerja", "nilai": per_jam_kerja, "teks": rp(per_jam_kerja),
-                                      "fmt": "rp", "sub": "22 hari x 8 jam"}, "n": 2, "warna": "merah",
-             "arah": (f"Kalimat 1: kenyataannya, gaji {rp_singkat(gaji)} sebulan itu cuma sekitar {rp(per_jam_kerja)} per jam kerja. "
-                      "Kalimat 2: makanya orang kaya bikin uangnya ikut kerja sepanjang waktu lewat aset, bukan cuma jam kerjanya. Tanpa angka baru.")},
-            _cta(f"Dapat {rp(x)} per detik, mau buat apa?", "beli rumah"),
+            {"tpl": "hook", "data": {"kicker": f"{mk[0][0]} {rp_singkat(mk[0][1])}", "big": f"{num(mk[0][2])} menit", "sub": "kerja kamu"}, "n": 2,
+             "warna": "emas", "arah": (f"Kalimat 1: {mk[0][0]} {rp_singkat(mk[0][1])} itu sebenarnya dibayar pakai {num(mk[0][2])} menit kerja kamu. "
+                                        "Kalimat 2: pernah hitung harga barang pakai waktu, bukan rupiah?")},
+            {"tpl": "angka", "data": {"label": f"gaji {rp_singkat(gaji)} kalau dihitung per jam kerja", "nilai": jam, "teks": rp(jam), "fmt": "rp",
+                                      "sub": "22 hari x 8 jam"}, "n": 2, "warna": "biru",
+             "arah": f"Kalimat 1: gaji {rp_singkat(gaji)} sebulan, dibagi 22 hari kali 8 jam, satu jam kerja kamu bernilai sekitar {rp(jam)}. Kalimat 2: itu kurs waktumu."},
+            {"tpl": "daftar", "data": {"judul": "dalam waktu kerja", "items": [{"t": n, "s": f"{num(m)} menit"} for n, h, m in mk] +
+                                       [{"t": besar[0], "s": f"{num(hb, 1)} hari kerja"}]},
+             "n": 3, "warna": "emas", "arah": f"Tiga kalimat pendek, satu per baris daftar: nama barang, harga, dan berapa waktu kerja yang dibutuhkan."},
+            {"tpl": "angka", "data": {"label": f"{besar[0]} {rp_singkat(besar[1])}", "nilai": hb, "teks": f"{num(hb, 1)} hari", "fmt": "num", "dec": 1,
+                                      "sub": "kerja penuh"}, "n": 2, "warna": "merah",
+             "arah": (f"Kalimat 1: {besar[0]} {rp_singkat(besar[1])} setara {num(hb, 1)} hari kerja penuh. "
+                      "Kalimat 2: jam kerja ada batasnya, makanya orang menabung dan berinvestasi supaya uangnya ikut bekerja. Tanpa angka baru.")},
+            _cta("Barang apa yang paling mahal kalau dihitung jam kerja?", "HP"),
         ],
-        "disclaimer": "Ilustrasi hitungan. Bukan nasihat keuangan.",
-        "hashtag": ["#andaikan", "#gaji", "#asetproduktif"] + HASHTAG_DASAR,
+        "disclaimer": "Ilustrasi 22 hari x 8 jam, belum potong pajak. Bukan nasihat keuangan.",
+        "hashtag": ["#hargawaktu", "#gaji", "#hemat"] + HASHTAG_DASAR,
     }
 
 
@@ -500,14 +502,15 @@ def gaji_habis(rng):
     sisa_awal = gaji - sum(v for _, v in pos[:4]); makan = sisa_awal - rng.choice([1e5, 2e5, 3e5]); pos[4] = ("makan dan transport", makan)
     sisa = gaji - sum(v for _, v in pos); tabung = gaji * 0.1
     return {
-        "topik": "gaji_habis", "judul": "Gaji numpang lewat",
+        "topik": "gaji_habis", "judul": "Kamu urutan terakhir",
         "fakta": {"gaji": rp(gaji), "gaji_singkat": rp_singkat(gaji), "pos": "; ".join(f"{n} {rp_singkat(v)}" for n, v in pos), "sisa": rp(sisa),
                   "sisa_singkat": rp_singkat(sisa), "tabung_10_persen": rp_singkat(tabung), "porsi_tabung": "10%"},
         "adegan": [
-            {"tpl": "hook", "data": {"kicker": "gaji masuk", "big": rp(gaji), "kicker2": "beberapa detik kemudian", "big2": rp(sisa), "strike": True},
+            {"tpl": "hook", "data": {"kicker": "gaji", "big": rp(gaji), "kicker2": "bagian untukmu", "big2": rp(sisa), "strike": True},
              "n": 2, "warna": "merah",
-             "arah": f"Kalimat 1: gaji {rp_singkat(gaji)} masuk, beberapa detik kemudian tinggal {rp_singkat(sisa)}. Kalimat 2: generasi sandwich pasti paham."},
-            {"tpl": "daftar", "data": {"judul": "langsung keluar ke", "items": [{"t": n, "s": rp_label(v)} for n, v in pos]}, "n": 3, "warna": "merah",
+             "arah": (f"Kalimat 1: gaji {rp_singkat(gaji)} dibagi ke lima pihak, dan kamu sendiri dapat urutan terakhir: {rp_singkat(sisa)}. "
+                      "Kalimat 2: tanya penonton kenapa diri sendiri selalu dibayar paling akhir.")},
+            {"tpl": "daftar", "data": {"judul": "antrean gajimu", "items": [{"t": n, "s": rp_label(v)} for n, v in pos]}, "n": 3, "warna": "merah",
              "arah": "Tiga kalimat pendek menyebut pos terbesar di daftar beserta nominalnya."},
             {"tpl": "banding", "data": {"judul": "urutan yang lebih aman", "rows": [
                 {"label": "Sisa di akhir", "nilai": sisa, "teks": rp_label(sisa), "warna": "abu"},
@@ -516,24 +519,25 @@ def gaji_habis(rng):
             _cta("Gaji kamu paling banyak lari ke mana?", "cicilan"),
         ],
         "disclaimer": "Ilustrasi nominal. Bukan nasihat keuangan.",
-        "hashtag": ["#generasisandwich", "#gajian", "#anakpertama"] + HASHTAG_DASAR,
+        "hashtag": ["#bayardirisendiri", "#gajian", "#generasisandwich"] + HASHTAG_DASAR,
     }
 
 
 def untung_jualan(rng):
     """Bongkar untung usaha kecil (pola @usaharealistis): omzet, modal, biaya tetap, laba bersih. Semua angka ilustrasi."""
-    nama, harga, modal, laku, sewa = rng.choice([("es teh", 5e3, 2e3, 100, 1.5e6), ("kopi susu", 15e3, 7e3, 60, 2e6),
-                                                ("roti bakar", 12e3, 6e3, 50, 1e6), ("es jeruk", 6e3, 2.5e3, 80, 1e6)])
+    nama, harga, modal, laku, sewa = rng.choice([("kopi susu", 15e3, 7e3, 60, 2e6), ("roti bakar", 12e3, 6e3, 50, 1e6),
+                                                ("cireng isi", 10e3, 4.5e3, 70, 1e6), ("bakso", 18e3, 9e3, 45, 1.5e6), ("seblak", 15e3, 7e3, 55, 1.2e6)])
     hari = 26; omzet = harga * laku * hari; hpp = modal * laku * hari; kotor = omzet - hpp; lain = rng.choice([3e5, 5e5])
     bersih = kotor - sewa - lain; marg = bersih / omzet * 100
     return {
-        "topik": "untung_jualan", "judul": f"Jualan {nama} untung berapa?",
+        "topik": "untung_jualan", "judul": f"Omzet {nama} vs isi kantong",
         "fakta": {"jualan": nama, "harga_jual": rp(harga), "harga_singkat": rp_singkat(harga), "modal_per_gelas": rp(modal), "modal_singkat": rp_singkat(modal), "laku_per_hari": f"{laku} porsi", "hari": f"{hari} hari",
                   "omzet": rp(omzet), "omzet_singkat": rp_singkat(omzet), "modal_bahan": rp_singkat(hpp), "sewa": rp_singkat(sewa),
                   "listrik_lain": rp_singkat(lain), "laba_bersih": rp(bersih), "laba_singkat": rp_singkat(bersih), "margin": pct(marg, 0)},
         "adegan": [
-            {"tpl": "hook", "data": {"kicker": f"jualan {nama}", "big": rp(harga), "sub": f"laku {laku} per hari. untung berapa?"}, "n": 2, "warna": "emas",
-             "arah": f"Kalimat 1: jualan {nama} {rp_singkat(harga)}, laku {laku} porsi sehari. Kalimat 2: sebulan untungnya berapa? Kita bongkar."},
+            {"tpl": "hook", "data": {"kicker": f"omzet {nama} sebulan", "big": rp_singkat(omzet), "sub": "yang masuk kantong berapa?"}, "n": 2, "warna": "emas",
+             "arah": (f"Kalimat 1: warung {nama} {rp_singkat(harga)} seporsi, laku {laku} porsi sehari, omzetnya {rp_singkat(omzet)} sebulan. "
+                      "Kalimat 2: kedengarannya besar, tapi omzet itu bukan isi kantong.")},
             {"tpl": "angka", "data": {"label": f"omzet {hari} hari", "nilai": omzet, "teks": rp(omzet), "fmt": "rp", "sub": f"{rp_singkat(harga)} x {laku} x {hari} hari"},
              "n": 2, "warna": "emas", "arah": f"Kalimat 1: omzet sebulan {rp_singkat(omzet)}. Kalimat 2: kedengarannya besar, tapi itu belum untung."},
             {"tpl": "daftar", "data": {"judul": "dikurangi", "items": [{"t": "bahan", "s": rp_label(hpp)}, {"t": "sewa tempat", "s": rp_label(sewa)},
@@ -549,7 +553,7 @@ def untung_jualan(rng):
     }
 
 
-TOPIK = {"per_detik": per_detik, "gaji_habis": gaji_habis, "untung_jualan": untung_jualan, "cicilan_flat": cicilan_flat, "target_tabungan": target_tabungan, "jajan_harian": jajan_harian, "inflasi": inflasi,
+TOPIK = {"harga_waktu": harga_waktu, "gaji_habis": gaji_habis, "untung_jualan": untung_jualan, "cicilan_flat": cicilan_flat, "target_tabungan": target_tabungan, "jajan_harian": jajan_harian, "inflasi": inflasi,
          "dana_darurat": dana_darurat, "mulai_umur": mulai_umur, "anggaran_503020": anggaran_503020, "kpr_tenor": kpr_tenor,
          "checklist": checklist, "mitos_fakta": mitos_fakta, "kartu_kredit": kartu_kredit, "langganan": langganan, "harga_wajar": harga_wajar, "tren": tren}
 
@@ -563,10 +567,10 @@ TOKOH = [  # persona cerita (fiktif); kerja dipilih sesuai topik
 KERJA = {"cicilan_flat": ["karyawan", "kasir", "ojol"], "target_tabungan": ["karyawan", "guru"], "jajan_harian": ["karyawan", "mahasiswa"],
          "inflasi": ["karyawan", "freelancer"], "dana_darurat": ["freelancer", "karyawan"], "mulai_umur": ["karyawan", "fresh graduate"],
          "anggaran_503020": ["fresh graduate", "karyawan"], "kpr_tenor": ["karyawan", "PNS"], "harga_wajar": ["investor pemula", "karyawan"],
-         "mitos_fakta": ["karyawan", "mahasiswa"], "per_detik": ["karyawan", "ojol", "mahasiswa"],
+         "mitos_fakta": ["karyawan", "mahasiswa"], "harga_waktu": ["karyawan", "ojol", "freelancer"],
          "gaji_habis": ["karyawan", "anak pertama"], "untung_jualan": ["pedagang", "mahasiswa"]}
-LATAR = {"per_detik": "kamar", "gaji_habis": "kamar", "untung_jualan": "kedai", "harga_wajar": "kantor", "kpr_tenor": "kantor", "jajan_harian": "kedai", "cicilan_flat": "kamar"}
-PROP = {"per_detik": {"jenis": "hp", "teks": "Saldo bertambah"}, "gaji_habis": {"jenis": "hp", "teks": "Gaji masuk"},
+LATAR = {"harga_waktu": "kedai", "gaji_habis": "kamar", "untung_jualan": "kedai", "harga_wajar": "kantor", "kpr_tenor": "kantor", "jajan_harian": "kedai", "cicilan_flat": "kamar"}
+PROP = {"harga_waktu": {"jenis": "kalender", "teks": "JAM KERJA"}, "gaji_habis": {"jenis": "hp", "teks": "Gaji masuk"},
         "untung_jualan": {"jenis": "kalender", "teks": "OMZET"}, "cicilan_flat": {"jenis": "hp", "teks": "Tagihan cicilan jatuh tempo"}, "jajan_harian": {"jenis": "hp", "teks": "Pesanan kopi diterima"},
         "anggaran_503020": {"jenis": "amplop", "teks": "GAJI"}, "dana_darurat": {"jenis": "hp", "teks": "Saldo tinggal sedikit"},
         "target_tabungan": {"jenis": "kalender", "teks": "TARGET"}, "mulai_umur": {"jenis": "kalender", "teks": "UMUR"},
