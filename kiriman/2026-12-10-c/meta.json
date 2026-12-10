@@ -1,0 +1,462 @@
+{
+ "id": "2026-12-10-c",
+ "tanggal": "2026-12-10",
+ "slot": "c",
+ "topik": "untung_jualan",
+ "topik_dasar": "untung_jualan",
+ "kode": null,
+ "gaya": "salah",
+ "suara": "Fenrir",
+ "visual": "cerita",
+ "durasi": 63.21,
+ "naskah": [
+  [
+   "Jangan salah, **Bima** jual **es teh** **Rp5 ribu**!",
+   "Laku **100 porsi**, sebulan untung berapa? Kita **bongkar**!",
+   "Daripada pusing cicilan **Harbolnas 12.12**, mending cari **cuan**!"
+  ],
+  [
+   "Dalam **26 hari**, omzetnya mencapai **Rp13 juta**.",
+   "Kedengarannya **besar**, tapi itu belum untung **bersih**.",
+   "Banyak yang langsung belanja tanpa hitung **modal**."
+  ],
+  [
+   "Pertama, belanja **modal bahan** habis **Rp5,2 juta**.",
+   "Kedua, biaya **sewa** tempat sebesar **Rp1,5 juta**.",
+   "Ketiga, tagihan **listrik** dan air **Rp300 ribu**.",
+   "Biaya operasional wajib dicatat rapi biar gak **bocor**."
+  ],
+  [
+   "Laba bersihnya **Rp6 juta**, marginnya sekitar **46%**.",
+   "Makanya yang dihitung itu **laba**, bukan **omzet**.",
+   "Uang masuk banyak percuma kalau uang keluarnya **bablas**."
+  ],
+  [
+   "Kesalahan fatal adalah mencampur rekening usaha dan **pribadi**.",
+   "Mulai minggu ini, pisahkan semua **arus kas** jualanmu.",
+   "Bisnis kecil bisa bertahan lama kalau kelola **keuangan** sehat."
+  ],
+  [
+   "Mau dibongkar **jualan apa** lagi? **Tulis di komen** ya!"
+  ]
+ ],
+ "model_naskah": "gemini-3.8-flash",
+ "suara_log": [
+  {
+   "show": "Jangan salah, **Bima** jual **es teh** **Rp5 ribu**!",
+   "say": "Jangan salah, Bima jual es teh lima ribu rupiah!",
+   "asr": "Jangan salah! Bima jual STH 5000 rupiah.",
+   "wer": 0.053,
+   "model": "gemini-3.8-flash-tts",
+   "dur": 3.6
+  },
+  {
+   "show": "Laku **100 porsi**, sebulan untung berapa? Kita **bongkar**!",
+   "say": "Laku seratus porsi, sebulan untung berapa? Kita bongkar!",
+   "asr": "Laku 100 porsi sebulan untuk berapa? Kita bongkar!",
+   "wer": 0.043,
+   "model": "gemini-3.8-flash-lite-tts",
+   "dur": 3.32
+  },
+  {
+   "show": "Daripada pusing cicilan **Harbolnas 12.12**, mending cari **cuan**!",
+   "say": "Daripada pusing cicilan Harbolnas dua belas.dua belas, mending cari cuan!",
+   "asr": "daripada pusing cicilan harbol nas 12-12, mending cari cuan.",
+   "wer": 0.0,
+   "model": "gemini-3.8-flash-tts",
+   "dur": 3.8
+  },
+  {
+   "show": "Dalam **26 hari**, omzetnya mencapai **Rp13 juta**.",
+   "say": "Dalam dua puluh enam hari, omzetnya mencapai tiga belas juta rupiah.",
+   "asr": "Dalam 26 hari, Omsete mencapai 13 juta rupiah.",
+   "wer": 0.071,
+   "model": "gemini-3.8-flash-lite-tts",
+   "dur": 3.69
+  },
+  {
+   "show": "Kedengarannya **besar**, tapi itu belum untung **bersih**.",
+   "say": "Kedengarannya besar, tapi itu belum untung bersih.",
+   "asr": "Dia dengarannya besar, tapi itu belum untung bersih.",
+   "wer": 0.071,
+   "model": "gemini-3.8-flash-lite-tts",
+   "dur": 2.41
+  },
+  {
+   "show": "Banyak yang langsung belanja tanpa hitung **modal**.",
+   "say": "Banyak yang langsung belanja tanpa hitung modal.",
+   "asr": "banyak yang langsung belanja tanpa hitung modal.",
+   "wer": 0.0,
+   "model": "gemini-3.8-flash-tts",
+   "dur": 2.32
+  },
+  {
+   "show": "Pertama, belanja **modal bahan** habis **Rp5,2 juta**.",
+   "say": "Pertama, belanja modal bahan habis lima koma dua juta rupiah.",
+   "asr": "Pertama, belanja modal bahan habis 5,2 juta rupiah.",
+   "wer": 0.0,
+   "model": "gemini-3.8-flash-lite-tts",
+   "dur": 3.59
+  },
+  {
+   "show": "Kedua, biaya **sewa** tempat sebesar **Rp1,5 juta**.",
+   "say": "Kedua, biaya sewa tempat sebesar satu koma lima juta rupiah.",
+   "asr": "Kedua, biayasewa tempat sebesar 1,5 juta rup",
+   "wer": 0.061,
+   "model": "gemini-3.1-flash-tts-preview",
+   "dur": 3.61
+  },
+  {
+   "show": "Ketiga, tagihan **listrik** dan air **Rp300 ribu**.",
+   "say": "Ketiga, tagihan listrik dan air tiga ratus ribu rupiah.",
+   "asr": "Ketiga, tagian listrik dan air 300 ribu rupiah.",
+   "wer": 0.022,
+   "model": "gemini-3.1-flash-tts-preview",
+   "dur": 3.15
+  },
+  {
+   "show": "Biaya operasional wajib dicatat rapi biar gak **bocor**.",
+   "say": "Biaya operasional wajib dicatat rapi biar gak bocor.",
+   "asr": "Biaya operasional wajib di cata terapi biar gak bocor.",
+   "wer": 0.023,
+   "model": "gemini-3.1-flash-tts-preview",
+   "dur": 3.53
+  },
+  {
+   "show": "Laba bersihnya **Rp6 juta**, marginnya sekitar **46%**.",
+   "say": "Laba bersihnya enam juta rupiah, marginnya sekitar empat puluh enam persen.",
+   "asr": "Laba bersihnya 6 juta rupiah, marginya sekitar 46 persen.",
+   "wer": 0.016,
+   "model": "gemini-3.1-flash-tts-preview",
+   "dur": 3.97
+  },
+  {
+   "show": "Makanya yang dihitung itu **laba**, bukan **omzet**.",
+   "say": "Makanya yang dihitung itu laba, bukan omzet.",
+   "asr": "Makanya yang di hitung itu laba bukan omset.",
+   "wer": 0.028,
+   "model": "gemini-3.1-flash-tts-preview",
+   "dur": 3.17
+  },
+  {
+   "show": "Uang masuk banyak percuma kalau uang keluarnya **bablas**.",
+   "say": "Uang masuk banyak percuma kalau uang keluarnya bablas.",
+   "asr": "Uang masuk banyak, percuma kalau uang keluarnya bablas.",
+   "wer": 0.0,
+   "model": "gemini-3.1-flash-tts-preview",
+   "dur": 3.48
+  },
+  {
+   "show": "Kesalahan fatal adalah mencampur rekening usaha dan **pribadi**.",
+   "say": "Kesalahan fatal adalah mencampur rekening usaha dan pribadi.",
+   "asr": "Kesalahan fatal adalah mencampur rekening usaha dan pribadi.",
+   "wer": 0.0,
+   "model": "gemini-2.5-flash-preview-tts",
+   "dur": 3.17
+  },
+  {
+   "show": "Mulai minggu ini, pisahkan semua **arus kas** jualanmu.",
+   "say": "Mulai minggu ini, pisahkan semua arus kas jualanmu.",
+   "asr": "Mulai binggu ini, pisahkan semua aruskas jualanmu.",
+   "wer": 0.024,
+   "model": "gemini-3.8-flash-lite-tts",
+   "dur": 3.32
+  },
+  {
+   "show": "Bisnis kecil bisa bertahan lama kalau kelola **keuangan** sehat.",
+   "say": "Bisnis kecil bisa bertahan lama kalau kelola keuangan sehat.",
+   "asr": "bisnis kecil bisa bertahan lama kalau kelola keuangan sehat",
+   "wer": 0.0,
+   "model": "gemini-2.5-flash-preview-tts",
+   "dur": 2.81
+  },
+  {
+   "show": "Mau dibongkar **jualan apa** lagi? **Tulis di komen** ya!",
+   "say": "Mau dibongkar jualan apa lagi? Tulis di komen ya!",
+   "asr": "Mau di bongkar, jualan apa lagi? Tulis di komen ya!",
+   "wer": 0.0,
+   "model": "gemini-3.1-flash-tts-preview",
+   "dur": 3.2
+  }
+ ],
+ "qa": {
+  "durasi": 63.21,
+  "w": 1080,
+  "h": 1920,
+  "vcodec": "h264",
+  "acodec": "aac",
+  "flicker": 0,
+  "loncat": 0,
+  "klik": 0,
+  "lufs": -14.2,
+  "salah": []
+ },
+ "caption": "Jualan es teh Rp5 ribu sebulan bisa kumpul omzet Rp13 juta. 🥤\nTapi setelah dipotong modal dan biaya, laba bersihnya Rp6 juta.\nMau dibongkar hitungan jualan apa lagi nih?\n\nIlustrasi, belum termasuk gaji sendiri. Bukan nasihat bisnis.\n\n#usahakecil #umkm #jualan #keuanganpribadi #literasikeuangan #valuid",
+ "judul_cover": "Bongkar Laba **Es Teh** Rp6 Juta",
+ "spec": {
+  "id": "2026-12-10-c",
+  "fps": 30,
+  "audio": "2026-12-10-c.wav",
+  "disclaimer": "Ilustrasi, belum termasuk gaji sendiri. Bukan nasihat bisnis.",
+  "scenes": [
+   {
+    "tpl": "cerita",
+    "data": {
+     "tokoh": {
+      "nama": "Bima",
+      "baju": "#2563EB",
+      "kulit": 2,
+      "rambut": 1,
+      "kacamata": true,
+      "umur": 34,
+      "kerja": "pedagang"
+     },
+     "kartu": {
+      "label": "jualan es teh",
+      "nilai": "Rp5.000"
+     },
+     "eks": [
+      "datar",
+      "bingung",
+      "senang"
+     ],
+     "prop": {
+      "jenis": "kalender",
+      "teks": "OMZET"
+     }
+    },
+    "warna": "emas",
+    "dur": 11.842,
+    "caps": [
+     {
+      "at": 0.04,
+      "sp": 3.602,
+      "show": "Jangan salah, **Bima** jual **es teh** **Rp5 ribu**!",
+      "dur": 3.942
+     },
+     {
+      "at": 3.982,
+      "sp": 3.324,
+      "show": "Laku **100 porsi**, sebulan untung berapa? Kita **bongkar**!",
+      "dur": 3.664
+     },
+     {
+      "at": 7.646,
+      "sp": 3.796,
+      "show": "Daripada pusing cicilan **Harbolnas 12.12**, mending cari **cuan**!",
+      "dur": 4.196
+     }
+    ]
+   },
+   {
+    "tpl": "cerita",
+    "data": {
+     "tokoh": {
+      "nama": "Bima",
+      "baju": "#2563EB",
+      "kulit": 2,
+      "rambut": 1,
+      "kacamata": true,
+      "umur": 34,
+      "kerja": "pedagang"
+     },
+     "kartu": {
+      "label": "omzet 26 hari",
+      "nilai": "Rp13.000.000",
+      "v": 13000000.0,
+      "fmt": "rp",
+      "sub": "Rp5 ribu x 100 x 26 hari"
+     },
+     "eks": [
+      "kaget",
+      "senang",
+      "datar"
+     ]
+    },
+    "warna": "emas",
+    "dur": 9.684,
+    "caps": [
+     {
+      "at": 0.18,
+      "sp": 3.694,
+      "show": "Dalam **26 hari**, omzetnya mencapai **Rp13 juta**.",
+      "dur": 4.034
+     },
+     {
+      "at": 4.214,
+      "sp": 2.414,
+      "show": "Kedengarannya **besar**, tapi itu belum untung **bersih**.",
+      "dur": 2.753
+     },
+     {
+      "at": 6.967,
+      "sp": 2.316,
+      "show": "Banyak yang langsung belanja tanpa hitung **modal**.",
+      "dur": 2.717
+     }
+    ]
+   },
+   {
+    "tpl": "daftar",
+    "data": {
+     "judul": "dikurangi",
+     "items": [
+      {
+       "t": "bahan",
+       "s": "Rp5,2 jt"
+      },
+      {
+       "t": "sewa tempat",
+       "s": "Rp1,5 jt"
+      },
+      {
+       "t": "listrik dan lain-lain",
+       "s": "Rp300 rb"
+      }
+     ]
+    },
+    "warna": "merah",
+    "dur": 15.473,
+    "caps": [
+     {
+      "at": 0.18,
+      "sp": 3.591,
+      "show": "Pertama, belanja **modal bahan** habis **Rp5,2 juta**.",
+      "dur": 3.931
+     },
+     {
+      "at": 4.111,
+      "sp": 3.607,
+      "show": "Kedua, biaya **sewa** tempat sebesar **Rp1,5 juta**.",
+      "dur": 3.947
+     },
+     {
+      "at": 8.058,
+      "sp": 3.146,
+      "show": "Ketiga, tagihan **listrik** dan air **Rp300 ribu**.",
+      "dur": 3.486
+     },
+     {
+      "at": 11.544,
+      "sp": 3.53,
+      "show": "Biaya operasional wajib dicatat rapi biar gak **bocor**.",
+      "dur": 3.929
+     }
+    ]
+   },
+   {
+    "tpl": "cerita",
+    "data": {
+     "tokoh": {
+      "nama": "Bima",
+      "baju": "#2563EB",
+      "kulit": 2,
+      "rambut": 1,
+      "kacamata": true,
+      "umur": 34,
+      "kerja": "pedagang"
+     },
+     "kartu": {
+      "label": "laba bersih",
+      "nilai": "Rp6.000.000",
+      "v": 6000000.0,
+      "fmt": "rp",
+      "sub": "sekitar 46% dari omzet"
+     },
+     "eks": [
+      "senang",
+      "senang",
+      "datar"
+     ]
+    },
+    "warna": "hijau",
+    "dur": 11.876,
+    "caps": [
+     {
+      "at": 0.18,
+      "sp": 3.97,
+      "show": "Laba bersihnya **Rp6 juta**, marginnya sekitar **46%**.",
+      "dur": 4.31
+     },
+     {
+      "at": 4.49,
+      "sp": 3.167,
+      "show": "Makanya yang dihitung itu **laba**, bukan **omzet**.",
+      "dur": 3.507
+     },
+     {
+      "at": 7.997,
+      "sp": 3.478,
+      "show": "Uang masuk banyak percuma kalau uang keluarnya **bablas**.",
+      "dur": 3.879
+     }
+    ]
+   },
+   {
+    "tpl": "cerita",
+    "data": {
+     "tokoh": {
+      "nama": "Bima",
+      "baju": "#2563EB",
+      "kulit": 2,
+      "rambut": 1,
+      "kacamata": true,
+      "umur": 34,
+      "kerja": "pedagang"
+     },
+     "kartu": {
+      "label": "intinya",
+      "nilai": "Simpan ini."
+     },
+     "eks": [
+      "datar",
+      "bingung",
+      "senang"
+     ]
+    },
+    "warna": "biru",
+    "dur": 10.551,
+    "caps": [
+     {
+      "at": 0.18,
+      "sp": 3.168,
+      "show": "Kesalahan fatal adalah mencampur rekening usaha dan **pribadi**.",
+      "dur": 3.508
+     },
+     {
+      "at": 3.688,
+      "sp": 3.316,
+      "show": "Mulai minggu ini, pisahkan semua **arus kas** jualanmu.",
+      "dur": 3.656
+     },
+     {
+      "at": 7.344,
+      "sp": 2.806,
+      "show": "Bisnis kecil bisa bertahan lama kalau kelola **keuangan** sehat.",
+      "dur": 3.207
+     }
+    ]
+   },
+   {
+    "tpl": "cta",
+    "data": {
+     "tanya": "Mau dibongkar jualan apa lagi?",
+     "ketik": "seblak"
+    },
+    "warna": "hijau",
+    "dur": 3.78,
+    "caps": [
+     {
+      "at": 0.18,
+      "sp": 3.2,
+      "show": "Mau dibongkar **jualan apa** lagi? **Tulis di komen** ya!",
+      "dur": 3.6
+     }
+    ]
+   }
+  ],
+  "glow": "#F59E0B",
+  "latar": "kedai"
+ },
+ "catatan": "render ulang visual (porsi tokoh lebih banyak) dari audio reel 2026-12-10-b"
+}
