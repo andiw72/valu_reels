@@ -53,3 +53,6 @@
 - Sebelum aplikasi TikTok lolos audit, API hanya boleh posting privat (SELF_ONLY); modul turun otomatis ke SELF_ONLY. Setelah audit: publik.
 - Refresh token TikTok berotasi tiap refresh (berlaku 180 hari), disimpan di Supabase. Izin awal: workflow `tiktok-izin` (kode dari halaman izin).
 - Reel 2026-12-09-a (JPFA) dan 2026-12-10-a (Dinda) sudah diposting manual ke TikTok lewat Metricool; dicatat di riwayat agar tidak ganda.
+- Izin TikTok sandbox tersambung (10 Des 2026 malam). Direct Post ditolak `unaudited_client_can_only_post_to_private_accounts` (berlaku juga untuk SELF_ONLY,
+  karena @valu.id akun publik). Cadangan: Upload API ke inbox TikTok pemilik; pemilik menyelesaikan posting di aplikasi TikTok. Uji 2026-12-09-b: SEND_TO_USER_INBOX.
+  Setelah aplikasi lolos review + audit (key produksi), Direct Post publik otomatis; jalankan ulang tiktok-izin dengan key produksi.
