@@ -67,3 +67,4 @@
   kantong" dengan produk lain. Cover pakai palet valu.id (mint ke biru, latar putih kebiruan, bingkai gradasi), bukan krem/oranye.
   `data/pola.md` dan AGENTS.md: ambil prinsip, jangan tiru hook/judul/premis/visual khas akun lain. Posting tambahan 11 Des 15:10 = harga_waktu.
 - Cover: latar biru tua bergradasi palet valu.id (pemilik: jangan putih).
+- Cover gaya grid gelap (rujukan pemilik @venturewise.id, prinsip saja): latar biru tua valu.id, label seri, judul kapital besar dengan aksen mint, adegan memenuhi bagian bawah dan memudar ke latar.
