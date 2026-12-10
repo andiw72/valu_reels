@@ -6,6 +6,10 @@ on:
       id:
         description: "ID reel, mis. 2026-12-09-a (tag Release reel-<id>)"
         required: true
+      kiriman:
+        description: "Ambil dari branch kiriman (folder kiriman/<id>/), bukan Release. Untuk hasil render manual."
+        type: boolean
+        default: false
 permissions:
   contents: write
 concurrency:
@@ -28,7 +32,13 @@ jobs:
       - name: Ambil hasil dari Release
         run: |
           mkdir -p "out/${{ inputs.id }}"
-          gh release download "reel-${{ inputs.id }}" -D "out/${{ inputs.id }}" -R "$GITHUB_REPOSITORY"
+          if [ "${{ inputs.kiriman }}" = "true" ]; then
+            git fetch -q origin kiriman && git archive origin/kiriman "kiriman/${{ inputs.id }}" | tar -x -C /tmp
+            cp /tmp/kiriman/${{ inputs.id }}/* "out/${{ inputs.id }}/"
+          else
+            gh release download "reel-${{ inputs.id }}" -D "out/${{ inputs.id }}" -R "$GITHUB_REPOSITORY"
+          fi
+          ls -la "out/${{ inputs.id }}"
       - name: Terbit
         run: python3 pipeline/terbit.py "out/${{ inputs.id }}"
       - name: Simpan riwayat
