@@ -1,0 +1,36 @@
+name: komentar
+# Balas komentar Instagram otomatis tiap 2 jam (keputusan pemilik 10 Des 2026). Catatan di data/komentar.jsonl.
+on:
+  schedule:
+    - cron: "23 */2 * * *"
+  workflow_dispatch:
+    inputs:
+      dry:
+        description: "Hanya tampilkan, tidak mengirim balasan"
+        type: boolean
+        default: true
+permissions:
+  contents: write
+concurrency:
+  group: komentar
+  cancel-in-progress: false
+jobs:
+  komentar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      IG_TOKEN: ${{ secrets.IG_TOKEN }}
+      ARSIP_TOKEN: ${{ secrets.ARSIP_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q num2words
+      - name: Balas komentar
+        run: python3 pipeline/komentar.py ${{ (github.event_name == 'workflow_dispatch' && inputs.dry) && '--dry' || '' }}
+      - name: Simpan catatan
+        run: |
+          git config user.name valu-reels-bot; git config user.email actions@users.noreply.github.com
+          git add data && git commit -q -m "komentar: $(date -u +%FT%H)" || exit 0
+          for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done

@@ -1,0 +1,134 @@
+"""Balas komentar Instagram @valu.id otomatis (keputusan pemilik 10 Des 2026).
+
+python3 pipeline/komentar.py [--dry]
+Tiap run: baca komentar 7 hari terakhir di 25 media terbaru, lewati yang sudah dibalas @valu.id atau sudah ada di
+data/komentar.jsonl, minta Gemini memilih aksi (balas / lewati / sembunyikan) dan menulis balasan, validasi, lalu kirim.
+Pengaman: tanpa saran beli/jual, tanpa janji hasil, tanpa link/promosi, angka hanya yang ada di caption reel,
+maksimal 1 balasan per komentar, maksimal 30 balasan per run. Semua aksi dicatat di data/komentar.jsonl.
+"""
+import datetime as dt
+import json
+import os
+import re
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
+sys.path.insert(0, HERE)
+import angka  # noqa: E402
+import gemini  # noqa: E402
+import ig  # noqa: E402
+
+LOG = os.path.join(ROOT, "data", "komentar.jsonl")
+MAKS = 30
+LARANG = ["beli saham", "jual saham", "pasti untung", "dijamin", "cuan pasti", "link", "bio", "http", "www.", "wa.me", "dm aku", "transfer",
+          "rekomendasi saham", "borong", "valu.id"]
+
+
+def sudah():
+    if not os.path.exists(LOG):
+        return set()
+    return {json.loads(x)["id"] for x in open(LOG) if x.strip()}
+
+
+def catat(r):
+    os.makedirs(os.path.dirname(LOG), exist_ok=True)
+    with open(LOG, "a") as f:
+        f.write(json.dumps(r, ensure_ascii=False) + "\n")
+
+
+def media_terbaru():
+    uid = ig.akun()["user_id"]
+    return ig._req("GET", f"{uid}/media", {"fields": "id,caption,timestamp,permalink", "limit": 25}).get("data", []), uid
+
+
+def komentar(mid):
+    d = ig._req("GET", f"{mid}/comments", {"fields": "id,text,username,timestamp,replies{username}", "limit": 50})
+    return d.get("data", [])
+
+
+def minta(caption, daftar):
+    p = f"""Kamu admin akun Instagram edukasi keuangan pribadi Indonesia (tanpa wajah). Tulis balasan komentar.
+Gaya: ramah, santai, singkat (1-2 kalimat, maksimal 200 karakter), pakai "kamu", boleh 1 emoji. Bahasa mengikuti komentator.
+
+Caption reel (konteks; satu-satunya sumber angka):
+{caption[:900]}
+
+Aturan:
+- Jangan beri saran membeli/menjual saham atau produk tertentu, jangan janji hasil, jangan menyebut merek, aplikasi, link, atau bio.
+- Pertanyaan pribadi (kondisi keuangan spesifik): beri arahan umum singkat, sarankan hitung sendiri atau konsultasi perencana keuangan.
+- Angka hanya dari caption. Jangan membuat angka baru.
+- Jawaban atas pertanyaan ajakan di reel: apresiasi jawabannya dan tambahkan satu tips singkat.
+- Aksi "lewati" untuk: spam, promosi, judi, link, emoji saja tanpa makna (boleh dibalas singkat bila positif), atau yang tidak perlu dibalas.
+- Aksi "sembunyikan" hanya untuk komentar kasar, SARA, pelecehan, atau penipuan.
+
+Komentar:
+{json.dumps(daftar, ensure_ascii=False, indent=1)}
+
+Jawab JSON saja: [{{"id": "...", "aksi": "balas|lewati|sembunyikan", "balasan": "..."}}]"""
+    _, t = gemini.tanya(p, as_json=True, temperature=0.6)
+    return json.loads(t)
+
+
+def aman(teks, caption):
+    t = teks.strip()
+    if not t or len(t) > 220:
+        return False, "panjang"
+    if any(w in t.lower() for w in LARANG):
+        return False, "kata terlarang"
+    izin = set(angka.angka_dalam(caption))
+    if angka.angka_sah(t, izin):
+        return False, "angka di luar caption"
+    return True, ""
+
+
+def main(dry=False):
+    ok = sudah(); n = 0
+    batas = dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=7)
+    media, uid = media_terbaru()
+    akun_kami = ig.akun().get("username", "valu.id")
+    for m in media:
+        if n >= MAKS:
+            break
+        cap = m.get("caption") or ""
+        baru = []
+        for c in komentar(m["id"]):
+            t = dt.datetime.fromisoformat(c["timestamp"].replace("+0000", "+00:00"))
+            dibalas = any(r.get("username") == akun_kami for r in (c.get("replies") or {}).get("data", []))
+            if c.get("username") == akun_kami or dibalas or c["id"] in ok or t < batas:
+                continue
+            baru.append({"id": c["id"], "username": c.get("username"), "teks": c.get("text", "")[:500]})
+        if not baru:
+            continue
+        try:
+            keputusan = {x["id"]: x for x in minta(cap, baru[:MAKS - n])}
+        except Exception as e:  # noqa: BLE001
+            print("Gemini gagal:", str(e)[:200]); continue
+        for c in baru[:MAKS - n]:
+            k = keputusan.get(c["id"], {"aksi": "lewati"}); aksi = k.get("aksi", "lewati"); bal = (k.get("balasan") or "").strip()
+            rec = {"id": c["id"], "media": m["id"], "username": c["username"], "komentar": c["teks"], "aksi": aksi,
+                   "waktu": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")}
+            if aksi == "balas":
+                lolos, sebab = aman(bal, cap)
+                if not lolos:
+                    rec.update(aksi="lewati", sebab=f"balasan ditolak: {sebab}", draf=bal)
+                else:
+                    rec["balasan"] = bal
+                    if not dry:
+                        try:
+                            rec["reply_id"] = ig._req("POST", f"{c['id']}/replies", {"message": bal}).get("id")
+                        except RuntimeError as e:
+                            rec.update(aksi="gagal", sebab=str(e)[:200])
+                    n += 1
+            elif aksi == "sembunyikan" and not dry:
+                try:
+                    ig._req("POST", c["id"], {"hide": "true"})
+                except RuntimeError as e:
+                    rec.update(aksi="gagal sembunyikan", sebab=str(e)[:200])
+            print(json.dumps(rec, ensure_ascii=False)[:300])
+            if not dry:
+                catat(rec)
+    print(f"selesai: {n} balasan{' (dry, tidak dikirim)' if dry else ''}")
+
+
+if __name__ == "__main__":
+    main(dry="--dry" in sys.argv)
