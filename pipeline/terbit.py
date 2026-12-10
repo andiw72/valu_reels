@@ -1,7 +1,10 @@
-"""Terbitkan hasil produksi: simpan di GitHub Release (arsip, bisa diunduh), lalu posting ke Instagram bila IG_TOKEN ada.
+"""Terbitkan hasil produksi: simpan di GitHub Release (arsip, bisa diunduh), lalu posting ke Instagram bila IG_TOKEN ada
+dan ke TikTok bila TIKTOK_CLIENT_KEY/SECRET ada (jadwal sama dengan Instagram, keputusan pemilik 10 Des 2026).
 Posting tanpa persetujuan manual (keputusan pemilik 9 Des 2026). Catat ke data/riwayat.jsonl.
+Gagal TikTok tidak menggagalkan posting Instagram; statusnya dicatat di riwayat (tiktok_status).
 
 python3 pipeline/terbit.py out/<id>
+python3 pipeline/terbit.py out/<id> --tiktok-saja   posting reel yang sudah ada ke TikTok saja (tanpa Release/IG baru)
 Video untuk Instagram diambil dari branch `media` (satu commit, ditimpa tiap posting) lewat raw.githubusercontent.com,
 karena Meta mengambil file lewat URL publik langsung.
 """
@@ -17,6 +20,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 import belajar  # noqa: E402
 import ig  # noqa: E402
+import tiktok  # noqa: E402
 
 REPO = os.environ.get("GITHUB_REPOSITORY", "andiw72/valu_reels")
 
@@ -49,6 +53,36 @@ def url_media(od, meta):
     return f"https://raw.githubusercontent.com/{REPO}/media/{nama}", f"https://raw.githubusercontent.com/{REPO}/media/{cov}"
 
 
+def kirim_tiktok(od, rec):
+    """Posting ke TikTok; hasil atau galat dicatat di rec. Tidak melempar galat."""
+    if not tiktok.aktif():
+        return
+    try:
+        cap = open(os.path.join(od, "caption.txt")).read().strip()
+        h = tiktok.posting_video(os.path.join(od, "video.mp4"), cap)
+        rec.update(tiktok_id=h["post_id"], tiktok_url=h["url"], tiktok_privasi=h["privasi"], tiktok_status=h["status"],
+                   tiktok_terbit=dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"))
+        print("TikTok:", h["status"], h["privasi"], h["url"] or h["publish_id"])
+    except Exception as e:  # noqa: BLE001
+        rec["tiktok_status"] = "gagal: " + str(e)[:200]
+        print("TikTok gagal:", e, file=sys.stderr)
+
+
+def tiktok_saja(od):
+    meta = json.load(open(os.path.join(od, "meta.json")))
+    rec = next((r for r in belajar.riwayat() if r["id"] == meta["id"]), None)
+    if rec is None:
+        sys.exit(f"{meta['id']} belum ada di riwayat")
+    if rec.get("tiktok_id") or str(rec.get("tiktok_status", "")).startswith("PUBLISH"):
+        print(meta["id"], "sudah di TikTok:", rec.get("tiktok_url")); return
+    if not tiktok.aktif():
+        sys.exit("TIKTOK_CLIENT_KEY/SECRET tidak ada")
+    kirim_tiktok(od, rec)
+    belajar.tambah_riwayat(rec)
+    if str(rec.get("tiktok_status", "")).startswith("gagal"):
+        sys.exit(1)
+
+
 def main(od):
     meta = json.load(open(os.path.join(od, "meta.json")))
     rec = {k: meta.get(k) for k in ("id", "tanggal", "slot", "topik", "topik_dasar", "kode", "gaya", "suara", "visual", "durasi")}
@@ -63,8 +97,13 @@ def main(od):
     else:
         rec["status"] = "draft (IG_TOKEN belum ada)"
         print("IG_TOKEN belum ada: video disimpan di Release saja")
+    if ig.aktif():  # TikTok ikut gerbang posting yang sama dengan Instagram
+        kirim_tiktok(od, rec)
     belajar.tambah_riwayat(rec)
 
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    if "--tiktok-saja" in sys.argv:
+        tiktok_saja(sys.argv[1])
+    else:
+        main(sys.argv[1])

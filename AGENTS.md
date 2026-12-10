@@ -1,6 +1,6 @@
 # AGENTS.md — valu_reels
 
-Pipeline Reels Instagram @valu.id (edukasi keuangan pribadi, tanpa wajah). Berjalan di GitHub Actions tanpa Claude.
+Pipeline Reels Instagram + TikTok @valu.id (edukasi keuangan pribadi, tanpa wajah). Berjalan di GitHub Actions tanpa Claude.
 Claude dipakai manual untuk mengembangkan visual, audio, template, dan topik (keputusan pemilik 9 Des 2026).
 
 ## Aturan
@@ -12,7 +12,9 @@ Claude dipakai manual untuk mengembangkan visual, audio, template, dan topik (ke
 - Harga wajar: edukasi cara menghitung, tanpa kata beli, jual, murah, mahal, rekomendasi. Selalu disclaimer "Bukan rekomendasi".
 - Tanpa promosi di video: tidak menyebut merek, aplikasi, situs, link, atau link di bio.
 - Gagal QA (flicker, klik audio, loudness, spek, suara tidak jelas) = tidak terbit.
-- Rahasia hanya di GitHub Secrets: `GEMINI_API_KEY`, `IG_TOKEN`, `ARSIP_TOKEN`. Repo ini publik.
+- Rahasia hanya di GitHub Secrets: `GEMINI_API_KEY`, `IG_TOKEN`, `ARSIP_TOKEN`, `TIKTOK_CLIENT_KEY`, `TIKTOK_CLIENT_SECRET`. Repo ini publik.
+  Token yang berganti (token IG diperpanjang, refresh token TikTok) disimpan di Supabase IHSG koleksi pribadi, tidak pernah dicetak ke log.
+- TikTok ikut jadwal Instagram (keputusan pemilik 10 Des 2026): tiap reel yang terbit di IG juga diposting ke TikTok. Gagal TikTok tidak menggagalkan IG.
 - Musik latar dibuat sendiri (`pipeline/musik.py`), bebas lisensi. JANGAN menaruh musik atau aset berlisensi pihak lain di repo.
 - Suara: Gemini TTS. Model VITS Wikidepia tidak dipakai (lisensinya melarang penggunaan komersial).
 
@@ -24,7 +26,8 @@ Claude dipakai manual untuk mengembangkan visual, audio, template, dan topik (ke
 | `pipeline/naskah.py` | Prompt Gemini + validasi (angka, panjang, kata terlarang) |
 | `pipeline/suara.py` | Gemini TTS per kalimat, cek kejelasan ASR (galat huruf <= 12%), mix musik + SFX, -14 LUFS |
 | `pipeline/produksi.py` | Orkestrasi satu reel sampai mp4 lolos QA |
-| `pipeline/terbit.py` | GitHub Release (arsip) + posting Instagram (bila `IG_TOKEN` ada) + `data/riwayat.jsonl` |
+| `pipeline/terbit.py` | GitHub Release (arsip) + posting Instagram (bila `IG_TOKEN` ada) + TikTok (bila `TIKTOK_CLIENT_*` ada) + `data/riwayat.jsonl` |
+| `pipeline/tiktok.py` | TikTok Content Posting API (Direct Post, unggah file). Belum lolos audit TikTok: otomatis SELF_ONLY (privat). Workflow `tiktok-izin` (izin awal), `tiktok` (posting susulan reel lama) |
 | `pipeline/belajar.py`, `ig.py` | Insight mingguan, skor, bobot pilihan (`data/bobot.json`), `data/playbook.md` untuk penulis naskah |
 | `pipeline/tren.py` | Momen kalender (Harbolnas, gajian, akhir tahun, ...) dan tren harian (Google Trends ID + Google News); slot malam ikut tren bila relevan (skor >= 7), tips umum tanpa angka baru |
 | `pipeline/komentar.py` | Balas komentar otomatis tiap 2 jam (workflow `komentar`), pengaman kata/angka, tidak pernah menyembunyikan/menghapus komentar, catatan `data/komentar.jsonl` |

@@ -36,6 +36,8 @@ jobs:
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       IG_TOKEN: ${{ (github.event_name == 'schedule' || inputs.posting) && secrets.IG_TOKEN || '' }}
       ARSIP_TOKEN: ${{ secrets.ARSIP_TOKEN }}
+      TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
+      TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
       GH_TOKEN: ${{ github.token }}
       ASR_DIR: ${{ github.workspace }}/.asr/sherpa-onnx-whisper-small
       TZ: Asia/Jakarta

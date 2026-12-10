@@ -18,6 +18,8 @@ jobs:
     env:
       IG_TOKEN: ${{ secrets.IG_TOKEN }}
       ARSIP_TOKEN: ${{ secrets.ARSIP_TOKEN }}
+      TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
+      TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
       GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4

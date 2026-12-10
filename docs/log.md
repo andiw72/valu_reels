@@ -46,3 +46,10 @@
 - Visual: cerita (tokoh) jadi bawaan; latar gelap angka hanya 15% eksplorasi.
 - Porsi animasi: tokoh muncul lagi untuk bereaksi pada angka pertama, menutup cerita, dan membawakan adegan "intinya" (3-4 dari 7-8 adegan pakai tokoh).
   Visual cerita selalu dipakai (tanpa eksplorasi latar gelap). Kalimat penjelas +1 per adegan hanya sekali (duplikat dihapus).
+
+## 10 Des 2026 malam — TikTok
+- Keputusan pemilik: @valu.id juga di TikTok, jadwal sama dengan Instagram. Metricool gratis tidak punya API, jadi pipeline memakai
+  TikTok Content Posting API langsung (`pipeline/tiktok.py`): unggah file (FILE_UPLOAD), caption sama dengan IG, label konten AI (is_aigc).
+- Sebelum aplikasi TikTok lolos audit, API hanya boleh posting privat (SELF_ONLY); modul turun otomatis ke SELF_ONLY. Setelah audit: publik.
+- Refresh token TikTok berotasi tiap refresh (berlaku 180 hari), disimpan di Supabase. Izin awal: workflow `tiktok-izin` (kode dari halaman izin).
+- Reel 2026-12-09-a (JPFA) dan 2026-12-10-a (Dinda) sudah diposting manual ke TikTok lewat Metricool; dicatat di riwayat agar tidak ganda.

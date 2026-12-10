@@ -1,0 +1,27 @@
+name: tiktok-izin
+# Sekali (dan tiap ganti client key, mis. sandbox ke produksi): tukar kode izin TikTok jadi token, simpan di Supabase.
+# Kode didapat dari URL setelah pemilik akun @valu.id menyetujui halaman izin TikTok (parameter code=...). Kode sekali pakai, cepat kedaluwarsa.
+on:
+  workflow_dispatch:
+    inputs:
+      kode:
+        description: "Nilai code=... dari URL setelah izin TikTok"
+        required: true
+jobs:
+  izin:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
+      TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
+      ARSIP_TOKEN: ${{ secrets.ARSIP_TOKEN }}
+      REDIRECT: https://github.com/andiw72/valu_reels
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Tukar kode
+        env: { KODE: "${{ inputs.kode }}" }
+        run: python3 pipeline/tiktok.py tukar "$KODE" "$REDIRECT"
+      - name: Uji koneksi
+        run: python3 pipeline/tiktok.py cek
