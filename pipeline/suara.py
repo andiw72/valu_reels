@@ -106,7 +106,7 @@ def tts(teks, suara=SUARA_BAWAAN, gaya=GAYA):
                     y, sr = _pcm(base64.b64decode(r[0]), r[1])
                     return y, sr, m
                 except urllib.error.HTTPError as e:
-                    galat.append(f"{m} {url.rsplit('/', 1)[-1][:20]}: HTTP {e.code} {e.read()[:160]!r}")
+                    galat.append(f"{m} {url.rsplit('/', 1)[-1][:20]}: HTTP {e.code} {e.read()[:300]!r}")
                     if e.code in (500, 503) and k == 0:
                         time.sleep(6)
                         continue
@@ -143,11 +143,19 @@ def kalimat(show, suara, log):
     di atas 0,3 video dibatalkan."""
     import asr
     say = angka.ucap(show); best = None
-    for k, sv in enumerate([suara, suara, suara, "Charon" if suara != "Charon" else "Puck", "Orus" if suara != "Orus" else "Fenrir"]):
+    calon = [suara, suara, suara, "Charon" if suara != "Charon" else "Puck", "Orus" if suara != "Orus" else "Fenrir"]
+    # semua model kena batas per menit (429): tunggu lalu ulang, maksimal 4 putaran (reel panjang = banyak kalimat)
+    for k, sv in enumerate(calon + [suara] * 4):
+        if k >= len(calon) and best is not None:
+            break
         try:
             y, sr, m = tts(say, sv)
         except RuntimeError as e:
-            print("tts gagal:", str(e)[:160]); continue
+            msg = str(e)
+            print("tts gagal:", msg[-420:] if "429" in msg else msg[:200])
+            if "429" in msg:
+                time.sleep(35 if k < len(calon) else 65)
+            continue
         p = poles(y, sr)
         h = asr.transkrip(p, SR); w = asr.wer(say, h)
         if best is None or w < best[0]:
