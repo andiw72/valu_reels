@@ -31,7 +31,14 @@ SUPA_KEY = "sb_publishable_NO1kvExavFNtoIx70hYeEg_ERCnrLxp"
 MB = 1024 * 1024
 
 
+JEDA = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "tiktok_jeda")
+
+
 def aktif():
+    """Posting TikTok jalan bila kunci ada dan file data/tiktok_jeda tidak ada (jeda atas permintaan pemilik)."""
+    if os.path.exists(JEDA):
+        print("TikTok dijeda (data/tiktok_jeda): lewati")
+        return False
     return bool(os.environ.get("TIKTOK_CLIENT_KEY", "").strip() and os.environ.get("TIKTOK_CLIENT_SECRET", "").strip())
 
 
