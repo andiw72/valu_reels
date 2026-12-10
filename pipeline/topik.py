@@ -362,21 +362,24 @@ def harga_wajar(rng, db=None, hindari=()):
     adeg2 = ({"tpl": "angka", "data": {"label": "cara 2: FCFE (khusus bank)", "nilai": kedua, "teks": rp(kedua), "fmt": "rp",
                                        "sub": "arus kas untuk pemegang saham, didiskonto 15%"}, "n": 1, "warna": "biru",
               "arah": f"Satu kalimat: cara kedua khusus bank, arus kas ke pemegang saham (FCFE), hasilnya sekitar {rp(kedua)}."} if bank else
-             {"tpl": "angka", "data": {"label": "cara 2: Fair PER", "nilai": kedua, "teks": rp(kedua), "fmt": "rp",
-                                       "sub": f"EPS normal {rp(eps_n)} x PER {per}"}, "n": 1, "warna": "biru",
-              "arah": f"Satu kalimat: cara kedua, laba per saham normal {rp(eps_n)} dikali PER wajar {per}, hasilnya sekitar {rp(kedua)}."})
+             {"tpl": "angka", "data": {"label": "cara 2: laba per saham x " + str(per), "nilai": kedua, "teks": rp(kedua), "fmt": "rp",
+                                       "sub": f"laba {rp(eps_n)}/saham, dihargai {per}x laba"}, "n": 1, "warna": "biru",
+              "arah": f"Satu kalimat dengan analogi warung: laba per saham sekitar {rp(eps_n)} setahun, harga pantas sekitar {per} kali laba itu "
+                      f"(PER), hasilnya sekitar {rp(kedua)}."})
     return {
         "topik": "harga_wajar", "kode": k, "judul": f"Harga wajar {k}",
         "fakta": {"kode": k, "harga": rp(p), "bvps": rp(bvps), "roe_normal": num(rn, 1) + "%", "coe": "15%", "g": "3%",
                   "fair_roe": rp(froe), ("fcfe" if bank else "fair_per"): rp(kedua), **({} if bank else {"eps_normal": rp(eps_n), "per": str(per)}),
                   "harga_wajar": rp(f), "selisih": f"{num(abs(gap), 0)}% {posisi} harga wajar", "data_per": asof},
         "adegan": [
-            {"tpl": "hook", "data": {"kicker": f"{k} sekarang", "big": rp(p), "sub": "harga wajarnya berapa?"}, "n": 2, "warna": "biru",
-             "arah": f"Kalimat 1: harga {k} sekarang {rp(p)}. Kalimat 2: tanya, harga wajarnya berapa? Kita hitung."},
-            {"tpl": "angka", "data": {"label": "cara 1: Fair ROE", "nilai": froe, "teks": rp(froe), "fmt": "rp",
-                                      "sub": f"BVPS {rp(bvps)} x (ROE {num(rn, 1)}% - 3) / (15 - 3)"}, "n": 1, "warna": "biru",
-             "arah": f"Satu kalimat pendek: cara pertama dari nilai buku dan ROE normal {num(rn, 1)}%, hasilnya sekitar {rp(froe)}. "
-                     "Rumus lengkap sudah tampil di layar, jangan dibacakan."},
+            {"tpl": "hook", "data": {"kicker": f"{k} sekarang", "big": rp(p), "sub": "pantasnya berapa?"}, "n": 2, "warna": "biru",
+             "arah": f"Kalimat 1: harga saham {k} sekarang {rp(p)}. Kalimat 2: analogi singkat: kayak mau beli usaha orang, kamu perlu tahu "
+                     "harga pantasnya. Yuk hitung dengan 2 cara sederhana."},
+            {"tpl": "angka", "data": {"label": "cara 1: modal x kemampuan cetak laba", "nilai": froe, "teks": rp(froe), "fmt": "rp",
+                                      "sub": f"nilai buku {rp(bvps)}/saham, ROE {num(rn, 1)}%"}, "n": 2, "warna": "biru",
+             "arah": f"Kalimat 1: jelaskan dengan bahasa sehari-hari: modal bersih per saham {rp(bvps)} (nilai buku), dan perusahaan bisa "
+                     f"mencetak laba {num(rn, 1)}% dari modalnya per tahun (ROE). Kalimat 2: dari situ harga pantasnya sekitar {rp(froe)}. "
+                     "Sebut istilah asli sekali saja, langsung dengan artinya."},
             adeg2,
             {"tpl": "banding", "data": {"judul": f"{k}, data {asof}", "rows": rows}, "n": 2, "warna": "hijau" if gap > 0 else "emas",
              "arah": f"Kalimat 1: rata-rata kedua cara, harga wajar model sekitar {rp(f)}. Kalimat 2: harga sekarang {num(abs(gap), 0)}% {posisi} "
@@ -446,10 +449,12 @@ def jadikan_cerita(b, rng):
     return b
 
 
-def buat(nama, seed, **kw):
+def buat(nama, seed, visual="cerita", **kw):
+    """visual: 'cerita' (tokoh di latar hangat) atau 'angka' (pembuka angka besar, latar gelap). Dipilih bobot belajar."""
     rng = random.Random(seed)
     b = TOPIK[nama](rng, **kw)
-    b = jadikan_cerita(b, rng)
+    if visual == "cerita":
+        b = jadikan_cerita(b, rng)
     for a in b["adegan"]:  # hapus kunci kosong
         a["data"] = {k: v for k, v in a["data"].items() if v is not None}
     return b

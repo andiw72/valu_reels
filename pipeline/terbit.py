@@ -50,7 +50,7 @@ def url_media(od, meta):
 
 def main(od):
     meta = json.load(open(os.path.join(od, "meta.json")))
-    rec = {k: meta.get(k) for k in ("id", "tanggal", "slot", "topik", "topik_dasar", "kode", "gaya", "suara", "durasi")}
+    rec = {k: meta.get(k) for k in ("id", "tanggal", "slot", "topik", "topik_dasar", "kode", "gaya", "suara", "visual", "durasi")}
     rec["hook"] = meta["naskah"][0][0].replace("**", "")
     rec["rilis"] = rilis(od, meta)
     print("rilis:", rec["rilis"])

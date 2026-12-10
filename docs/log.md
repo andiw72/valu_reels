@@ -26,3 +26,8 @@
 ## 10 Des 2026 — ikut tren
 - `pipeline/tren.py`: momen kalender (3 hari sebelum hari H) mengarahkan pilihan topik dan pembuka; tren harian dari Google Trends dan Google News
   dipilih Gemini (skor relevansi >= 7) untuk slot malam, format tren: kartu 'lagi rame' + 3 tips umum + ajakan komentar. Checklist baru `checkout_promo`.
+
+## 10 Des 2026 sore — arahan pemilik: kreatif bebas, kiblat konten viral
+- Referensi tokoh bukan batasan: dimensi belajar baru `visual` (cerita tokoh atau angka besar), dipilih bobot dari skor reel.
+- Naskah: struktur Reels viral (penasaran, open loop, jawaban sebelum detik 10, insight layak simpan), istilah keuangan langsung diterjemahkan ke bahasa sehari-hari.
+- Harga wajar: label dan arahan diganti bahasa umum (modal x kemampuan cetak laba, laba per saham x kelipatan, analogi beli usaha), adegan cara 1 jadi 2 kalimat.

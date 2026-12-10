@@ -82,7 +82,7 @@ def skor(ins, durasi, median_reach):
 def hitung_bobot(rows):
     nilai = [r for r in rows if r.get("skor") is not None]
     out = {}
-    for dim, kunci in (("topik", "topik_dasar"), ("gaya", "gaya"), ("suara", "suara")):
+    for dim, kunci in (("topik", "topik_dasar"), ("gaya", "gaya"), ("suara", "suara"), ("visual", "visual")):
         g = {}
         for r in nilai:
             g.setdefault(r.get(kunci), []).append(r["skor"])
@@ -93,7 +93,7 @@ def hitung_bobot(rows):
 def laporan(rows, b):
     nilai = [r for r in rows if r.get("skor") is not None]
     L = ["# Laporan belajar valu_reels", "", f"Reel dinilai: {len(nilai)} dari {len(rows)} terbit.", ""]
-    for dim in ("topik", "gaya", "suara"):
+    for dim in ("topik", "gaya", "suara", "visual"):
         L.append(f"## {dim}")
         for k, s in sorted(b.get(dim, {}).items(), key=lambda x: -x[1]["rata"]):
             L.append(f"- {k}: skor rata-rata {s['rata']} (n {s['n']})")

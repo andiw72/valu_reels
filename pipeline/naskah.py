@@ -22,7 +22,11 @@ def prompt(bahan, gaya, playbook=""):
     rencana = [{"adegan": i + 1, "template": a["tpl"], "jumlah_kalimat": a["n"], "arahan": a["arah"]} for i, a in enumerate(bahan["adegan"])]
     return f"""Kamu penulis naskah Reels Instagram keuangan pribadi berbahasa Indonesia untuk akun edukasi tanpa wajah.
 Gaya: santai, energik, seperti teman yang jago keuangan bercerita. Pakai "kamu". Kalimat pendek, mudah diucapkan, enak didengar.
-Penonton: pekerja muda Indonesia. Tujuan: penonton bertahan sampai akhir, menyimpan, membagikan, dan berkomentar.
+Penonton: semua kalangan Indonesia (pekerja muda sampai orang tua). Tujuan: penonton bertahan sampai akhir, menyimpan, membagikan,
+dan berkomentar. Tiru struktur Reels keuangan yang viral: pembuka yang bikin penasaran atau sedikit mengejutkan, "open loop"
+(janji jawaban), jawaban jelas sebelum detik ke-10, lalu satu insight yang layak disimpan.
+Istilah keuangan boleh dipakai, tapi langsung diterjemahkan ke bahasa sehari-hari di kalimat yang sama (tidak terlalu teknis,
+tidak menggurui, tidak terlalu awam).
 
 TOPIK: {bahan['judul']}
 FAKTA (satu-satunya sumber angka; tulis angka PERSIS seperti di sini, boleh versi singkat yang juga ada di sini):

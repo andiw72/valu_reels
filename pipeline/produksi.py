@@ -48,9 +48,10 @@ def pilih(tgl, slot, paksa=None):
     # harga wajar: hook angka/tanya saja ("banyak orang salah soal harga X" terdengar seperti menilai saham)
     gaya = belajar.pilih("gaya", ["angka", "tanya"] if nama == "harga_wajar" else list(naskah.GAYA_HOOK))
     sv = belajar.pilih("suara", ["Puck", "Fenrir", "Charon", "Orus"])
+    kw["visual"] = belajar.pilih("visual", ["cerita", "angka"])
     hindari = {r.get("kode") for r in riw[-12:] if r.get("kode")}
     if nama == "harga_wajar":
-        kw = {"hindari": hindari}
+        kw = {"hindari": hindari, "visual": kw.get("visual", "cerita")}
     return nama, gaya, sv, kw, mm
 
 
@@ -78,7 +79,7 @@ def main():
     nama, gaya, sv, kw, mm = pilih(tgl, slot, a.topik)
     seed = int(tgl.strftime("%Y%m%d")) * 10 + (1 if slot == "a" else 2)
     if nama == "tren" and "data" not in kw:
-        kw = {"data": trenmod.pilih_tren()}
+        kw = {"data": trenmod.pilih_tren(), "visual": kw.get("visual", "cerita")}
         if not kw["data"]:
             sys.exit("tidak ada tren relevan hari ini")
     bahan = topik.buat(nama, seed, **kw)
@@ -110,7 +111,7 @@ def main():
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", "1.2", "-i", mp4, "-frames:v", "1", "-q:v", "3", os.path.join(od, "cover.jpg")], check=True)
     open(os.path.join(od, "caption.txt"), "w").write(nk["caption"].strip() + "\n")
     meta = {"id": rid, "tanggal": tgl.isoformat(), "slot": slot, "topik": bahan["topik"], "topik_dasar": nama, "kode": bahan.get("kode"),
-            "gaya": gaya, "suara": sv, "durasi": hasil_qa["durasi"], "naskah": nk["adegan"], "model_naskah": nk.get("model"),
+            "gaya": gaya, "suara": sv, "visual": kw.get("visual"), "durasi": hasil_qa["durasi"], "naskah": nk["adegan"], "model_naskah": nk.get("model"),
             "suara_log": log, "qa": hasil_qa, "caption": nk["caption"], "spec": spec}
     json.dump(meta, open(os.path.join(od, "meta.json"), "w"), ensure_ascii=False, indent=1)
     # Keputusan pemilik 9 Des 2026: posting tidak perlu terlalu ketat. Yang memblokir hanya cacat berat
