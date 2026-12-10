@@ -7,6 +7,10 @@ on:
       rencana:
         description: "Nama rencana di data/voxel tanpa .json, contoh dinda"
         required: true
+      gemini:
+        description: "Coba Gemini dulu (tier gratis: kuota gambar nol)"
+        type: boolean
+        default: false
       ulang:
         description: "Hapus hasil lama dan buat ulang"
         type: boolean
@@ -34,6 +38,8 @@ jobs:
           if [ "${{ inputs.ulang }}" = "true" ]; then rm -rf "aset/${{ inputs.rencana }}"; fi
       - name: Buat gambar
         env:
+          GAMBAR_TANPA_GEMINI: ${{ inputs.gemini && '' || '1' }}
+          GAMBAR_JEDA: "25"
           SIMPAN_TIAP: cd aset && git add -A && git commit -q -m "aset ${{ inputs.rencana }}" && git push -q origin HEAD:aset-voxel; cd ..
         run: python3 pipeline/gambar.py "data/voxel/${{ inputs.rencana }}.json" "aset/${{ inputs.rencana }}"
       - name: Simpan

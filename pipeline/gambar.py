@@ -68,7 +68,8 @@ def pollinations(prompt, rasio, seed):
 def main(rencana, out):
     os.makedirs(out, exist_ok=True)
     R = json.load(open(rencana)); gaya = R["gaya"]; log = {}
-    ms = model_gambar(); mati = set()
+    ms = [] if os.environ.get("GAMBAR_TANPA_GEMINI") else model_gambar(); mati = set()
+    jeda = float(os.environ.get("GAMBAR_JEDA", "4"))
     for a in R["aset"]:
         path = os.path.join(out, a["id"] + ".png")
         if os.path.exists(path):
@@ -87,7 +88,7 @@ def main(rencana, out):
                 except urllib.error.HTTPError as e:
                     msg = e.read()[:200].decode("utf-8", "replace")
                     print(a["id"], m, "HTTP", e.code, msg, flush=True)
-                    if e.code in (400, 403, 404) or (e.code == 429 and "limit: 0" in msg):
+                    if e.code in (400, 403, 404, 429):  # 429 di model gambar tier gratis = kuota nol
                         mati.add(m); break
                     time.sleep(20)
                 except Exception as e:  # noqa: BLE001
@@ -99,14 +100,14 @@ def main(rencana, out):
                 try:
                     b = pollinations(prompt, a.get("rasio", "9:16"), a.get("seed", 7) + coba * 101); sumber = "pollinations"; break
                 except Exception as e:  # noqa: BLE001
-                    print(a["id"], "pollinations", type(e).__name__, e, flush=True); time.sleep(10)
+                    print(a["id"], "pollinations", type(e).__name__, e, flush=True); time.sleep(max(30, jeda))
         if not b:
             print(a["id"], "GAGAL"); continue
         open(path, "wb").write(b); log[a["id"]] = sumber
         print(a["id"], "ok", sumber, len(b), flush=True)
         if os.environ.get("SIMPAN_TIAP"):
             os.system(os.environ["SIMPAN_TIAP"])
-        time.sleep(4)
+        time.sleep(jeda)
     json.dump(log, open(os.path.join(out, "sumber.json"), "w"), indent=1)
 
 
