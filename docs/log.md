@@ -88,3 +88,9 @@
 - `pipeline/voxel_rencana.py`: spec.voxel otomatis dari adegan (pose ikut ekspresi, Koin menjelaskan di adegan data, lambaian di CTA).
 - Render voxel lewat urutan JPEG + deteksi frame rusak + render ulang frame itu + encode ffmpeg (`produksi.render_voxel`).
 - Input baru workflow produksi: `tokoh`, `gaji` (paksa persona dan gaji untuk anggaran_503020). Matikan voxel: env VOXEL=0.
+
+## 10 Des 2026 malam — harga wajar gaya profesional
+- Keputusan pemilik: konten harga wajar emiten tanpa animasi tokoh; lebih profesional, penuh grafik, elegan, penjelasan ringan.
+- `remotion/src/hw.tsx`: hw_hook (kartu kode + penggaris harga), hw_roe (cincin ROE "laba per Rp100 modal" + batang modal -> harga pantas),
+  hw_per (menara blok laba setahun x pengali), hw_bar (FCFE bank), hw_garis (garis bilangan harga kini/cara 1/cara 2/wajar + pita selisih).
+- Rumus mentah (BVPS x (ROE-3)/(15-3)) tidak lagi tampil di layar; narasi tanpa istilah teknis. Angka tetap dari data model.

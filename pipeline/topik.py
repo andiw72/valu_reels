@@ -360,29 +360,29 @@ def harga_wajar(rng, db=None, hindari=()):
             {"label": "Fair ROE", "nilai": froe, "teks": rp(froe), "warna": "abu"},
             {"label": "FCFE" if bank else "Fair PER", "nilai": kedua, "teks": rp(kedua), "warna": "abu"},
             {"label": "Wajar", "nilai": f, "teks": rp(f), "warna": "hijau" if gap > 0 else "emas", "sorot": True}]
-    adeg2 = ({"tpl": "angka", "data": {"label": "cara 2: FCFE (khusus bank)", "nilai": kedua, "teks": rp(kedua), "fmt": "rp",
-                                       "sub": "arus kas untuk pemegang saham, didiskonto 15%"}, "n": 1, "warna": "biru",
-              "arah": f"Satu kalimat: cara kedua khusus bank, arus kas ke pemegang saham (FCFE), hasilnya sekitar {rp(kedua)}."} if bank else
-             {"tpl": "angka", "data": {"label": "cara 2: laba per saham x " + str(per), "nilai": kedua, "teks": rp(kedua), "fmt": "rp",
-                                       "sub": f"laba {rp(eps_n)}/saham, dihargai {per}x laba"}, "n": 1, "warna": "biru",
-              "arah": f"Satu kalimat dengan analogi warung: laba per saham sekitar {rp(eps_n)} setahun, harga pantas sekitar {per} kali laba itu "
-                      f"(PER), hasilnya sekitar {rp(kedua)}."})
+    # gaya profesional tanpa tokoh, penuh grafik, penjelasan ringan (keputusan pemilik 10 Des 2026 malam); template di remotion/src/hw.tsx
+    adeg2 = ({"tpl": "hw_bar", "data": {"judul": "cara 2: uang untuk pemegang saham", "sub": "khusus bank",
+                                        "ket": "arus kas yang bisa dibagikan, dihitung ke nilai hari ini", "hasil": kedua}, "n": 1, "warna": "biru",
+              "arah": f"Satu kalimat santai: khusus bank, cara kedua melihat uang yang bisa dibagikan ke pemegang saham, hasilnya sekitar {rp(kedua)}."} if bank else
+             {"tpl": "hw_per", "data": {"judul": "cara 2: laba setahun x pengali", "sub": "berapa kali laba setahun yang pantas dibayar",
+                                        "eps": eps_n, "per": per, "hasil": kedua}, "n": 2, "warna": "biru",
+              "arah": (f"Kalimat 1: tiap lembar saham menghasilkan laba sekitar {rp(eps_n)} setahun. Kalimat 2: kalau pantasnya dihargai {per} kali "
+                       f"laba itu, hasilnya sekitar {rp(kedua)}. Bahasa santai, boleh analogi warung, tanpa istilah teknis selain 'laba'.")})
     return {
         "topik": "harga_wajar", "kode": k, "judul": f"Harga wajar {k}",
         "fakta": {"kode": k, "harga": rp(p), "bvps": rp(bvps), "roe_normal": num(rn, 1) + "%", "coe": "15%", "g": "3%",
                   "fair_roe": rp(froe), ("fcfe" if bank else "fair_per"): rp(kedua), **({} if bank else {"eps_normal": rp(eps_n), "per": str(per)}),
                   "harga_wajar": rp(f), "selisih": f"{num(abs(gap), 0)}% {posisi} harga wajar", "data_per": asof},
         "adegan": [
-            {"tpl": "hook", "data": {"kicker": f"{k} sekarang", "big": rp(p), "sub": "pantasnya berapa?"}, "n": 2, "warna": "biru",
-             "arah": f"Kalimat 1: harga saham {k} sekarang {rp(p)}. Kalimat 2: analogi singkat: kayak mau beli usaha orang, kamu perlu tahu "
-                     "harga pantasnya. Yuk hitung dengan 2 cara sederhana."},
-            {"tpl": "angka", "data": {"label": "cara 1: modal x kemampuan cetak laba", "nilai": froe, "teks": rp(froe), "fmt": "rp",
-                                      "sub": f"nilai buku {rp(bvps)}/saham, ROE {num(rn, 1)}%"}, "n": 2, "warna": "biru",
-             "arah": f"Kalimat 1: jelaskan dengan bahasa sehari-hari: modal bersih per saham {rp(bvps)} (nilai buku), dan perusahaan bisa "
-                     f"mencetak laba {num(rn, 1)}% dari modalnya per tahun (ROE). Kalimat 2: dari situ harga pantasnya sekitar {rp(froe)}. "
-                     "Sebut istilah asli sekali saja, langsung dengan artinya."},
+            {"tpl": "hw_hook", "data": {"kode": k, "teks": rp(p), "harga": p, "label": "harga saham sekarang", "sub": "harga pantas?"}, "n": 2, "warna": "biru",
+             "arah": f"Kalimat 1: harga saham {k} sekarang {rp(p)}. Kalimat 2: tapi pantasnya berapa? Kita hitung pakai 2 cara gampang."},
+            {"tpl": "hw_roe", "data": {"judul": "cara 1: modal x kemampuan cetak laba", "sub": "seperti menilai usaha dari modal dan labanya",
+                                       "bvps": bvps, "roe": rn, "hasil": froe}, "n": 2, "warna": "biru",
+             "arah": (f"Kalimat 1: tiap lembar saham punya modal bersih sekitar {rp(bvps)}, dan dari tiap Rp100 modal perusahaan menghasilkan laba "
+                      f"sekitar {num(rn, 1)}% per tahun. Kalimat 2: dari situ harga pantasnya sekitar {rp(froe)}. Bahasa santai, tanpa istilah BVPS/ROE.")},
             adeg2,
-            {"tpl": "banding", "data": {"judul": f"{k}, data {asof}", "rows": rows}, "n": 2, "warna": "hijau" if gap > 0 else "emas",
+            {"tpl": "hw_garis", "data": {"judul": f"{k}, data {asof}", "sub": "rata-rata dua cara", "harga": p, "cara1": froe, "cara2": kedua, "wajar": f,
+                                         "lab1": "cara 1", "lab2": "cara 2"}, "n": 2, "warna": "hijau" if gap > 0 else "emas",
              "arah": f"Kalimat 1: rata-rata kedua cara, harga wajar model sekitar {rp(f)}. Kalimat 2: harga sekarang {num(abs(gap), 0)}% {posisi} "
                      "harga wajar model. Jangan pakai kata beli, jual, murah, mahal, atau rekomendasi."},
             _cta("Emiten apa yang mau dihitung berikutnya?", "TLKM" if k != "TLKM" else "BBRI"),
