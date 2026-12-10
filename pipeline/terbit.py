@@ -34,18 +34,19 @@ def rilis(od, meta):
 
 
 def url_media(od, meta):
-    """Taruh video di branch media (orphan, force) dan kembalikan URL raw langsung (tanpa redirect)."""
-    nama = f"{meta['id']}.mp4"; d = tempfile.mkdtemp()
+    """Taruh video dan cover di branch media (orphan, force); kembalikan URL raw langsung (tanpa redirect)."""
+    nama = f"{meta['id']}.mp4"; cov = f"{meta['id']}.jpg"; d = tempfile.mkdtemp()
     shutil.copy(os.path.join(od, "video.mp4"), os.path.join(d, nama))
+    shutil.copy(os.path.join(od, "cover.jpg"), os.path.join(d, cov))
     sh("git", "init", "-q", "-b", "media", cwd=d)
-    sh("git", "add", nama, cwd=d)
+    sh("git", "add", nama, cov, cwd=d)
     sh("git", "-c", "user.name=valu-reels-bot", "-c", "user.email=actions@users.noreply.github.com", "commit", "-q", "-m", "media " + nama, cwd=d)
     remote = sh("git", "remote", "get-url", "origin", cwd=ROOT)
     # kredensial checkout Actions ada di config repo utama (extraheader), bukan di repo sementara
     hdr = subprocess.run(["git", "config", "--get", "http.https://github.com/.extraheader"], cwd=ROOT, text=True,
                          capture_output=True).stdout.strip()
     sh("git", *(["-c", f"http.https://github.com/.extraheader={hdr}"] if hdr else []), "push", "-q", "-f", remote, "media:media", cwd=d)
-    return f"https://raw.githubusercontent.com/{REPO}/media/{nama}"
+    return f"https://raw.githubusercontent.com/{REPO}/media/{nama}", f"https://raw.githubusercontent.com/{REPO}/media/{cov}"
 
 
 def main(od):
@@ -55,8 +56,8 @@ def main(od):
     rec["rilis"] = rilis(od, meta)
     print("rilis:", rec["rilis"])
     if ig.aktif():
-        url = url_media(od, meta)
-        mid, link = ig.posting_reel(url, open(os.path.join(od, "caption.txt")).read().strip())
+        url, cover = url_media(od, meta)
+        mid, link = ig.posting_reel(url, open(os.path.join(od, "caption.txt")).read().strip(), cover_url=cover)
         rec.update(media_id=mid, permalink=link, terbit=dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"), status="terbit")
         print("terbit di Instagram:", link)
     else:

@@ -72,11 +72,12 @@ def akun():
     return _req("GET", "me", {"fields": "user_id,username"})
 
 
-def posting_reel(video_url, caption, cover_ms=1200):
+def posting_reel(video_url, caption, cover_ms=1200, cover_url=None):
     """Buat container REELS, tunggu FINISHED (maks 10 menit), terbitkan. Kembalikan (media_id, permalink)."""
     me = akun(); uid = me["user_id"]
     c = _req("POST", f"{uid}/media", {"media_type": "REELS", "video_url": video_url, "caption": caption,
-                                      "share_to_feed": "true", "thumb_offset": str(cover_ms)})["id"]
+                                      "share_to_feed": "true",
+                                      **({"cover_url": cover_url} if cover_url else {"thumb_offset": str(cover_ms)})})["id"]
     for _ in range(40):
         time.sleep(15)
         st = _req("GET", c, {"fields": "status_code,status"})

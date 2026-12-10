@@ -52,7 +52,9 @@ ATURAN KALIMAT:
 CAPTION: 2 sampai 4 baris pendek (boleh 1 sampai 2 emoji), baris terakhir pertanyaan ajakan komentar, lalu satu baris disclaimer:
 "{bahan['disclaimer']}", lalu hashtag: {' '.join(bahan['hashtag'])}. Angka di caption juga hanya dari FAKTA.
 
-Jawab JSON saja: {{"adegan": [["kalimat 1", "kalimat 2"], ...], "caption": "..."}}"""
+JUDUL COVER: 3 sampai 6 kata, bikin penasaran, satu kata kunci boleh **tebal**, angka hanya dari FAKTA.
+
+Jawab JSON saja: {{"adegan": [["kalimat 1", "kalimat 2"], ...], "caption": "...", "judul_cover": "..."}}"""
 
 
 def izin(bahan):
@@ -90,6 +92,9 @@ def periksa(bahan, hasil):
                 salah.append(f"angka {angka.num(v, 2)} tidak ada di FAKTA: {polos!r}")
     if ad and ad[0] and len(ad[0][0].replace("**", "").split()) > 9:
         salah.append("kalimat pertama lebih dari 8 kata")
+    jc = (hasil.get("judul_cover") or "").replace("**", "")
+    if not jc or len(jc) > 48 or angka.angka_sah(jc, z):
+        salah.append("judul_cover kosong, terlalu panjang (> 48 huruf), atau angkanya tidak ada di FAKTA")
     cap = hasil.get("caption") or ""
     if not cap.strip():
         salah.append("caption kosong")

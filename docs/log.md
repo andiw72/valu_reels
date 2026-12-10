@@ -31,3 +31,6 @@
 - Referensi tokoh bukan batasan: dimensi belajar baru `visual` (cerita tokoh atau angka besar), dipilih bobot dari skor reel.
 - Naskah: struktur Reels viral (penasaran, open loop, jawaban sebelum detik 10, insight layak simpan), istilah keuangan langsung diterjemahkan ke bahasa sehari-hari.
 - Harga wajar: label dan arahan diganti bahasa umum (modal x kemampuan cetak laba, laba per saham x kelipatan, analogi beli usaha), adegan cara 1 jadi 2 kalimat.
+
+## 10 Des 2026 malam — cover seragam
+- Cover reel tipografi (remotion/src/Cover.tsx): seri (harga wajar, lagi rame, checklist, mitos vs fakta, hitung-hitungan) + judul cover dari Gemini, dikirim lewat cover_url. Rujukan tata feed: @typemotion.id (masuk riset peer). Referensi reel pemilik di data/referensi.md.

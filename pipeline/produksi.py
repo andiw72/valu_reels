@@ -108,11 +108,23 @@ def main():
     render(spec, rid, mp4)
     hasil_qa = qa.periksa(mp4)
     print("[qa]", json.dumps(hasil_qa), flush=True)
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", "1.2", "-i", mp4, "-frames:v", "1", "-q:v", "3", os.path.join(od, "cover.jpg")], check=True)
+    seri = {"harga_wajar": "harga wajar", "tren": "lagi rame", "checklist": "checklist", "mitos_fakta": "mitos vs fakta"}.get(nama, "hitung-hitungan")
+    try:  # cover tipografi seragam untuk grid profil
+        cp = os.path.join("/tmp", f"{rid}-cover.json")
+        json.dump({"judul": nk.get("judul_cover") or bahan["judul"], "seri": seri, "warna": scenes[0]["warna"]}, open(cp, "w"), ensure_ascii=False)
+        cmd = ["npx", "remotion", "still", "src/index.ts", "Cover", os.path.join(od, "cover.png"), f"--props={cp}", "--log=error"]
+        if os.environ.get("CHROME"):
+            cmd += [f"--browser-executable={os.environ['CHROME']}"]
+        subprocess.run(cmd, cwd=os.path.join(ROOT, "remotion"), check=True)
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", os.path.join(od, "cover.png"), "-q:v", "2", os.path.join(od, "cover.jpg")], check=True)
+        os.remove(os.path.join(od, "cover.png"))
+    except Exception as e:  # noqa: BLE001
+        print("cover gagal, pakai frame video:", str(e)[:200])
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", "1.2", "-i", mp4, "-frames:v", "1", "-q:v", "3", os.path.join(od, "cover.jpg")], check=True)
     open(os.path.join(od, "caption.txt"), "w").write(nk["caption"].strip() + "\n")
     meta = {"id": rid, "tanggal": tgl.isoformat(), "slot": slot, "topik": bahan["topik"], "topik_dasar": nama, "kode": bahan.get("kode"),
             "gaya": gaya, "suara": sv, "visual": kw.get("visual"), "durasi": hasil_qa["durasi"], "naskah": nk["adegan"], "model_naskah": nk.get("model"),
-            "suara_log": log, "qa": hasil_qa, "caption": nk["caption"], "spec": spec}
+            "suara_log": log, "qa": hasil_qa, "caption": nk["caption"], "judul_cover": nk.get("judul_cover"), "spec": spec}
     json.dump(meta, open(os.path.join(od, "meta.json"), "w"), ensure_ascii=False, indent=1)
     # Keputusan pemilik 9 Des 2026: posting tidak perlu terlalu ketat. Yang memblokir hanya cacat berat
     # (spek salah, durasi di luar batas, flicker > 2 frame, klik > 5); cacat ringan dicatat di meta.
