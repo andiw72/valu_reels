@@ -16,5 +16,5 @@
 - Mode autopilot (keputusan pemilik 9 Des 2026): posting tanpa persetujuan, hasil tidak dikirim ke chat; pemilik memantau di Instagram.
 
 ## 10 Des 2026 — balas komentar otomatis
-- Keputusan pemilik: komentar dibalas otomatis atas nama @valu.id. Workflow `komentar` tiap 2 jam; Gemini memilih balas/lewati/sembunyikan;
+- Keputusan pemilik: komentar dibalas otomatis atas nama @valu.id. Workflow `komentar` tiap 2 jam; Gemini memilih balas/lewati (tidak pernah menyembunyikan atau menghapus komentar, keputusan pemilik);
   balasan ditolak bila ada kata terlarang (saran beli/jual, link, promosi) atau angka di luar caption reel. DM belum (aturan 24 jam).

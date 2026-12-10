@@ -2,7 +2,8 @@
 
 python3 pipeline/komentar.py [--dry]
 Tiap run: baca komentar 7 hari terakhir di 25 media terbaru, lewati yang sudah dibalas @valu.id atau sudah ada di
-data/komentar.jsonl, minta Gemini memilih aksi (balas / lewati / sembunyikan) dan menulis balasan, validasi, lalu kirim.
+data/komentar.jsonl, minta Gemini memilih aksi (balas / lewati) dan menulis balasan, validasi, lalu kirim.
+Tidak pernah menyembunyikan atau menghapus komentar (keputusan pemilik 10 Des 2026).
 Pengaman: tanpa saran beli/jual, tanpa janji hasil, tanpa link/promosi, angka hanya yang ada di caption reel,
 maksimal 1 balasan per komentar, maksimal 30 balasan per run. Semua aksi dicatat di data/komentar.jsonl.
 """
@@ -59,12 +60,12 @@ Aturan:
 - Angka hanya dari caption. Jangan membuat angka baru.
 - Jawaban atas pertanyaan ajakan di reel: apresiasi jawabannya dan tambahkan satu tips singkat.
 - Aksi "lewati" untuk: spam, promosi, judi, link, emoji saja tanpa makna (boleh dibalas singkat bila positif), atau yang tidak perlu dibalas.
-- Aksi "sembunyikan" hanya untuk komentar kasar, SARA, pelecehan, atau penipuan.
+- Komentar kasar, SARA, pelecehan, atau penipuan: aksi "lewati" (jangan dibalas).
 
 Komentar:
 {json.dumps(daftar, ensure_ascii=False, indent=1)}
 
-Jawab JSON saja: [{{"id": "...", "aksi": "balas|lewati|sembunyikan", "balasan": "..."}}]"""
+Jawab JSON saja: [{{"id": "...", "aksi": "balas|lewati", "balasan": "..."}}]"""
     _, t = gemini.tanya(p, as_json=True, temperature=0.6)
     return json.loads(t)
 
@@ -119,11 +120,8 @@ def main(dry=False):
                         except RuntimeError as e:
                             rec.update(aksi="gagal", sebab=str(e)[:200])
                     n += 1
-            elif aksi == "sembunyikan" and not dry:
-                try:
-                    ig._req("POST", c["id"], {"hide": "true"})
-                except RuntimeError as e:
-                    rec.update(aksi="gagal sembunyikan", sebab=str(e)[:200])
+            elif aksi != "lewati":
+                rec["aksi"] = "lewati"  # keputusan pemilik 10 Des 2026: tidak ada komentar yang disembunyikan atau dihapus
             print(json.dumps(rec, ensure_ascii=False)[:300])
             if not dry:
                 catat(rec)
