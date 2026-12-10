@@ -391,6 +391,55 @@ def harga_wajar(rng, db=None, hindari=()):
     }
 
 
+def kartu_kredit(rng):
+    """Bayar minimum kartu kredit: simulasi bulanan sampai lunas (ilustrasi bunga 1,75%/bulan, minimum 10% atau Rp50 ribu)."""
+    T = rng.choice([3e6, 5e6, 8e6, 10e6]); r = 0.0175
+    sisa, bln, bunga = T, 0, 0.0
+    while sisa > 0 and bln < 600:
+        b = sisa * r; bunga += b; sisa += b
+        bayar = min(sisa, max(0.10 * sisa, 50e3)); sisa -= bayar; bln += 1
+    return {
+        "topik": "kartu_kredit", "judul": "Bayar minimum kartu kredit",
+        "fakta": {"tagihan": rp(T), "tagihan_singkat": rp_singkat(T), "bunga": "1,75% per bulan (ilustrasi)", "minimum": "10% atau Rp50 ribu",
+                  "lama_lunas": durasi(bln), "total_bunga": rp_singkat(bunga), "total_bayar": rp_singkat(T + bunga)},
+        "adegan": [
+            {"tpl": "hook", "data": {"kicker": "tagihan kartu kredit", "big": rp(T), "sub": "bayar minimum aja?"}, "n": 2, "warna": "emas",
+             "arah": f"Kalimat 1: tagihan kartu kredit {rp_singkat(T)}, bayar minimum terasa ringan. Kalimat 2: tapi lunasnya kapan?"},
+            {"tpl": "angka", "data": {"label": "lunas dalam", "nilai": bln / 12, "teks": durasi(bln), "fmt": "num", "dec": 1,
+                                      "sub": "kalau tiap bulan bayar minimum"}, "n": 2, "warna": "emas",
+             "arah": f"Kalimat 1: kalau bayar minimum terus, baru lunas sekitar {durasi(bln)}. Kalimat 2: bunganya saja {rp_singkat(bunga)}."},
+            {"tpl": "banding", "data": {"judul": "yang kamu bayar", "rows": [
+                {"label": "Tagihan", "nilai": T, "teks": rp_label(T), "warna": "biru"},
+                {"label": "Bunga", "nilai": bunga, "teks": rp_label(bunga), "warna": "emas", "sorot": True}]}, "n": 2, "warna": "emas",
+             "arah": "Kalimat 1: bandingkan tagihan awal dengan bunganya. Kalimat 2: tips: bayar penuh, atau minimal jauh di atas minimum."},
+            _cta("Kamu biasa bayar penuh atau minimum?", "bayar penuh"),
+        ],
+        "disclaimer": "Ilustrasi bunga 1,75%/bln, minimum 10%. Cek ketentuan penerbit.",
+        "hashtag": ["#kartukredit", "#utang"] + HASHTAG_DASAR,
+    }
+
+
+def langganan(rng):
+    items = [("Streaming film", 55e3), ("Musik", 55e3), ("Penyimpanan cloud", 30e3), ("Game", 50e3), ("Aplikasi edit", 45e3)]
+    k = rng.randint(3, 5); pil = items[:k]; bulan = sum(v for _, v in pil); tahun = bulan * 12; fv = _fv(bulan, 5, 0.06)
+    return {
+        "topik": "langganan", "judul": "Langganan kecil-kecil",
+        "fakta": {"langganan": ", ".join(f"{n} {rp_singkat(v)}" for n, v in pil), "per_bulan": rp(bulan), "per_tahun": rp(tahun),
+                  "lima_tahun_investasi": rp_singkat(fv)},
+        "adegan": [
+            {"tpl": "hook", "data": {"kicker": "langganan per bulan", "big": rp(bulan), "sub": "kecil? coba total setahun"}, "n": 2, "warna": "emas",
+             "arah": f"Kalimat 1: langganan kecil-kecil, totalnya {rp_singkat(bulan)} sebulan. Kalimat 2: kelihatan sepele, coba hitung setahun."},
+            {"tpl": "daftar", "data": {"judul": "yang sering lupa dicek", "items": [{"t": f"{n}", "s": rp_label(v) + "/bulan"} for n, v in pil]},
+             "n": min(3, k), "warna": "emas", "arah": f"{min(3, k)} kalimat pendek menyebut beberapa langganan di daftar dan nominalnya."},
+            {"tpl": "angka", "data": {"label": "setahun", "nilai": tahun, "teks": rp(tahun), "fmt": "rp", "sub": f"5 tahun diinvestasikan 6%: {rp_singkat(fv)}"},
+             "n": 2, "warna": "hijau", "arah": f"Kalimat 1: setahun jadi {rp(tahun)}. Kalimat 2: kalau dialihkan ke investasi 6% selama 5 tahun, sekitar {rp_singkat(fv)}."},
+            _cta("Langganan apa yang mau kamu stop?", "streaming"),
+        ],
+        "disclaimer": "Ilustrasi nominal dan return 6%/th. Bukan nasihat keuangan.",
+        "hashtag": ["#hemat", "#langganan"] + HASHTAG_DASAR,
+    }
+
+
 def tren(rng, data=None):
     """Reel ikut tren (pipeline/tren.py): kata kunci tren di kartu, 3 tips umum, ajakan komentar. Tanpa angka baru."""
     t = data
@@ -410,7 +459,7 @@ def tren(rng, data=None):
 
 TOPIK = {"cicilan_flat": cicilan_flat, "target_tabungan": target_tabungan, "jajan_harian": jajan_harian, "inflasi": inflasi,
          "dana_darurat": dana_darurat, "mulai_umur": mulai_umur, "anggaran_503020": anggaran_503020, "kpr_tenor": kpr_tenor,
-         "checklist": checklist, "mitos_fakta": mitos_fakta, "harga_wajar": harga_wajar, "tren": tren}
+         "checklist": checklist, "mitos_fakta": mitos_fakta, "kartu_kredit": kartu_kredit, "langganan": langganan, "harga_wajar": harga_wajar, "tren": tren}
 
 
 TOKOH = [  # persona cerita (fiktif); kerja dipilih sesuai topik
