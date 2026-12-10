@@ -1,18 +1,24 @@
 {
- "diperbarui": "2026-12-10T13:54:45+00:00",
+ "diperbarui": "2026-12-10T16:08:46+00:00",
  "kasus": {
   "hook": {
-   "2026-12-09-a": "2026-12-10T13:52:38+00:00"
+   "2026-12-09-a": "2026-12-10T13:52:38+00:00",
+   "2026-12-09-manual-3": "2026-12-10T16:08:46+00:00"
   },
   "retensi": {
-   "2026-12-09-manual-3": "2026-12-10T13:52:38+00:00"
+   "2026-12-09-manual-3": "2026-12-10T16:08:46+00:00",
+   "2026-12-10-c": "2026-12-10T16:08:46+00:00"
+  },
+  "nilai": {
+   "2026-12-10-c": "2026-12-10T16:08:46+00:00"
   }
  },
  "kalimat1_maks_kata": 6,
  "kalimat_maks_kata": 10,
  "arahan": [
   "Pembuka sering dilewati: kalimat pertama lebih pendek, langsung masalah penonton + angka di detik pertama, tokoh muncul sejak frame pertama, hindari salam atau basa-basi.",
-  "Penonton pergi di tengah: kalimat lebih pendek dan bertempo, sebut di kalimat 2 apa yang akan terjawab di akhir (open loop), tiap adegan membawa satu hal baru (angka, reaksi tokoh, atau balikan), tanpa pengulangan."
+  "Penonton pergi di tengah: kalimat lebih pendek dan bertempo, sebut di kalimat 2 apa yang akan terjawab di akhir (open loop), tiap adegan membawa satu hal baru (angka, reaksi tokoh, atau balikan), tanpa pengulangan.",
+  "Jarang disimpan/dibagikan: akhiri dengan langkah praktis yang bisa langsung dicoba dan rumus singkat yang layak disimpan."
  ],
  "hindari_topik": {}
 }
