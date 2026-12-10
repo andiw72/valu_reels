@@ -2,6 +2,8 @@
 jadi workflow `detak` berjalan terus: tidur, memicu workflow yang jatuh tempo lewat workflow_dispatch, lalu memicu
 dirinya sendiri sebelum batas 6 jam. workflow_dispatch dengan GITHUB_TOKEN memang diizinkan memicu run baru.
 Duplikat dicegah: tugas hanya dipicu bila belum ada run workflow itu sejak waktu jatuh temponya.
+Produksi yang gagal (mis. kuota TTS harian Gemini habis; reset 00:00 waktu Pasifik = 15:00 WIB) diulang tiap 60 menit
+sampai 10 jam setelah jatuh tempo.
 """
 import datetime as dt
 import json
@@ -12,6 +14,8 @@ import time
 WIB = dt.timezone(dt.timedelta(hours=7))
 REPO = os.environ.get("GITHUB_REPOSITORY", "andiw72/valu_reels")
 BATAS = 5.6 * 3600  # detik, sebelum batas job 6 jam
+# (tanggal, jam, menit, slot, topik): pengganti reel 10 Des yang dihapus pemilik; setelah reset kuota TTS 15:00 WIB
+EKSTRA = [("2026-12-11", 15, 10, "c", "per_detik")]
 
 
 def gh(*a):
@@ -25,6 +29,10 @@ def jatuh_tempo(now):
         t = dt.datetime.combine(hari, dt.time(jam, mnt), WIB)
         if t <= now:
             out.append(("produksi.yml", t, {"slot": slot, "posting": "true", "otomatis": "true"}))
+    for tgl, jam, mnt, slot, topik in EKSTRA:  # posting tambahan sekali jalan (pengganti reel yang dihapus pemilik)
+        t = dt.datetime.combine(dt.date.fromisoformat(tgl), dt.time(jam, mnt), WIB)
+        if t <= now and t.date() == hari:
+            out.append(("produksi.yml", t, {"slot": slot, "topik": topik, "posting": "true", "otomatis": "true"}))
     k = now.replace(minute=23, second=0, microsecond=0)
     if k > now:
         k -= dt.timedelta(hours=1)
@@ -37,9 +45,30 @@ def jatuh_tempo(now):
     return out
 
 
-def sudah_jalan(wf, sejak):
-    runs = json.loads(gh(f"repos/{REPO}/actions/workflows/{wf}/runs?per_page=10"))["workflow_runs"]
-    return any(dt.datetime.fromisoformat(r["created_at"].replace("Z", "+00:00")) >= sejak - dt.timedelta(minutes=2) for r in runs)
+def _riwayat_ids():
+    import base64
+    d = json.loads(gh(f"repos/{REPO}/contents/data/riwayat.jsonl"))
+    raw = base64.b64decode(d["content"]).decode() if d.get("content") else \
+        subprocess.run(["gh", "api", "-H", "Accept: application/vnd.github.raw", f"repos/{REPO}/contents/data/riwayat.jsonl"],
+                       check=True, text=True, capture_output=True).stdout
+    return {json.loads(x).get("id") for x in raw.splitlines() if x.strip()}
+
+
+def sudah_jalan(wf, sejak, inputs=None):
+    runs = json.loads(gh(f"repos/{REPO}/actions/workflows/{wf}/runs?per_page=20"))["workflow_runs"]
+    baru = [r for r in runs if dt.datetime.fromisoformat(r["created_at"].replace("Z", "+00:00")) >= sejak - dt.timedelta(minutes=2)]
+    if wf != "produksi.yml":
+        return bool(baru)
+    # produksi per slot: selesai bila id slot sudah ada di riwayat. Bila belum: tunggu run yang masih jalan,
+    # dan ulang paling cepat 60 menit setelah run terakhir (mis. kuota TTS harian habis sampai 15:00 WIB).
+    if f"{sejak.date().isoformat()}-{(inputs or {}).get('slot')}" in _riwayat_ids():
+        return True
+    if any(r["status"] != "completed" for r in runs):
+        return True
+    if baru:
+        akhir = max(dt.datetime.fromisoformat(r["created_at"].replace("Z", "+00:00")) for r in baru)
+        return dt.datetime.now(dt.timezone.utc) - akhir < dt.timedelta(minutes=60)
+    return False
 
 
 def picu(wf, inputs):
@@ -56,10 +85,10 @@ def main():
         now = dt.datetime.now(WIB)
         for wf, t, inp in jatuh_tempo(now):
             # tugas produksi hanya dipicu dalam 6 jam setelah jatuh tempo (tidak mengejar jadwal lama)
-            if now - t > dt.timedelta(hours=6):
+            if now - t > dt.timedelta(hours=10 if wf == "produksi.yml" else 6):
                 continue
             try:
-                if not sudah_jalan(wf, t):
+                if not sudah_jalan(wf, t, inp):
                     picu(wf, inp)
             except subprocess.CalledProcessError as e:
                 print("gagal", wf, e.stderr[:200], flush=True)

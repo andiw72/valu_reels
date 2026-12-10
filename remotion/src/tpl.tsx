@@ -229,7 +229,7 @@ export const Cerita: React.FC<TplProps> = ({d, caps, t, fps, accent}) => {
             <div style={{display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 26}}>
               <div style={{position: 'relative', display: 'inline-block', fontSize: kr.nilai2 ? fit(kr.nilai, 320, 104) : fit(kr.nilai, 700, 120), fontWeight: 900,
                 color: kr.nilai2 ? C.text : accent, opacity: 1 - 0.45 * s2, fontVariantNumeric: 'tabular-nums'}}>
-                {kr.nilai}
+                {kr.v != null && kk > 0 && prog(t, kAt + 0.1, kAt + 1.2) < 1 ? fmtAngka(kr.v * prog(t, kAt + 0.1, kAt + 1.2), kr.fmt ?? 'num', 0) : kr.nilai}
                 {kr.coret && s2 > 0 && <span style={{position: 'absolute', left: '-4%', top: '50%', height: 9, width: `${108 * s2}%`, background: C.emas,
                   borderRadius: 6, transform: 'rotate(-4deg)', transformOrigin: 'left center'}} />}
               </div>
@@ -240,6 +240,7 @@ export const Cerita: React.FC<TplProps> = ({d, caps, t, fps, accent}) => {
                   <div style={{fontSize: fit(kr.nilai2, 320, 120), fontWeight: 900, color: accent, transform: `scale(${kk2})`}}>{kr.nilai2}</div>
                 </div></>}
             </div>
+            {kr.sub && <div style={{fontSize: 28, fontWeight: 700, color: C.sub, marginTop: 6, opacity: prog(t, kAt + 1.0, kAt + 1.4)}}>{kr.sub}</div>}
           </div>
         </div>
       )}

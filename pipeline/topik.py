@@ -594,7 +594,7 @@ def jadikan_cerita(b, rng):
     def kartu_dari(x):
         d = x["data"]
         if x["tpl"] == "angka":
-            return {"label": d.get("label"), "nilai": d.get("teks")}
+            return {"label": d.get("label"), "nilai": d.get("teks"), "v": d.get("nilai"), "fmt": d.get("fmt"), "sub": d.get("sub")}
         if x["tpl"] == "banding":
             r = next((r for r in d.get("rows", []) if r.get("sorot")), (d.get("rows") or [{}])[-1])
             return {"label": r.get("label"), "nilai": r.get("teks")}
@@ -605,7 +605,7 @@ def jadikan_cerita(b, rng):
     if len(ad) >= 4 and data_idx:
         j = data_idx[0]
         ad.insert(j + 1, {"tpl": "cerita", "warna": ad[j].get("warna", "emas"), "n": 2,
-                          "data": {"tokoh": tk, "kartu": kartu_dari(ad[j]), "eks": ["kaget", "bingung"]},
+                          "data": {"tokoh": tk, "kartu": {k: v for k, v in kartu_dari(ad[j]).items() if k != "v"}, "eks": ["kaget", "bingung"]},
                           "arah": (f"{tk['nama']} bereaksi pada angka barusan: kaget atau tidak menyangka. 2 kalimat pendek dan hidup, "
                                    "boleh dari sudut pandang penonton ('pasti kamu juga...'). Tanpa angka baru.")})
     if ad[-1]["tpl"] == "cta":
