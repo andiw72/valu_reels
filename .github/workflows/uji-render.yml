@@ -1,0 +1,44 @@
+name: uji-render
+# Uji jalur render (voxel / harga wajar) di Actions tanpa TTS: pakai audio + spec dari Release reel lama. Tidak posting.
+on:
+  workflow_dispatch:
+    inputs:
+      id:
+        description: "ID reel sumber audio+spec, contoh 2026-12-10-a"
+        required: true
+permissions:
+  contents: write
+jobs:
+  uji:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip, cache-dependency-path: pipeline/requirements.txt }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22", cache: npm, cache-dependency-path: remotion/package-lock.json }
+      - name: Pasang alat
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          pip install -q -r pipeline/requirements.txt
+          cd remotion && npm ci --no-audit --no-fund && npx remotion browser ensure
+      - name: Render uji
+        run: |
+          mkdir -p src && gh release download "reel-${{ inputs.id }}" -D src -p meta.json -p video.mp4 -R "$GITHUB_REPOSITORY"
+          ffmpeg -v error -y -i src/video.mp4 -vn -ac 2 -ar 48000 "remotion/public/${{ inputs.id }}.wav"
+          python3 - <<'PY'
+          import json, os, sys, time
+          sys.path.insert(0, 'pipeline')
+          import produksi, voxel_aset, voxel_rencana
+          spec = json.load(open('src/meta.json'))['spec']
+          vs, tk = voxel_rencana.bangun(spec['scenes'], spec.get('latar'))
+          voxel_aset.pustaka('remotion/public/voxel/pustaka', tk)
+          spec['voxel'] = vs; spec.pop('latar', None)
+          t0 = time.time(); produksi.render(spec, 'uji', 'uji.mp4'); print('render detik', round(time.time() - t0))
+          import qa; print(json.dumps(qa.periksa('uji.mp4')))
+          PY
+      - uses: actions/upload-artifact@v4
+        with: { name: uji-render, path: uji.mp4, retention-days: 3 }
