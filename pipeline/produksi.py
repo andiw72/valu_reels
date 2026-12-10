@@ -117,7 +117,7 @@ def main():
         import base64
         cp = os.path.join("/tmp", f"{rid}-cover.json"); fj = os.path.join("/tmp", f"{rid}-frame.jpg")
         t_fr = max(0.6, min(timing[0]["dur"] * 0.6, timing[0]["dur"] - 0.3))  # potongan adegan pembuka (tokoh + kartu angka)
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{t_fr:.2f}", "-i", mp4, "-frames:v", "1", "-vf", "scale=720:-2", "-q:v", "4", fj], check=True)
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{t_fr:.2f}", "-i", mp4, "-frames:v", "1", "-vf", "crop=1080:1060:0:0,scale=720:-2", "-q:v", "4", fj], check=True)
         gambar = "data:image/jpeg;base64," + base64.b64encode(open(fj, "rb").read()).decode()
         json.dump({"judul": nk.get("judul_cover") or bahan["judul"], "seri": seri, "warna": scenes[0]["warna"], "gambar": gambar,
                    "no": bahan.get("kode") or "edukasi"}, open(cp, "w"), ensure_ascii=False)
