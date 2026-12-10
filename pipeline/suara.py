@@ -73,9 +73,18 @@ def _pcm(raw, mime):
     return np.frombuffer(raw, "<i2").astype(np.float32) / 32768, sr
 
 
+_TERAKHIR = [0.0]
+JEDA_TTS = 6.5  # detik antar permintaan: tier gratis sekitar 10 permintaan/menit per model
+
+
 def tts(teks, suara=SUARA_BAWAAN, gaya=GAYA):
-    """Kembalikan (audio float32, sr, model). Mencoba Interactions API lalu generateContent untuk tiap model."""
+    """Kembalikan (audio float32, sr, model). Mencoba Interactions API lalu generateContent untuk tiap model.
+    Permintaan diberi jeda supaya tidak kena batas 429; bila tetap 429, langsung pindah model berikutnya."""
     galat = []
+    tunggu = JEDA_TTS - (time.time() - _TERAKHIR[0])
+    if tunggu > 0:
+        time.sleep(tunggu)
+    _TERAKHIR[0] = time.time()
     for m in TTS_MODELS:
         tries = [
             (f"{API}/interactions", {"model": m, "input": [{"type": "user_input", "content": [
@@ -101,8 +110,6 @@ def tts(teks, suara=SUARA_BAWAAN, gaya=GAYA):
                     if e.code in (500, 503) and k == 0:
                         time.sleep(6)
                         continue
-                    if e.code == 429:
-                        time.sleep(20)
                     break
                 except (urllib.error.URLError, TimeoutError, ValueError, KeyError) as e:
                     galat.append(f"{m}: {type(e).__name__}")
@@ -145,7 +152,7 @@ def kalimat(show, suara, log):
         h = asr.transkrip(p, SR); w = asr.wer(say, h)
         if best is None or w < best[0]:
             best = (w, p, h, m)
-        if w <= 0.04 or (k >= 2 and best[0] <= MAKS_WER):
+        if best[0] <= MAKS_WER:  # cukup jelas: hemat kuota TTS
             break
     if best is None:
         raise RuntimeError(f"TTS gagal total: {say!r}")
