@@ -76,8 +76,8 @@ Judul:
 {json.dumps(jud, ensure_ascii=False, indent=0)}
 
 Jawab JSON: {{"tren": {{"judul_asli": "...", "kata_kunci": "maks 18 karakter", "sudut": "kaitan dengan keuangan pribadi, satu kalimat",
-"poin": ["tips umum 1 (maks 34 karakter)", "tips 2", "tips 3"], "tanya": "pertanyaan ajakan komentar", "skor": 1-10}}}}
-Tips harus umum dan aman, tanpa angka, tanpa merek, tanpa saran beli/jual saham."""
+"poin": ["tips umum 1 (maks 34 karakter)", "tips 2", "tips 3"], "tanya": "pertanyaan ajakan komentar, pakai kata kamu, maks 45 karakter", "skor": 1-10}}}}
+Tips harus umum dan aman, tanpa angka, tanpa merek, tanpa saran beli/jual saham. Bahasa santai, pakai "kamu", bukan "Anda"."""
         try:
             _, t = gemini.tanya(p, as_json=True, temperature=0.4)
             tren = json.loads(t).get("tren")
