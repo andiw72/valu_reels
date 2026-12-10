@@ -1,0 +1,36 @@
+name: aset-voxel
+# Buat gambar voxel (latar + pose tokoh) dari rencana di data/voxel/*.json, simpan di branch aset-voxel (folder per rencana).
+on:
+  workflow_dispatch:
+    inputs:
+      rencana:
+        description: "Nama rencana di data/voxel tanpa .json, contoh dinda"
+        required: true
+      ulang:
+        description: "Hapus hasil lama dan buat ulang"
+        type: boolean
+        default: false
+permissions:
+  contents: write
+jobs:
+  aset:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Ambil hasil lama
+        run: |
+          git fetch -q origin aset-voxel && git worktree add -q aset origin/aset-voxel || { mkdir aset; }
+          if [ "${{ inputs.ulang }}" = "true" ]; then rm -rf "aset/${{ inputs.rencana }}"; fi
+      - name: Buat gambar
+        run: python3 pipeline/gambar.py "data/voxel/${{ inputs.rencana }}.json" "aset/${{ inputs.rencana }}"
+      - name: Simpan
+        run: |
+          cd aset && rm -f .git 2>/dev/null; d=$(mktemp -d); cp -r . "$d"; cd "$d" && rm -rf .git
+          git init -q -b aset-voxel && git add -A && git -c user.name=valu-reels-bot -c user.email=actions@users.noreply.github.com commit -q -m "aset ${{ inputs.rencana }}"
+          hdr=$(git -C "$GITHUB_WORKSPACE" config --get http.https://github.com/.extraheader)
+          git -c "http.https://github.com/.extraheader=$hdr" push -q -f "https://github.com/${GITHUB_REPOSITORY}.git" aset-voxel:aset-voxel

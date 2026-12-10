@@ -1,0 +1,23 @@
+{
+ "gaya": "Style: cute stylized 3D voxel art, blocky cube-shaped characters with square heads and simple square eyes, chunky low-poly voxel details, cinematic lighting, soft depth of field, high detail, cozy, polished game-trailer render. Color palette: deep navy blue night, teal and mint green accents, warm gold highlights. No text, no letters, no logos, no watermark.",
+ "aset": [
+  {"id": "bg_kamar", "rasio": "9:16", "seed": 11,
+   "prompt": "Interior of a small cozy Indonesian boarding-house bedroom at night, empty with no people. A big window on the upper half shows rain and a city skyline with lit windows in deep navy blue. Warm desk lamp, a wooden desk with a closed laptop and a coffee mug, a bed with a teal blanket on the left, small plants, shelves with books, a calendar on the wall. Camera at eye level, wide vertical composition, lower third of the frame is open floor space in front."},
+  {"id": "bg_meja", "rasio": "9:16", "seed": 12,
+   "prompt": "Close-up of the same cozy bedroom desk at night: open laptop seen from the side, coffee mug, small plant, desk lamp glowing warm gold, rainy window with navy city lights blurred in the background (bokeh). Empty space on the desk top in the lower middle where a small figure could stand. No people."},
+  {"id": "dinda_bingung", "rasio": "3:4", "seed": 21,
+   "prompt": "Full body character, centered, standing, facing camera at three-quarter view: Dinda, a young Indonesian woman around 23 years old, voxel blocky style, navy blue hijab, burnt orange long-sleeve shirt, dark trousers, white sneakers. She holds a smartphone in one hand and scratches her head with the other, worried confused face. Plain flat pure green background (#00FF00), no shadow on the background, no floor."},
+  {"id": "dinda_dengar", "rasio": "3:4", "seed": 22, "acuan": ["dinda_bingung"],
+   "prompt": "The same character Dinda, full body, centered, standing, arms crossed, thinking, curious slight smile, looking to the side. Plain flat pure green background (#00FF00), no shadow on the background, no floor."},
+  {"id": "dinda_senang", "rasio": "3:4", "seed": 23, "acuan": ["dinda_bingung"],
+   "prompt": "The same character Dinda, full body, centered, standing, both fists raised in excitement, big happy smile, eyes closed with joy. Plain flat pure green background (#00FF00), no shadow on the background, no floor."},
+  {"id": "dinda_dadah", "rasio": "3:4", "seed": 24, "acuan": ["dinda_bingung"],
+   "prompt": "The same character Dinda, full body, centered, standing, waving one hand at the camera, friendly smile. Plain flat pure green background (#00FF00), no shadow on the background, no floor."},
+  {"id": "koin_pede", "rasio": "1:1", "seed": 31,
+   "prompt": "Full body mascot character, centered: Koin, a thick round gold coin made of voxels standing upright on small stubby blocky legs, short blocky arms with hands on hips, a simple cute face with two square black eyes and a small confident smile on the coin face, a teal sparkle near it. Proud confident pose. Plain flat pure green background (#00FF00), no shadow on the background, no floor."},
+  {"id": "koin_tunjuk", "rasio": "1:1", "seed": 32, "acuan": ["koin_pede"],
+   "prompt": "The same Koin gold coin mascot, full body, centered, one arm pointing up and to the side like explaining something, other hand open, enthusiastic face. Plain flat pure green background (#00FF00), no shadow on the background, no floor."},
+  {"id": "koin_dadah", "rasio": "1:1", "seed": 33, "acuan": ["koin_pede"],
+   "prompt": "The same Koin gold coin mascot, full body, centered, waving one arm high, happy face with closed smiling eyes. Plain flat pure green background (#00FF00), no shadow on the background, no floor."}
+ ]
+}
