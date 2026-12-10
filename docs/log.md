@@ -34,3 +34,9 @@
 
 ## 10 Des 2026 malam — cover seragam
 - Cover reel tipografi (remotion/src/Cover.tsx): seri (harga wajar, lagi rame, checklist, mitos vs fakta, hitung-hitungan) + judul cover dari Gemini, dikirim lewat cover_url. Rujukan tata feed: @typemotion.id (masuk riset peer). Referensi reel pemilik di data/referensi.md.
+
+## 10 Des 2026 (malam): bedah referensi pemilik
+- Topik baru dari pola viral: `per_detik`, `gaji_habis`, `untung_jualan` (angka tetap dari rumus, ilustrasi berlabel).
+- Subtitle: kata kunci di kotak warna aksen (teks putih bila aksen merah).
+- Cover: gaya grid @typemotion.id (krem, potongan adegan pembuka, judul hitam dengan kata aksen bertitik, label seri). Diuji pada potongan 3:4.
+- Metode cari bahan: `peers.py` menghitung pengali outlier (interaksi / median reel akun itu); `data/pola.md` masuk playbook naskah.
