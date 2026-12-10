@@ -10,5 +10,8 @@ Reel yang disukai pemilik (Instagram, belum bisa dibaca otomatis; bahan studi sa
 - https://www.instagram.com/reel/DgmzeYpBJ4T/
 - https://www.instagram.com/reel/DgpK2KEx504/
 
+TikTok:
+- https://vt.tiktok.com/ZSGLKnW8v/
+
 Akun rujukan tata feed dan cover reel: @typemotion.id (rapi, konsisten). Masuk daftar riset peer (`data/peers.txt`).
 Sebelumnya (9 Des 2026): dua reel bergaya tokoh/latar hangat (unio.hq dan akun pixel 3D), bukan batasan gaya.
