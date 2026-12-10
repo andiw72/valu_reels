@@ -1,0 +1,10 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>valu.id · izin TikTok</title>
+<style>body{font-family:system-ui,sans-serif;max-width:680px;margin:40px auto;padding:0 20px;line-height:1.6}code{display:block;word-break:break-all;background:#f3f3f3;padding:12px;border-radius:8px}button{margin-top:12px;padding:10px 16px;font-size:16px}</style></head><body>
+<h1>Izin TikTok valu.id</h1><p id="s">Membaca kode...</p><code id="c"></code><button id="b" hidden>Salin kode</button>
+<script>
+const p=new URLSearchParams(location.search),c=p.get('code'),e=p.get('error');
+const s=document.getElementById('s'),k=document.getElementById('c'),b=document.getElementById('b');
+if(c){s.textContent='Izin diberikan. Salin kode ini, lalu jalankan workflow tiktok-izin (atau kirim ke Claude). Kode sekali pakai dan cepat kedaluwarsa.';k.textContent=c;b.hidden=false;
+b.onclick=()=>navigator.clipboard.writeText(c).then(()=>b.textContent='Tersalin')}
+else{s.textContent=e?('Izin gagal: '+e+' '+(p.get('error_description')||'')):'Tidak ada kode di alamat ini.';k.hidden=true}
+</script></body></html>
