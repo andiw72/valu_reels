@@ -18,3 +18,7 @@
 ## 10 Des 2026 — balas komentar otomatis
 - Keputusan pemilik: komentar dibalas otomatis atas nama @valu.id. Workflow `komentar` tiap 2 jam; Gemini memilih balas/lewati (tidak pernah menyembunyikan atau menghapus komentar, keputusan pemilik);
   balasan ditolak bila ada kata terlarang (saran beli/jual, link, promosi) atau angka di luar caption reel. DM belum (aturan 24 jam).
+
+## 10 Des 2026 — penjadwal detak
+- Nol run 'schedule' di repo ini sejak dibuat (cron tidak memicu). Akibatnya posting 11:17 dan balas komentar tidak jalan.
+- Perbaikan: workflow `detak` berjalan terus dan memicu produksi/komentar/belajar lewat workflow_dispatch; produksi input `otomatis` mencegah slot ganda.

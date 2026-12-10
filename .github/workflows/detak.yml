@@ -1,0 +1,22 @@
+name: detak
+# Penjadwal cadangan: cron GitHub tidak memicu workflow di repo ini, jadi detak berjalan terus (maks 5,6 jam per run)
+# dan memicu produksi (11:17, 18:17 WIB), komentar (tiap 2 jam :23), belajar (Senin 07:07), lalu memicu dirinya lagi.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "41 */3 * * *"
+permissions:
+  actions: write
+  contents: read
+concurrency:
+  group: detak
+  cancel-in-progress: false
+jobs:
+  detak:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 pipeline/detak.py

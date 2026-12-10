@@ -19,6 +19,10 @@ on:
         description: "Posting ke Instagram (bila IG_TOKEN ada)"
         type: boolean
         default: false
+      otomatis:
+        description: "Dipicu penjadwal detak (lewati bila slot hari ini sudah ada)"
+        type: boolean
+        default: false
 permissions:
   contents: write
 concurrency:
@@ -42,7 +46,7 @@ jobs:
         run: |
           SLOT="${{ inputs.slot }}"; [ -z "$SLOT" ] && { [ "$(date +%H)" -lt 15 ] && SLOT=a || SLOT=b; }
           ID="$(date +%F)-$SLOT"; echo "slot=$SLOT" >> "$GITHUB_OUTPUT"; echo "id=$ID" >> "$GITHUB_OUTPUT"
-          if [ "${{ github.event_name }}" = "schedule" ] && grep -q "\"id\": \"$ID\"" data/riwayat.jsonl 2>/dev/null; then
+          if { [ "${{ github.event_name }}" = "schedule" ] || [ "${{ inputs.otomatis }}" = "true" ]; } && grep -q "\"id\": \"$ID\"" data/riwayat.jsonl 2>/dev/null; then
             echo "lewat=1" >> "$GITHUB_OUTPUT"; echo "$ID sudah ada"; fi
       - uses: actions/setup-python@v5
         if: steps.cek.outputs.lewat != '1'
