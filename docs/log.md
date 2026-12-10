@@ -66,3 +66,4 @@
   dalam menit/jam kerja), `gaji_habis` jadi sudut "kamu urutan terakhir" (bayar diri sendiri dulu), `untung_jualan` jadi "omzet vs isi
   kantong" dengan produk lain. Cover pakai palet valu.id (mint ke biru, latar putih kebiruan, bingkai gradasi), bukan krem/oranye.
   `data/pola.md` dan AGENTS.md: ambil prinsip, jangan tiru hook/judul/premis/visual khas akun lain. Posting tambahan 11 Des 15:10 = harga_waktu.
+- Cover: latar biru tua bergradasi palet valu.id (pemilik: jangan putih).
