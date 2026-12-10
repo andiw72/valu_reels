@@ -50,7 +50,8 @@ def pilih(tgl, slot, paksa=None):
     gaya = belajar.pilih("gaya", ["angka", "tanya"] if nama == "harga_wajar" else list(naskah.GAYA_HOOK))
     sv = belajar.pilih("suara", ["Puck", "Fenrir", "Charon", "Orus"])
     # cerita (tokoh di latar hangat) jadi bawaan; angka gelap hanya eksplorasi 15% (masukan pemilik 10 Des 2026: slot tanpa tokoh terasa turun)
-    kw["visual"] = "angka" if random.random() < 0.15 else "cerita"
+    # sejak 10 Des 2026 malam selalu cerita (pemilik: porsi animasi lebih banyak, slot tanpa tokoh turun kualitasnya)
+    kw["visual"] = "cerita"
     hindari = {r.get("kode") for r in riw[-12:] if r.get("kode")}
     if nama == "harga_wajar":
         kw = {"hindari": hindari, "visual": kw.get("visual", "cerita")}

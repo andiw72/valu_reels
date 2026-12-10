@@ -44,3 +44,5 @@
   plus adegan "intinya" (3 insight) sebelum ajakan komentar. QA durasi 20-90 detik.
 - Tren: 5 adegan (lagi rame, kenapa rame, efek ke dompet, 3 langkah, komentar). Reel tren 10 Des slot b cuma 17,5 detik tanpa tokoh; dinilai turun.
 - Visual: cerita (tokoh) jadi bawaan; latar gelap angka hanya 15% eksplorasi.
+- Porsi animasi: tokoh muncul lagi untuk bereaksi pada angka pertama, menutup cerita, dan membawakan adegan "intinya" (3-4 dari 7-8 adegan pakai tokoh).
+  Visual cerita selalu dipakai (tanpa eksplorasi latar gelap). Kalimat penjelas +1 per adegan hanya sekali (duplikat dihapus).

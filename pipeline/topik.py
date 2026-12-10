@@ -589,6 +589,31 @@ def jadikan_cerita(b, rng):
     a["arah"] = (f"Ceritakan lewat tokoh fiktif {tk['nama']}, {tk['umur']} tahun, {tk['kerja']} (sebut namanya di kalimat 1). " + a["arah"])
     b["fakta"]["tokoh"] = f"{tk['nama']}, {tk['umur']} tahun, {tk['kerja']} (fiktif)"
     b["latar"] = LATAR.get(dasar, rng.choice(["kamar", "kedai", "kantor"]))
+    # porsi animasi lebih banyak (masukan pemilik 10 Des 2026 malam): tokoh muncul lagi untuk bereaksi dan menutup cerita
+    ad = b["adegan"]
+    def kartu_dari(x):
+        d = x["data"]
+        if x["tpl"] == "angka":
+            return {"label": d.get("label"), "nilai": d.get("teks")}
+        if x["tpl"] == "banding":
+            r = next((r for r in d.get("rows", []) if r.get("sorot")), (d.get("rows") or [{}])[-1])
+            return {"label": r.get("label"), "nilai": r.get("teks")}
+        if x["tpl"] == "hook" and d.get("big"):
+            return {"label": d.get("kicker"), "nilai": d.get("big")}
+        return None
+    data_idx = [i for i, x in enumerate(ad) if i > 0 and x["tpl"] != "cta" and kartu_dari(x)]
+    if len(ad) >= 4 and data_idx:
+        j = data_idx[0]
+        ad.insert(j + 1, {"tpl": "cerita", "warna": ad[j].get("warna", "emas"), "n": 2,
+                          "data": {"tokoh": tk, "kartu": kartu_dari(ad[j]), "eks": ["kaget", "bingung"]},
+                          "arah": (f"{tk['nama']} bereaksi pada angka barusan: kaget atau tidak menyangka. 2 kalimat pendek dan hidup, "
+                                   "boleh dari sudut pandang penonton ('pasti kamu juga...'). Tanpa angka baru.")})
+    if ad[-1]["tpl"] == "cta":
+        k = next((kartu_dari(x) for x in reversed(ad[:-1]) if x["tpl"] in ("angka", "banding") and kartu_dari(x)), None)
+        ad.insert(len(ad) - 1, {"tpl": "cerita", "warna": "hijau", "n": 2,
+                                "data": {"tokoh": tk, "kartu": k, "eks": ["datar", "senang"]},
+                                "arah": (f"Penutup cerita {tk['nama']}: apa yang akhirnya dia ubah dan pelajarannya untuk penonton. "
+                                         "2 kalimat, hangat dan konkret. Tanpa angka baru.")})
     return b
 
 
@@ -616,6 +641,13 @@ def buat(nama, seed, visual="cerita", **kw):
     if visual == "cerita":
         b = jadikan_cerita(b, rng)
     b = perpanjang(b)
+    if visual == "cerita" and b["adegan"][0]["tpl"] == "cerita":  # adegan "intinya" juga dibawakan tokoh (porsi animasi lebih banyak)
+        tk = b["adegan"][0]["data"]["tokoh"]
+        for a in b["adegan"]:
+            if a["tpl"] == "hook" and a["data"].get("kicker") == "intinya":
+                a["tpl"] = "cerita"
+                a["data"] = {"tokoh": tk, "kartu": {"label": "intinya", "nilai": "Simpan ini."}, "eks": ["datar", "bingung", "senang"]}
+                a["arah"] = f"{tk['nama']} menyampaikan pelajarannya ke penonton. " + a["arah"]
     for a in b["adegan"]:  # hapus kunci kosong
         a["data"] = {k: v for k, v in a["data"].items() if v is not None}
     return b
