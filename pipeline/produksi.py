@@ -8,6 +8,7 @@ render Remotion, QA. Keluaran di out/<id>/: video.mp4, cover.jpg, caption.txt, m
 import argparse
 import datetime as dt
 import json
+import random
 import os
 import shutil
 import subprocess
@@ -48,7 +49,8 @@ def pilih(tgl, slot, paksa=None):
     # harga wajar: hook angka/tanya saja ("banyak orang salah soal harga X" terdengar seperti menilai saham)
     gaya = belajar.pilih("gaya", ["angka", "tanya"] if nama == "harga_wajar" else list(naskah.GAYA_HOOK))
     sv = belajar.pilih("suara", ["Puck", "Fenrir", "Charon", "Orus"])
-    kw["visual"] = belajar.pilih("visual", ["cerita", "angka"])
+    # cerita (tokoh di latar hangat) jadi bawaan; angka gelap hanya eksplorasi 15% (masukan pemilik 10 Des 2026: slot tanpa tokoh terasa turun)
+    kw["visual"] = "angka" if random.random() < 0.15 else "cerita"
     hindari = {r.get("kode") for r in riw[-12:] if r.get("kode")}
     if nama == "harga_wajar":
         kw = {"hindari": hindari, "visual": kw.get("visual", "cerita")}

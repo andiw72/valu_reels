@@ -31,8 +31,8 @@ def periksa(f, fps=30):
     salah = []
     if (hasil["w"], hasil["h"], hasil["vcodec"], hasil["acodec"]) != (1080, 1920, "h264", "aac"):
         salah.append("spek video/audio")
-    if not 12 <= dur <= 60:
-        salah.append(f"durasi {dur:.1f} dtk di luar 12-60")
+    if not 20 <= dur <= 90:
+        salah.append(f"durasi {dur:.1f} dtk di luar 20-90")
     if flk:
         salah.append(f"flicker {len(flk)} frame")
     if klik:

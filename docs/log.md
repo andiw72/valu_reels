@@ -40,3 +40,7 @@
 - Subtitle: kata kunci di kotak warna aksen (teks putih bila aksen merah).
 - Cover: gaya grid @typemotion.id (krem, potongan adegan pembuka, judul hitam dengan kata aksen bertitik, label seri). Diuji pada potongan 3:4.
 - Metode cari bahan: `peers.py` menghitung pengali outlier (interaksi / median reel akun itu); `data/pola.md` masuk playbook naskah.
+- Durasi: reel diperpanjang ke ~40-55 detik (arahan pemilik: kependekan, insight sedikit). Tiap adegan isi +1 kalimat penjelas tanpa angka baru,
+  plus adegan "intinya" (3 insight) sebelum ajakan komentar. QA durasi 20-90 detik.
+- Tren: 5 adegan (lagi rame, kenapa rame, efek ke dompet, 3 langkah, komentar). Reel tren 10 Des slot b cuma 17,5 detik tanpa tokoh; dinilai turun.
+- Visual: cerita (tokoh) jadi bawaan; latar gelap angka hanya 15% eksplorasi.

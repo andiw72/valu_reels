@@ -441,15 +441,19 @@ def langganan(rng):
 
 
 def tren(rng, data=None):
-    """Reel ikut tren (pipeline/tren.py): kata kunci tren di kartu, 3 tips umum, ajakan komentar. Tanpa angka baru."""
+    """Reel ikut tren (pipeline/tren.py): kenapa ramai, dampak ke dompet, 3 langkah, ajakan komentar. Tanpa angka baru."""
     t = data
     return {
         "topik": "tren", "judul": t["kata_kunci"], "fakta": {"judul_berita": t["judul_asli"], "kaitan": t["sudut"], "tips": "; ".join(t["poin"])},
         "adegan": [
             {"tpl": "hook", "data": {"kicker": "lagi rame", "big": t["kata_kunci"]}, "n": 2, "warna": "emas",
-             "arah": f"Kalimat 1: lagi rame soal {t['kata_kunci']}. Kalimat 2: kaitannya dengan dompet kamu: {t['sudut']}"},
+             "arah": f"Kalimat 1: lagi rame soal {t['kata_kunci']}. Kalimat 2: janji jawaban: apa artinya buat dompet kamu."},
+            {"tpl": "hook", "data": {"kicker": "kenapa rame", "big": "Apa yang terjadi?"}, "n": 2, "warna": "emas",
+             "arah": f"Dua kalimat menjelaskan beritanya dengan bahasa sehari-hari, berdasarkan judul berita di fakta. Tanpa angka."},
+            {"tpl": "hook", "data": {"kicker": "efeknya ke kamu", "big": "Dompet ikut kena?"}, "n": 2, "warna": "merah",
+             "arah": f"Dua kalimat: {t['sudut']} Beri contoh situasi sehari-hari. Tanpa angka.", "pas": True},
             {"tpl": "daftar", "data": {"judul": "yang perlu kamu cek", "items": [{"t": x} for x in t["poin"][:3]]}, "n": 3, "warna": "hijau",
-             "arah": "Tiga kalimat pendek, satu per poin daftar, mulai 'Satu,', 'Dua,', 'Tiga,'. Tanpa angka."},
+             "arah": "Tiga kalimat, satu per poin daftar, mulai 'Satu,', 'Dua,', 'Tiga,', masing-masing dengan alasan singkat. Tanpa angka."},
             _cta(t["tanya"][:60], "setuju"),
         ],
         "disclaimer": "Informasi umum dari tren hari ini. Bukan nasihat keuangan.",
@@ -588,12 +592,30 @@ def jadikan_cerita(b, rng):
     return b
 
 
+PENJELAS = (" Lalu tambah 1 kalimat penjelas: kenapa ini penting atau contoh sehari-hari yang kebayang, tanpa angka baru.")
+
+
+def perpanjang(b):
+    """Reel lebih panjang dan lebih berisi (arahan pemilik 10 Des 2026: rata-rata ~45-60 detik, insight lebih banyak).
+    Tiap adegan isi (kecuali penutup) dapat 1 kalimat penjelas, lalu satu adegan 'intinya' sebelum ajakan komentar."""
+    for a in b["adegan"]:
+        if a["tpl"] != "cta" and not a.get("pas"):
+            a["n"] += 1; a["arah"] += PENJELAS
+    ins = {"tpl": "hook", "data": {"kicker": "intinya", "big": "Simpan ini."}, "n": 3, "warna": "biru",
+           "arah": ("Tiga kalimat insight penutup tanpa angka baru: 1) kesalahan yang paling sering terjadi soal topik ini, "
+                    "2) satu kebiasaan kecil yang bisa langsung dicoba minggu ini, 3) kenapa ini berpengaruh besar dalam jangka panjang.")}
+    i = next((j for j, a in enumerate(b["adegan"]) if a["tpl"] == "cta"), len(b["adegan"]))
+    b["adegan"].insert(i, ins)
+    return b
+
+
 def buat(nama, seed, visual="cerita", **kw):
     """visual: 'cerita' (tokoh di latar hangat) atau 'angka' (pembuka angka besar, latar gelap). Dipilih bobot belajar."""
     rng = random.Random(seed)
     b = TOPIK[nama](rng, **kw)
     if visual == "cerita":
         b = jadikan_cerita(b, rng)
+    b = perpanjang(b)
     for a in b["adegan"]:  # hapus kunci kosong
         a["data"] = {k: v for k, v in a["data"].items() if v is not None}
     return b
