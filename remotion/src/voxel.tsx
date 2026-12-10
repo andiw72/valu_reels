@@ -123,18 +123,27 @@ export const Panel: React.FC<{t: number; fps: number; children: React.ReactNode}
   );
 };
 
-/** Kartu angka kecil di adegan cerita voxel (label + nilai), muncul dengan pegas. */
+/** Kartu angka di adegan cerita voxel: label + nilai; bila ada nilai2, nilai pertama dicoret lalu nilai kedua muncul (kalimat ke-2). */
 export const KartuVoxel: React.FC<{d: any; t: number; fps: number; caps: Cap[]; accent: string}> = ({d, t, fps, caps, accent}) => {
-  if (!d?.kartu) return null;
+  const k0 = d?.kartu; if (!k0 || !k0.nilai) return null;
   const ta = (caps[0]?.at ?? 0) + Math.min(1.2, (caps[0]?.sp ?? 1) * 0.45);
   const k = springAt(t, ta, fps);
   if (t < ta - 0.05) return null;
+  const t2 = k0.nilai2 ? (caps[Math.min(k0.at2 ?? 1, caps.length - 1)]?.at ?? ta + 1.5) : 1e9;
+  const k2 = springAt(t, t2, fps); const dua = t >= t2 - 0.02;
+  const coret = prog(t, t2, t2 + 0.35);
+  const nilai = String(k0.nilai); const size = Math.min(96, Math.floor(600 / Math.max(1, nilai.length * 0.62)));
   return (
-    <div style={{position: 'absolute', left: 540 - 330, top: 300, width: 660, padding: '30px 0', borderRadius: 34, background: 'rgba(8,14,30,0.86)',
+    <div style={{position: 'absolute', left: 540 - 330, top: 290, width: 660, padding: '26px 0 30px', borderRadius: 34, background: 'rgba(8,14,30,0.88)',
       border: `3px solid ${accent}`, boxShadow: '0 24px 60px rgba(0,0,0,0.5)', textAlign: 'center', fontFamily: FONT,
       transform: `scale(${0.6 + 0.4 * k}) rotate(${(1 - k) * -6}deg)`, opacity: Math.min(1, k * 1.5)}}>
-      <div style={{fontSize: 34, fontWeight: 700, color: C.sub}}>{d.kartu.label}</div>
-      <div style={{fontSize: 96, fontWeight: 900, color: accent, lineHeight: 1.1}}>{d.kartu.nilai}</div>
+      <div style={{fontSize: 34, fontWeight: 700, color: C.sub}}>{dua && k0.label2 ? k0.label2 : k0.label}</div>
+      <div style={{position: 'relative', display: 'inline-block', fontSize: dua ? size * 0.6 : size, fontWeight: 900, color: dua ? C.sub : accent, lineHeight: 1.1}}>
+        {nilai}
+        {k0.coret && <div style={{position: 'absolute', left: -6, top: '52%', height: 8, borderRadius: 4, background: C.merah, width: `${coret * 104}%`}} />}
+      </div>
+      {dua && <div style={{fontSize: size, fontWeight: 900, color: accent, lineHeight: 1.1, transform: `scale(${0.7 + 0.3 * k2})`}}>{k0.nilai2}</div>}
+      {k0.sub && <div style={{fontSize: 30, fontWeight: 600, color: C.sub, marginTop: 6}}>{k0.sub}</div>}
     </div>
   );
 };

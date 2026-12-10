@@ -81,3 +81,10 @@
 - Contoh 19 dtk (reel Dinda) dirender dengan aset sementara dari `pipeline/vox_sementara.py` (renderer voxel OpenCV).
 - Catatan render: Chrome biasa di workspace Claude kadang menggambar frame berulang (tile) saat render video; render urutan gambar bersih.
   Cek ulang di Actions (chrome-headless-shell) sebelum voxel dinyalakan di produksi; detektor frame rusak ada di log sesi.
+
+## 10 Des 2026 malam — voxel jadi standar produksi
+- Keputusan pemilik: animasi voxel 2.5D jadi standar semua reel, kecuali harga wajar emiten (gaya grafik profesional tanpa tokoh).
+- `pipeline/voxel_aset.py`: pustaka aset buatan kode (8 persona x 7 pose, Koin x 5 pose, latar kamar/kedai/kantor/meja), dibuat saat produksi.
+- `pipeline/voxel_rencana.py`: spec.voxel otomatis dari adegan (pose ikut ekspresi, Koin menjelaskan di adegan data, lambaian di CTA).
+- Render voxel lewat urutan JPEG + deteksi frame rusak + render ulang frame itu + encode ffmpeg (`produksi.render_voxel`).
+- Input baru workflow produksi: `tokoh`, `gaji` (paksa persona dan gaji untuk anggaran_503020). Matikan voxel: env VOXEL=0.

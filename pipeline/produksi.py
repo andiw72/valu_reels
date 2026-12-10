@@ -64,10 +64,46 @@ def pilih(tgl, slot, paksa=None):
     return nama, gaya, sv, kw, mm
 
 
+def render_voxel(spec, rid, out_mp4, props):
+    """Render voxel lewat urutan JPEG: Chrome kadang menggambar frame berulang (tile) saat render video langsung (10 Des 2026).
+    Frame rusak dideteksi lalu dirender ulang satu per satu, kemudian diencode bersama audio."""
+    import cv2
+    import numpy as np
+    rem = os.path.join(ROOT, "remotion"); seq = os.path.join("/tmp", f"{rid}-seq"); shutil.rmtree(seq, ignore_errors=True)
+    ext = []
+    if os.environ.get("CHROME"):
+        ext += [f"--browser-executable={os.environ['CHROME']}"]
+    ext += [f"--gl={os.environ.get('GL', 'swangle')}"]
+    subprocess.run(["npx", "remotion", "render", "src/index.ts", "Reel", seq, "--sequence", "--image-format=jpeg", "--jpeg-quality=95",
+                    f"--props={props}", "--concurrency=" + os.environ.get("CONC", "2"), "--log=error"] + ext, cwd=rem, check=True)
+    fs = sorted(os.listdir(seq))
+
+    def rusak(f):
+        g = cv2.cvtColor(cv2.resize(cv2.imread(os.path.join(seq, f)), (216, 384)), cv2.COLOR_BGR2GRAY).astype(float)
+        return np.mean(np.abs(g[0:76] - g[76:152])) < 3.0 and g.std() > 5
+    for putaran in range(2):
+        bad = [f for f in fs if rusak(f)]
+        print(f"[render] frame rusak putaran {putaran}: {len(bad)}", flush=True)
+        for f in bad:
+            fr = int(f.split("-")[-1].split(".")[0])
+            subprocess.run(["npx", "remotion", "still", "src/index.ts", "Reel", os.path.join(seq, f), f"--frame={fr}", "--image-format=jpeg",
+                            "--jpeg-quality=95", f"--props={props}", "--log=error"] + ext, cwd=rem, check=True)
+        if not bad:
+            break
+    pola = os.path.join(seq, fs[0].rsplit("-", 1)[0] + "-%0" + str(len(fs[0].rsplit("-", 1)[1].split(".")[0])) + "d.jpeg")
+    wav = os.path.join(rem, "public", spec["audio"]); dur = len(fs) / spec["fps"]
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-framerate", str(spec["fps"]), "-i", pola, "-i", wav, "-t", f"{dur:.3f}", "-map", "0:v", "-map", "1:a",
+                    "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
+                    "-movflags", "+faststart", out_mp4], check=True)
+    shutil.rmtree(seq, ignore_errors=True)
+
+
 def render(spec, rid, out_mp4):
     rem = os.path.join(ROOT, "remotion")
     props = os.path.join("/tmp", f"{rid}-props.json")
     json.dump({"spec": spec}, open(props, "w"), ensure_ascii=False)
+    if spec.get("voxel"):
+        return render_voxel(spec, rid, out_mp4, props)
     cmd = ["npx", "remotion", "render", "src/index.ts", "Reel", out_mp4, f"--props={props}", "--concurrency=" + os.environ.get("CONC", "2"),
            "--log=error", "--crf=18", "--audio-codec=aac", "--audio-bitrate=192k"]
     if os.environ.get("CHROME"):
@@ -112,6 +148,14 @@ def main():
     scenes = [{"tpl": ad["tpl"], "data": ad["data"], "warna": ad.get("warna", "hijau"), **tm} for ad, tm in zip(bahan["adegan"], timing)]
     spec = {"id": rid, "fps": 30, "audio": f"{rid}.wav", "disclaimer": bahan["disclaimer"], "scenes": scenes,
             "glow": "#10B981" if scenes[0]["warna"] == "hijau" else "#F59E0B", "latar": bahan.get("latar")}
+    # animasi voxel = standar sejak 10 Des 2026 malam (keputusan pemilik), kecuali harga wajar emiten (gaya grafik profesional)
+    if nama != "harga_wajar" and os.environ.get("VOXEL", "1") == "1":
+        import voxel_aset
+        import voxel_rencana
+        vs, nama_tokoh = voxel_rencana.bangun(scenes, bahan.get("latar"))
+        voxel_aset.pustaka(os.path.join(pub, "voxel", "pustaka"), nama_tokoh)
+        spec["voxel"] = vs; spec.pop("latar", None)
+        print("[voxel]", json.dumps([[a["bg"]] + [t["pose"] for t in a["tokoh"]] for a in vs["adegan"]], ensure_ascii=False), flush=True)
     od = os.path.join(ROOT, a.keluar, rid); shutil.rmtree(od, ignore_errors=True); os.makedirs(od)
     mp4 = os.path.join(od, "video.mp4")
     render(spec, rid, mp4)

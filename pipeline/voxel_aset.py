@@ -1,5 +1,7 @@
-"""Renderer voxel 3D mini (OpenCV): kotak berwarna -> poligon perspektif, bayangan per sisi, garis voxel halus.
-Membuat aset sementara untuk contoh reel: latar kamar, latar meja, Dinda 4 pose, Koin 2 pose (PNG alfa).
+"""Pustaka aset voxel buatan kode (gratis, konsisten, dibuat ulang saat produksi): renderer voxel 3D mini (OpenCV).
+Tokoh persona (topik.TOKOH) x pose, maskot Koin x pose, latar kamar/meja/kedai/kantor. Dipakai `remotion/src/voxel.tsx`.
+
+python3 pipeline/voxel_aset.py <folder_keluar>      (mis. remotion/public/voxel/pustaka)
 """
 import math
 import os
@@ -86,43 +88,69 @@ def render(boxes, cam, bg=None, alpha=False):
 
 
 # ---------------------------------------------------------------- tokoh
-def manusia(pose, kulit=(214, 164, 122), hijab=(38, 62, 110), baju=(194, 65, 12), celana=(40, 44, 58), sepatu=(235, 235, 235), wajah="senyum"):
-    B = []
-    # kaki
-    B += [Box((-1.6, 0, -0.9), (1.4, 1.0, 2.0), sepatu), Box((0.2, 0, -0.9), (1.4, 1.0, 2.0), sepatu)]
-    B += [Box((-1.5, 1, -0.7), (1.3, 5.0, 1.5), celana), Box((0.2, 1, -0.7), (1.3, 5.0, 1.5), celana)]
-    # badan
-    B += [Box((-1.9, 6, -1.0), (3.8, 4.6, 2.0), baju)]
-    # lengan: rotasi (sumbu, derajat) berurutan di bahu; x+ = ke depan (ke kamera), z = angkat ke samping
-    P = {"netral": ([("z", -6)], [("z", 6)]), "bingung": ([("x", 62)], [("z", 150), ("x", 15)]),
-         "mikir": ([("x", 88), ("z", 28)], [("x", 82), ("z", -28)]), "senang": ([("z", -158)], [("z", 158)]),
-         "dadah": ([("z", -8)], [("z", 138)])}[pose]
-    for side, rr in zip((-1, 1), P):
+KULIT = [(236, 192, 160), (214, 164, 122), (184, 132, 92), (150, 104, 70)]
+
+
+def hex2rgb(h):
+    h = h.lstrip("#"); return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
+
+
+# pose lengan: rotasi (sumbu, derajat) di bahu; x+ = ke depan (ke kamera), z = angkat ke samping
+POSE = {"netral": ([("z", -6)], [("z", 6)]), "bingung": ([("x", 62)], [("z", 150), ("x", 15)]),
+        "mikir": ([("x", 88), ("z", 28)], [("x", 82), ("z", -28)]), "senang": ([("z", -158)], [("z", 158)]),
+        "dadah": ([("z", -8)], [("z", 138)]), "kaget": ([("z", -125), ("x", 20)], [("z", 125), ("x", 20)]),
+        "sedih": ([("z", -2), ("x", 10)], [("z", 2), ("x", 10)])}
+WAJAH = {"netral": "senyum", "bingung": "bingung", "mikir": "mikir", "senang": "senang", "dadah": "senyum", "kaget": "kaget", "sedih": "sedih"}
+
+
+def manusia(pose, p):
+    kulit = KULIT[p.get("kulit", 1) % 4]; baju = hex2rgb(p.get("baju", "#C2410C"))
+    celana = (40, 44, 58) if p.get("jilbab") else (70, 64, 56); sepatu = (235, 235, 235)
+    B = [Box((-1.6, 0, -0.9), (1.4, 1.0, 2.0), sepatu), Box((0.2, 0, -0.9), (1.4, 1.0, 2.0), sepatu),
+         Box((-1.5, 1, -0.7), (1.3, 5.0, 1.5), celana), Box((0.2, 1, -0.7), (1.3, 5.0, 1.5), celana),
+         Box((-1.9, 6, -1.0), (3.8, 4.6, 2.0), baju)]
+    for side, rr in zip((-1, 1), POSE[pose]):
         x0 = -3.1 if side < 0 else 1.9; piv = (x0 + 0.6, 10.4, 0)
         rots = [(ax, deg, piv) for ax, deg in rr]
         B += [Box((x0, 6.2, -0.6), (1.2, 4.4, 1.2), baju, rots), Box((x0 + 0.05, 5.0, -0.55), (1.1, 1.2, 1.1), kulit, rots)]
         if pose == "bingung" and side < 0:
-            B += [Box((x0 - 0.1, 4.0, -1.0), (1.4, 2.2, 0.3), (25, 30, 40), rots)]  # HP
-    # kepala + hijab
-    B += [Box((-2.2, 10.4, -1.6), (4.4, 4.4, 3.4), hijab), Box((-2.6, 9.6, -1.2), (5.2, 1.6, 2.6), hijab)]
-    B += [Box((-1.7, 10.9, -1.75), (3.4, 3.0, 0.3), kulit)]
-    # wajah
-    mata = (20, 20, 26)
-    if wajah == "senang":
-        B += [Box((-1.2, 12.5, -1.85), (0.9, 0.3, 0.12), mata, decal=True), Box((0.3, 12.5, -1.85), (0.9, 0.3, 0.12), mata, decal=True)]
+            B += [Box((x0 - 0.1, 4.0, -1.0), (1.4, 2.2, 0.3), (25, 30, 40), rots)]
+    if p.get("jilbab"):
+        hj = hex2rgb(p["jilbab"])
+        B += [Box((-2.2, 10.4, -1.6), (4.4, 4.4, 3.4), hj), Box((-2.6, 9.6, -1.2), (5.2, 1.6, 2.6), hj),
+              Box((-1.7, 10.9, -1.75), (3.4, 3.0, 0.3), kulit)]
     else:
-        B += [Box((-1.1, 12.2, -1.85), (0.7, 0.8, 0.12), mata, decal=True), Box((0.4, 12.2, -1.85), (0.7, 0.8, 0.12), mata, decal=True)]
-    mulut = {"senyum": (0.9, 0.25), "senang": (1.4, 0.55), "bingung": (0.8, 0.2), "mikir": (0.6, 0.2)}[wajah]
-    B += [Box((-mulut[0] / 2, 11.3, -1.85), (mulut[0], mulut[1], 0.12), (120, 40, 40), decal=True)]
-    B += [Box((-1.6, 11.6, -1.82), (0.6, 0.35, 0.1), (232, 140, 130), decal=True), Box((1.0, 11.6, -1.82), (0.6, 0.35, 0.1), (232, 140, 130), decal=True)]
-    if wajah == "bingung":
-        B += [Box((-1.2, 13.2, -1.85), (0.8, 0.2, 0.12), mata, [("z", 15, (-0.8, 13.3, 0))], decal=True), Box((0.4, 13.2, -1.85), (0.8, 0.2, 0.12), mata, [("z", -15, (0.8, 13.3, 0))], decal=True)]
+        rambut = [(30, 26, 24), (52, 36, 26), (20, 20, 22)][p.get("rambut", 0) % 3]
+        B += [Box((-2.0, 10.4, -1.5), (4.0, 4.0, 3.2), kulit), Box((-2.15, 13.4, -1.65), (4.3, 1.3, 3.5), rambut),
+              Box((-2.15, 11.6, -0.2), (0.5, 2.0, 2.0), rambut), Box((1.65, 11.6, -0.2), (0.5, 2.0, 2.0), rambut),
+              Box((-1.9, 13.1, -1.68), (2.6, 0.6, 0.2), rambut)]
+        if p.get("rambut", 0) % 3 == 2:
+            B += [Box((-2.15, 10.6, 0.8), (4.3, 3.0, 1.0), rambut)]
+    mata = (20, 20, 26); w = WAJAH[pose]; z = -1.85 if p.get("jilbab") else -1.62
+    if w == "senang":
+        B += [Box((-1.2, 12.5, z), (0.9, 0.3, 0.12), mata, decal=True), Box((0.3, 12.5, z), (0.9, 0.3, 0.12), mata, decal=True)]
+    elif w == "kaget":
+        B += [Box((-1.2, 12.1, z), (0.8, 1.0, 0.12), mata, decal=True), Box((0.4, 12.1, z), (0.8, 1.0, 0.12), mata, decal=True)]
+    else:
+        B += [Box((-1.1, 12.2, z), (0.7, 0.8, 0.12), mata, decal=True), Box((0.4, 12.2, z), (0.7, 0.8, 0.12), mata, decal=True)]
+    mulut = {"senyum": (0.9, 0.25), "senang": (1.4, 0.55), "bingung": (0.8, 0.2), "mikir": (0.6, 0.2), "kaget": (0.8, 0.8), "sedih": (1.0, 0.2)}[w]
+    B += [Box((-mulut[0] / 2, 11.2, z), (mulut[0], mulut[1], 0.12), (120, 40, 40), decal=True)]
+    B += [Box((-1.6, 11.6, z + 0.03), (0.6, 0.35, 0.1), (232, 140, 130), decal=True), Box((1.0, 11.6, z + 0.03), (0.6, 0.35, 0.1), (232, 140, 130), decal=True)]
+    if w in ("bingung", "sedih"):
+        d = 15
+        B += [Box((-1.2, 13.2, z), (0.8, 0.2, 0.12), mata, [("z", d, (-0.8, 13.3, 0))], decal=True),
+              Box((0.4, 13.2, z), (0.8, 0.2, 0.12), mata, [("z", -d, (0.8, 13.3, 0))], decal=True)]
+    if p.get("kacamata"):
+        k = (15, 15, 18)
+        B += [Box((-1.45, 11.9, z - 0.05), (1.3, 0.15, 0.1), k, decal=True), Box((0.15, 11.9, z - 0.05), (1.3, 0.15, 0.1), k, decal=True),
+              Box((-1.45, 13.1, z - 0.05), (1.3, 0.15, 0.1), k, decal=True), Box((0.15, 13.1, z - 0.05), (1.3, 0.15, 0.1), k, decal=True),
+              Box((-1.45, 11.9, z - 0.05), (0.15, 1.35, 0.1), k, decal=True), Box((1.3, 11.9, z - 0.05), (0.15, 1.35, 0.1), k, decal=True),
+              Box((-0.15, 11.9, z - 0.05), (0.15, 1.35, 0.1), k, decal=True), Box((0.15, 11.9, z - 0.05), (0.15, 1.35, 0.1), k, decal=True)]
     return B
 
 
 def koin(pose):
-    B = []; emas = (255, 200, 60); emas2 = (236, 160, 30)
-    R = 4.2
+    B = []; emas = (255, 200, 60); emas2 = (236, 160, 30); R = 4.2
     for i in range(-9, 10):
         for j in range(-9, 10):
             x, y = i * 0.5, j * 0.5
@@ -130,15 +158,18 @@ def koin(pose):
                 tepi = x * x + y * y > (R - 0.7) ** 2
                 B.append(Box((x - 0.25, 5.2 + y - 0.25, -0.9 if tepi else -0.6), (0.5, 0.5, 1.8 if tepi else 1.2), emas2 if tepi else emas, grid=0))
     mata = (25, 25, 30)
-    B += [Box((-1.6, 6.0, -1.05), (0.9, 1.1, 0.15), mata, decal=True), Box((0.7, 6.0, -1.05), (0.9, 1.1, 0.15), mata, decal=True)]
-    B += [Box((-0.8, 4.2, -1.05), (1.6, 0.4, 0.15), (120, 40, 30), decal=True), Box((-2.6, 7.6, -1.0), (1.0, 1.0, 0.1), (255, 245, 200), decal=True, grid=0)]
+    if pose == "senang":
+        B += [Box((-1.7, 6.3, -1.05), (1.1, 0.35, 0.15), mata, decal=True), Box((0.6, 6.3, -1.05), (1.1, 0.35, 0.15), mata, decal=True)]
+    elif pose == "kaget":
+        B += [Box((-1.7, 5.8, -1.05), (1.1, 1.4, 0.15), mata, decal=True), Box((0.6, 5.8, -1.05), (1.1, 1.4, 0.15), mata, decal=True)]
+    else:
+        B += [Box((-1.6, 6.0, -1.05), (0.9, 1.1, 0.15), mata, decal=True), Box((0.7, 6.0, -1.05), (0.9, 1.1, 0.15), mata, decal=True)]
+    m = {"kaget": (0.9, 0.9), "senang": (2.0, 0.6)}.get(pose, (1.6, 0.4))
+    B += [Box((-m[0] / 2, 4.2, -1.05), (m[0], m[1], 0.15), (120, 40, 30), decal=True), Box((-2.6, 7.6, -1.0), (1.0, 1.0, 0.1), (255, 245, 200), decal=True, grid=0)]
     B += [Box((-1.6, 0, -0.5), (1.1, 1.3, 1.0), emas2), Box((0.5, 0, -0.5), (1.1, 1.3, 1.0), emas2)]
     piv_l, piv_r = (-4.0, 5.6, 0), (4.0, 5.6, 0)
-    if pose == "pede":
-        rl, rr = [("z", -50, piv_l)], [("z", 50, piv_r)]
-    else:
-        rl, rr = [("z", -20, piv_l)], [("z", 165, piv_r)]
-    B += [Box((-5.2, 5.0, -0.5), (1.2, 1.0, 1.0), emas2, rl), Box((4.0, 5.0, -0.5), (1.2, 1.0, 1.0), emas2, rr)]
+    a = {"pede": (-50, 50), "tunjuk": (-20, 165), "dadah": (-30, 150), "kaget": (-140, 140), "senang": (-160, 160)}[pose]
+    B += [Box((-5.2, 5.0, -0.5), (1.2, 1.0, 1.0), emas2, [("z", a[0], piv_l)]), Box((4.0, 5.0, -0.5), (1.2, 1.0, 1.0), emas2, [("z", a[1], piv_r)])]
     return B
 
 
@@ -172,16 +203,16 @@ def kota(img, x0, y0, x1, y1, seed=3):
         x += w + int(rng.integers(4, 18))
 
 
-def kamar(path, dekat=False):
+def kamar(path, dekat=False, jenis="kamar"):
     W, H = 1080 * SS, 1920 * SS
     bg = np.zeros((H, W, 3), np.uint8)
     B = []
-    dinding = (46, 62, 104); lantai = (140, 100, 70)
-    B += [Box((-30, -6, 14), (60, 50, 1), dinding), 
-          ]
+    dinding, sisi, lantai = {"kamar": ((46, 62, 104), (40, 54, 92), (140, 100, 70)), "kedai": ((44, 96, 92), (38, 84, 80), (168, 124, 84)),
+                             "kantor": ((70, 84, 112), (62, 74, 100), (92, 98, 112))}[jenis]
+    B += [Box((-30, -6, 14), (60, 50, 1), dinding)]
     for j in range(-12, 4):
         for k in range(-2, 10):
-            B += [Box((-22, k * 5, j * 4), (1, 5, 4), (40, 54, 92), grid=0), Box((21, k * 5, j * 4), (1, 5, 4), (40, 54, 92), grid=0)]
+            B += [Box((-22, k * 5, j * 4), (1, 5, 4), sisi, grid=0), Box((21, k * 5, j * 4), (1, 5, 4), sisi, grid=0)]
     for i in range(-8, 8):
         for j in range(-12, 4):
             c = lantai if (i + j) % 2 else tuple(int(v * 0.93) for v in lantai)
@@ -195,15 +226,26 @@ def kamar(path, dekat=False):
     B += [Box((5, 8, 7.5), (6, 0.4, 4), (60, 66, 80)), Box((5, 8.4, 11.2), (6, 4, 0.4), (60, 66, 80)), Box((5.4, 8.8, 11.1), (5.2, 3.2, 0.1), (230, 190, 120), emit=0.5)]
     B += [Box((12.5, 8, 8), (1.4, 1.6, 1.4), (230, 230, 225))]
     B += [Box((14, 8, 10), (0.6, 5, 0.6), (40, 40, 44)), Box((12.8, 12.6, 9.4), (2.8, 1.6, 2.2), (255, 200, 110), emit=0.9)]
-    # kasur
-    B += [Box((-21, -1, -2), (11, 4, 15), (90, 64, 44)), Box((-21, 3, -2), (11, 1.2, 15), (40, 150, 140)), Box((-20, 4.2, 9), (9, 1.6, 3.5), (225, 225, 230))]
+    if jenis == "kamar":  # kasur
+        B += [Box((-21, -1, -2), (11, 4, 15), (90, 64, 44)), Box((-21, 3, -2), (11, 1.2, 15), (40, 150, 140)), Box((-20, 4.2, 9), (9, 1.6, 3.5), (225, 225, 230))]
+    elif jenis == "kedai":  # meja bar, mesin kopi, papan menu, kursi tinggi
+        B += [Box((-21, -1, 2), (12, 8, 5), (120, 78, 46)), Box((-21.5, 7, 1.5), (13, 0.8, 6), (225, 210, 180)),
+              Box((-19, 7.8, 4), (3, 3.5, 2.5), (70, 74, 82)), Box((-15, 7.8, 4.5), (1.4, 1.8, 1.4), (240, 240, 235)),
+              Box((-20, 16, 13.4), (9, 6, 0.4), (30, 34, 40)), Box((-19.4, 16.6, 13.3), (8, 0.5, 0.1), (240, 200, 120), emit=0.4),
+              Box((-19.4, 18.2, 13.3), (6, 0.5, 0.1), (240, 200, 120), emit=0.4), Box((-19.4, 19.8, 13.3), (7, 0.5, 0.1), (240, 200, 120), emit=0.4)]
+        for i in range(2):
+            B += [Box((-19 + i * 5, -1, -2.5), (0.6, 6, 0.6), (60, 60, 66)), Box((-20 + i * 5, 5, -3.5), (2.6, 0.6, 2.6), (200, 80, 50))]
+    else:  # kantor: meja kedua + monitor + kursi
+        B += [Box((-20, 7, 4), (11, 1, 7), (200, 200, 205)), Box((-19, -1, 5), (1, 8, 1), (120, 120, 130)), Box((-10.5, -1, 5), (1, 8, 1), (120, 120, 130)),
+              Box((-17, 8, 8), (6, 4, 0.5), (30, 34, 40)), Box((-16.6, 8.4, 7.9), (5.2, 3.2, 0.1), (120, 200, 230), emit=0.5),
+              Box((-16, -1, 0), (3.2, 4.4, 3.2), (40, 44, 54)), Box((-16, 3.4, 2.6), (3.2, 5, 0.6), (40, 44, 54))]
     # rak + tanaman
     B += [Box((-20.5, 14, 6), (8, 0.6, 7), (92, 66, 44)), Box((-20.5, 18, 6), (8, 0.6, 7), (92, 66, 44))]
     for i, c in enumerate([(200, 70, 60), (60, 120, 200), (230, 180, 60), (70, 160, 110), (150, 90, 180)]):
         B += [Box((-20 + i * 1.4, 14.6, 8), (1.1, 2.4 + (i % 2) * 0.6, 3), c)]
     B += [Box((16, -1, 2), (2.4, 2.4, 2.4), (150, 90, 60)), Box((15.6, 1.4, 1.6), (3.2, 3.6, 3.2), (60, 150, 80))]
     # lampu gantung kecil
-    for i in range(10):
+    for i in range(10 if jenis != "kantor" else 0):
         B += [Box((-18 + i * 4, 33 - abs(i - 4.5) * 0.4, 13), (0.8, 0.8, 0.5), (255, 210, 120), emit=1.0, grid=0)]
     if dekat:
         cam = Cam((9, 11.5, -4), (9, 9.5, 12), 1500 * SS, W, H)
@@ -232,11 +274,37 @@ def kamar(path, dekat=False):
     cv2.imwrite(path, img)
 
 
+
+
+PERSONA = [  # sama dengan topik.TOKOH
+    {"nama": "Raka", "baju": "#1F8A70", "kulit": 0, "rambut": 0}, {"nama": "Dinda", "baju": "#C2410C", "kulit": 1, "jilbab": "#3F6E8C"},
+    {"nama": "Bima", "baju": "#2563EB", "kulit": 2, "rambut": 1, "kacamata": True}, {"nama": "Sari", "baju": "#7C3AED", "kulit": 1, "jilbab": "#475569"},
+    {"nama": "Andi", "baju": "#0F766E", "kulit": 3, "rambut": 2}, {"nama": "Nadia", "baju": "#BE185D", "kulit": 0, "jilbab": "#1F2937"},
+    {"nama": "Fajar", "baju": "#4D7C0F", "kulit": 2, "rambut": 0}, {"nama": "Putri", "baju": "#0369A1", "kulit": 1, "jilbab": "#7C2D3E"},
+]
+POSE_KOIN = ["pede", "tunjuk", "dadah", "kaget", "senang"]
+
+
+def pustaka(out, nama=None):
+    """Buat semua aset (atau hanya persona `nama`). Lewati file yang sudah ada."""
+    os.makedirs(out, exist_ok=True)
+    def buat(f, fn):
+        p = os.path.join(out, f)
+        if not os.path.exists(p):
+            fn(p)
+    for j in ("kamar", "kedai", "kantor"):
+        buat(f"bg_{j}.png", lambda p, j=j: kamar(p, jenis=j))
+    buat("bg_meja.png", lambda p: kamar(p, dekat=True))
+    for pr in PERSONA:
+        if nama and pr["nama"] != nama:
+            continue
+        for pose in POSE:
+            buat(f"{pr['nama'].lower()}_{pose}.png", lambda p, pose=pose, pr=pr: sprite(manusia(pose, pr), 1100, p))
+    for pose in POSE_KOIN:
+        buat(f"koin_{pose}.png", lambda p, pose=pose: sprite(koin(pose), 700, p, sudut=-12))
+
+
 if __name__ == "__main__":
-    out = sys.argv[1]; os.makedirs(out, exist_ok=True)
-    kamar(os.path.join(out, "bg_kamar.png")); kamar(os.path.join(out, "bg_meja.png"), dekat=True)
-    for pose, wj in (("bingung", "bingung"), ("mikir", "mikir"), ("senang", "senang"), ("dadah", "senyum")):
-        sprite(manusia(pose, wajah=wj), 1100, os.path.join(out, f"dinda_{pose}.png"))
-    for pose in ("pede", "tunjuk"):
-        sprite(koin(pose), 700, os.path.join(out, f"koin_{pose}.png"), sudut=-12)
-    print("ok")
+    if len(sys.argv) < 2:
+        sys.exit(__doc__)
+    pustaka(sys.argv[1], sys.argv[2] if len(sys.argv) > 2 else None)

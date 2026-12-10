@@ -5,6 +5,7 @@ Kunci keluaran `bahan`:
   topik, judul, fakta (teks angka yang boleh dipakai), adegan [{tpl, data, n, arah, warna}], disclaimer, hashtag
 """
 import math
+import os
 import random
 
 from angka import durasi, durasi_label, num, pct, rp, rp_label, rp_singkat
@@ -197,7 +198,7 @@ def mulai_umur(rng):
 
 
 def anggaran_503020(rng):
-    g = rng.choice([4e6, 5e6, 6e6, 8e6, 10e6])
+    g = float(os.environ["GAJI"]) if os.environ.get("GAJI") else rng.choice([4e6, 5e6, 6e6, 8e6, 10e6])
     rows = [{"label": "Kebutuhan", "nilai": 0.5 * g, "teks": rp_label(0.5 * g), "warna": "biru"},
             {"label": "Keinginan", "nilai": 0.3 * g, "teks": rp_label(0.3 * g), "warna": "emas"},
             {"label": "Tabungan", "nilai": 0.2 * g, "teks": rp_label(0.2 * g), "warna": "hijau", "sorot": True}]
@@ -583,7 +584,8 @@ def jadikan_cerita(b, rng):
     if a["tpl"] != "hook":
         return b
     dasar = b["topik"].split("_")[0] if b["topik"].startswith("checklist") else b["topik"]
-    tk = dict(rng.choice(TOKOH)); tk["umur"] = rng.choice([23, 25, 27, 29, 31, 34]); tk["kerja"] = rng.choice(KERJA.get(dasar, ["karyawan"]))
+    paksa = [t for t in TOKOH if t["nama"].lower() == os.environ.get("TOKOH", "").strip().lower()]
+    tk = dict(paksa[0] if paksa else rng.choice(TOKOH)); tk["umur"] = rng.choice([23, 25, 27, 29, 31, 34]); tk["kerja"] = rng.choice(KERJA.get(dasar, ["karyawan"]))
     d = a["data"]
     kartu = {"label": d.get("kicker"), "nilai": d.get("big")}
     if d.get("big2"):

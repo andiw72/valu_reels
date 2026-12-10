@@ -19,6 +19,12 @@ on:
         description: "Posting ke Instagram (bila IG_TOKEN ada)"
         type: boolean
         default: false
+      tokoh:
+        description: "Paksa tokoh cerita (kosong = acak), contoh Dinda"
+        default: ""
+      gaji:
+        description: "Paksa gaji untuk topik anggaran_503020, contoh 4000000"
+        default: ""
       otomatis:
         description: "Dipicu penjadwal detak (lewati bila slot hari ini sudah ada)"
         type: boolean
@@ -41,6 +47,8 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       ASR_DIR: ${{ github.workspace }}/.asr/sherpa-onnx-whisper-small
       TZ: Asia/Jakarta
+      TOKOH: ${{ inputs.tokoh }}
+      GAJI: ${{ inputs.gaji }}
     steps:
       - uses: actions/checkout@v4
       - name: Cek slot
