@@ -73,7 +73,7 @@ def tiktok_saja(od):
     rec = next((r for r in belajar.riwayat() if r["id"] == meta["id"]), None)
     if rec is None:
         sys.exit(f"{meta['id']} belum ada di riwayat")
-    if rec.get("tiktok_id") or str(rec.get("tiktok_status", "")).startswith("PUBLISH"):
+    if rec.get("tiktok_id") or str(rec.get("tiktok_status", "")).startswith(("PUBLISH", "SEND_TO_USER_INBOX")):
         print(meta["id"], "sudah di TikTok:", rec.get("tiktok_url")); return
     if not tiktok.aktif():
         sys.exit("TIKTOK_CLIENT_KEY/SECRET tidak ada")

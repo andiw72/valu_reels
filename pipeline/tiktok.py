@@ -4,8 +4,9 @@ Env (GitHub Secrets): TIKTOK_CLIENT_KEY, TIKTOK_CLIENT_SECRET, ARSIP_TOKEN.
 Token: refresh token TikTok berganti tiap refresh (rotasi) dan berlaku 180 hari; token akses 2 jam.
 Refresh token terbaru disimpan di Supabase IHSG (koleksi pribadi, id tiktok), tidak di repo dan tidak dicetak ke log (repo publik).
 
-Privasi: aplikasi yang belum lolos audit TikTok hanya boleh posting SELF_ONLY (privat). Modul ini mencoba PUBLIC_TO_EVERYONE,
-lalu otomatis turun ke SELF_ONLY bila ditolak `unaudited_client_can_only_post_to_private_accounts`.
+Audit: aplikasi yang belum lolos audit TikTok hanya boleh Direct Post ke AKUN privat (`unaudited_client_can_only_post_to_private_accounts`;
+uji 10 Des 2026, juga untuk SELF_ONLY). @valu.id akun publik, jadi modul ini turun ke Upload API (inbox): video dikirim ke inbox
+TikTok pemilik dan pemilik menyelesaikan posting di aplikasi TikTok. Setelah audit lolos, Direct Post publik berjalan otomatis.
 
 python3 pipeline/tiktok.py url <redirect_uri>          cetak URL izin (sekali, dibuka pemilik akun)
 python3 pipeline/tiktok.py tukar <kode> <redirect_uri> tukar kode izin jadi token, simpan di Supabase
@@ -133,6 +134,11 @@ def _rencana_potong(ukuran):
     return c, ukuran // c  # sisa ikut potongan terakhir
 
 
+def _init_inbox(ukuran, potong, jumlah):
+    return _api("post/publish/inbox/video/init/", {"source_info": {
+        "source": "FILE_UPLOAD", "video_size": ukuran, "chunk_size": potong, "total_chunk_count": jumlah}})
+
+
 def _init(caption, privasi, ukuran, potong, jumlah, info):
     pi = {"title": caption[:2200], "privacy_level": privasi, "disable_comment": bool(info.get("comment_disabled")),
           "disable_duet": bool(info.get("duet_disabled")), "disable_stitch": bool(info.get("stitch_disabled")),
@@ -169,9 +175,9 @@ def posting_video(path, caption):
     except TikTokError as e:
         if e.kode != "unaudited_client_can_only_post_to_private_accounts":
             raise
-        print("aplikasi TikTok belum diaudit: posting SELF_ONLY (privat)")
-        privasi = "SELF_ONLY"
-        d = _init(caption, privasi, ukuran, potong, jumlah, info)
+        print("aplikasi TikTok belum diaudit: kirim ke inbox TikTok (pemilik menyelesaikan posting di aplikasi)")
+        privasi = "INBOX"
+        d = _init_inbox(ukuran, potong, jumlah)
     pid = d["publish_id"]
     _unggah(d["upload_url"], path, ukuran, potong, jumlah)
     status, post = "PROCESSING_UPLOAD", None
@@ -184,7 +190,7 @@ def posting_video(path, caption):
             post = str(ids[0])
         if status == "FAILED":
             raise RuntimeError(f"TikTok gagal terbit: {s.get('fail_reason')}")
-        if status == "PUBLISH_COMPLETE":
+        if status == "PUBLISH_COMPLETE" or (privasi == "INBOX" and status == "SEND_TO_USER_INBOX"):
             break
     url = f"https://www.tiktok.com/@{USERNAME}/video/{post}" if post else None
     return {"publish_id": pid, "privasi": privasi, "status": status, "post_id": post, "url": url}
