@@ -14,3 +14,7 @@
 - Adegan pertama tiap topik otomatis jadi `cerita` dengan tokoh fiktif (`pipeline/topik.py` `jadikan_cerita`); adegan data memakai latar yang diredupkan.
 - Subtitle diganti potongan 1-3 kata, 52-84 px, putih dengan garis tepi.
 - Mode autopilot (keputusan pemilik 9 Des 2026): posting tanpa persetujuan, hasil tidak dikirim ke chat; pemilik memantau di Instagram.
+
+## 10 Des 2026 — balas komentar otomatis
+- Keputusan pemilik: komentar dibalas otomatis atas nama @valu.id. Workflow `komentar` tiap 2 jam; Gemini memilih balas/lewati/sembunyikan;
+  balasan ditolak bila ada kata terlarang (saran beli/jual, link, promosi) atau angka di luar caption reel. DM belum (aturan 24 jam).

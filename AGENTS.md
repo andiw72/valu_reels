@@ -26,10 +26,12 @@ Claude dipakai manual untuk mengembangkan visual, audio, template, dan topik (ke
 | `pipeline/produksi.py` | Orkestrasi satu reel sampai mp4 lolos QA |
 | `pipeline/terbit.py` | GitHub Release (arsip) + posting Instagram (bila `IG_TOKEN` ada) + `data/riwayat.jsonl` |
 | `pipeline/belajar.py`, `ig.py` | Insight mingguan, skor, bobot pilihan (`data/bobot.json`), `data/playbook.md` untuk penulis naskah |
+| `pipeline/komentar.py` | Balas komentar otomatis tiap 2 jam (workflow `komentar`), pengaman kata/angka, catatan `data/komentar.jsonl` |
 | `docs/checklist-tampilan.md` | Area aman Instagram dan aturan tampilan (dari tinjauan pemilik) |
 
 ## Jadwal
 - `produksi`: 11:17 dan 18:17 WIB (+ cadangan 40 menit). Manual: Actions, produksi, Run workflow (posting bawaan mati).
+- `komentar`: tiap 2 jam menit ke-23 (balas komentar 7 hari terakhir, maks 30 per run). Manual bawaan dry.
 - `belajar`: Senin 07:07 WIB (perpanjang token, insight, bobot, laporan `data/laporan.md`).
 
 ## Cara kerja yang diharapkan
