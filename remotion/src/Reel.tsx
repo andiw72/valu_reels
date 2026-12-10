@@ -5,16 +5,35 @@ import {loadFont} from '@remotion/fonts';
 import {Background, C, Cap, Captions, FONT, SceneShell, VW, XFADE, Z, fit, warna} from './kit';
 import {TPL} from './tpl';
 import {Latar} from './tokoh';
+import {KartuVoxel, Panel, VSpec, VoxelAdegan} from './voxel';
 
 export type Scene = {tpl: string; dur: number; caps: Cap[]; data: any; warna?: string};
-export type Spec = {id: string; fps: number; scenes: Scene[]; audio: string; disclaimer?: string; glow?: string; latar?: string};
+export type Spec = {id: string; fps: number; scenes: Scene[]; audio: string; disclaimer?: string; glow?: string; latar?: string; voxel?: VSpec};
 
 const WEIGHTS: [string, string][] = [['500', 'Medium'], ['600', 'SemiBold'], ['700', 'Bold'], ['800', 'ExtraBold'], ['900', 'Black']];
 
-const Body: React.FC<{sc: Scene; first: boolean}> = ({sc, first}) => {
+const Body: React.FC<{sc: Scene; first: boolean; voxel?: boolean}> = ({sc, first, voxel}) => {
   const f = useCurrentFrame(); const {fps} = useVideoConfig(); const T = TPL[sc.tpl];
   if (!T) throw new Error('template tidak dikenal: ' + sc.tpl);
-  return <T d={sc.data} caps={sc.caps} t={f / fps} dur={sc.dur} accent={warna(sc.warna)} fps={fps} first={first} />;
+  const t = f / fps;
+  if (voxel && sc.tpl === 'cerita') return <KartuVoxel d={sc.data} t={t} fps={fps} caps={sc.caps} accent={warna(sc.warna)} />;
+  const el = <T d={sc.data} caps={sc.caps} t={t} dur={sc.dur} accent={warna(sc.warna)} fps={fps} first={first} />;
+  return voxel ? <Panel t={t} fps={fps}>{el}</Panel> : el;
+};
+
+// adegan voxel: latar + tokoh per adegan, potong silang 0,25 dtk
+const VoxelLayer: React.FC<{spec: Spec; starts: number[]}> = ({spec, starts}) => {
+  const {fps} = useVideoConfig(); const t = useCurrentFrame() / fps; const v = spec.voxel!; const S = spec.scenes;
+  return (
+    <AbsoluteFill>
+      {S.map((sc, i) => {
+        const tl = t - starts[i]; const a = v.adegan[Math.min(i, v.adegan.length - 1)];
+        if (tl < -0.01 || tl > sc.dur + XFADE) return null;
+        const o = i === 0 ? 1 : Math.min(1, tl / XFADE);
+        return <AbsoluteFill key={i} style={{opacity: o}}><VoxelAdegan v={v} a={a} caps={sc.caps} tl={tl} dur={sc.dur} fps={fps} /></AbsoluteFill>;
+      })}
+    </AbsoluteFill>
+  );
 };
 
 export const Reel: React.FC<{spec: Spec}> = ({spec}) => {
@@ -29,7 +48,7 @@ export const Reel: React.FC<{spec: Spec}> = ({spec}) => {
   const disc = spec.disclaimer ?? '';
   return (
     <AbsoluteFill>
-      {spec.latar ? (() => {
+      {spec.voxel ? <VoxelLayer spec={spec} starts={starts} /> : spec.latar ? (() => {
         // latar adegan hangat: terang saat adegan cerita, diredupkan di adegan data supaya kartu terbaca (transisi halus 0,4 dtk)
         const r = (i: number) => (S[i].tpl === 'cerita' ? 0 : 0.66);
         const tIn = tAbs - starts[idx]; const prev = idx > 0 ? r(idx - 1) : r(idx);
@@ -40,7 +59,7 @@ export const Reel: React.FC<{spec: Spec}> = ({spec}) => {
         const last = i === S.length - 1;
         return (
           <Sequence key={i} from={Math.round(starts[i] * fps)} durationInFrames={Math.round(sc.dur * fps) + (last ? 0 : Math.round(XFADE * fps))} name={`${i}-${sc.tpl}`}>
-            <SceneShell dur={sc.dur} last={last} first={i === 0}><Body sc={sc} first={i === 0} /></SceneShell>
+            <SceneShell dur={sc.dur} last={last} first={i === 0}><Body sc={sc} first={i === 0} voxel={!!spec.voxel} /></SceneShell>
           </Sequence>
         );
       })}

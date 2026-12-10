@@ -1,5 +1,6 @@
 name: aset-voxel
 # Buat gambar voxel (latar + pose tokoh) dari rencana di data/voxel/*.json, simpan di branch aset-voxel (folder per rencana).
+# Tiap gambar yang jadi langsung didorong ke branch, jadi hasil tidak hilang bila run terpotong batas waktu.
 on:
   workflow_dispatch:
     inputs:
@@ -12,25 +13,29 @@ on:
         default: false
 permissions:
   contents: write
+concurrency:
+  group: aset-voxel
+  cancel-in-progress: false
 jobs:
   aset:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 60
     env:
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-      - name: Ambil hasil lama
+      - name: Siapkan branch aset
         run: |
-          git fetch -q origin aset-voxel && git worktree add -q aset origin/aset-voxel || { mkdir aset; }
+          git config --global user.name valu-reels-bot; git config --global user.email actions@users.noreply.github.com
+          if git fetch -q origin aset-voxel; then git worktree add -q aset origin/aset-voxel && git -C aset checkout -q -B aset-voxel;
+          else git worktree add -q --orphan -b aset-voxel aset 2>/dev/null || { mkdir -p aset; git -C aset init -q -b aset-voxel; }; fi
           if [ "${{ inputs.ulang }}" = "true" ]; then rm -rf "aset/${{ inputs.rencana }}"; fi
       - name: Buat gambar
+        env:
+          SIMPAN_TIAP: cd aset && git add -A && git commit -q -m "aset ${{ inputs.rencana }}" && git push -q origin HEAD:aset-voxel; cd ..
         run: python3 pipeline/gambar.py "data/voxel/${{ inputs.rencana }}.json" "aset/${{ inputs.rencana }}"
       - name: Simpan
-        run: |
-          cd aset && rm -f .git 2>/dev/null; d=$(mktemp -d); cp -r . "$d"; cd "$d" && rm -rf .git
-          git init -q -b aset-voxel && git add -A && git -c user.name=valu-reels-bot -c user.email=actions@users.noreply.github.com commit -q -m "aset ${{ inputs.rencana }}"
-          hdr=$(git -C "$GITHUB_WORKSPACE" config --get http.https://github.com/.extraheader)
-          git -c "http.https://github.com/.extraheader=$hdr" push -q -f "https://github.com/${GITHUB_REPOSITORY}.git" aset-voxel:aset-voxel
+        if: always()
+        run: cd aset && git add -A && { git commit -q -m "aset ${{ inputs.rencana }}" || true; } && git push -q origin HEAD:aset-voxel

@@ -35,7 +35,7 @@ def model_gambar():
         print("daftar model gagal:", e); return []
     ms = [m["name"].split("/", 1)[1] for m in d.get("models", [])
           if "generateContent" in m.get("supportedGenerationMethods", []) and "image" in m["name"] and "tts" not in m["name"]]
-    print("model gambar Gemini:", ms)
+    print("model gambar Gemini:", ms, flush=True)
     return sorted(ms, key=lambda n: ("preview" in n, n))  # stabil dulu
 
 
@@ -46,7 +46,7 @@ def gemini(model, prompt, rasio, acuan):
             "generationConfig": {"responseModalities": ["IMAGE"], "imageConfig": {"aspectRatio": rasio}}}
     req = urllib.request.Request(f"{API}/models/{model}:generateContent", data=json.dumps(body).encode(), method="POST",
                                  headers={"Content-Type": "application/json", "x-goog-api-key": os.environ["GEMINI_API_KEY"]})
-    with urllib.request.urlopen(req, timeout=240) as f:
+    with urllib.request.urlopen(req, timeout=120) as f:
         r = json.load(f)
     for p in r["candidates"][0]["content"]["parts"]:
         dat = p.get("inline_data") or p.get("inlineData")
@@ -59,7 +59,7 @@ def pollinations(prompt, rasio, seed):
     w, h = UKURAN.get(rasio, (1080, 1920))
     q = urllib.parse.quote(prompt[:1800])
     url = f"https://image.pollinations.ai/prompt/{q}?width={w}&height={h}&seed={seed}&nologo=true&model=flux&enhance=false"
-    b = _get(url, {"User-Agent": "valu-reels"}, timeout=240)
+    b = _get(url, {"User-Agent": "valu-reels"}, timeout=120)
     if len(b) < 20000:
         raise RuntimeError("gambar Pollinations terlalu kecil")
     return b
@@ -86,7 +86,7 @@ def main(rencana, out):
                     b = gemini(m, prompt, a.get("rasio", "9:16"), acuan); sumber = m; break
                 except urllib.error.HTTPError as e:
                     msg = e.read()[:200].decode("utf-8", "replace")
-                    print(a["id"], m, "HTTP", e.code, msg)
+                    print(a["id"], m, "HTTP", e.code, msg, flush=True)
                     if e.code in (400, 403, 404) or (e.code == 429 and "limit: 0" in msg):
                         mati.add(m); break
                     time.sleep(20)
@@ -95,15 +95,17 @@ def main(rencana, out):
             if b:
                 break
         if not b:
-            for coba in range(3):
+            for coba in range(2):
                 try:
                     b = pollinations(prompt, a.get("rasio", "9:16"), a.get("seed", 7) + coba * 101); sumber = "pollinations"; break
                 except Exception as e:  # noqa: BLE001
-                    print(a["id"], "pollinations", type(e).__name__, e); time.sleep(15)
+                    print(a["id"], "pollinations", type(e).__name__, e, flush=True); time.sleep(10)
         if not b:
             print(a["id"], "GAGAL"); continue
         open(path, "wb").write(b); log[a["id"]] = sumber
-        print(a["id"], "ok", sumber, len(b))
+        print(a["id"], "ok", sumber, len(b), flush=True)
+        if os.environ.get("SIMPAN_TIAP"):
+            os.system(os.environ["SIMPAN_TIAP"])
         time.sleep(4)
     json.dump(log, open(os.path.join(out, "sumber.json"), "w"), indent=1)
 
