@@ -56,3 +56,9 @@
 - Izin TikTok sandbox tersambung (10 Des 2026 malam). Direct Post ditolak `unaudited_client_can_only_post_to_private_accounts` (berlaku juga untuk SELF_ONLY,
   karena @valu.id akun publik). Cadangan: Upload API ke inbox TikTok pemilik; pemilik menyelesaikan posting di aplikasi TikTok. Uji 2026-12-09-b: SEND_TO_USER_INBOX.
   Setelah aplikasi lolos review + audit (key produksi), Direct Post publik otomatis; jalankan ulang tiktok-izin dengan key produksi.
+- Pengganti 2 reel yang dihapus pemilik (tren 18:17 dan bunga 2,95%): (1) 2026-12-10-c untung_jualan 63 dtk, visual dirender ulang dari audio
+  draft 2026-12-10-b dengan 4 dari 6 adegan dibawakan tokoh, terbit https://www.instagram.com/reel/DgxM7j6Aecs/.
+  (2) per_detik dijadwalkan detak 11 Des 15:10 WIB (kuota TTS harian Gemini habis 10 Des, reset 15:00 WIB).
+- Render manual dari sesi Claude tidak bisa membuat Release (ditolak): file dikirim ke branch `kiriman` (kiriman/<id>/), lalu workflow
+  `terbit` dengan input kiriman=true.
+- Detak: produksi gagal diulang tiap 60 menit sampai 10 jam setelah jatuh tempo; slot dianggap selesai bila id ada di riwayat.
