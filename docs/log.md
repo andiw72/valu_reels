@@ -73,3 +73,11 @@
   retensi (porsi ditonton), nilai (simpan+bagikan), distribusi. Tindakan otomatis 7 hari di `data/diagnosa.json`: batas kata
   kalimat pertama/lainnya (naskah.py), arahan ke penulis naskah (playbook), topik dijeda (produksi.py). Laporan `data/diagnosa.md`.
   Kasus awal 10 Des: hook (JPFA, skip 59%) dan retensi (checklist 2027, ditonton 21%).
+
+## 10 Des 2026 malam — mesin animasi voxel 2.5D (belum dipakai produksi)
+- Arahan pemilik: animasi gaya referensi (voxel 3D sinematik) jadi standar minimal. Jalur gratis dipilih: pustaka aset sekali buat
+  (Gemini app, `docs/voxel-pustaka.md`) + animasi 2.5D di Remotion (`remotion/src/voxel.tsx`, aktif bila `spec.voxel` ada).
+- API gambar gratis gagal: Gemini image kuota 0 (429), Pollinations anonim 402 + watermark, tidak konsisten.
+- Contoh 19 dtk (reel Dinda) dirender dengan aset sementara dari `pipeline/vox_sementara.py` (renderer voxel OpenCV).
+- Catatan render: Chrome biasa di workspace Claude kadang menggambar frame berulang (tile) saat render video; render urutan gambar bersih.
+  Cek ulang di Actions (chrome-headless-shell) sebelum voxel dinyalakan di produksi; detektor frame rusak ada di log sesi.
