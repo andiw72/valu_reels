@@ -20,5 +20,8 @@ jobs:
         with: { python-version: "3.12" }
       - run: pip install -q numpy soundfile num2words
       - run: python3 pipeline/cek.py
+      - name: Tren hari ini
+        run: python3 pipeline/tren.py
+        continue-on-error: true
       - if: inputs.ref != ''
         run: python3 pipeline/ref.py ${{ inputs.ref }}

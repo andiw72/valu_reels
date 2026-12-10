@@ -22,3 +22,7 @@
 ## 10 Des 2026 — penjadwal detak
 - Nol run 'schedule' di repo ini sejak dibuat (cron tidak memicu). Akibatnya posting 11:17 dan balas komentar tidak jalan.
 - Perbaikan: workflow `detak` berjalan terus dan memicu produksi/komentar/belajar lewat workflow_dispatch; produksi input `otomatis` mencegah slot ganda.
+
+## 10 Des 2026 — ikut tren
+- `pipeline/tren.py`: momen kalender (3 hari sebelum hari H) mengarahkan pilihan topik dan pembuka; tren harian dari Google Trends dan Google News
+  dipilih Gemini (skor relevansi >= 7) untuk slot malam, format tren: kartu 'lagi rame' + 3 tips umum + ajakan komentar. Checklist baru `checkout_promo`.

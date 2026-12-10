@@ -257,6 +257,8 @@ CHECKLIST = {
                                              "Menawarkan lewat SMS atau WA pribadi", "Penagihan disertai ancaman"]),
     "awal_tahun": ("Cek keuangan awal tahun", ["Hitung total aset dan utang", "Cari 3 pengeluaran terbesar", "Matikan langganan tak terpakai",
                                               "Cek dana darurat", "Tulis 1 target keuangan"]),
+    "checkout_promo": ("Sebelum checkout promo", ["Cek harga sebelum promo", "Hitung total plus ongkir", "Hindari cicilan barang konsumtif",
+                                                  "Belanja pakai budget, bukan keranjang", "Tunda sehari sebelum bayar"]),
     "gaji_pertama": ("Gaji pertama, lakukan ini", ["Bayar kewajiban dulu", "Sisihkan tabungan otomatis", "Mulai dana darurat",
                                                   "Catat pengeluaran sebulan", "Hindari cicilan konsumtif"]),
 }
@@ -270,8 +272,8 @@ MITOS = [
 ]
 
 
-def checklist(rng):
-    k = rng.choice(list(CHECKLIST)); judul, items = CHECKLIST[k]
+def checklist(rng, pilih=None):
+    k = pilih or rng.choice([x for x in CHECKLIST if x != "checkout_promo"]); judul, items = CHECKLIST[k]
     return {
         "topik": "checklist_" + k, "judul": judul, "fakta": {"daftar": "; ".join(items)},
         "adegan": [
@@ -386,9 +388,26 @@ def harga_wajar(rng, db=None, hindari=()):
     }
 
 
+def tren(rng, data=None):
+    """Reel ikut tren (pipeline/tren.py): kata kunci tren di kartu, 3 tips umum, ajakan komentar. Tanpa angka baru."""
+    t = data
+    return {
+        "topik": "tren", "judul": t["kata_kunci"], "fakta": {"judul_berita": t["judul_asli"], "kaitan": t["sudut"], "tips": "; ".join(t["poin"])},
+        "adegan": [
+            {"tpl": "hook", "data": {"kicker": "lagi rame", "big": t["kata_kunci"]}, "n": 2, "warna": "emas",
+             "arah": f"Kalimat 1: lagi rame soal {t['kata_kunci']}. Kalimat 2: kaitannya dengan dompet kamu: {t['sudut']}"},
+            {"tpl": "daftar", "data": {"judul": "yang perlu kamu cek", "items": [{"t": x} for x in t["poin"][:3]]}, "n": 3, "warna": "hijau",
+             "arah": "Tiga kalimat pendek, satu per poin daftar, mulai 'Satu,', 'Dua,', 'Tiga,'. Tanpa angka."},
+            _cta(t["tanya"][:60], "setuju"),
+        ],
+        "disclaimer": "Informasi umum dari tren hari ini. Bukan nasihat keuangan.",
+        "hashtag": ["#lagirame", "#keuanganpribadi", "#literasikeuangan", "#valuid"],
+    }
+
+
 TOPIK = {"cicilan_flat": cicilan_flat, "target_tabungan": target_tabungan, "jajan_harian": jajan_harian, "inflasi": inflasi,
          "dana_darurat": dana_darurat, "mulai_umur": mulai_umur, "anggaran_503020": anggaran_503020, "kpr_tenor": kpr_tenor,
-         "checklist": checklist, "mitos_fakta": mitos_fakta, "harga_wajar": harga_wajar}
+         "checklist": checklist, "mitos_fakta": mitos_fakta, "harga_wajar": harga_wajar, "tren": tren}
 
 
 TOKOH = [  # persona cerita (fiktif); kerja dipilih sesuai topik

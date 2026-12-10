@@ -21,6 +21,7 @@ import qa  # noqa: E402
 import musik  # noqa: E402
 import suara  # noqa: E402
 import topik  # noqa: E402
+import tren as trenmod  # noqa: E402
 
 WIB = dt.timezone(dt.timedelta(hours=7))
 HARI_WAJAR = {0, 2, 4}  # Senin, Rabu, Jumat: slot a = harga wajar (keputusan pemilik 9 Des 2026)
@@ -28,18 +29,29 @@ HARI_WAJAR = {0, 2, 4}  # Senin, Rabu, Jumat: slot a = harga wajar (keputusan pe
 
 def pilih(tgl, slot, paksa=None):
     riw = belajar.riwayat()
+    mm = trenmod.momen(tgl); kw = {}
     if paksa:
         nama = paksa
     elif tgl.weekday() in HARI_WAJAR and slot == "a":
         nama = "harga_wajar"
     else:
         baru = [r["topik_dasar"] for r in riw[-4:]]
-        nama = belajar.pilih("topik", [t for t in topik.TOPIK if t != "harga_wajar" and t not in baru])
+        t = trenmod.pilih_tren() if slot == "b" and not any(r.get("topik_dasar") == "tren" and r.get("tanggal") == tgl.isoformat() for r in riw) else None
+        if t:  # slot malam: ikut tren hari ini bila ada yang relevan (skor >= 7)
+            nama, kw = "tren", {"data": t}
+        elif mm:  # momen kalender (Harbolnas, gajian, dll.): topik yang cocok dengan momen
+            nama = belajar.pilih("topik", [x for x in mm["topik"] if x not in baru] or mm["topik"])
+            if nama == "checklist" and mm["nama"].startswith(("Harbolnas", "promo")):
+                kw = {"pilih": "checkout_promo"}
+        else:
+            nama = belajar.pilih("topik", [t for t in topik.TOPIK if t not in ("harga_wajar", "tren") and t not in baru])
     # harga wajar: hook angka/tanya saja ("banyak orang salah soal harga X" terdengar seperti menilai saham)
     gaya = belajar.pilih("gaya", ["angka", "tanya"] if nama == "harga_wajar" else list(naskah.GAYA_HOOK))
     sv = belajar.pilih("suara", ["Puck", "Fenrir", "Charon", "Orus"])
     hindari = {r.get("kode") for r in riw[-12:] if r.get("kode")}
-    return nama, gaya, sv, hindari
+    if nama == "harga_wajar":
+        kw = {"hindari": hindari}
+    return nama, gaya, sv, kw, mm
 
 
 def render(spec, rid, out_mp4):
@@ -63,10 +75,16 @@ def main():
     tgl = dt.date.fromisoformat(a.tanggal) if a.tanggal else now.date()
     slot = a.slot or ("a" if now.hour < 15 else "b")
     rid = f"{tgl.isoformat()}-{slot}"
-    nama, gaya, sv, hindari = pilih(tgl, slot, a.topik)
+    nama, gaya, sv, kw, mm = pilih(tgl, slot, a.topik)
     seed = int(tgl.strftime("%Y%m%d")) * 10 + (1 if slot == "a" else 2)
-    kw = {"hindari": hindari} if nama == "harga_wajar" else {}
+    if nama == "tren" and "data" not in kw:
+        kw = {"data": trenmod.pilih_tren()}
+        if not kw["data"]:
+            sys.exit("tidak ada tren relevan hari ini")
     bahan = topik.buat(nama, seed, **kw)
+    if mm and nama not in ("harga_wajar", "tren"):  # kaitkan pembuka dengan momen (Harbolnas, gajian, ...)
+        bahan["adegan"][0]["arah"] = f"Kaitkan pembuka dengan momen {mm['nama']} ({mm['sudut']}). " + bahan["adegan"][0]["arah"]
+        bahan["fakta"]["momen"] = mm["nama"]
     print(f"[{rid}] topik {bahan['topik']} | gaya {gaya} | suara {sv}", flush=True)
 
     nk = naskah.tulis(bahan, gaya, belajar.playbook())

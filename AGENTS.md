@@ -26,6 +26,7 @@ Claude dipakai manual untuk mengembangkan visual, audio, template, dan topik (ke
 | `pipeline/produksi.py` | Orkestrasi satu reel sampai mp4 lolos QA |
 | `pipeline/terbit.py` | GitHub Release (arsip) + posting Instagram (bila `IG_TOKEN` ada) + `data/riwayat.jsonl` |
 | `pipeline/belajar.py`, `ig.py` | Insight mingguan, skor, bobot pilihan (`data/bobot.json`), `data/playbook.md` untuk penulis naskah |
+| `pipeline/tren.py` | Momen kalender (Harbolnas, gajian, akhir tahun, ...) dan tren harian (Google Trends ID + Google News); slot malam ikut tren bila relevan (skor >= 7), tips umum tanpa angka baru |
 | `pipeline/komentar.py` | Balas komentar otomatis tiap 2 jam (workflow `komentar`), pengaman kata/angka, tidak pernah menyembunyikan/menghapus komentar, catatan `data/komentar.jsonl` |
 | `docs/checklist-tampilan.md` | Area aman Instagram dan aturan tampilan (dari tinjauan pemilik) |
 
