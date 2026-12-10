@@ -15,7 +15,9 @@ WIB = dt.timezone(dt.timedelta(hours=7))
 REPO = os.environ.get("GITHUB_REPOSITORY", "andiw72/valu_reels")
 BATAS = 5.6 * 3600  # detik, sebelum batas job 6 jam
 # (tanggal, jam, menit, slot, topik): pengganti reel 10 Des yang dihapus pemilik; setelah reset kuota TTS 15:00 WIB
-EKSTRA = [("2026-12-11", 15, 10, "c", "harga_waktu")]
+EKSTRA = [("2026-12-11", 15, 10, "c", "harga_waktu"),
+          # pengganti reel Dinda 10 Des: versi voxel ~45 dtk (permintaan pemilik 10 Des malam; reel lama dihapus pemilik setelah ini terbit)
+          ("2026-12-11", 15, 25, "d", "anggaran_503020", {"tokoh": "Dinda", "gaji": "4000000"})]
 
 
 def gh(*a):
@@ -29,10 +31,10 @@ def jatuh_tempo(now):
         t = dt.datetime.combine(hari, dt.time(jam, mnt), WIB)
         if t <= now:
             out.append(("produksi.yml", t, {"slot": slot, "posting": "true", "otomatis": "true"}))
-    for tgl, jam, mnt, slot, topik in EKSTRA:  # posting tambahan sekali jalan (pengganti reel yang dihapus pemilik)
+    for tgl, jam, mnt, slot, topik, *tambah in EKSTRA:  # posting tambahan sekali jalan (pengganti reel yang dihapus pemilik)
         t = dt.datetime.combine(dt.date.fromisoformat(tgl), dt.time(jam, mnt), WIB)
         if t <= now and t.date() == hari:
-            out.append(("produksi.yml", t, {"slot": slot, "topik": topik, "posting": "true", "otomatis": "true"}))
+            out.append(("produksi.yml", t, {"slot": slot, "topik": topik, "posting": "true", "otomatis": "true", **(tambah[0] if tambah else {})}))
     k = now.replace(minute=23, second=0, microsecond=0)
     if k > now:
         k -= dt.timedelta(hours=1)
