@@ -175,7 +175,9 @@ def video_bercover(path, cover, keluar=None):
     keluar = keluar or os.path.splitext(path)[0] + "_tiktok.mp4"
     fps = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=r_frame_rate", "-of", "csv=p=0", path],
                          capture_output=True, text=True).stdout.strip() or "30/1"
-    n, d = (int(x) for x in fps.split("/")); dur = d / n
+    import re
+    m = re.search(r"(\d+)\s*/\s*(\d+)", fps) or re.search(r"(\d+)()", fps)
+    n, d = int(m.group(1)), int(m.group(2) or 1); fps = f"{n}/{d}"; dur = d / n
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-loop", "1", "-framerate", fps, "-t", f"{dur:.4f}", "-i", cover, "-i", path,
                     "-f", "lavfi", "-t", f"{dur:.4f}", "-i", "anullsrc=r=48000:cl=stereo",
                     "-filter_complex", "[0:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,setsar=1,format=yuv420p[c];"
