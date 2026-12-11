@@ -180,6 +180,8 @@ def main():
     except Exception as e:  # noqa: BLE001
         print("cover gagal, pakai frame video:", str(e)[:200])
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", "1.2", "-i", mp4, "-frames:v", "1", "-q:v", "3", os.path.join(od, "cover.jpg")], check=True)
+    if bahan.get("sumber"):  # topik berita: kredit sumber di caption (tidak disebut di video)
+        nk["caption"] = nk["caption"].strip() + f"\n\nSumber: {bahan['sumber']}."
     open(os.path.join(od, "caption.txt"), "w").write(nk["caption"].strip() + "\n")
     meta = {"id": rid, "tanggal": tgl.isoformat(), "slot": slot, "topik": bahan["topik"], "topik_dasar": nama, "kode": bahan.get("kode"),
             "gaya": gaya, "suara": sv, "visual": kw.get("visual"), "durasi": hasil_qa["durasi"], "naskah": nk["adegan"], "model_naskah": nk.get("model"),

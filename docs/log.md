@@ -94,3 +94,9 @@
 - `remotion/src/hw.tsx`: hw_hook (kartu kode + penggaris harga), hw_roe (cincin ROE "laba per Rp100 modal" + batang modal -> harga pantas),
   hw_per (menara blok laba setahun x pengali), hw_bar (FCFE bank), hw_garis (garis bilangan harga kini/cara 1/cara 2/wajar + pita selisih).
 - Rumus mentah (BVPS x (ROE-3)/(15-3)) tidak lagi tampil di layar; narasi tanpa istilah teknis. Angka tetap dari data model.
+
+## 11 Des 2026 — topik berita proyeksi rupiah 2027
+- Permintaan pemilik: posting soal proyeksi rupiah Rp19.500/US$ akhir 2027 (analis sekuritas, diberitakan 10 Des 2026).
+- `topik.rupiah_2027` di `BERITA` (tidak ikut rotasi acak). Angka proyeksi dari berita (Q1 Rp18.800, Q2 Rp19.300, akhir 2027 Rp19.500);
+  ilustrasi US$100 dihitung dari proyeksi. Video tidak menyebut nama perusahaan; caption memberi kredit sumber (`bahan["sumber"]`).
+- Dijadwalkan lewat detak EKSTRA: Sabtu 12 Des 15:20 WIB slot c (setelah reset kuota TTS).
