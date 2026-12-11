@@ -17,7 +17,7 @@ Claude dipakai manual untuk mengembangkan visual, audio, template, dan topik (ke
 - Rahasia hanya di GitHub Secrets: `GEMINI_API_KEY`, `IG_TOKEN`, `ARSIP_TOKEN`, `TIKTOK_CLIENT_KEY`, `TIKTOK_CLIENT_SECRET`. Repo ini publik.
   Token yang berganti (token IG diperpanjang, refresh token TikTok) disimpan di Supabase IHSG koleksi pribadi, tidak pernah dicetak ke log.
 - TikTok ikut jadwal Instagram (keputusan pemilik 10 Des 2026): tiap reel yang terbit di IG juga diposting ke TikTok. Gagal TikTok tidak menggagalkan IG.
-  Saat ini DIJEDA (file `data/tiktok_jeda`) sampai pemilik mengabarkan hasil review TikTok for Developers; jangan hapus file itu tanpa izin pemilik.
+  Jeda: buat file `data/tiktok_jeda` (dinyalakan lagi atas permintaan pemilik 11 Des 2026 11:45 WIB). Selama aplikasi belum lolos audit, video masuk inbox TikTok pemilik.
 - Musik latar dibuat sendiri (`pipeline/musik.py`), bebas lisensi. JANGAN menaruh musik atau aset berlisensi pihak lain di repo.
 - Suara: Gemini TTS. Model VITS Wikidepia tidak dipakai (lisensinya melarang penggunaan komersial).
 
