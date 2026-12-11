@@ -47,6 +47,7 @@ FAKTA (satu-satunya sumber angka; tulis angka PERSIS seperti di sini, boleh vers
 {json.dumps(bahan['fakta'], ensure_ascii=False, indent=1)}
 
 GAYA HOOK: {GAYA_HOOK[gaya]}
+{('NADA: ' + bahan['nada']) if bahan.get('nada') else ''}
 Kalimat pertama maksimal {K1} kata dan harus membuat penasaran dalam 1 detik.
 
 RENCANA ADEGAN (ikuti jumlah kalimat per adegan dengan tepat):

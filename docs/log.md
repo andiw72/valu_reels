@@ -100,3 +100,4 @@
 - `topik.rupiah_2027` di `BERITA` (tidak ikut rotasi acak). Angka proyeksi dari berita (Q1 Rp18.800, Q2 Rp19.300, akhir 2027 Rp19.500);
   ilustrasi US$100 dihitung dari proyeksi. Video tidak menyebut nama perusahaan; caption memberi kredit sumber (`bahan["sumber"]`).
 - Dijadwalkan lewat detak EKSTRA: Sabtu 12 Des 15:20 WIB slot c (setelah reset kuota TTS).
+- 11 Des pagi: pemilik minta selingan komedi. `bahan["nada"]` (baru, opsional) diteruskan ke prompt naskah; rupiah_2027 diberi 2-3 humor receh orisinal (personifikasi dompet), tanpa mengejek pihak mana pun dan tanpa angka baru.

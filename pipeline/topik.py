@@ -573,22 +573,29 @@ def rupiah_2027(rng):
                   "contoh": f"US${usd}", "contoh_rupiah_akhir": rp(usd * akhir), "contoh_rupiah_kuartal_1": rp(usd * q1),
                   "selisih_contoh": rp(usd * (akhir - q1)), "sumber": "proyeksi analis sekuritas, bukan kepastian"},
         "sumber": "proyeksi Mirae Asset Sekuritas Indonesia, diberitakan media 10 Desember 2026",
+        # selingan komedi ringan (permintaan pemilik 11 Des): lelucon sendiri, bukan meniru akun/tokoh lain; tidak mengejek pihak mana pun
+        "nada": ("Informatif tapi santai, diselingi 2 sampai 3 humor receh khas obrolan anak muda Indonesia (personifikasi dompet atau dolar, "
+                 "plesetan ringan). Humor tidak boleh mengejek orang, lembaga, atau pejabat, tidak menyebut tokoh nyata, dan tidak menambah angka. "
+                 "Fakta dan angka tetap disampaikan jelas."),
         "adegan": [
             {"tpl": "hook", "data": {"kicker": "proyeksi kurs akhir 2027", "big": rp(akhir), "sub": "per dolar AS"}, "n": 2, "warna": "emas",
              "arah": f"Kalimat 1: analis sekuritas memproyeksikan rupiah bisa ke {rp(akhir)} per dolar AS di akhir 2027. "
-                     "Kalimat 2: terus apa artinya buat dompet kita? Sebut ini proyeksi, bukan kepastian. Jangan sebut nama perusahaan."},
+                     "Kalimat 2: humor, personifikasi dompet yang panik, misalnya 'Dompet: tunggu, aku belum siap.' "
+                     "Sebut ini proyeksi, bukan kepastian. Jangan sebut nama perusahaan."},
             {"tpl": "banding", "data": {"judul": "jalur proyeksi rupiah 2027", "rows": rows}, "n": 2, "warna": "emas",
              "arah": f"Kalimat 1: proyeksinya, akhir kuartal I sekitar {rp(q1)}, lalu akhir kuartal II sekitar {rp(q2)}. "
-                     f"Kalimat 2: akhir 2027 sekitar {rp(akhir)} per dolar."},
+                     f"Kalimat 2: akhir 2027 sekitar {rp(akhir)} per dolar, ditutup humor seperti 'grafiknya naik terus, sayangnya bukan saldo kita'."},
             {"tpl": "angka", "data": {"label": f"US${usd} jadi", "nilai": usd * akhir, "teks": rp(usd * akhir), "fmt": "rp",
                                       "sub": f"kalau kurs {rp(akhir)}"}, "n": 2, "warna": "emas",
              "arah": f"Kalimat 1: contoh, barang atau langganan seharga US${usd} jadi sekitar {rp(usd * akhir)}. "
                      f"Kalimat 2: dibanding kurs {rp(q1)}, selisihnya sekitar {rp(usd * (akhir - q1))} untuk barang yang sama. "
-                     "Contoh barang: gadget impor, langganan aplikasi berbayar dolar, tiket atau kuliah luar negeri."},
+                     "Contoh barang: gadget impor, langganan berbayar dolar, tiket atau kuliah luar negeri. "
+                     "Boleh humor ringan seperti 'barangnya sama, yang beda cuma rasa sakitnya'."},
             {"tpl": "daftar", "data": {"judul": "yang bisa disiapkan", "items": [
                 {"t": "Cek pengeluaran yang pakai dolar"}, {"t": "Rencanakan pembelian barang impor"}, {"t": "Proyeksi bisa meleset, jangan panik"}]},
-             "n": 3, "warna": "hijau", "arah": "Tiga kalimat pendek, satu per poin daftar, tanpa angka, tanpa menyebut produk atau instrumen tertentu."},
-            _cta("Ada pengeluaranmu yang pakai dolar?", "langganan"),
+             "n": 3, "warna": "hijau", "arah": ("Tiga kalimat pendek, satu per poin daftar, tanpa angka, tanpa menyebut produk atau instrumen tertentu. "
+                                                "Poin ketiga boleh humor: 'panik nggak bikin kurs turun, cuma bikin capek'.")},
+            _cta("Pengeluaran dolarmu apa? Jujur ya.", "langganan"),
         ],
         "disclaimer": "Proyeksi analis, bisa berubah. Bukan rekomendasi.",
         "hashtag": ["#rupiah", "#kursdolar", "#dolar"] + HASHTAG_DASAR,
