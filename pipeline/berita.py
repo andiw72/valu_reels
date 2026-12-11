@@ -139,7 +139,7 @@ Jawab JSON:
  "angka": [{{"label": "arti angka ini, 2-6 kata", "nilai": "angka persis dari artikel, pendek (maks 22 karakter)",
             "kalimat": "kalimat artikel tempat angka itu muncul, disalin persis"}}],   // 2 sampai 4 angka terpenting, yang utama dulu
  "kutipan": "potongan kutipan langsung tokoh dari artikel, maks 10 kata dan 60 karakter, disalin persis; kosong bila tidak ada",
- "penutur": "nama dan jabatan penutur kutipan, kosong bila tidak ada",
+ "penutur": "nama dan jabatan singkat penutur kutipan, maks 40 karakter (misalnya 'Sri Mulyani, Menkeu'), kosong bila tidak ada",
  "rantai": ["apa yang terjadi (maks 34 karakter, tanpa angka)", "dampaknya ke dompet/pasar/emiten (maks 34 karakter, tanpa angka)",
             "yang perlu diperhatikan (maks 34 karakter, tanpa angka)"],
  "tanya": "pertanyaan ajakan komentar netral, pakai kata kamu, maks 45 karakter, tanpa angka",
@@ -183,7 +183,8 @@ def bahan(kat, x, h, ang, kut, rantai):
                        "arah": f"Kalimat 1: {a['label']} {a['nilai']}. Kalimat 2: jelaskan artinya dengan bahasa sehari-hari, tanpa angka baru dan tanpa opini."})
     if kut:
         adegan.append({"tpl": "hook", "data": {"kicker": ("kata " + h.get("penutur", ""))[:44], "big": "“", "sub": kut}, "n": 2, "warna": "biru",
-                       "arah": f"Kalimat 1: HANYA kutipan persis ini tanpa tambahan: \"{kut}\". Kalimat 2: sebut penuturnya ({h.get('penutur', '')}) dan maksudnya, sederhana dan netral."})
+                       "arah": (f"Kalimat 1: HANYA kutipan persis ini tanpa tambahan: \"{kut}\". Kalimat 2: sebut nama singkat penuturnya "
+                                f"({(h.get('penutur') or '').split(',')[0][:30]}, tanpa jabatan panjang) dan maksud kutipan, sederhana dan netral, maks 12 kata.")})
     adegan.append({"tpl": "daftar", "data": {"judul": "rantai dampaknya", "items": [{"t": r} for r in rantai]}, "n": 3, "warna": "hijau",
                    "arah": "Tiga kalimat pendek, satu per poin daftar, tanpa angka baru, netral tanpa menilai tokoh atau kebijakan."})
     adegan.append({"tpl": "cta", "data": {"tanya": h.get("tanya") or "Menurutmu dampaknya ke kamu gimana?", "ketik": "terasa"}, "n": 1, "warna": "hijau",
