@@ -19,7 +19,9 @@ EKSTRA = [("2026-12-11", 15, 10, "c", "harga_waktu"),
           # pengganti reel Dinda 10 Des: versi voxel ~45 dtk (permintaan pemilik 10 Des malam; reel lama dihapus pemilik setelah ini terbit)
           ("2026-12-11", 15, 25, "d", "anggaran_503020", {"tokoh": "Dinda", "gaji": "4000000"}),
           # berita proyeksi rupiah 2027 (permintaan pemilik 11 Des pagi); setelah reset kuota TTS 15:00 WIB
-          ("2026-12-12", 15, 20, "c", "rupiah_2027")]
+          ("2026-12-12", 15, 20, "c", "rupiah_2027"),
+          # berita Wapres baru + cara membaca LHKPN (permintaan pemilik 11 Des sore)
+          ("2026-12-12", 16, 40, "e", "wapres_lhkpn")]
 
 
 def gh(*a):

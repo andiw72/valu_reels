@@ -603,7 +603,50 @@ def rupiah_2027(rng):
     }
 
 
-BERITA = {"rupiah_2027": rupiah_2027}
+def wapres_lhkpn(rng):
+    """Wapres baru Andi Amran Sulaiman (dilantik MPR 11 Des 2026; detik, CNN Indonesia, Jawa Pos) dan LHKPN periodik 2025
+    (Okezone, Fortune IDN, Pojoksatu). Sudut edukasi: cara membaca laporan kekayaan (aset - utang = kekayaan bersih).
+    Tanpa tokoh fiktif (orang nyata tidak digambar), netral, tanpa penilaian. Permintaan pemilik 11 Des 2026."""
+    T = 1e12; M = 1e9
+    aset, utang, bersih = 2035.282908505 * M, 313.86925 * M, 1721.413658505 * M
+    sb, kas, tb = 1113.894 * M, 595.749878155 * M, 304.12093775 * M
+    rows = [{"label": "Surat berharga", "nilai": sb / M, "teks": "Rp1,11 triliun", "warna": "emas", "sorot": True},
+            {"label": "Kas dan setara kas", "nilai": kas / M, "teks": "Rp595,75 miliar", "warna": "biru"},
+            {"label": "Tanah dan bangunan", "nilai": tb / M, "teks": "Rp304,12 miliar", "warna": "hijau"}]
+    rumus = [{"label": "Total aset", "nilai": aset / M, "teks": "Rp2,04 triliun", "warna": "biru"},
+             {"label": "Dikurangi utang", "nilai": utang / M, "teks": "Rp313,87 miliar", "warna": "merah"},
+             {"label": "Kekayaan bersih", "nilai": bersih / M, "teks": "Rp1,72 triliun", "warna": "emas", "sorot": True}]
+    porsi = round(sb / aset * 100)
+    return {
+        "topik": "wapres_lhkpn", "judul": "Membaca harta Wapres baru", "tanpa_tokoh": True,
+        "fakta": {"nama": "Andi Amran Sulaiman", "jabatan": "Wakil Presiden, dilantik 11 Desember 2026", "laporan": "LHKPN periodik 2025",
+                  "kekayaan_bersih": "Rp1,72 triliun", "total_aset": "Rp2,04 triliun", "utang": "Rp313,87 miliar",
+                  "surat_berharga": "Rp1,11 triliun", "kas_setara_kas": "Rp595,75 miliar", "tanah_bangunan": "Rp304,12 miliar",
+                  "porsi_surat_berharga": f"{porsi}% dari total aset"},
+        "nada": ("Netral dan informatif seperti jurnalis data. Jangan menilai, memuji, menyindir, atau berspekulasi soal pejabat; "
+                 "jangan bahas politik. Fokus mengajari cara membaca laporan kekayaan. Tanpa humor tentang orangnya."),
+        "sumber": "LHKPN periodik 2025 via pemberitaan media; pelantikan Wapres 11 Desember 2026",
+        "adegan": [
+            {"tpl": "hook", "data": {"kicker": "wapres baru, LHKPN 2025", "big": "Rp1,72 T", "sub": "kekayaan bersih yang dilaporkan"}, "n": 2, "warna": "emas",
+             "arah": "Kalimat 1: Andi Amran Sulaiman resmi dilantik jadi Wakil Presiden, dengan kekayaan bersih Rp1,72 triliun di LHKPN periodik 2025. "
+                     "Kalimat 2: kita bedah cara membaca laporan kekayaan seperti ini."},
+            {"tpl": "banding", "data": {"judul": "isi asetnya, LHKPN 2025", "rows": rows}, "n": 3, "warna": "emas",
+             "arah": f"Tiga kalimat: surat berharga Rp1,11 triliun, sekitar {porsi}% dari total aset; kas dan setara kas Rp595,75 miliar; "
+                     "tanah dan bangunan Rp304,12 miliar. Jelaskan singkat: surat berharga itu seperti saham, obligasi, atau reksa dana."},
+            {"tpl": "banding", "data": {"judul": "aset dikurangi utang", "rows": rumus}, "n": 2, "warna": "biru",
+             "arah": "Kalimat 1: total aset Rp2,04 triliun, dikurangi utang Rp313,87 miliar. Kalimat 2: hasilnya kekayaan bersih Rp1,72 triliun. "
+                     "Tekankan rumusnya: aset dikurangi utang."},
+            {"tpl": "daftar", "data": {"judul": "pelajaran buat kita", "items": [
+                {"t": "Kekayaan bersih = aset - utang"}, {"t": "Catat aset: tabungan, investasi, properti"}, {"t": "Catat semua utang, termasuk cicilan"}]},
+             "n": 3, "warna": "hijau", "arah": "Tiga kalimat pendek, satu per poin, tanpa angka: ajak penonton menghitung kekayaan bersihnya sendiri dengan rumus yang sama."},
+            _cta("Sudah pernah hitung kekayaan bersihmu?", "hitung"),
+        ],
+        "disclaimer": "Data LHKPN periodik 2025 yang dilaporkan, bukan nilai terkini. Edukasi, bukan penilaian.",
+        "hashtag": ["#lhkpn", "#wakilpresiden", "#kekayaanbersih"] + HASHTAG_DASAR,
+    }
+
+
+BERITA = {"rupiah_2027": rupiah_2027, "wapres_lhkpn": wapres_lhkpn}
 
 
 TOKOH = [  # persona cerita (fiktif); kerja dipilih sesuai topik
@@ -691,7 +734,7 @@ def buat(nama, seed, visual="cerita", **kw):
     """visual: 'cerita' (tokoh di latar hangat) atau 'angka' (pembuka angka besar, latar gelap). Dipilih bobot belajar."""
     rng = random.Random(seed)
     b = (TOPIK.get(nama) or BERITA[nama])(rng, **kw)
-    if visual == "cerita":
+    if visual == "cerita" and not b.get("tanpa_tokoh"):  # tanpa_tokoh: berita tentang orang nyata, tidak ada tokoh fiktif
         b = jadikan_cerita(b, rng)
     b = perpanjang(b)
     if visual == "cerita" and b["adegan"][0]["tpl"] == "cerita":  # adegan "intinya" juga dibawakan tokoh (porsi animasi lebih banyak)

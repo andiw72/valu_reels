@@ -109,3 +109,9 @@
 - `pipeline/permintaan.py`: deteksi kode emiten di komentar (huruf besar atau ada kata permintaan), status antre / tidak_bisa / dibahas.
 - komentar.py memberi status ke Gemini (tanpa field permintaan dilarang bilang "masuk antrean"); produksi slot harga wajar mendahulukan
   antrean tertua yang valid; caption memberi kredit "Request dari @user"; terbit.py membalas peminta setelah reel tayang.
+
+## 11 Des 2026 sore — topik berita Wapres baru + LHKPN
+- Permintaan pemilik: 1 post soal Andi Amran Sulaiman dilantik Wapres (11 Des 2026) dan hartanya. Fakta diverifikasi ke beberapa media
+  (pelantikan: detik, CNN Indonesia, Jawa Pos; LHKPN periodik 2025: Okezone, Fortune IDN, Pojoksatu).
+- `topik.wapres_lhkpn` (BERITA): sudut edukasi cara membaca laporan kekayaan (aset - utang = kekayaan bersih), nada netral tanpa penilaian.
+- Flag baru `tanpa_tokoh`: berita tentang orang nyata tidak diubah jadi cerita tokoh fiktif; voxel hanya Koin. Jadwal Sabtu 12 Des 16:40 WIB slot e.
