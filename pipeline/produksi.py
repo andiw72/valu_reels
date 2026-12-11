@@ -225,7 +225,9 @@ def main():
     hasil_qa = qa.periksa(mp4)
     print("[qa]", json.dumps(hasil_qa), flush=True)
     seri = {"harga_wajar": "harga wajar", "bedah_kilat": "bedah kilat", "tren": "lagi rame", "checklist": "checklist", "mitos_fakta": "mitos vs fakta",
-            "harga_waktu": "harga waktu", "gaji_habis": "relate", "untung_jualan": "bongkar usaha"}.get(nama, "hitung-hitungan")
+            "harga_waktu": "harga waktu", "gaji_habis": "relate", "untung_jualan": "bongkar usaha",
+            "berita_makro": "makro", "berita_tokoh": "tokoh", "berita_prabowo": "pidato", "berita_insider": "insider",
+            "berita_kongres": "saham AS"}.get(nama, "instrumen" if nama.startswith("inst_") else "hitung-hitungan")
     try:  # cover tipografi seragam untuk grid profil
         import base64
         cp = os.path.join("/tmp", f"{rid}-cover.json"); fj = os.path.join("/tmp", f"{rid}-frame.jpg")
