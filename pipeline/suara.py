@@ -141,6 +141,10 @@ def kalimat(show, suara, log):
     """Satu kalimat subtitle -> audio terbaik (galat ASR terendah). 3 take dengan suara utama, lalu 2 take cadangan
     (suara lain). Galat <= MAKS_WER lolos; sampai 0,3 tetap dipakai dan dicatat (keputusan pemilik: posting tidak terlalu ketat);
     di atas 0,3 video dibatalkan."""
+    if os.environ.get("SUARA_UJI") == "1":  # uji jalur tanpa kuota TTS (workflow uji-reel): nada lembut sepanjang ~2,6 kata/detik
+        n = int(SR * max(0.8, len(show.replace("**", "").split()) / 2.6)); q = np.arange(n) / SR
+        log.append({"show": show, "wer": 0.0, "dur": round(n / SR, 2), "uji": True})
+        return (0.08 * np.sin(2 * np.pi * 220 * q) * np.minimum(1, np.minimum(q, n / SR - q) / 0.05)).astype(np.float32)
     import asr
     say = angka.ucap(show); best = None
     calon = [suara, suara, suara, "Charon" if suara != "Charon" else "Puck", "Orus" if suara != "Orus" else "Fenrir"]
