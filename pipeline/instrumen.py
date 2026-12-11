@@ -1,8 +1,9 @@
 """Rotasi instrumen investasi (kategori `instrumen`, 2x seminggu; arahan pemilik 11 Des 2026): obligasi, emas, crypto, RDPU, komoditas.
 
 Angka hanya dari data publik yang diambil saat produksi (dan dihitung di sini), tidak dari AI:
-- FRED (St. Louis Fed, CSV tanpa kunci): yield obligasi pemerintah Indonesia 10 tahun (IRLTLT01IDM156N, bulanan, sumber OECD),
-  suku bunga pasar uang antarbank 3 bulan Indonesia (IR3TIB01IDM156N), inflasi tahunan (FPCPITOTLZGIDN).
+- FRED (St. Louis Fed, CSV tanpa kunci): suku bunga pasar uang antarbank overnight Indonesia (IRSTCI01IDM156N, bulanan, OECD),
+  inflasi tahunan (FPCPITOTLZGIDN). Seri yield SBN 10 tahun (IRLTLT01IDM156N) sudah 404 dan Stooq memakai tantangan bot
+  (11 Des 2026), jadi topik obligasi memakai kupon contoh (ilustrasi, ditulis begitu di video) sampai ada sumber yield resmi.
 - Yahoo Finance chart (tanpa kunci): emas COMEX GC=F, kurs IDR=X, minyak Brent BZ=F, batubara Newcastle MTF=F, tembaga HG=F.
 - CoinGecko (tanpa kunci): harga dan riwayat bitcoin dalam rupiah.
 Data gagal diambil: pembuat melempar galat, produksi.pilih jatuh ke topik cerita (slot tidak hilang).
@@ -88,8 +89,8 @@ def _turun_terdalam(seri):
 
 # ------------------------------------------------------------------ pembuat topik
 def inst_obligasi(rng):
-    s = fred("IRLTLT01IDM156N"); d, y = s[-1]; y0 = next((v for t, v in reversed(s) if t <= d.replace(year=d.year - 1)), s[0][1])
-    kupon = round(y * 4) / 4 / 100  # kupon ilustrasi = yield dibulatkan ke 0,25 terdekat
+    """Cara kerja kupon dan yield (harga berlawanan arah dengan yield). Kupon contoh, bukan yield pasar hari ini."""
+    kupon = rng.choice([6.0, 6.25, 6.5, 6.75]) / 100
     naik = _harga_obligasi(kupon, kupon + 0.01); turun = _harga_obligasi(kupon, kupon - 0.01)
     modal = rng.choice([10e6, 50e6, 100e6]); bunga = modal * kupon; bersih = bunga * 0.9
     rows = [{"label": "Yield turun 1%", "nilai": turun, "teks": num(turun, 1), "warna": "hijau"},
@@ -97,15 +98,13 @@ def inst_obligasi(rng):
             {"label": "Yield naik 1%", "nilai": naik, "teks": num(naik, 1), "warna": "merah", "sorot": True}]
     return {
         "topik": "inst_obligasi", "instrumen": "obligasi", "judul": "Yield obligasi itu apa sih?",
-        "fakta": {"yield_10_tahun": _p(y / 100, 2), "data_bulan": _bulan(d), "yield_setahun_lalu": _p(y0 / 100, 2),
-                  "kupon_ilustrasi": _p(kupon, 2), "modal": rp(modal), "modal_singkat": rp_singkat(modal), "kupon_setahun": rp(bunga),
+        "fakta": {"kupon_contoh": _p(kupon, 2) + " per tahun (contoh)", "modal": rp(modal), "modal_singkat": rp_singkat(modal), "kupon_setahun": rp(bunga),
                   "kupon_bersih_pajak_10%": rp(bersih), "harga_jika_yield_naik_1%": num(naik, 1) + " dari 100",
                   "harga_jika_yield_turun_1%": num(turun, 1) + " dari 100", "tenor": "10 tahun",
                   "turun_harga": _p(1 - naik / 100, 1), "naik_harga": _p(turun / 100 - 1, 1)},
-        "sumber": f"yield obligasi pemerintah Indonesia 10 tahun, OECD via FRED, data {_bulan(d)}",
         "adegan": [
-            {"tpl": "hook", "data": {"kicker": "yield SBN 10 tahun", "big": _p(y / 100, 2), "sub": "kok bisa harganya turun?"}, "n": 2, "warna": "biru",
-             "arah": (f"Kalimat 1: yield obligasi pemerintah 10 tahun sekitar {_p(y / 100, 2)} (data {_bulan(d)}). "
+            {"tpl": "hook", "data": {"kicker": "obligasi 10 tahun, kupon contoh", "big": _p(kupon, 2), "sub": "kok harganya bisa turun?"}, "n": 2, "warna": "biru",
+             "arah": (f"Kalimat 1: contoh obligasi 10 tahun dengan kupon {_p(kupon, 2)} setahun, kelihatannya aman dan pasti. "
                       "Kalimat 2: tapi banyak yang kaget, harga obligasi bisa turun.")},
             {"tpl": "angka", "data": {"label": f"kupon {_p(kupon, 2)} setahun", "nilai": bunga, "teks": rp(bunga), "fmt": "rp",
                                       "sub": f"dari modal {rp_singkat(modal)}, sebelum pajak"}, "n": 2, "warna": "hijau",
@@ -119,7 +118,7 @@ def inst_obligasi(rng):
              "n": 3, "warna": "biru", "arah": "Tiga kalimat pendek tanpa angka baru, satu per poin, bahasa sehari-hari."},
             _cta("Kamu lebih suka kupon rutin atau harga naik?", "kupon"),
         ],
-        "disclaimer": "Ilustrasi kupon dan tenor, pajak 10%. Edukasi, bukan rekomendasi.",
+        "disclaimer": "Kupon dan tenor contoh, pajak 10%. Edukasi, bukan rekomendasi.",
         "hashtag": ["#obligasi", "#sbn", "#yield"] + HASHTAG,
     }
 
@@ -189,17 +188,17 @@ def inst_crypto(rng):
 
 
 def inst_rdpu(rng):
-    s = fred("IR3TIB01IDM156N"); d, r = s[-1]; inf = fred("FPCPITOTLZGIDN", maks_hari=800); di, i = inf[-1]
+    s = fred("IRSTCI01IDM156N"); d, r = s[-1]; inf = fred("FPCPITOTLZGIDN", maks_hari=800); di, i = inf[-1]
     modal = rng.choice([5e6, 10e6, 25e6]); hasil = modal * r / 100; riil = r - i
     return {
         "topik": "inst_rdpu", "instrumen": "rdpu", "judul": "Reksa dana pasar uang ngikutin apa?",
-        "fakta": {"bunga_pasar_uang_3_bulan": _p(r / 100, 2), "data_bulan": _bulan(d), "inflasi_tahunan": _p(i / 100, 1), "tahun_inflasi": str(di.year),
+        "fakta": {"bunga_pasar_uang_antarbank": _p(r / 100, 2), "data_bulan": _bulan(d), "inflasi_tahunan": _p(i / 100, 1), "tahun_inflasi": str(di.year),
                   "modal": rp(modal), "modal_singkat": rp_singkat(modal), "imbal_setahun_kasar": rp(round(hasil, -3)),
                   "selisih_dengan_inflasi": _p(riil / 100, 2)},
-        "sumber": f"suku bunga antarbank 3 bulan Indonesia ({_bulan(d)}) dan inflasi {di.year}, OECD/Bank Dunia via FRED",
+        "sumber": f"suku bunga pasar uang antarbank overnight Indonesia ({_bulan(d)}) dan inflasi {di.year}, OECD/Bank Dunia via FRED",
         "adegan": [
-            {"tpl": "hook", "data": {"kicker": "bunga pasar uang 3 bulan", "big": _p(r / 100, 2), "sub": "RDPU ngikutin ini"}, "n": 2, "warna": "biru",
-             "arah": (f"Kalimat 1: suku bunga pasar uang 3 bulan sekitar {_p(r / 100, 2)} (data {_bulan(d)}). "
+            {"tpl": "hook", "data": {"kicker": "bunga pasar uang antarbank", "big": _p(r / 100, 2), "sub": "RDPU ngikutin ini"}, "n": 2, "warna": "biru",
+             "arah": (f"Kalimat 1: suku bunga pasar uang antarbank sekitar {_p(r / 100, 2)} (data {_bulan(d)}). "
                       "Kalimat 2: imbal hasil reksa dana pasar uang biasanya bergerak mengikuti angka ini.")},
             {"tpl": "angka", "data": {"label": f"{rp_singkat(modal)} setahun", "nilai": hasil, "teks": rp_singkat(hasil), "fmt": "rp",
                                       "sub": "ilustrasi kasar, sebelum biaya"}, "n": 2, "warna": "hijau",
