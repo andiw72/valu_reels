@@ -94,7 +94,7 @@ def pilih(tgl, slot, paksa=None):
     # harga wajar: hook angka/tanya saja ("banyak orang salah soal harga X" terdengar seperti menilai saham)
     gaya = belajar.pilih("gaya", ["angka", "tanya"] if nama in ("harga_wajar", "bedah_kilat") else
                          [g for g in naskah.GAYA_HOOK if g != "salah"] if nama.startswith(("berita_", "inst_")) else list(naskah.GAYA_HOOK))
-    sv = belajar.pilih("suara", ["Puck", "Fenrir", "Charon", "Orus"])
+    sv = "Orus"  # suara tetap Gemini Orus; cadangan Chirp Fenrir saat kuota habis (pemilik 11 Des 2026 22:35)
     # cerita (tokoh di latar hangat) jadi bawaan; angka gelap hanya eksplorasi 15% (masukan pemilik 10 Des 2026: slot tanpa tokoh terasa turun)
     # sejak 10 Des 2026 malam selalu cerita (pemilik: porsi animasi lebih banyak, slot tanpa tokoh turun kualitasnya)
     kw["visual"] = "cerita"
@@ -256,7 +256,7 @@ def main():
         nk["caption"] = nk["caption"].strip() + f"\n\nSumber: {bahan['sumber']}."
     open(os.path.join(od, "caption.txt"), "w").write(nk["caption"].strip() + "\n")
     meta = {"id": rid, "tanggal": tgl.isoformat(), "slot": slot, "topik": bahan["topik"], "topik_dasar": nama, "kode": bahan.get("kode"), "kode_list": bahan.get("kode_list"), **PILIHAN,
-            "gaya": gaya, "suara": sv, "visual": kw.get("visual"), "durasi": hasil_qa["durasi"], "naskah": nk["adegan"], "model_naskah": nk.get("model"),
+            "gaya": gaya, "suara": suara.suara_dipakai(sv), "visual": kw.get("visual"), "durasi": hasil_qa["durasi"], "naskah": nk["adegan"], "model_naskah": nk.get("model"),
             "suara_log": log, "qa": hasil_qa, "caption": nk["caption"], "judul_cover": nk.get("judul_cover"), "spec": spec}
     json.dump(meta, open(os.path.join(od, "meta.json"), "w"), ensure_ascii=False, indent=1)
     # Keputusan pemilik 9 Des 2026: posting tidak perlu terlalu ketat. Yang memblokir hanya cacat berat

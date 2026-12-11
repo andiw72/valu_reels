@@ -141,3 +141,7 @@
   tertulis persis di artikel, minimal 2 angka terverifikasi, pidato wajib kutipan terverifikasi (maks 15 kata). Link berita 30 hari terakhir tidak dipakai ulang.
 - Insider dan Kongres sementara dari berita media: data resmi IDX di balik proteksi bot, data Kongres resmi berupa PDF/formulir.
 - Uji Actions 11 Des: makro (subsidi BBM, CNBC), tokoh, prabowo (dana desa, CNN Indonesia) lolos verifikasi.
+
+## 11 Des 2026 malam: suara Orus + cadangan Chirp Fenrir
+- Suara tetap Gemini Orus (tidak lagi dipilih bobot). 429 harian/berulang: `suara.susun` mengulang seluruh reel dengan Chirp 3 HD Fenrir.
+- Take cadangan beda suara dihapus (satu suara per reel). `meta.suara` mencatat `chirp:Fenrir` bila cadangan dipakai.

@@ -81,14 +81,13 @@ def tts(teks, suara=SUARA_BAWAAN, gaya=GAYA):
     """Kembalikan (audio float32, sr, model). Mencoba Interactions API lalu generateContent untuk tiap model.
     Permintaan diberi jeda supaya tidak kena batas 429; bila tetap 429, langsung pindah model berikutnya."""
     galat = []
-    if chirp_aktif():
+    if MESIN["aktif"] == "chirp":
         try:
-            return tts_chirp(teks, suara)
-        except urllib.error.HTTPError as e:  # gagal (kuota/billing): jatuh ke Gemini TTS
-            galat.append(f"chirp HTTP {e.code} {e.read()[:300]!r}")
-            print("chirp gagal, pakai Gemini:", galat[-1][:300], flush=True)
+            return tts_chirp(teks, CHIRP_SUARA)
+        except urllib.error.HTTPError as e:
+            raise RuntimeError(f"chirp HTTP {e.code} {e.read()[:300]!r}")
         except (urllib.error.URLError, TimeoutError, KeyError, ValueError) as e:
-            galat.append(f"chirp {type(e).__name__}")
+            raise RuntimeError(f"chirp {type(e).__name__}")
     tunggu = JEDA_TTS - (time.time() - _TERAKHIR[0])
     if tunggu > 0:
         time.sleep(tunggu)
@@ -131,8 +130,18 @@ def tts(teks, suara=SUARA_BAWAAN, gaya=GAYA):
 CHIRP_URL = "https://texttospeech.googleapis.com/v1/text:synthesize"
 
 
-def chirp_aktif():
-    return bool(os.environ.get("GCP_TTS_KEY") or os.environ.get("GCP_SA_JSON")) and os.environ.get("TTS_MESIN", "gemini") == "chirp"
+# Keputusan pemilik 11 Des 2026 22:35: suara utama Gemini Orus; kuota Gemini habis -> seluruh reel diulang dengan Chirp Fenrir
+# (satu reel tidak pernah mencampur dua suara). TTS_MESIN=chirp memaksa Chirp dari awal (uji).
+CHIRP_SUARA = os.environ.get("CHIRP_SUARA", "Fenrir")
+MESIN = {"aktif": "chirp" if os.environ.get("TTS_MESIN") == "chirp" else "gemini"}
+
+
+def chirp_ada():
+    return bool(os.environ.get("GCP_TTS_KEY") or os.environ.get("GCP_SA_JSON"))
+
+
+class KuotaHabis(RuntimeError):
+    pass
 
 
 def _gcp_token():
@@ -190,7 +199,7 @@ def kalimat(show, suara, log):
         return (0.08 * np.sin(2 * np.pi * 220 * q) * np.minimum(1, np.minimum(q, n / SR - q) / 0.05)).astype(np.float32)
     import asr
     say = angka.ucap(show); best = None
-    calon = [suara, suara, suara, "Charon" if suara != "Charon" else "Puck", "Orus" if suara != "Orus" else "Fenrir"]
+    calon = [suara, suara, suara]  # satu suara per reel (pemilik 11 Des 2026)
     # semua model kena batas per menit (429): tunggu lalu ulang, maksimal 4 putaran (reel panjang = banyak kalimat)
     for k, sv in enumerate(calon + [suara] * 4):
         if k >= len(calon) and best is not None:
@@ -200,6 +209,10 @@ def kalimat(show, suara, log):
         except RuntimeError as e:
             msg = str(e)
             print("tts gagal:", msg[-420:] if "429" in msg else msg[:200])
+            if "429" in msg and MESIN["aktif"] == "gemini" and chirp_ada():
+                MESIN["n429"] = MESIN.get("n429", 0) + 1
+                if "PerDay" in msg or MESIN["n429"] >= 2:  # kuota harian (atau 429 berulang): pindah ke Chirp Fenrir untuk seluruh reel
+                    raise KuotaHabis(msg[-200:])
             if "429" in msg:
                 time.sleep(35 if k < len(calon) else 65)
             continue
@@ -220,7 +233,21 @@ def kalimat(show, suara, log):
 
 
 def susun(adegan_kalimat, suara):
-    """adegan_kalimat: [[show, ...], ...]. Kembalikan (vo float32, timing [{dur, caps}], log)."""
+    """adegan_kalimat: [[show, ...], ...]. Kembalikan (vo float32, timing [{dur, caps}], log).
+    Kuota Gemini habis di tengah jalan: seluruh reel disusun ulang dengan Chirp (suara konsisten)."""
+    try:
+        return _susun(adegan_kalimat, suara)
+    except KuotaHabis as e:
+        print(f"[suara] kuota Gemini habis ({str(e)[:120]}); seluruh reel pakai Chirp {CHIRP_SUARA}", flush=True)
+        MESIN["aktif"] = "chirp"
+        return _susun(adegan_kalimat, CHIRP_SUARA)
+
+
+def suara_dipakai(suara):
+    return f"chirp:{CHIRP_SUARA}" if MESIN["aktif"] == "chirp" else suara
+
+
+def _susun(adegan_kalimat, suara):
     timing, klip, t0, log = [], [], 0.0, []
     for i, ks in enumerate(adegan_kalimat):
         t = FIRST_LEAD if i == 0 else LEAD; caps = []

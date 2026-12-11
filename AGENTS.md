@@ -22,12 +22,14 @@ Claude dipakai manual untuk mengembangkan visual, audio, template, dan topik (ke
   identitas visual khas mereka. Topik dan cover memakai sudut dan palet valu.id sendiri.
 - Tanpa promosi di video: tidak menyebut merek, aplikasi, situs, link, atau link di bio.
 - Gagal QA (flicker, klik audio, loudness, spek, suara tidak jelas) = tidak terbit.
-- Rahasia hanya di GitHub Secrets: `GEMINI_API_KEY`, `IG_TOKEN`, `ARSIP_TOKEN`, `TIKTOK_CLIENT_KEY`, `TIKTOK_CLIENT_SECRET`. Repo ini publik.
+- Rahasia hanya di GitHub Secrets: `GEMINI_API_KEY`, `IG_TOKEN`, `ARSIP_TOKEN`, `TIKTOK_CLIENT_KEY`, `TIKTOK_CLIENT_SECRET`, `GCP_TTS_KEY`. Repo ini publik.
   Token yang berganti (token IG diperpanjang, refresh token TikTok) disimpan di Supabase IHSG koleksi pribadi, tidak pernah dicetak ke log.
 - TikTok ikut jadwal Instagram (keputusan pemilik 10 Des 2026): tiap reel yang terbit di IG juga diposting ke TikTok. Gagal TikTok tidak menggagalkan IG.
   Jeda: buat file `data/tiktok_jeda` (dinyalakan lagi atas permintaan pemilik 11 Des 2026 11:45 WIB). Selama aplikasi belum lolos audit, video masuk inbox TikTok pemilik.
 - Musik latar dibuat sendiri (`pipeline/musik.py`), bebas lisensi. JANGAN menaruh musik atau aset berlisensi pihak lain di repo.
-- Suara: Gemini TTS. Model VITS Wikidepia tidak dipakai (lisensinya melarang penggunaan komersial).
+- Suara: Gemini TTS suara Orus (pemilik 11 Des 2026). Kuota Gemini habis: seluruh reel diulang dengan Google Cloud Chirp 3 HD
+  suara Fenrir (`GCP_TTS_KEY`, gratis 1 juta karakter/bulan, budget alert $1). Satu reel tidak mencampur dua suara. Model VITS Wikidepia
+  tidak dipakai (lisensinya melarang penggunaan komersial).
 
 ## Peta
 | Bagian | Isi |
