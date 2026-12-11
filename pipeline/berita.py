@@ -178,8 +178,7 @@ def bahan(kat, x, h, ang, kut, rantai):
                "arah": (f"Kalimat 1: {utama['label']} {utama['nilai']} (berita {tgl}). Kalimat 2: kenapa ini penting buat dompetmu? "
                         "Tetap netral, tanpa opini.")}]
     for a in ang[1:3]:
-        adegan.append({"tpl": "angka", "data": {"label": a["label"], "nilai": angka_dalam(a["nilai"])[0], "teks": a["nilai"], "fmt": "num", "sub": topik},
-                       "n": 2, "warna": "emas",
+        adegan.append({"tpl": "hook", "data": {"kicker": a["label"][:40], "big": a["nilai"], "sub": topik}, "n": 2, "warna": "emas",
                        "arah": f"Kalimat 1: {a['label']} {a['nilai']}. Kalimat 2: jelaskan artinya dengan bahasa sehari-hari, tanpa angka baru dan tanpa opini."})
     if kut:
         adegan.append({"tpl": "hook", "data": {"kicker": ("kata " + h.get("penutur", ""))[:44], "big": "“", "sub": kut}, "n": 2, "warna": "biru",
