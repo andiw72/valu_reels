@@ -23,6 +23,8 @@ jobs:
       GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
+      - name: Pasang ffmpeg (cover TikTok)
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
       - name: Unduh rilis
         run: mkdir -p "out/${{ inputs.id }}" && gh release download "reel-${{ inputs.id }}" -D "out/${{ inputs.id }}" -R "$GITHUB_REPOSITORY" --clobber
       - name: Terbit

@@ -29,6 +29,8 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
+      - name: Pasang ffmpeg (cover TikTok)
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
       - name: Ambil hasil dari Release
         run: |
           mkdir -p "out/${{ inputs.id }}"
