@@ -93,6 +93,15 @@ def _tanggal(w):
 
 def pilih_berita(kat, hindari=(), maks_coba=3):
     import gemini
+    import os
+    if os.environ.get("BERITA_LINK"):  # artikel dipaksa (uji atau permintaan pemilik)
+        l = os.environ["BERITA_LINK"]
+        x = next((i for i in feed(jam=24 * 7) if i["link"] == l), None)
+        if not x:
+            h = _get(l).decode("utf-8", "ignore"); m = re.search(r"<title>(.*?)</title>", h, re.S)
+            media = next((md for md, u in FEED if u.split("/")[2] == l.split("/")[2]), l.split("/")[2])
+            x = {"judul": html.unescape(m.group(1)).strip() if m else l, "link": l, "waktu": dt.datetime.now(dt.timezone.utc), "media": media}
+        return ekstrak(kat, x)
     item = [x for x in feed() if x["link"] not in hindari][:60]
     if not item:
         raise RuntimeError("feed berita kosong")

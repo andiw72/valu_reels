@@ -7,6 +7,12 @@ on:
       topik:
         description: "topik, contoh berita_makro, inst_emas, bedah_kilat"
         required: true
+      suara:
+        description: "uji (nada, tanpa kuota) atau chirp (Google Cloud Chirp 3 HD)"
+        default: "uji"
+      berita_link:
+        description: "paksa artikel berita (opsional, untuk topik berita_*)"
+        default: ""
 permissions:
   contents: write
 concurrency:
@@ -19,6 +25,7 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      BERITA_LINK: ${{ inputs.berita_link }}
       SUARA_UJI: ${{ inputs.suara == 'chirp' && '0' || '1' }}
       TTS_MESIN: ${{ inputs.suara == 'chirp' && 'chirp' || 'gemini' }}
       GCP_TTS_KEY: ${{ secrets.GCP_TTS_KEY }}
