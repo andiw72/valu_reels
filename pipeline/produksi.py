@@ -45,7 +45,18 @@ def pilih(tgl, slot, paksa=None):
         kat, sk, pengisi = rotasi.pilih_kategori(tgl, slot, riw, ada_tren=bool(t))
         PILIHAN.update(kategori=kat, skor_rotasi=sk, pengisi=pengisi)
         print(f"[rotasi] kategori {kat} skor {sk}{' (pengisi)' if pengisi else ''}", flush=True)
-        if kat == "tren":
+        kilat = []
+        if pengisi:  # antrean request menumpuk: bedah kilat 3 emiten di slot pengisi (pemilik 11 Des 2026)
+            try:
+                import permintaan
+                db = topik.emiten_db(); kilat = permintaan.kilat(set(topik.calon_wajar(db)), gg["kode"])
+            except Exception as e:  # noqa: BLE001
+                print("[permintaan] kilat lewati:", str(e)[:150], flush=True)
+        if kilat:
+            nama, kw = "bedah_kilat", {"db": db, "kode": kilat}
+            PILIHAN.update(kategori="bedah_kilat", dari_permintaan=True)
+            print("[permintaan] bedah kilat:", kilat, flush=True)
+        elif kat == "tren":
             nama, kw = "tren", {"data": t}
         else:
             daftar = rotasi.pembuat().get(kat) or rotasi.pembuat()["cerita"]
@@ -89,8 +100,11 @@ def pilih(tgl, slot, paksa=None):
         try:  # permintaan penonton dari komentar didahulukan (pipeline/permintaan.py)
             import permintaan
             db = topik.emiten_db(); kode = permintaan.berikut(set(topik.calon_wajar(db)), hindari)
-            if kode:
-                kw.update(db=db, kode=kode); print("[permintaan] harga wajar dari antrean:", kode, flush=True)
+            if kode and permintaan.terpakai_minggu_ini(riw, tgl) >= permintaan.JATAH:
+                print(f"[permintaan] jatah {permintaan.JATAH} slot antrean minggu ini habis; slot ini pilihan sistem", flush=True)
+            elif kode:
+                kw.update(db=db, kode=kode); PILIHAN["dari_permintaan"] = True
+                print("[permintaan] harga wajar dari antrean:", kode, flush=True)
         except Exception as e:  # noqa: BLE001
             print("[permintaan] lewati:", str(e)[:150], flush=True)
     return nama, gaya, sv, kw, mm
@@ -181,7 +195,7 @@ def main():
     spec = {"id": rid, "fps": 30, "audio": f"{rid}.wav", "disclaimer": bahan["disclaimer"], "scenes": scenes,
             "glow": "#10B981" if scenes[0]["warna"] == "hijau" else "#F59E0B", "latar": bahan.get("latar")}
     # animasi voxel = standar sejak 10 Des 2026 malam (keputusan pemilik), kecuali harga wajar emiten (gaya grafik profesional)
-    if nama != "harga_wajar" and os.environ.get("VOXEL", "1") == "1":
+    if nama not in ("harga_wajar", "bedah_kilat") and os.environ.get("VOXEL", "1") == "1":
         import voxel_aset
         import voxel_rencana
         vs, nama_tokoh = voxel_rencana.bangun(scenes, bahan.get("latar"))
@@ -193,7 +207,7 @@ def main():
     render(spec, rid, mp4)
     hasil_qa = qa.periksa(mp4)
     print("[qa]", json.dumps(hasil_qa), flush=True)
-    seri = {"harga_wajar": "harga wajar", "tren": "lagi rame", "checklist": "checklist", "mitos_fakta": "mitos vs fakta",
+    seri = {"harga_wajar": "harga wajar", "bedah_kilat": "bedah kilat", "tren": "lagi rame", "checklist": "checklist", "mitos_fakta": "mitos vs fakta",
             "harga_waktu": "harga waktu", "gaji_habis": "relate", "untung_jualan": "bongkar usaha"}.get(nama, "hitung-hitungan")
     try:  # cover tipografi seragam untuk grid profil
         import base64
@@ -202,7 +216,7 @@ def main():
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{t_fr:.2f}", "-i", mp4, "-frames:v", "1", "-vf", "crop=1080:1060:0:0,scale=720:-2", "-q:v", "4", fj], check=True)
         gambar = "data:image/jpeg;base64," + base64.b64encode(open(fj, "rb").read()).decode()
         json.dump({"judul": nk.get("judul_cover") or bahan["judul"], "seri": seri, "warna": scenes[0]["warna"], "gambar": gambar,
-                   "no": bahan.get("kode") or "edukasi"}, open(cp, "w"), ensure_ascii=False)
+                   "no": bahan.get("kode") or ("kilat" if bahan.get("kode_list") else "edukasi")}, open(cp, "w"), ensure_ascii=False)
         cmd = ["npx", "remotion", "still", "src/index.ts", "Cover", os.path.join(od, "cover.png"), f"--props={cp}", "--log=error"]
         if os.environ.get("CHROME"):
             cmd += [f"--browser-executable={os.environ['CHROME']}"]
@@ -212,9 +226,9 @@ def main():
     except Exception as e:  # noqa: BLE001
         print("cover gagal, pakai frame video:", str(e)[:200])
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", "1.2", "-i", mp4, "-frames:v", "1", "-q:v", "3", os.path.join(od, "cover.jpg")], check=True)
-    if nama == "harga_wajar" and bahan.get("kode"):  # kredit penonton yang meminta emiten ini
+    if nama in ("harga_wajar", "bedah_kilat") and (bahan.get("kode") or bahan.get("kode_list")):  # kredit penonton yang meminta emiten ini
         import permintaan
-        orang = permintaan.peminta(bahan["kode"])[:3]
+        orang = list(dict.fromkeys(u for k in (bahan.get("kode_list") or [bahan["kode"]]) for u in permintaan.peminta(k)))[:3]
         if orang:
             kredit = f"Request dari {', '.join('@' + u for u in orang)}, makasih! 🙌"
             cap = nk["caption"].strip(); dis = bahan.get("disclaimer", "")
@@ -222,7 +236,7 @@ def main():
     if bahan.get("sumber"):  # topik berita: kredit sumber di caption (tidak disebut di video)
         nk["caption"] = nk["caption"].strip() + f"\n\nSumber: {bahan['sumber']}."
     open(os.path.join(od, "caption.txt"), "w").write(nk["caption"].strip() + "\n")
-    meta = {"id": rid, "tanggal": tgl.isoformat(), "slot": slot, "topik": bahan["topik"], "topik_dasar": nama, "kode": bahan.get("kode"), **PILIHAN,
+    meta = {"id": rid, "tanggal": tgl.isoformat(), "slot": slot, "topik": bahan["topik"], "topik_dasar": nama, "kode": bahan.get("kode"), "kode_list": bahan.get("kode_list"), **PILIHAN,
             "gaya": gaya, "suara": sv, "visual": kw.get("visual"), "durasi": hasil_qa["durasi"], "naskah": nk["adegan"], "model_naskah": nk.get("model"),
             "suara_log": log, "qa": hasil_qa, "caption": nk["caption"], "judul_cover": nk.get("judul_cover"), "spec": spec}
     json.dump(meta, open(os.path.join(od, "meta.json"), "w"), ensure_ascii=False, indent=1)

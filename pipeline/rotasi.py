@@ -75,7 +75,8 @@ def status(riw, tgl):
 def gugur(riw, tgl):
     """Yang sudah tayang minggu ini: topik_dasar, kode emiten, instrumen, judul tren."""
     m = minggu_ini(riw, tgl)
-    return {"topik": {r.get("topik_dasar") for r in m}, "kode": {r.get("kode") for r in m if r.get("kode")},
+    return {"topik": {r.get("topik_dasar") for r in m},
+            "kode": {r.get("kode") for r in m if r.get("kode")} | {k for r in m for k in (r.get("kode_list") or [])},
             "instrumen": {r.get("instrumen") for r in m if r.get("instrumen")}}
 
 

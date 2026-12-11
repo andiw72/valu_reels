@@ -98,7 +98,7 @@ def periksa(bahan, hasil):
     if not isinstance(ad, list) or len(ad) != len(bahan["adegan"]):
         return [f"jumlah adegan harus {len(bahan['adegan'])}"]
     z = izin(bahan)
-    larang = LARANG_UMUM + (LARANG_SAHAM if bahan["topik"] == "harga_wajar" else [])
+    larang = LARANG_UMUM + (LARANG_SAHAM if bahan["topik"] in ("harga_wajar", "bedah_kilat") else [])
     for i, (a, ks) in enumerate(zip(bahan["adegan"], ad)):
         if not isinstance(ks, list) or len(ks) != a["n"]:
             salah.append(f"adegan {i + 1} harus tepat {a['n']} kalimat")

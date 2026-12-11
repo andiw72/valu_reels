@@ -47,7 +47,7 @@ def media_terbaru():
 
 
 def komentar(mid):
-    d = ig._req("GET", f"{mid}/comments", {"fields": "id,text,username,timestamp,replies{username}", "limit": 50})
+    d = ig._req("GET", f"{mid}/comments", {"fields": "id,text,username,timestamp,like_count,replies{username}", "limit": 50})
     return d.get("data", [])
 
 
@@ -125,7 +125,7 @@ def main(dry=False):
             # kode emiten disebut: huruf besar semua, atau ada kata permintaan ("coba", "bahas", "hitung", ...)
             kode = [k for k in permintaan.deteksi(teks, kode_ada) if re.search(rf"\b{k}\b", teks) or MINTA.search(teks)]
             if kode:
-                item["permintaan"] = ([permintaan.catat(k, c.get("username"), c["id"], m["id"], valid, db) for k in kode] if not dry
+                item["permintaan"] = ([permintaan.catat(k, c.get("username"), c["id"], m["id"], valid, db, suka=c.get("like_count", 0)) for k in kode] if not dry
                                       else [{"kode": k, "status": "antre (dry)" if k in valid else "tidak bisa (dry)"} for k in kode])
             baru.append(item)
         if not baru:

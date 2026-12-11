@@ -393,6 +393,36 @@ def harga_wajar(rng, db=None, hindari=(), kode=None):
     }
 
 
+def bedah_kilat(rng, db=None, kode=(), hindari=()):
+    """Bedah kilat 3 emiten dari antrean request (pemilik 11 Des 2026): tiap emiten harga sekarang, dua cara, harga wajar model.
+    Dipakai saat antrean valid > permintaan.KILAT, di slot pengisi rotasi. Gaya grafik profesional tanpa tokoh."""
+    db = db or emiten_db(); valid = set(calon_wajar(db))
+    ks = [k for k in kode if k in valid][:3]
+    if len(ks) < 2:
+        raise RuntimeError("bedah kilat butuh minimal 2 emiten valid")
+    fakta = {"emiten": ", ".join(ks), "coe": "15%", "g": "3%"}; adegan = []
+    hook = {"tpl": "hook", "data": {"kicker": "bedah kilat harga wajar", "big": " · ".join(ks)}, "n": 2, "warna": "biru",
+            "arah": f"Kalimat 1: kamu minta, kita hitung: {', '.join(ks)} sekaligus. Kalimat 2: masing-masing pakai dua cara yang sama, cepat."}
+    adegan.append(hook)
+    for k in ks:
+        d = db[k]
+        p, f, froe = (float(d[x]) for x in ("p", "f", "froe"))
+        bank = d.get("fam") == "A"; kedua = float(d["fcfe"] if bank else d["fper"])
+        gap = (f / p - 1) * 100; posisi = "di bawah" if gap > 0 else "di atas"; asof = str(d.get("asof") or "").split(" ")[0]
+        fakta.update({f"{k}_harga": rp(p), f"{k}_cara1": rp(froe), f"{k}_cara2": rp(kedua), f"{k}_wajar": rp(f),
+                      f"{k}_selisih": f"{num(abs(gap), 0)}% {posisi} harga wajar", f"{k}_data_per": asof})
+        adegan.append({"tpl": "hw_garis", "data": {"judul": f"{k}, data {asof}", "sub": "cara 1: modal x laba · cara 2: " + ("arus kas" if bank else "laba x pengali"),
+                                                    "harga": p, "cara1": froe, "cara2": kedua, "wajar": f, "lab1": "cara 1", "lab2": "cara 2"},
+                       "n": 2, "warna": "hijau" if gap > 0 else "emas", "pas": True,
+                       "arah": (f"Kalimat 1: {k} sekarang {rp(p)}; cara 1 sekitar {rp(froe)}, cara 2 sekitar {rp(kedua)}. "
+                                f"Kalimat 2: rata-ratanya {rp(f)}, harga sekarang {num(abs(gap), 0)}% {posisi} harga wajar model. "
+                                "Jangan pakai kata beli, jual, murah, mahal, atau rekomendasi.")})
+    adegan.append(_cta("Emiten apa yang mau dihitung berikutnya?", "TLKM" if "TLKM" not in ks else "BBRI"))
+    return {"topik": "bedah_kilat", "kode_list": ks, "judul": "Bedah kilat " + ", ".join(ks), "fakta": fakta, "adegan": adegan, "tanpa_tokoh": True,
+            "disclaimer": "Hitungan model sederhana. Bukan rekomendasi beli/jual.",
+            "hashtag": ["#hargawajar", "#saham", "#valuasisaham", "#investasisaham", "#valuid"]}
+
+
 def kartu_kredit(rng):
     """Bayar minimum kartu kredit: simulasi bulanan sampai lunas (ilustrasi bunga 1,75%/bulan, minimum 10% atau Rp50 ribu)."""
     T = rng.choice([3e6, 5e6, 8e6, 10e6]); r = 0.0175
@@ -646,7 +676,7 @@ def wapres_lhkpn(rng):
     }
 
 
-BERITA = {"rupiah_2027": rupiah_2027, "wapres_lhkpn": wapres_lhkpn}
+BERITA = {"rupiah_2027": rupiah_2027, "wapres_lhkpn": wapres_lhkpn, "bedah_kilat": bedah_kilat}
 
 
 TOKOH = [  # persona cerita (fiktif); kerja dipilih sesuai topik

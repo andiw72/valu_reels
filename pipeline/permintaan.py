@@ -4,7 +4,9 @@ Alur:
 1. `komentar.py` mendeteksi kode emiten di komentar (mis. "Coba AADI") lewat `deteksi()`, lalu `catat()`:
    - data model lengkap (topik.calon_wajar) -> status "antre"; balasan bot boleh bilang masuk antrean slot harga wajar berikutnya.
    - kode ada di data tapi tidak bisa dihitung (mis. laporan dalam dolar, data belum lengkap) -> status "tidak_bisa"; balasan jujur.
-2. `produksi.pilih` untuk slot harga wajar memakai `berikut()` (antrean tertua yang masih valid) sebelum pilihan acak.
+2. `produksi.pilih` untuk slot harga wajar memakai `berikut()` (skor tertinggi: jumlah peminta + like komentar + umur antrean),
+   maksimal JATAH slot harga wajar per minggu dari antrean (sisanya pilihan sistem). Antrean valid > KILAT kode: slot pengisi rotasi
+   dipakai "bedah kilat" 3 emiten sekaligus (`kilat()`, topik.bedah_kilat). Keputusan pemilik 11 Des 2026 malam.
 3. Caption reel memberi kredit peminta; setelah reel terbit di IG, `terbit.py` memanggil `selesai()` yang membalas komentar
    peminta bahwa hitungannya sudah tayang dan menandai "dibahas".
 Balasan tertunda (`balas_tertunda`) dikirim oleh `komentar.py` di run berikutnya (mis. koreksi janji lama).
@@ -42,7 +44,11 @@ def alasan_tidak_bisa(d):
     return "data modelnya belum lengkap untuk dihitung"
 
 
-def catat(kode, username, comment_id, media, valid, db):
+JATAH = 2   # maks slot harga wajar per minggu dari antrean
+KILAT = 6   # antrean valid lebih dari ini: bedah kilat 3 emiten di slot pengisi
+
+
+def catat(kode, username, comment_id, media, valid, db, suka=0):
     """Tambah ke antrean (atau tandai tidak bisa). Kembalikan dict status untuk konteks balasan bot."""
     rows = semua()
     if any(r["comment_id"] == comment_id and r["kode"] == kode for r in rows):
@@ -50,23 +56,49 @@ def catat(kode, username, comment_id, media, valid, db):
     else:
         r = {"kode": kode, "username": username, "comment_id": comment_id, "media": media,
              "waktu": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
-             "status": "antre" if kode in valid else "tidak_bisa"}
+             "status": "antre" if kode in valid else "tidak_bisa", "suka": int(suka or 0)}
         if kode not in valid:
             r["alasan"] = alasan_tidak_bisa(db.get(kode, {}))
         rows.append(r); tulis(rows)
     if r["status"] == "antre":
-        return {"kode": kode, "status": "masuk antrean, dihitung di slot harga wajar berikutnya (Senin, Rabu, atau Jumat siang); jangan janji tanggal pasti"}
+        return {"kode": kode, "status": "masuk antrean, dihitung di salah satu slot harga wajar berikutnya (urutan antrean ditentukan jumlah peminta); jangan janji tanggal pasti"}
     if r["status"] == "dibahas":
         return {"kode": kode, "status": "sudah pernah dibahas di reel harga wajar sebelumnya"}
     return {"kode": kode, "status": f"belum bisa dihitung: {r.get('alasan', '')}. Ajak usul emiten lain; jangan bilang masuk antrean"}
 
 
+def peringkat(valid, hindari=(), now=None):
+    """[(skor, kode)] antrean valid, skor tertinggi dulu. Skor = peminta unik x 10 + like komentar x 2 + umur antrean 1/hari (maks 20)."""
+    now = now or dt.datetime.now(dt.timezone.utc); g = {}
+    for r in semua():
+        if r["status"] != "antre" or r["kode"] not in valid or r["kode"] in hindari:
+            continue
+        x = g.setdefault(r["kode"], {"orang": set(), "suka": 0, "awal": r["waktu"]})
+        x["orang"].add(r.get("username") or r["comment_id"]); x["suka"] += int(r.get("suka") or 0); x["awal"] = min(x["awal"], r["waktu"])
+    out = []
+    for k, x in g.items():
+        umur = (now - dt.datetime.fromisoformat(x["awal"])).total_seconds() / 86400
+        out.append((round(len(x["orang"]) * 10 + x["suka"] * 2 + min(20.0, umur), 1), k))
+    return sorted(out, key=lambda t: (-t[0], t[1]))
+
+
 def berikut(valid, hindari=()):
-    """Kode antrean tertua yang datanya valid dan tidak baru dibahas. None bila kosong."""
-    for r in sorted(semua(), key=lambda x: x["waktu"]):
-        if r["status"] == "antre" and r["kode"] in valid and r["kode"] not in hindari:
-            return r["kode"]
-    return None
+    """Kode antrean dengan skor tertinggi yang datanya valid dan tidak baru dibahas. None bila kosong."""
+    p = peringkat(valid, hindari)
+    return p[0][1] if p else None
+
+
+def kilat(valid, hindari=(), n=3):
+    """n kode teratas untuk bedah kilat bila antrean valid lebih dari KILAT; selain itu []."""
+    p = peringkat(valid, hindari)
+    return [k for _, k in p[:n]] if len(p) > KILAT else []
+
+
+def terpakai_minggu_ini(riw, tgl):
+    """Jumlah reel harga wajar minggu ini yang berasal dari antrean."""
+    a = tgl - dt.timedelta(days=tgl.weekday())
+    return sum(1 for r in riw if r.get("dari_permintaan") and r.get("topik_dasar") == "harga_wajar" and r.get("tanggal")
+               and a <= dt.date.fromisoformat(r["tanggal"]) < a + dt.timedelta(days=7))
 
 
 def peminta(kode):
