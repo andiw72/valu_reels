@@ -681,7 +681,9 @@ BERITA = {"rupiah_2027": rupiah_2027, "wapres_lhkpn": wapres_lhkpn, "bedah_kilat
 # pembuat kategori rotasi mingguan (pipeline/rotasi.py) di luar bank cerita: {nama topik: kategori}
 import instrumen  # noqa: E402
 BERITA.update(instrumen.PEMBUAT)
-KATEGORI_BARU = {n: "instrumen" for n in instrumen.PEMBUAT}
+import berita  # noqa: E402
+BERITA.update(berita.PEMBUAT)
+KATEGORI_BARU = {**{n: "instrumen" for n in instrumen.PEMBUAT}, **berita.KAT}
 
 
 TOKOH = [  # persona cerita (fiktif); kerja dipilih sesuai topik

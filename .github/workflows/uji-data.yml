@@ -4,12 +4,14 @@ on:
   workflow_dispatch:
     inputs:
       modul:
-        description: "modul pipeline yang punya mode cetak (instrumen)"
+        description: "modul pipeline yang punya mode cetak (instrumen, berita)"
         default: "instrumen"
 jobs:
   uji:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

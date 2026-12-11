@@ -69,6 +69,9 @@ def pilih(tgl, slot, paksa=None):
             if mm and kat == "cerita":
                 calon = [x for x in mm["topik"] if x in calon] or calon
             nama = belajar.pilih("topik", calon or daftar)
+            if nama.startswith("berita_"):  # berita yang sudah dibahas 30 hari terakhir tidak dipakai lagi
+                batas = (tgl - dt.timedelta(days=30)).isoformat()
+                kw = {"hindari": {r["berita_link"] for r in riw if r.get("berita_link") and r.get("tanggal", "") >= batas}}
             if nama == "checklist" and mm and mm["nama"].startswith(("Harbolnas", "promo")):
                 kw = {"pilih": "checkout_promo"}
     else:
@@ -184,8 +187,9 @@ def main():
         nama = belajar.pilih("topik", [x for x in rotasi.pembuat()["cerita"] if x not in gg["topik"]] or rotasi.pembuat()["cerita"])
         PILIHAN.update(kategori="cerita", pengisi=True); kw = {"visual": "cerita"}
         bahan = topik.buat(nama, seed, **kw)
-    if bahan.get("instrumen"):
-        PILIHAN["instrumen"] = bahan["instrumen"]
+    for k in ("instrumen", "berita_link"):
+        if bahan.get(k):
+            PILIHAN[k] = bahan[k]
     if mm and nama not in ("harga_wajar", "tren"):  # kaitkan pembuka dengan momen (Harbolnas, gajian, ...)
         bahan["adegan"][0]["arah"] = f"Kaitkan pembuka dengan momen {mm['nama']} ({mm['sudut']}). " + bahan["adegan"][0]["arah"]
         bahan["fakta"]["momen"] = mm["nama"]

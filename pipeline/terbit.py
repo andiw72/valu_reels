@@ -86,7 +86,7 @@ def tiktok_saja(od):
 def main(od):
     meta = json.load(open(os.path.join(od, "meta.json")))
     rec = {k: meta.get(k) for k in ("id", "tanggal", "slot", "topik", "topik_dasar", "kode", "gaya", "suara", "visual", "durasi")}
-    rec.update({k: meta[k] for k in ("kategori", "skor_rotasi", "pengisi", "instrumen", "kode_list", "dari_permintaan") if meta.get(k) is not None})  # rotasi mingguan
+    rec.update({k: meta[k] for k in ("kategori", "skor_rotasi", "pengisi", "instrumen", "kode_list", "dari_permintaan", "berita_link") if meta.get(k) is not None})  # rotasi mingguan
     rec["hook"] = meta["naskah"][0][0].replace("**", "")
     rec["rilis"] = rilis(od, meta)
     print("rilis:", rec["rilis"])
