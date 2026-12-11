@@ -81,6 +81,14 @@ def tts(teks, suara=SUARA_BAWAAN, gaya=GAYA):
     """Kembalikan (audio float32, sr, model). Mencoba Interactions API lalu generateContent untuk tiap model.
     Permintaan diberi jeda supaya tidak kena batas 429; bila tetap 429, langsung pindah model berikutnya."""
     galat = []
+    if chirp_aktif():
+        try:
+            return tts_chirp(teks, suara)
+        except urllib.error.HTTPError as e:  # gagal (kuota/billing): jatuh ke Gemini TTS
+            galat.append(f"chirp HTTP {e.code} {e.read()[:300]!r}")
+            print("chirp gagal, pakai Gemini:", galat[-1][:300], flush=True)
+        except (urllib.error.URLError, TimeoutError, KeyError, ValueError) as e:
+            galat.append(f"chirp {type(e).__name__}")
     tunggu = JEDA_TTS - (time.time() - _TERAKHIR[0])
     if tunggu > 0:
         time.sleep(tunggu)
@@ -115,6 +123,41 @@ def tts(teks, suara=SUARA_BAWAAN, gaya=GAYA):
                     galat.append(f"{m}: {type(e).__name__}")
                     break
     raise RuntimeError("TTS gagal: " + " | ".join(galat[-6:]))
+
+
+# ------------------------------------------------------------------ Google Cloud TTS Chirp 3 HD (uji pemilik 11 Des 2026)
+# Gratis 1 juta karakter/bulan (butuh billing aktif di project Google Cloud). Nama suara sama dengan suara Gemini (Puck, Charon, ...).
+# Kunci: GCP_TTS_KEY (API key dibatasi ke Text-to-Speech API) atau GCP_SA_JSON (isi JSON service account).
+CHIRP_URL = "https://texttospeech.googleapis.com/v1/text:synthesize"
+
+
+def chirp_aktif():
+    return bool(os.environ.get("GCP_TTS_KEY") or os.environ.get("GCP_SA_JSON")) and os.environ.get("TTS_MESIN", "gemini") == "chirp"
+
+
+def _gcp_token():
+    from google.auth.transport.requests import Request
+    from google.oauth2 import service_account
+    cr = service_account.Credentials.from_service_account_info(json.loads(os.environ["GCP_SA_JSON"]),
+                                                               scopes=["https://www.googleapis.com/auth/cloud-platform"])
+    cr.refresh(Request())
+    return cr.token
+
+
+def tts_chirp(teks, suara=SUARA_BAWAAN, laju=None):
+    body = {"input": {"text": teks}, "voice": {"languageCode": "id-ID", "name": f"id-ID-Chirp3-HD-{suara}"},
+            "audioConfig": {"audioEncoding": "LINEAR16", "sampleRateHertz": 24000,
+                            "speakingRate": float(laju or os.environ.get("CHIRP_LAJU", "1.05"))}}
+    h = {"Content-Type": "application/json"}; url = CHIRP_URL
+    if os.environ.get("GCP_TTS_KEY"):
+        url += "?key=" + os.environ["GCP_TTS_KEY"]
+    else:
+        h["Authorization"] = "Bearer " + _gcp_token()
+    req = urllib.request.Request(url, data=json.dumps(body).encode(), headers=h, method="POST")
+    with urllib.request.urlopen(req, timeout=120) as f:
+        raw = base64.b64decode(json.load(f)["audioContent"])
+    y, sr = _pcm(raw, "")
+    return y, sr, "chirp3-hd"
 
 
 # ------------------------------------------------------------------ pemrosesan audio

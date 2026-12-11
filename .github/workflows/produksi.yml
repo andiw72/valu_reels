@@ -40,6 +40,9 @@ jobs:
     timeout-minutes: 75
     env:
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GCP_TTS_KEY: ${{ secrets.GCP_TTS_KEY }}
+      GCP_SA_JSON: ${{ secrets.GCP_SA_JSON }}
+      TTS_MESIN: ${{ vars.TTS_MESIN || 'gemini' }}
       IG_TOKEN: ${{ (github.event_name == 'schedule' || inputs.posting) && secrets.IG_TOKEN || '' }}
       ARSIP_TOKEN: ${{ secrets.ARSIP_TOKEN }}
       TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}

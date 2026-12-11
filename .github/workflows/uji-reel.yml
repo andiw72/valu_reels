@@ -19,7 +19,11 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-      SUARA_UJI: "1"
+      SUARA_UJI: ${{ inputs.suara == 'chirp' && '0' || '1' }}
+      TTS_MESIN: ${{ inputs.suara == 'chirp' && 'chirp' || 'gemini' }}
+      GCP_TTS_KEY: ${{ secrets.GCP_TTS_KEY }}
+      GCP_SA_JSON: ${{ secrets.GCP_SA_JSON }}
+      ASR_DIR: ${{ github.workspace }}/.asr/sherpa-onnx-whisper-small
       TZ: Asia/Jakarta
     steps:
       - uses: actions/checkout@v4
@@ -32,6 +36,18 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
           pip install -q -r pipeline/requirements.txt
           cd remotion && npm ci --no-audit --no-fund && npx remotion browser ensure
+      - name: Model ASR (cache)
+        if: inputs.suara == 'chirp'
+        uses: actions/cache@v4
+        with: { path: .asr, key: whisper-small-int8-v1 }
+      - name: Unduh model ASR
+        if: inputs.suara == 'chirp'
+        run: |
+          if [ ! -f "$ASR_DIR/small-tokens.txt" ]; then
+            mkdir -p .asr && cd .asr
+            curl -sSL -o w.tar.bz2 https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-whisper-small.tar.bz2
+            tar xjf w.tar.bz2 --wildcards '*/small-encoder.int8.onnx' '*/small-decoder.int8.onnx' '*/small-tokens.txt' && rm w.tar.bz2
+          fi
       - name: Produksi uji
         run: python3 pipeline/produksi.py --slot u --topik ${{ inputs.topik }} --keluar uji
       - uses: actions/upload-artifact@v4
@@ -41,4 +57,4 @@ jobs:
         if: always()
         run: |
           D=$(ls -d uji/*/ 2>/dev/null | head -1); [ -z "$D" ] && exit 0
-          gh release create "uji-${{ inputs.topik }}-${{ github.run_id }}" "$D"/* --prerelease --title "uji ${{ inputs.topik }}" --notes "uji tanpa TTS, bukan untuk posting" -R "$GITHUB_REPOSITORY"
+          gh release create "uji-${{ inputs.topik }}-${{ inputs.suara }}-${{ github.run_id }}" "$D"/* --prerelease --title "uji ${{ inputs.topik }}" --notes "uji tanpa TTS, bukan untuk posting" -R "$GITHUB_REPOSITORY"
