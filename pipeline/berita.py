@@ -182,7 +182,8 @@ def bahan(kat, x, h, ang, kut, rantai):
     return {"topik": f"berita_{kat}", "judul": x["judul"][:90], "fakta": fakta, "adegan": adegan, "tanpa_tokoh": True,
             "berita_link": x["link"], "sumber": f"{x['media']}, {tgl} ({x['link']})",
             "nada": ("Informatif, netral, santai. Jangan menilai, memuji, atau mengkritik tokoh, partai, atau kebijakan. Tanpa ajakan beli/jual; "
-                     "transaksi orang dalam diceritakan sebagai fakta, bukan sinyal untuk ikut."),
+                     "transaksi orang dalam diceritakan sebagai fakta, bukan sinyal untuk ikut. Tiap angka disebut bersama artinya PERSIS seperti "
+                     "nama kuncinya di FAKTA (jangan ganti arti, misalnya realisasi jadi kuota). Jangan mengaitkan dengan momen belanja atau promo."),
             "disclaimer": "Ringkasan berita untuk edukasi. Bukan opini politik, bukan rekomendasi.",
             "hashtag": HASHTAG}
 

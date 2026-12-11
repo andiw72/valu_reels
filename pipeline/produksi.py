@@ -92,7 +92,8 @@ def pilih(tgl, slot, paksa=None):
             calon = [t for t in topik.TOPIK if t not in ("harga_wajar", "tren") and t not in baru and jeda.get(t, "") < tgl.isoformat()]
             nama = belajar.pilih("topik", calon or [t for t in topik.TOPIK if t not in ("harga_wajar", "tren")])
     # harga wajar: hook angka/tanya saja ("banyak orang salah soal harga X" terdengar seperti menilai saham)
-    gaya = belajar.pilih("gaya", ["angka", "tanya"] if nama == "harga_wajar" else list(naskah.GAYA_HOOK))
+    gaya = belajar.pilih("gaya", ["angka", "tanya"] if nama in ("harga_wajar", "bedah_kilat") else
+                         [g for g in naskah.GAYA_HOOK if g != "salah"] if nama.startswith(("berita_", "inst_")) else list(naskah.GAYA_HOOK))
     sv = belajar.pilih("suara", ["Puck", "Fenrir", "Charon", "Orus"])
     # cerita (tokoh di latar hangat) jadi bawaan; angka gelap hanya eksplorasi 15% (masukan pemilik 10 Des 2026: slot tanpa tokoh terasa turun)
     # sejak 10 Des 2026 malam selalu cerita (pemilik: porsi animasi lebih banyak, slot tanpa tokoh turun kualitasnya)
@@ -190,7 +191,7 @@ def main():
     for k in ("instrumen", "berita_link"):
         if bahan.get(k):
             PILIHAN[k] = bahan[k]
-    if mm and nama not in ("harga_wajar", "tren"):  # kaitkan pembuka dengan momen (Harbolnas, gajian, ...)
+    if mm and nama in topik.TOPIK and nama not in ("harga_wajar", "tren"):  # kaitkan pembuka dengan momen (Harbolnas, gajian, ...)
         bahan["adegan"][0]["arah"] = f"Kaitkan pembuka dengan momen {mm['nama']} ({mm['sudut']}). " + bahan["adegan"][0]["arah"]
         bahan["fakta"]["momen"] = mm["nama"]
     print(f"[{rid}] topik {bahan['topik']} | gaya {gaya} | suara {sv}", flush=True)
