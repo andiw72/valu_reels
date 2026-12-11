@@ -151,8 +151,8 @@ ARTIKEL:
     kut = h.get("kutipan") or ""
     if kut and (not ada_di(teks, kut) or len(kut.split()) > 15):
         kut = ""
-    if kat == "prabowo" and not kut:
-        raise RuntimeError("pidato tanpa kutipan terverifikasi")
+    if kat in ("prabowo", "tokoh") and not kut:  # tokoh dan pidato wajib ada ucapan tokohnya yang terverifikasi
+        raise RuntimeError("tanpa kutipan tokoh terverifikasi")
     rantai = [r for r in h.get("rantai", []) if r and len(r) <= 40 and not angka_dalam(r)][:3]
     if len(rantai) < 3:
         raise RuntimeError("rantai dampak tidak lengkap")

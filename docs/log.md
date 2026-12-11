@@ -135,3 +135,9 @@
 - `instrumen.py`: inst_emas (Yahoo GC=F + IDR=X), inst_crypto (CoinGecko bitcoin IDR), inst_rdpu (FRED IRSTCI01IDM156N + inflasi),
   inst_komoditas (Yahoo BZ=F, MTF=F, HG=F; pilih yang paling bergerak), inst_obligasi (kupon contoh; FRED yield 10 th 404, Stooq tantangan bot).
   Diuji di Actions (`uji-data`): semua jalan. Data gagal saat produksi: slot jatuh ke cerita pengisi.
+
+## 11 Des 2026 malam: tahap 2b (berita)
+- `berita.py`: makro, tokoh, prabowo, insider, kongres dari RSS 72 jam. Gemini memilih berita dan menyalin angka/kutipan; kode membuang yang tidak
+  tertulis persis di artikel, minimal 2 angka terverifikasi, pidato wajib kutipan terverifikasi (maks 15 kata). Link berita 30 hari terakhir tidak dipakai ulang.
+- Insider dan Kongres sementara dari berita media: data resmi IDX di balik proteksi bot, data Kongres resmi berupa PDF/formulir.
+- Uji Actions 11 Des: makro (subsidi BBM, CNBC), tokoh, prabowo (dana desa, CNN Indonesia) lolos verifikasi.
