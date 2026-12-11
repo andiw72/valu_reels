@@ -23,8 +23,10 @@ import musik  # noqa: E402
 import suara  # noqa: E402
 import topik  # noqa: E402
 import tren as trenmod  # noqa: E402
+import rotasi  # noqa: E402
 
 WIB = dt.timezone(dt.timedelta(hours=7))
+PILIHAN = {}  # kategori rotasi slot ini, dicatat di meta/riwayat
 HARI_WAJAR = {0, 2, 4}  # Senin, Rabu, Jumat: slot a = harga wajar (keputusan pemilik 9 Des 2026)
 
 
@@ -33,8 +35,31 @@ def pilih(tgl, slot, paksa=None):
     mm = trenmod.momen(tgl); kw = {}
     if paksa:
         nama = paksa
+        PILIHAN.update(kategori=rotasi.kategori_dari({"topik_dasar": paksa}))
     elif tgl.weekday() in HARI_WAJAR and slot == "a":
         nama = "harga_wajar"
+        PILIHAN.update(kategori="harga_wajar")
+    elif rotasi.aktif(tgl):  # rotasi mingguan 14 slot (pipeline/rotasi.py), mulai 14 Des 2026
+        gg = rotasi.gugur(riw, tgl); st = rotasi.status(riw, tgl)
+        t = trenmod.pilih_tren() if st["tren"]["sisa"] > 0 else None
+        kat, sk, pengisi = rotasi.pilih_kategori(tgl, slot, riw, ada_tren=bool(t))
+        PILIHAN.update(kategori=kat, skor_rotasi=sk, pengisi=pengisi)
+        print(f"[rotasi] kategori {kat} skor {sk}{' (pengisi)' if pengisi else ''}", flush=True)
+        if kat == "tren":
+            nama, kw = "tren", {"data": t}
+        else:
+            daftar = rotasi.pembuat().get(kat) or rotasi.pembuat()["cerita"]
+            jeda = {}
+            try:
+                jeda = json.load(open(os.path.join(ROOT, "data", "diagnosa.json"))).get("hindari_topik", {})
+            except (OSError, ValueError):
+                pass
+            calon = [x for x in daftar if x not in gg["topik"] and jeda.get(x, "") < tgl.isoformat()]
+            if mm and kat == "cerita":
+                calon = [x for x in mm["topik"] if x in calon] or calon
+            nama = belajar.pilih("topik", calon or daftar)
+            if nama == "checklist" and mm and mm["nama"].startswith(("Harbolnas", "promo")):
+                kw = {"pilih": "checkout_promo"}
     else:
         baru = [r["topik_dasar"] for r in riw[-4:]]
         t = trenmod.pilih_tren() if slot == "b" and not any(r.get("topik_dasar") == "tren" and r.get("tanggal") == tgl.isoformat() for r in riw) else None
@@ -58,7 +83,7 @@ def pilih(tgl, slot, paksa=None):
     # cerita (tokoh di latar hangat) jadi bawaan; angka gelap hanya eksplorasi 15% (masukan pemilik 10 Des 2026: slot tanpa tokoh terasa turun)
     # sejak 10 Des 2026 malam selalu cerita (pemilik: porsi animasi lebih banyak, slot tanpa tokoh turun kualitasnya)
     kw["visual"] = "cerita"
-    hindari = {r.get("kode") for r in riw[-12:] if r.get("kode")}
+    hindari = {r.get("kode") for r in riw[-12:] if r.get("kode")} | rotasi.gugur(riw, tgl)["kode"]  # gugur setelah tayang minggu ini
     if nama == "harga_wajar":
         kw = {"hindari": hindari, "visual": kw.get("visual", "cerita")}
         try:  # permintaan penonton dari komentar didahulukan (pipeline/permintaan.py)
@@ -197,7 +222,7 @@ def main():
     if bahan.get("sumber"):  # topik berita: kredit sumber di caption (tidak disebut di video)
         nk["caption"] = nk["caption"].strip() + f"\n\nSumber: {bahan['sumber']}."
     open(os.path.join(od, "caption.txt"), "w").write(nk["caption"].strip() + "\n")
-    meta = {"id": rid, "tanggal": tgl.isoformat(), "slot": slot, "topik": bahan["topik"], "topik_dasar": nama, "kode": bahan.get("kode"),
+    meta = {"id": rid, "tanggal": tgl.isoformat(), "slot": slot, "topik": bahan["topik"], "topik_dasar": nama, "kode": bahan.get("kode"), **PILIHAN,
             "gaya": gaya, "suara": sv, "visual": kw.get("visual"), "durasi": hasil_qa["durasi"], "naskah": nk["adegan"], "model_naskah": nk.get("model"),
             "suara_log": log, "qa": hasil_qa, "caption": nk["caption"], "judul_cover": nk.get("judul_cover"), "spec": spec}
     json.dump(meta, open(os.path.join(od, "meta.json"), "w"), ensure_ascii=False, indent=1)

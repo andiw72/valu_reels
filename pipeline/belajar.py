@@ -95,6 +95,11 @@ def hitung_bobot(rows):
         for r in nilai:
             g.setdefault(r.get(kunci), []).append(r["skor"])
         out[dim] = {k: {"n": len(v), "rata": round(statistics.mean(v), 1)} for k, v in g.items() if k}
+    import rotasi  # kategori rotasi mingguan (skor performa per kategori ikut menentukan pilihan slot)
+    g = {}
+    for r in nilai:
+        g.setdefault(rotasi.kategori_dari(r), []).append(r["skor"])
+    out["kategori"] = {k: {"n": len(v), "rata": round(statistics.mean(v), 1)} for k, v in g.items()}
     return out
 
 

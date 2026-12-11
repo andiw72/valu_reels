@@ -119,3 +119,12 @@
 ## 11 Des 2026 malam — prioritas Sabtu (kuota TTS gratis ~2-3 reel/hari)
 - Pemilik: reel tambahan c (rupiah) dan e (Wapres) jadi prioritas. detak: c diproduksi 15:00 WIB (reset kuota), e 15:02 tanpa posting
   lalu diterbitkan 17:15 lewat terbit-rilis (TERBIT) supaya tidak berdekatan. `PRIORITAS`: slot rutin a/b hari itu menunggu c dan e selesai.
+
+## 11 Des 2026 malam: rotasi mingguan dan struktur 4 langkah
+- `pipeline/rotasi.py`: kuota 14 slot/minggu per kategori (arahan pemilik), status dihitung dari `data/riwayat.jsonl` (field `kategori`),
+  gugur setelah tayang (topik, kode emiten, instrumen), skor 0-100 (urgensi 40, performa per kategori 30, variasi 20, kesegaran 10). Aktif 14 Des.
+- `produksi.pilih` memakai rotasi; harga wajar tetap Senin/Rabu/Jumat slot a. `kategori`, `skor_rotasi`, `pengisi` dicatat ke meta dan riwayat.
+- `belajar.hitung_bobot` menambah dimensi `kategori`.
+- `naskah.py`: struktur wajib stakes, pertanyaan besar, belokan, re-hook (dari reel bahan belajar pemilik); validator re-hook tiap 55 kata,
+  di percobaan terakhir hanya peringatan.
+- Tahap 2 (belum): pembuat kategori makro, tokoh, kongres, insider, pidato, instrumen (termasuk obligasi). Sampai ada, slotnya diisi cerita.

@@ -28,6 +28,9 @@ GAYA_HOOK = {
     "salah": "Kalimat pertama menyebut kesalahan umum ('Banyak orang salah soal ...', 'Jangan ... dulu').",
     "kontras": "Kalimat pertama membandingkan dua hal yang kontras dalam satu kalimat pendek.",
 }
+REHOOK_KATA = 55  # ~22 detik narasi (rata-rata ~2,5 kata/detik)
+REHOOK = ("tapi", "ternyata", "padahal", "nah", "masalahnya", "justru", "bedanya", "belum selesai", "yang bikin", "coba tebak",
+          "rahasianya", "kuncinya", "anehnya", "lucunya", "di sinilah", "sekarang bayangkan", "terus", "eits", "jangan senang dulu")
 LARANG_UMUM = ["valu", "link", "bio", "aplikasi", "download", "unduh", "promo", "dijamin", "pasti untung", "cuan pasti"]
 LARANG_SAHAM = ["beli", "jual", "murah", "mahal", "rekomendasi", "undervalued", "overvalued", "target harga", "saatnya", "borong"]
 
@@ -49,6 +52,13 @@ FAKTA (satu-satunya sumber angka; tulis angka PERSIS seperti di sini, boleh vers
 GAYA HOOK: {GAYA_HOOK[gaya]}
 {('NADA: ' + bahan['nada']) if bahan.get('nada') else ''}
 Kalimat pertama maksimal {K1} kata dan harus membuat penasaran dalam 1 detik.
+
+STRUKTUR WAJIB (4 langkah retensi, bahan belajar pemilik 11 Des 2026; ikuti rencana adegan, jangan menambah angka):
+1. STAKES: dalam 3 detik pertama jelas siapa/apa yang dipertaruhkan (uang, waktu, atau tenggat) dan kenapa penting.
+2. PERTANYAAN BESAR: satu pertanyaan yang terasa dekat dengan penonton dan baru terjawab di akhir; buat penonton peduli dan penasaran.
+3. BELOKAN: biarkan penonton menebak satu arah, lalu tunjukkan fakta yang tidak terduga atau kontras dengan tebakan itu.
+4. RE-HOOK: kira-kira tiap 20-25 detik (tiap ~{REHOOK_KATA} kata narasi) buka alasan baru untuk terus menonton dengan kalimat
+   pembuka loop seperti "Tapi ternyata...", "Masalahnya belum selesai...", "Nah, bagian ini yang sering kelewat...".
 
 RENCANA ADEGAN (ikuti jumlah kalimat per adegan dengan tepat):
 {json.dumps(rencana, ensure_ascii=False, indent=1)}
@@ -107,6 +117,7 @@ def periksa(bahan, hasil):
                 salah.append(f"angka {angka.num(v, 2)} tidak ada di FAKTA: {polos!r}")
     if ad and ad[0] and len(ad[0][0].replace("**", "").split()) > K1 + 1:
         salah.append(f"kalimat pertama lebih dari {K1} kata")
+    salah += cek_rehook(ad)
     jc = (hasil.get("judul_cover") or "").replace("**", "")
     if not jc or len(jc) > 48 or angka.angka_sah(jc, z):
         salah.append("judul_cover kosong, terlalu panjang (> 48 huruf), atau angkanya tidak ada di FAKTA")
@@ -117,6 +128,20 @@ def periksa(bahan, hasil):
         salah.append(f"angka {angka.num(v, 2)} di caption tidak ada di FAKTA")
     if any(w in cap.lower() for w in ("link", "bio", "aplikasi")):
         salah.append("caption menyebut link/bio/aplikasi")
+    return salah
+
+
+def cek_rehook(ad):
+    """Tiap jendela ~REHOOK_KATA kata setelah kalimat pertama harus memuat kalimat re-hook (langkah 4)."""
+    ks = [k.replace("**", "") for a in ad if isinstance(a, list) for k in a]
+    sejak = 0; salah = []
+    for i, k in enumerate(ks[1:], 1):
+        if any(re.search(r"(?<![\w])" + re.escape(w) + r"(?![\w])", k.lower()) for w in REHOOK):
+            sejak = 0; continue
+        sejak += len(k.split())
+        if sejak > REHOOK_KATA:
+            salah.append(f"re-hook: lebih dari {REHOOK_KATA} kata tanpa kalimat pembuka loop baru sebelum {k!r}")
+            sejak = 0
     return salah
 
 
@@ -131,6 +156,9 @@ def tulis(bahan, gaya, playbook="", coba=3):
             catatan = ["jawaban bukan JSON valid"]
             continue
         catatan = periksa(bahan, h)
+        if i == coba - 1 and catatan and all(c.startswith("re-hook") for c in catatan):
+            print("naskah diterima dengan peringatan re-hook:", catatan[:3], flush=True)
+            catatan = []  # percobaan terakhir: re-hook hanya peringatan, reel tetap jalan
         if not catatan:
             h["model"] = model
             return h
