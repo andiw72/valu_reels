@@ -28,9 +28,10 @@ GAYA_HOOK = {
     "salah": "Kalimat pertama menyebut kesalahan umum ('Banyak orang salah soal ...', 'Jangan ... dulu').",
     "kontras": "Kalimat pertama membandingkan dua hal yang kontras dalam satu kalimat pendek.",
 }
-REHOOK_KATA = 55  # ~22 detik narasi (rata-rata ~2,5 kata/detik)
+REHOOK_KATA = 65  # ~25 detik narasi (rata-rata ~2,6 kata/detik)
 REHOOK = ("tapi", "ternyata", "padahal", "nah", "masalahnya", "justru", "bedanya", "belum selesai", "yang bikin", "coba tebak",
-          "rahasianya", "kuncinya", "anehnya", "lucunya", "di sinilah", "sekarang bayangkan", "terus", "eits", "jangan senang dulu")
+          "rahasianya", "kuncinya", "anehnya", "lucunya", "di sinilah", "sekarang bayangkan", "terus", "eits", "jangan senang dulu",
+          "bayangkan", "pertanyaannya", "kenapa", "gimana", "bagaimana", "selisihnya", "faktanya", "yang menarik", "lalu")
 LARANG_UMUM = ["valu", "link", "bio", "aplikasi", "download", "unduh", "promo", "dijamin", "pasti untung", "cuan pasti"]
 LARANG_SAHAM = ["beli", "jual", "murah", "mahal", "rekomendasi", "undervalued", "overvalued", "target harga", "saatnya", "borong"]
 
@@ -136,7 +137,7 @@ def cek_rehook(ad):
     ks = [k.replace("**", "") for a in ad if isinstance(a, list) for k in a]
     sejak = 0; salah = []
     for i, k in enumerate(ks[1:], 1):
-        if any(re.search(r"(?<![\w])" + re.escape(w) + r"(?![\w])", k.lower()) for w in REHOOK):
+        if k.rstrip().endswith("?") or any(re.search(r"(?<![\w])" + re.escape(w) + r"(?![\w])", k.lower()) for w in REHOOK):
             sejak = 0; continue
         sejak += len(k.split())
         if sejak > REHOOK_KATA:
@@ -145,7 +146,7 @@ def cek_rehook(ad):
     return salah
 
 
-def tulis(bahan, gaya, playbook="", coba=3):
+def tulis(bahan, gaya, playbook="", coba=4):
     p = prompt(bahan, gaya, playbook); catatan = []
     for i in range(coba):
         model, teks = gemini.tanya(p + ("\n\nPERBAIKI kesalahan sebelumnya:\n- " + "\n- ".join(catatan) if catatan else ""),

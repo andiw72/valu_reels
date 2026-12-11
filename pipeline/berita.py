@@ -138,7 +138,7 @@ Jawab JSON:
 {{"topik": "label topik 2-5 kata, tanpa angka",
  "angka": [{{"label": "arti angka ini, 2-6 kata", "nilai": "angka persis dari artikel, pendek (maks 22 karakter)",
             "kalimat": "kalimat artikel tempat angka itu muncul, disalin persis"}}],   // 2 sampai 4 angka terpenting, yang utama dulu
- "kutipan": "kutipan langsung tokoh dari artikel, maks 15 kata, disalin persis; kosong bila tidak ada",
+ "kutipan": "potongan kutipan langsung tokoh dari artikel, maks 10 kata dan 60 karakter, disalin persis; kosong bila tidak ada",
  "penutur": "nama dan jabatan penutur kutipan, kosong bila tidak ada",
  "rantai": ["apa yang terjadi (maks 34 karakter, tanpa angka)", "dampaknya ke dompet/pasar/emiten (maks 34 karakter, tanpa angka)",
             "yang perlu diperhatikan (maks 34 karakter, tanpa angka)"],
@@ -158,7 +158,7 @@ ARTIKEL:
     if len(ang) < 2:
         raise RuntimeError(f"angka terverifikasi kurang ({len(ang)})")
     kut = h.get("kutipan") or ""
-    if kut and (not ada_di(teks, kut) or len(kut.split()) > 15):
+    if kut and (not ada_di(teks, kut) or len(kut.split()) > 10 or len(kut) > 62):
         kut = ""
     if kat in ("prabowo", "tokoh") and not kut:  # tokoh dan pidato wajib ada ucapan tokohnya yang terverifikasi
         raise RuntimeError("tanpa kutipan tokoh terverifikasi")
@@ -183,7 +183,7 @@ def bahan(kat, x, h, ang, kut, rantai):
                        "arah": f"Kalimat 1: {a['label']} {a['nilai']}. Kalimat 2: jelaskan artinya dengan bahasa sehari-hari, tanpa angka baru dan tanpa opini."})
     if kut:
         adegan.append({"tpl": "hook", "data": {"kicker": ("kata " + h.get("penutur", ""))[:44], "big": "“", "sub": kut}, "n": 2, "warna": "biru",
-                       "arah": f"Kalimat 1: sebut penuturnya lalu kutip persis: \"{kut}\". Kalimat 2: maksudnya apa, dengan bahasa sederhana dan netral."})
+                       "arah": f"Kalimat 1: HANYA kutipan persis ini tanpa tambahan: \"{kut}\". Kalimat 2: sebut penuturnya ({h.get('penutur', '')}) dan maksudnya, sederhana dan netral."})
     adegan.append({"tpl": "daftar", "data": {"judul": "rantai dampaknya", "items": [{"t": r} for r in rantai]}, "n": 3, "warna": "hijau",
                    "arah": "Tiga kalimat pendek, satu per poin daftar, tanpa angka baru, netral tanpa menilai tokoh atau kebijakan."})
     adegan.append({"tpl": "cta", "data": {"tanya": h.get("tanya") or "Menurutmu dampaknya ke kamu gimana?", "ketik": "terasa"}, "n": 1, "warna": "hijau",
