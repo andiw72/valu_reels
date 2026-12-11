@@ -678,6 +678,11 @@ def wapres_lhkpn(rng):
 
 BERITA = {"rupiah_2027": rupiah_2027, "wapres_lhkpn": wapres_lhkpn, "bedah_kilat": bedah_kilat}
 
+# pembuat kategori rotasi mingguan (pipeline/rotasi.py) di luar bank cerita: {nama topik: kategori}
+import instrumen  # noqa: E402
+BERITA.update(instrumen.PEMBUAT)
+KATEGORI_BARU = {n: "instrumen" for n in instrumen.PEMBUAT}
+
 
 TOKOH = [  # persona cerita (fiktif); kerja dipilih sesuai topik
     {"nama": "Raka", "baju": "#1F8A70", "kulit": 0, "rambut": 0}, {"nama": "Dinda", "baju": "#C2410C", "kulit": 1, "jilbab": "#3F6E8C"},
@@ -689,13 +694,18 @@ KERJA = {"cicilan_flat": ["karyawan", "kasir", "ojol"], "target_tabungan": ["kar
          "inflasi": ["karyawan", "freelancer"], "dana_darurat": ["freelancer", "karyawan"], "mulai_umur": ["karyawan", "fresh graduate"],
          "anggaran_503020": ["fresh graduate", "karyawan"], "kpr_tenor": ["karyawan", "PNS"], "harga_wajar": ["investor pemula", "karyawan"],
          "mitos_fakta": ["karyawan", "mahasiswa"], "harga_waktu": ["karyawan", "ojol", "freelancer"],
-         "gaji_habis": ["karyawan", "anak pertama"], "untung_jualan": ["pedagang", "mahasiswa"]}
+         "gaji_habis": ["karyawan", "anak pertama"], "untung_jualan": ["pedagang", "mahasiswa"],
+         "inst_obligasi": ["karyawan", "PNS"], "inst_emas": ["karyawan", "ibu rumah tangga"], "inst_crypto": ["mahasiswa", "karyawan"],
+         "inst_rdpu": ["fresh graduate", "karyawan"], "inst_komoditas": ["karyawan", "investor pemula"]}
 LATAR = {"harga_waktu": "kedai", "gaji_habis": "kamar", "untung_jualan": "kedai", "harga_wajar": "kantor", "kpr_tenor": "kantor", "jajan_harian": "kedai", "cicilan_flat": "kamar"}
 PROP = {"harga_waktu": {"jenis": "kalender", "teks": "JAM KERJA"}, "gaji_habis": {"jenis": "hp", "teks": "Gaji masuk"},
         "untung_jualan": {"jenis": "kalender", "teks": "OMZET"}, "cicilan_flat": {"jenis": "hp", "teks": "Tagihan cicilan jatuh tempo"}, "jajan_harian": {"jenis": "hp", "teks": "Pesanan kopi diterima"},
         "anggaran_503020": {"jenis": "amplop", "teks": "GAJI"}, "dana_darurat": {"jenis": "hp", "teks": "Saldo tinggal sedikit"},
         "target_tabungan": {"jenis": "kalender", "teks": "TARGET"}, "mulai_umur": {"jenis": "kalender", "teks": "UMUR"},
-        "kpr_tenor": {"jenis": "amplop", "teks": "KPR"}, "inflasi": {"jenis": "amplop", "teks": "TABUNGAN"}}
+        "kpr_tenor": {"jenis": "amplop", "teks": "KPR"}, "inflasi": {"jenis": "amplop", "teks": "TABUNGAN"},
+        "inst_obligasi": {"jenis": "kalender", "teks": "KUPON"}, "inst_emas": {"jenis": "amplop", "teks": "EMAS"},
+        "inst_crypto": {"jenis": "hp", "teks": "Harga bitcoin bergerak"}, "inst_rdpu": {"jenis": "hp", "teks": "Saldo reksa dana"},
+        "inst_komoditas": {"jenis": "kalender", "teks": "HARGA"}}
 
 
 def jadikan_cerita(b, rng):

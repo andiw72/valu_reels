@@ -173,7 +173,19 @@ def main():
         kw = {"data": trenmod.pilih_tren(), "visual": kw.get("visual", "cerita")}
         if not kw["data"]:
             sys.exit("tidak ada tren relevan hari ini")
-    bahan = topik.buat(nama, seed, **kw)
+    try:
+        bahan = topik.buat(nama, seed, **kw)
+    except Exception as e:  # noqa: BLE001
+        if PILIHAN.get("kategori") in (None, "cerita", "harga_wajar") or a.topik:
+            raise
+        # data kategori baru gagal diambil (sumber publik down): slot tetap jalan dengan cerita
+        print(f"[rotasi] {nama} gagal ({str(e)[:150]}); ganti cerita pengisi", flush=True)
+        gg = rotasi.gugur(belajar.riwayat(), tgl)
+        nama = belajar.pilih("topik", [x for x in rotasi.pembuat()["cerita"] if x not in gg["topik"]] or rotasi.pembuat()["cerita"])
+        PILIHAN.update(kategori="cerita", pengisi=True); kw = {"visual": "cerita"}
+        bahan = topik.buat(nama, seed, **kw)
+    if bahan.get("instrumen"):
+        PILIHAN["instrumen"] = bahan["instrumen"]
     if mm and nama not in ("harga_wajar", "tren"):  # kaitkan pembuka dengan momen (Harbolnas, gajian, ...)
         bahan["adegan"][0]["arah"] = f"Kaitkan pembuka dengan momen {mm['nama']} ({mm['sudut']}). " + bahan["adegan"][0]["arah"]
         bahan["fakta"]["momen"] = mm["nama"]

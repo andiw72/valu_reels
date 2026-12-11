@@ -1,0 +1,17 @@
+name: uji-data
+# Uji sumber data kategori rotasi (instrumen, dst.) tanpa TTS, render, atau posting. Cetak fakta tiap pembuat topik.
+on:
+  workflow_dispatch:
+    inputs:
+      modul:
+        description: "modul pipeline yang punya mode cetak (instrumen)"
+        default: "instrumen"
+jobs:
+  uji:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: cd pipeline && python3 ${{ inputs.modul }}.py
