@@ -1,5 +1,7 @@
 """Kategori berita rotasi mingguan (arahan pemilik 11 Des 2026): makro (2x), tokoh politik/pengusaha dan dampaknya ke emiten (1x),
-pidato Presiden (1x).
+pidato Presiden (1x), transaksi insider IDX (1x), transaksi saham anggota Kongres AS (1x).
+Insider dan Kongres memakai berita media (data resmi IDX di balik proteksi bot; data Kongres resmi berupa PDF/formulir) sampai ada sumber data
+terstruktur. Tidak ada berita yang cocok: slot jatuh ke cerita pengisi.
 
 Alur: RSS media nasional (CNBC Indonesia, CNN Indonesia, Republika, Antara) 48 jam terakhir -> Gemini memilih satu berita yang cocok
 dengan kategori dan MENGUTIP angka serta kalimat dari teks artikel -> kode memeriksa tiap angka dan kutipan benar-benar tertulis persis
@@ -33,7 +35,13 @@ KATEGORI = {
               "pertumbuhan ekonomi, neraca dagang, kebijakan The Fed, harga komoditas, APBN, pajak. Bukan berita perusahaan tunggal, "
               "bukan acara seremonial, bukan iklan/promo."),
     "tokoh": ("berita tentang pernyataan atau langkah tokoh politik atau pengusaha besar (menteri, pejabat, konglomerat, pemilik grup usaha) "
-              "yang menyebut dampak ke perusahaan tercatat atau sektor tertentu. Bukan gosip, bukan kasus hukum, bukan kampanye."),
+              "yang menyebut dampak ke perusahaan tercatat atau sektor tertentu. BUKAN Presiden (ada kategori sendiri). "
+              "Bukan gosip, bukan kasus hukum, bukan kampanye."),
+    "insider": ("berita transaksi orang dalam emiten Bursa Efek Indonesia: direksi, komisaris, atau pemegang saham pengendali/utama "
+                "menambah atau mengurangi kepemilikan saham perusahaannya sendiri (berdasarkan keterbukaan informasi), termasuk siapa "
+                "orangnya, jumlah saham, dan harga transaksinya."),
+    "kongres": ("berita saham Amerika Serikat terkait transaksi saham anggota Kongres AS (DPR/Senat AS) atau pejabat AS: siapa, saham apa, "
+                "nilai transaksinya, dan konteksnya."),
     "prabowo": ("berita tentang pidato atau pernyataan resmi Presiden Prabowo Subianto terbaru yang menyangkut ekonomi, investasi, "
                 "anggaran, harga, atau program pemerintah, dengan kutipan langsung ucapannya."),
 }
@@ -44,7 +52,7 @@ def _get(url, timeout=30):
         return f.read()
 
 
-def feed(jam=48):
+def feed(jam=72):
     """[{judul, link, waktu, media}] terbaru dulu, tanpa duplikat judul."""
     batas = dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=jam); out = {}
     for media, u in FEED:
@@ -173,7 +181,8 @@ def bahan(kat, x, h, ang, kut, rantai):
                    "arah": f"Ajak penonton menjawab di komentar: '{h.get('tanya') or 'Menurutmu dampaknya ke kamu gimana?'}'. Satu kalimat, sebut 'tulis di komen'."})
     return {"topik": f"berita_{kat}", "judul": x["judul"][:90], "fakta": fakta, "adegan": adegan, "tanpa_tokoh": True,
             "berita_link": x["link"], "sumber": f"{x['media']}, {tgl} ({x['link']})",
-            "nada": "Informatif, netral, santai. Jangan menilai, memuji, atau mengkritik tokoh, partai, atau kebijakan. Tanpa ajakan beli/jual.",
+            "nada": ("Informatif, netral, santai. Jangan menilai, memuji, atau mengkritik tokoh, partai, atau kebijakan. Tanpa ajakan beli/jual; "
+                     "transaksi orang dalam diceritakan sebagai fakta, bukan sinyal untuk ikut."),
             "disclaimer": "Ringkasan berita untuk edukasi. Bukan opini politik, bukan rekomendasi.",
             "hashtag": HASHTAG}
 

@@ -30,7 +30,7 @@ KUOTA = {  # kategori: kali per minggu
     "instrumen": 2,     # rotasi instrumen, satu instrumen sekali per minggu
 }
 INSTRUMEN = ["crypto", "emas", "rdpu", "komoditas", "obligasi"]  # obligasi: kupon, yield, harga (tambahan pemilik 11 Des 2026)
-BERITA_KATEGORI = {"rupiah_2027": "makro", "wapres_lhkpn": "tokoh", "berita_makro": "makro", "berita_tokoh": "tokoh", "berita_prabowo": "prabowo"}
+BERITA_KATEGORI = {"rupiah_2027": "makro", "wapres_lhkpn": "tokoh", "berita_makro": "makro", "berita_tokoh": "tokoh", "berita_prabowo": "prabowo", "berita_insider": "insider", "berita_kongres": "kongres"}
 
 
 def kategori_dari(r):
