@@ -13,7 +13,8 @@ Claude dipakai manual untuk mengembangkan visual, audio, template, dan topik (ke
 - Naskah wajib 4 langkah retensi: stakes, pertanyaan besar, belokan, re-hook tiap ~22 detik (`naskah.cek_rehook`).
 - Link aplikasi valu.id hanya di bio IG/TikTok (diatur pemilik manual), tidak di video maupun caption (keputusan pemilik 11 Des 2026).
 - Autopilot: pengembangan kreatif boleh langsung dipakai di produksi; hasil tidak perlu dikirim ke chat (pemilik memantau di Instagram).
-- Angka di video hanya dari rumus (`pipeline/topik.py`) atau data model valu.id (Supabase IHSG, baca publik). Gemini hanya menulis kalimat;
+- Angka di video hanya dari rumus (`pipeline/topik.py`), data model valu.id (Supabase IHSG, baca publik), atau data pasar publik yang diambil
+  kode saat produksi (`pipeline/instrumen.py`: FRED, Yahoo Finance, CoinGecko; sumber ditulis di caption). Sumber berproteksi bot tidak dipakai. Gemini hanya menulis kalimat;
   `pipeline/naskah.py` menolak naskah dengan angka yang tidak ada di fakta. JANGAN menambah jalur yang membuat AI mengarang angka.
 - Harga wajar: edukasi cara menghitung, tanpa kata beli, jual, murah, mahal, rekomendasi. Selalu disclaimer "Bukan rekomendasi".
 - Referensi akun lain hanya bahan belajar prinsip (pemilik 10 Des 2026): jangan meniru hook, kalimat, judul, premis, tokoh, atau
@@ -40,7 +41,8 @@ Claude dipakai manual untuk mengembangkan visual, audio, template, dan topik (ke
 | `pipeline/belajar.py`, `ig.py` | Insight mingguan, skor, bobot pilihan (`data/bobot.json`), `data/playbook.md` untuk penulis naskah |
 | `pipeline/tren.py` | Momen kalender (Harbolnas, gajian, akhir tahun, ...) dan tren harian (Google Trends ID + Google News); slot malam ikut tren bila relevan (skor >= 7), tips umum tanpa angka baru |
 | `pipeline/rotasi.py` | Kuota kategori mingguan, gugur setelah tayang, skor prioritas 0-100; `python3 pipeline/rotasi.py` cetak status minggu |
-| `pipeline/permintaan.py` | Antrean permintaan emiten dari komentar (`data/permintaan.jsonl`): didahulukan di slot harga wajar, kredit di caption, peminta dibalas saat tayang |
+| `pipeline/permintaan.py` | Antrean permintaan emiten dari komentar (`data/permintaan.jsonl`): skor peminta+like+umur, maks 2 slot harga wajar/minggu, bedah kilat 3 emiten bila antrean > 6, kredit di caption, peminta dibalas saat tayang |
+| `pipeline/instrumen.py` | Kategori instrumen: obligasi (kupon contoh), emas, bitcoin, RDPU, komoditas dari data publik; workflow `uji-data` cek sumbernya |
 | `pipeline/komentar.py` | Balas komentar otomatis tiap 2 jam (workflow `komentar`), pengaman kata/angka, tidak pernah menyembunyikan/menghapus komentar, catatan `data/komentar.jsonl` |
 | `docs/checklist-tampilan.md` | Area aman Instagram dan aturan tampilan (dari tinjauan pemilik) |
 

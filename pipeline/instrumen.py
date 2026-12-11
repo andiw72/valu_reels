@@ -265,6 +265,6 @@ if __name__ == "__main__":
     for n in (sys.argv[1:] or PEMBUAT):
         try:
             b = PEMBUAT[n](random.Random(1))
-            print(n, json.dumps(b["fakta"], ensure_ascii=False), "\n  sumber:", b["sumber"])
+            print(n, json.dumps(b["fakta"], ensure_ascii=False), "\n  sumber:", b.get("sumber", "-"))
         except Exception as e:  # noqa: BLE001
             print(n, "GAGAL", e)

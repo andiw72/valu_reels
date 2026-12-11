@@ -128,3 +128,10 @@
 - `naskah.py`: struktur wajib stakes, pertanyaan besar, belokan, re-hook (dari reel bahan belajar pemilik); validator re-hook tiap 55 kata,
   di percobaan terakhir hanya peringatan.
 - Tahap 2 (belum): pembuat kategori makro, tokoh, kongres, insider, pidato, instrumen (termasuk obligasi). Sampai ada, slotnya diisi cerita.
+
+## 11 Des 2026 malam: antrean request dan tahap 2a (instrumen)
+- Antrean request (`permintaan.py`): skor = peminta unik x10 + like komentar x2 + umur hari (maks 20); maks 2 slot harga wajar/minggu dari
+  antrean (`dari_permintaan` di riwayat); antrean valid > 6 kode: slot pengisi rotasi jadi `bedah_kilat` (3 emiten, template hw_garis).
+- `instrumen.py`: inst_emas (Yahoo GC=F + IDR=X), inst_crypto (CoinGecko bitcoin IDR), inst_rdpu (FRED IRSTCI01IDM156N + inflasi),
+  inst_komoditas (Yahoo BZ=F, MTF=F, HG=F; pilih yang paling bergerak), inst_obligasi (kupon contoh; FRED yield 10 th 404, Stooq tantangan bot).
+  Diuji di Actions (`uji-data`): semua jalan. Data gagal saat produksi: slot jatuh ke cerita pengisi.
