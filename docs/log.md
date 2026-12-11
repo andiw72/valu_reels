@@ -101,3 +101,4 @@
   ilustrasi US$100 dihitung dari proyeksi. Video tidak menyebut nama perusahaan; caption memberi kredit sumber (`bahan["sumber"]`).
 - Dijadwalkan lewat detak EKSTRA: Sabtu 12 Des 15:20 WIB slot c (setelah reset kuota TTS).
 - 11 Des pagi: pemilik minta selingan komedi. `bahan["nada"]` (baru, opsional) diteruskan ke prompt naskah; rupiah_2027 diberi 2-3 humor receh orisinal (personifikasi dompet), tanpa mengejek pihak mana pun dan tanpa angka baru.
+- 11 Des siang: cover TikTok = cover Instagram. API TikTok tidak menerima gambar cover, jadi cover IG disisipkan sebagai frame pertama (1 frame) dan video_cover_timestamp_ms=0 (`tiktok.video_bercover`).

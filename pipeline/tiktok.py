@@ -146,10 +146,10 @@ def _init_inbox(ukuran, potong, jumlah):
         "source": "FILE_UPLOAD", "video_size": ukuran, "chunk_size": potong, "total_chunk_count": jumlah}})
 
 
-def _init(caption, privasi, ukuran, potong, jumlah, info):
+def _init(caption, privasi, ukuran, potong, jumlah, info, cover_ms=1200):
     pi = {"title": caption[:2200], "privacy_level": privasi, "disable_comment": bool(info.get("comment_disabled")),
           "disable_duet": bool(info.get("duet_disabled")), "disable_stitch": bool(info.get("stitch_disabled")),
-          "video_cover_timestamp_ms": 1200, "is_aigc": True}
+          "video_cover_timestamp_ms": cover_ms, "is_aigc": True}
     return _api("post/publish/video/init/", {"post_info": pi, "source_info": {
         "source": "FILE_UPLOAD", "video_size": ukuran, "chunk_size": potong, "total_chunk_count": jumlah}})
 
@@ -168,8 +168,30 @@ def _unggah(url, path, ukuran, potong, jumlah):
                 raise RuntimeError(f"TikTok unggah potongan {i + 1}/{jumlah}: HTTP {e.code} {e.read()[:200]!r}") from None
 
 
-def posting_video(path, caption):
-    """Posting video. Kembalikan dict: publish_id, privasi, status, post_id, url."""
+def video_bercover(path, cover, keluar=None):
+    """Sisipkan gambar cover (sama dengan cover Instagram) sebagai frame pertama (1 frame) supaya cover TikTok = cover IG.
+    API TikTok tidak menerima gambar cover terpisah; cover dipilih dari frame (video_cover_timestamp_ms=0)."""
+    import subprocess
+    keluar = keluar or os.path.splitext(path)[0] + "_tiktok.mp4"
+    fps = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=r_frame_rate", "-of", "csv=p=0", path],
+                         capture_output=True, text=True).stdout.strip() or "30/1"
+    n, d = (int(x) for x in fps.split("/")); dur = d / n
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-loop", "1", "-framerate", fps, "-t", f"{dur:.4f}", "-i", cover, "-i", path,
+                    "-f", "lavfi", "-t", f"{dur:.4f}", "-i", "anullsrc=r=48000:cl=stereo",
+                    "-filter_complex", "[0:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,setsar=1,format=yuv420p[c];"
+                    "[1:v]scale=1080:1920,setsar=1,format=yuv420p[v];[1:a]aresample=48000,aformat=channel_layouts=stereo[a];"
+                    "[c][2:a][v][a]concat=n=2:v=1:a=1[ov][oa]",
+                    "-map", "[ov]", "-map", "[oa]", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-r", fps,
+                    "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", keluar], check=True)
+    return keluar
+
+
+def posting_video(path, caption, cover=None):
+    """Posting video. Kembalikan dict: publish_id, privasi, status, post_id, url.
+    cover: gambar cover Instagram; disisipkan sebagai frame pertama dan dipakai sebagai cover TikTok."""
+    cover_ms = 1200
+    if cover and os.path.exists(cover):
+        path = video_bercover(path, cover); cover_ms = 0
     info = kreator()
     pilihan = info.get("privacy_level_options") or []
     ukuran = os.path.getsize(path)
@@ -178,7 +200,7 @@ def posting_video(path, caption):
     potong, jumlah = _rencana_potong(ukuran)
     privasi = "PUBLIC_TO_EVERYONE" if not pilihan or "PUBLIC_TO_EVERYONE" in pilihan else pilihan[0]
     try:
-        d = _init(caption, privasi, ukuran, potong, jumlah, info)
+        d = _init(caption, privasi, ukuran, potong, jumlah, info, cover_ms)
     except TikTokError as e:
         if e.kode != "unaudited_client_can_only_post_to_private_accounts":
             raise
@@ -215,6 +237,6 @@ if __name__ == "__main__":
               "maks durasi:", i.get("max_video_post_duration_sec"))
     elif len(a) == 2 and a[0] == "posting":
         od = a[1]
-        print(json.dumps(posting_video(os.path.join(od, "video.mp4"), open(os.path.join(od, "caption.txt")).read().strip())))
+        print(json.dumps(posting_video(os.path.join(od, "video.mp4"), open(os.path.join(od, "caption.txt")).read().strip(), os.path.join(od, "cover.jpg"))))
     else:
         sys.exit(__doc__)

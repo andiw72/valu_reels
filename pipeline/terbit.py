@@ -59,7 +59,7 @@ def kirim_tiktok(od, rec):
         return
     try:
         cap = open(os.path.join(od, "caption.txt")).read().strip()
-        h = tiktok.posting_video(os.path.join(od, "video.mp4"), cap)
+        h = tiktok.posting_video(os.path.join(od, "video.mp4"), cap, os.path.join(od, "cover.jpg"))
         rec.update(tiktok_id=h["post_id"], tiktok_url=h["url"], tiktok_privasi=h["privasi"], tiktok_status=h["status"],
                    tiktok_terbit=dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"))
         print("TikTok:", h["status"], h["privasi"], h["url"] or h["publish_id"])
