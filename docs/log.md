@@ -115,3 +115,7 @@
   (pelantikan: detik, CNN Indonesia, Jawa Pos; LHKPN periodik 2025: Okezone, Fortune IDN, Pojoksatu).
 - `topik.wapres_lhkpn` (BERITA): sudut edukasi cara membaca laporan kekayaan (aset - utang = kekayaan bersih), nada netral tanpa penilaian.
 - Flag baru `tanpa_tokoh`: berita tentang orang nyata tidak diubah jadi cerita tokoh fiktif; voxel hanya Koin. Jadwal Sabtu 12 Des 16:40 WIB slot e.
+
+## 11 Des 2026 malam — prioritas Sabtu (kuota TTS gratis ~2-3 reel/hari)
+- Pemilik: reel tambahan c (rupiah) dan e (Wapres) jadi prioritas. detak: c diproduksi 15:00 WIB (reset kuota), e 15:02 tanpa posting
+  lalu diterbitkan 17:15 lewat terbit-rilis (TERBIT) supaya tidak berdekatan. `PRIORITAS`: slot rutin a/b hari itu menunggu c dan e selesai.

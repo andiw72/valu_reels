@@ -19,9 +19,15 @@ EKSTRA = [("2026-12-11", 15, 10, "c", "harga_waktu"),
           # pengganti reel Dinda 10 Des: versi voxel ~45 dtk (permintaan pemilik 10 Des malam; reel lama dihapus pemilik setelah ini terbit)
           ("2026-12-11", 15, 25, "d", "anggaran_503020", {"tokoh": "Dinda", "gaji": "4000000"}),
           # berita proyeksi rupiah 2027 (permintaan pemilik 11 Des pagi); setelah reset kuota TTS 15:00 WIB
-          ("2026-12-12", 15, 20, "c", "rupiah_2027"),
-          # berita Wapres baru + cara membaca LHKPN (permintaan pemilik 11 Des sore)
-          ("2026-12-12", 16, 40, "e", "wapres_lhkpn")]
+          # Sabtu 12 Des: rupiah (c) dan Wapres (e) diprioritaskan pemilik (11 Des 19:41): diproduksi begitu kuota TTS reset 15:00 WIB.
+          # e diproduksi tanpa posting lalu diterbitkan 17:15 (TERBIT) supaya tidak berdekatan dengan c (jangkauan saling makan).
+          ("2026-12-12", 15, 0, "c", "rupiah_2027"),
+          ("2026-12-12", 15, 2, "e", "wapres_lhkpn", {"posting": "false"})]
+
+# slot yang harus selesai diproduksi dulu sebelum slot rutin (a/b) hari itu boleh dipicu (kuota TTS gratis ~2-3 reel/hari)
+PRIORITAS = {"2026-12-12": ["c", "e"]}
+# terbitkan reel yang sudah diproduksi tanpa posting: (tanggal, jam, menit, id reel)
+TERBIT = [("2026-12-12", 17, 15, "2026-12-12-e")]
 
 
 def gh(*a):
@@ -35,6 +41,10 @@ def jatuh_tempo(now):
         t = dt.datetime.combine(hari, dt.time(jam, mnt), WIB)
         if t <= now:
             out.append(("produksi.yml", t, {"slot": slot, "posting": "true", "otomatis": "true"}))
+    for tgl, jam, mnt, rid in TERBIT:
+        t = dt.datetime.combine(dt.date.fromisoformat(tgl), dt.time(jam, mnt), WIB)
+        if t <= now and t.date() == hari:
+            out.append(("terbit-rilis.yml", t, {"id": rid}))
     for tgl, jam, mnt, slot, topik, *tambah in EKSTRA:  # posting tambahan sekali jalan (pengganti reel yang dihapus pemilik)
         t = dt.datetime.combine(dt.date.fromisoformat(tgl), dt.time(jam, mnt), WIB)
         if t <= now and t.date() == hari:
@@ -99,6 +109,12 @@ def main():
             if now - t > dt.timedelta(hours=10 if wf == "produksi.yml" else 6):
                 continue
             try:
+                prio = PRIORITAS.get(t.date().isoformat(), [])
+                if wf == "produksi.yml" and "topik" not in inp and prio and \
+                        not all(f"{t.date().isoformat()}-{x}" in _riwayat_ids() for x in prio):
+                    continue  # slot rutin menunggu reel prioritas hari itu selesai diproduksi
+                if wf == "terbit-rilis.yml" and inp["id"] not in _riwayat_ids():
+                    continue  # reel belum selesai diproduksi
                 if not sudah_jalan(wf, t, inp):
                     picu(wf, inp)
             except subprocess.CalledProcessError as e:
