@@ -61,6 +61,13 @@ def pilih(tgl, slot, paksa=None):
     hindari = {r.get("kode") for r in riw[-12:] if r.get("kode")}
     if nama == "harga_wajar":
         kw = {"hindari": hindari, "visual": kw.get("visual", "cerita")}
+        try:  # permintaan penonton dari komentar didahulukan (pipeline/permintaan.py)
+            import permintaan
+            db = topik.emiten_db(); kode = permintaan.berikut(set(topik.calon_wajar(db)), hindari)
+            if kode:
+                kw.update(db=db, kode=kode); print("[permintaan] harga wajar dari antrean:", kode, flush=True)
+        except Exception as e:  # noqa: BLE001
+            print("[permintaan] lewati:", str(e)[:150], flush=True)
     return nama, gaya, sv, kw, mm
 
 
@@ -180,6 +187,13 @@ def main():
     except Exception as e:  # noqa: BLE001
         print("cover gagal, pakai frame video:", str(e)[:200])
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", "1.2", "-i", mp4, "-frames:v", "1", "-q:v", "3", os.path.join(od, "cover.jpg")], check=True)
+    if nama == "harga_wajar" and bahan.get("kode"):  # kredit penonton yang meminta emiten ini
+        import permintaan
+        orang = permintaan.peminta(bahan["kode"])[:3]
+        if orang:
+            kredit = f"Request dari {', '.join('@' + u for u in orang)}, makasih! 🙌"
+            cap = nk["caption"].strip(); dis = bahan.get("disclaimer", "")
+            nk["caption"] = cap.replace(dis, kredit + "\n" + dis, 1) if dis and dis in cap else cap + "\n\n" + kredit
     if bahan.get("sumber"):  # topik berita: kredit sumber di caption (tidak disebut di video)
         nk["caption"] = nk["caption"].strip() + f"\n\nSumber: {bahan['sumber']}."
     open(os.path.join(od, "caption.txt"), "w").write(nk["caption"].strip() + "\n")

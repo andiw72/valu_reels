@@ -342,12 +342,13 @@ def calon_wajar(db, hindari=()):
     return [k for _, k in sorted(c, reverse=True)]
 
 
-def harga_wajar(rng, db=None, hindari=()):
+def harga_wajar(rng, db=None, hindari=(), kode=None):
+    """kode: permintaan penonton dari antrean (pipeline/permintaan.py) bila datanya valid; selain itu acak dari 25 terlikuid."""
     db = db or emiten_db()
     calon = calon_wajar(db, hindari)[:40]
     if not calon:
         raise RuntimeError("tidak ada emiten dengan data harga wajar lengkap")
-    k = rng.choice(calon[:25]); d = db[k]
+    k = kode if kode and kode in calon_wajar(db) else rng.choice(calon[:25]); d = db[k]
     p, f, bvps, rn, froe = (float(d[x]) for x in ("p", "f", "bvps", "rn", "froe"))
     bank = d.get("fam") == "A"
     kedua = float(d["fcfe"] if bank else d["fper"])

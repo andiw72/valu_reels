@@ -102,3 +102,10 @@
 - Dijadwalkan lewat detak EKSTRA: Sabtu 12 Des 15:20 WIB slot c (setelah reset kuota TTS).
 - 11 Des pagi: pemilik minta selingan komedi. `bahan["nada"]` (baru, opsional) diteruskan ke prompt naskah; rupiah_2027 diberi 2-3 humor receh orisinal (personifikasi dompet), tanpa mengejek pihak mana pun dan tanpa angka baru.
 - 11 Des siang: cover TikTok = cover Instagram. API TikTok tidak menerima gambar cover, jadi cover IG disisipkan sebagai frame pertama (1 frame) dan video_cover_timestamp_ms=0 (`tiktok.video_bercover`).
+
+## 11 Des 2026 — antrean permintaan emiten dari komentar
+- Pemicu: komentar "Coba AADI" di reel BUVA dibalas bot "masuk antrean" padahal antrean belum ada, dan AADI tidak bisa dihitung
+  (laporan dalam USD, dikecualikan calon_wajar). Koreksi dikirim lewat `balas_tertunda` di data/permintaan.jsonl.
+- `pipeline/permintaan.py`: deteksi kode emiten di komentar (huruf besar atau ada kata permintaan), status antre / tidak_bisa / dibahas.
+- komentar.py memberi status ke Gemini (tanpa field permintaan dilarang bilang "masuk antrean"); produksi slot harga wajar mendahulukan
+  antrean tertua yang valid; caption memberi kredit "Request dari @user"; terbit.py membalas peminta setelah reel tayang.

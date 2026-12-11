@@ -33,6 +33,7 @@ Claude dipakai manual untuk mengembangkan visual, audio, template, dan topik (ke
 | `pipeline/tiktok.py` | TikTok Content Posting API (Direct Post, unggah file). Belum lolos audit TikTok: otomatis SELF_ONLY (privat). Workflow `tiktok-izin` (izin awal), `tiktok` (posting susulan reel lama) |
 | `pipeline/belajar.py`, `ig.py` | Insight mingguan, skor, bobot pilihan (`data/bobot.json`), `data/playbook.md` untuk penulis naskah |
 | `pipeline/tren.py` | Momen kalender (Harbolnas, gajian, akhir tahun, ...) dan tren harian (Google Trends ID + Google News); slot malam ikut tren bila relevan (skor >= 7), tips umum tanpa angka baru |
+| `pipeline/permintaan.py` | Antrean permintaan emiten dari komentar (`data/permintaan.jsonl`): didahulukan di slot harga wajar, kredit di caption, peminta dibalas saat tayang |
 | `pipeline/komentar.py` | Balas komentar otomatis tiap 2 jam (workflow `komentar`), pengaman kata/angka, tidak pernah menyembunyikan/menghapus komentar, catatan `data/komentar.jsonl` |
 | `docs/checklist-tampilan.md` | Area aman Instagram dan aturan tampilan (dari tinjauan pemilik) |
 

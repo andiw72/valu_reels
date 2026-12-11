@@ -18,6 +18,10 @@ sys.path.insert(0, HERE)
 import angka  # noqa: E402
 import gemini  # noqa: E402
 import ig  # noqa: E402
+import permintaan  # noqa: E402
+import topik  # noqa: E402
+
+MINTA = re.compile(r"\b(coba|bahas|hitung|request|req|minta|next|selanjutnya|berikutnya|gimana|kalau|dong|please|tolong)\b", re.I)
 
 LOG = os.path.join(ROOT, "data", "komentar.jsonl")
 MAKS = 30
@@ -61,6 +65,8 @@ Aturan:
 - Jawaban atas pertanyaan ajakan di reel: apresiasi jawabannya dan tambahkan satu tips singkat.
 - Aksi "lewati" untuk: spam, promosi, judi, link, emoji saja tanpa makna (boleh dibalas singkat bila positif), atau yang tidak perlu dibalas.
 - Komentar kasar, SARA, pelecehan, atau penipuan: aksi "lewati" (jangan dibalas).
+- Bila komentar punya field "permintaan" (penonton minta emiten dihitung): balas sesuai "status" di field itu, sebut kodenya,
+  jangan janji tanggal pasti, jangan bilang masuk antrean bila statusnya belum bisa dihitung. Tanpa field itu, jangan pernah bilang "masuk antrean".
 
 Komentar:
 {json.dumps(daftar, ensure_ascii=False, indent=1)}
@@ -82,8 +88,25 @@ def aman(teks, caption):
     return True, ""
 
 
+def kirim_tertunda(dry=False):
+    """Balasan susulan dari antrean permintaan (mis. koreksi janji antrean yang tidak bisa ditepati)."""
+    for r in permintaan.tertunda():
+        print("balasan tertunda:", r["kode"], r["comment_id"], r["balas_tertunda"][:80])
+        if dry:
+            continue
+        try:
+            permintaan.tandai_terkirim(r["comment_id"], ig._req("POST", f"{r['comment_id']}/replies", {"message": r["balas_tertunda"]}).get("id"))
+        except RuntimeError as e:
+            print("gagal:", str(e)[:150])
+
+
 def main(dry=False):
     ok = sudah(); n = 0
+    kirim_tertunda(dry)
+    try:  # data model emiten untuk mengenali permintaan "coba AADI" (pipeline/permintaan.py)
+        db = topik.emiten_db(); kode_ada = set(db); valid = set(topik.calon_wajar(db))
+    except Exception as e:  # noqa: BLE001
+        print("data emiten gagal dibaca:", str(e)[:150]); db, kode_ada, valid = {}, set(), set()
     batas = dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=7)
     media, uid = media_terbaru()
     akun_kami = ig.akun().get("username", "valu.id")
@@ -97,7 +120,14 @@ def main(dry=False):
             dibalas = any(r.get("username") == akun_kami for r in (c.get("replies") or {}).get("data", []))
             if c.get("username") == akun_kami or dibalas or c["id"] in ok or t < batas:
                 continue
-            baru.append({"id": c["id"], "username": c.get("username"), "teks": c.get("text", "")[:500]})
+            item = {"id": c["id"], "username": c.get("username"), "teks": c.get("text", "")[:500]}
+            teks = c.get("text", "")
+            # kode emiten disebut: huruf besar semua, atau ada kata permintaan ("coba", "bahas", "hitung", ...)
+            kode = [k for k in permintaan.deteksi(teks, kode_ada) if re.search(rf"\b{k}\b", teks) or MINTA.search(teks)]
+            if kode:
+                item["permintaan"] = ([permintaan.catat(k, c.get("username"), c["id"], m["id"], valid, db) for k in kode] if not dry
+                                      else [{"kode": k, "status": "antre (dry)" if k in valid else "tidak bisa (dry)"} for k in kode])
+            baru.append(item)
         if not baru:
             continue
         try:

@@ -94,6 +94,14 @@ def main(od):
         mid, link = ig.posting_reel(url, open(os.path.join(od, "caption.txt")).read().strip(), cover_url=cover)
         rec.update(media_id=mid, permalink=link, terbit=dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"), status="terbit")
         print("terbit di Instagram:", link)
+        if meta.get("kode"):  # permintaan penonton untuk emiten ini: tandai dibahas + balas komentar peminta
+            try:
+                import permintaan
+                n = permintaan.selesai(meta["kode"], meta["id"], lambda cid, msg: ig._req("POST", f"{cid}/replies", {"message": msg}).get("id"))
+                if n:
+                    print(f"permintaan {meta['kode']} dibahas: {n} peminta dibalas")
+            except Exception as e:  # noqa: BLE001
+                print("permintaan gagal ditandai:", str(e)[:150])
     else:
         rec["status"] = "draft (IG_TOKEN belum ada)"
         print("IG_TOKEN belum ada: video disimpan di Release saja")
