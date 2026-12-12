@@ -145,3 +145,6 @@
 ## 11 Des 2026 malam: suara Orus + cadangan Chirp Fenrir
 - Suara tetap Gemini Orus (tidak lagi dipilih bobot). 429 harian/berulang: `suara.susun` mengulang seluruh reel dengan Chirp 3 HD Fenrir.
 - Take cadangan beda suara dihapus (satu suara per reel). `meta.suara` mencatat `chirp:Fenrir` bila cadangan dipakai.
+
+## 12 Des 2026 sore: karakter dimatikan
+- Bawaan `VOXEL` jadi 0 di produksi dan topik: tanpa voxel, tanpa tokoh cerita. Alasan pemilik: reel karakter di bawah 500 views, membosankan.

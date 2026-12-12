@@ -212,7 +212,7 @@ def main():
     spec = {"id": rid, "fps": 30, "audio": f"{rid}.wav", "disclaimer": bahan["disclaimer"], "scenes": scenes,
             "glow": "#10B981" if scenes[0]["warna"] == "hijau" else "#F59E0B", "latar": bahan.get("latar")}
     # animasi voxel = standar sejak 10 Des 2026 malam (keputusan pemilik), kecuali harga wajar emiten (gaya grafik profesional)
-    if nama not in ("harga_wajar", "bedah_kilat") and os.environ.get("VOXEL", "1") == "1":
+    if nama not in ("harga_wajar", "bedah_kilat") and os.environ.get("VOXEL", "0") == "1":
         import voxel_aset
         import voxel_rencana
         vs, nama_tokoh = voxel_rencana.bangun(scenes, bahan.get("latar"))

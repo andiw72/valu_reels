@@ -10,6 +10,8 @@ Claude dipakai manual untuk mengembangkan visual, audio, template, dan topik (ke
   insider IDX 1, cerita karakter 1, pidato Presiden 1 (kutipan teks + sumber, tanpa potongan video/suara), tren 2, instrumen 2
   (crypto, emas, RDPU, komoditas, obligasi: kupon/yield). Yang sudah tayang minggu itu gugur sampai Senin. Kategori tanpa pembuat
   dilewati; slot kosong diisi cerita (`pengisi: true`). Pembuat kategori baru didaftarkan di `topik.KATEGORI_BARU`.
+- Tanpa animasi karakter (pemilik 12 Des 2026: reel karakter < 500 views, diarsipkan): bawaan `VOXEL=0`, grafik data saja, tanpa tokoh.
+  Animasi voxel/tokoh hanya bila pemilik minta lagi (`VOXEL=1`).
 - Naskah wajib 4 langkah retensi: stakes, pertanyaan besar, belokan, re-hook tiap ~22 detik (`naskah.cek_rehook`).
 - Link aplikasi valu.id hanya di bio IG/TikTok (diatur pemilik manual), tidak di video maupun caption (keputusan pemilik 11 Des 2026).
 - Autopilot: pengembangan kreatif boleh langsung dipakai di produksi; hasil tidak perlu dikirim ke chat (pemilik memantau di Instagram).
