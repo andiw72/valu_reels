@@ -7,10 +7,9 @@ Claude dipakai manual untuk mengembangkan visual, audio, template, dan topik (ke
 - Bahasa: Indonesia. Gaya jawaban di chat: ultracave. Dokumen, kode, commit ditulis normal.
 - Posting otomatis 2 Reel per hari tanpa persetujuan manual (keputusan pemilik 9 Des 2026). Senin, Rabu, Jumat slot a = harga wajar.
   Rotasi mingguan 14 slot (`pipeline/rotasi.py`, 12 Des 2026): harga wajar 4, makro dan kebijakan 3, aksi korporasi 2, instrumen 2, tren 1, tokoh 1, simulasi 1.
-- Rotasi mingguan 14 slot mulai 14 Des 2026 (`pipeline/rotasi.py`, arahan pemilik 11 Des 2026): harga wajar 3, makro 2, tokoh 1, kongres AS 1,
-  insider IDX 1, cerita karakter 1, pidato Presiden 1 (kutipan teks + sumber, tanpa potongan video/suara), tren 2, instrumen 2
-  (crypto, emas, RDPU, komoditas, obligasi: kupon/yield). Yang sudah tayang minggu itu gugur sampai Senin. Kategori tanpa pembuat
-  dilewati; slot kosong diisi cerita (`pengisi: true`). Pembuat kategori baru didaftarkan di `topik.KATEGORI_BARU`.
+- Rotasi berlaku mulai 14 Des 2026. Yang sudah tayang minggu itu gugur sampai Senin. Kategori tanpa pembuat dilewati; slot kosong
+  diisi simulasi hitungan (`pengisi: true`). Pembuat kategori baru didaftarkan di `topik.KATEGORI_BARU`. Instrumen: crypto, emas, RDPU,
+  komoditas, obligasi. Kongres AS, insider terpisah, cerita karakter, dan kategori pidato Presiden dikeluarkan 12 Des 2026.
 - Tanpa animasi karakter (pemilik 12 Des 2026: reel karakter < 500 views, diarsipkan): bawaan `VOXEL=0`, grafik data saja, tanpa tokoh.
   Animasi voxel/tokoh hanya bila pemilik minta lagi (`VOXEL=1`).
 - Acuan MINIMAL tampilan tanpa karakter: reel harga wajar BUVA 11 Des 2026 (`2026-12-11-a`, ramai). Tiap reel berikutnya harus
