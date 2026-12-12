@@ -156,7 +156,7 @@ def _gcp_token():
 def tts_chirp(teks, suara=SUARA_BAWAAN, laju=None):
     body = {"input": {"text": teks}, "voice": {"languageCode": "id-ID", "name": f"id-ID-Chirp3-HD-{suara}"},
             "audioConfig": {"audioEncoding": "LINEAR16", "sampleRateHertz": 24000,
-                            "speakingRate": float(laju or os.environ.get("CHIRP_LAJU", "1.05"))}}
+                            "speakingRate": float(laju or os.environ.get("CHIRP_LAJU", "0.95"))}}
     h = {"Content-Type": "application/json"}; url = CHIRP_URL
     if os.environ.get("GCP_TTS_KEY"):
         url += "?key=" + os.environ["GCP_TTS_KEY"]
