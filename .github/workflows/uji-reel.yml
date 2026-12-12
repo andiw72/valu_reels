@@ -8,8 +8,11 @@ on:
         description: "topik, contoh berita_makro, inst_emas, bedah_kilat"
         required: true
       suara:
-        description: "uji (nada, tanpa kuota) atau chirp (Google Cloud Chirp 3 HD)"
+        description: "uji (nada, tanpa kuota), asli (Gemini Orus, cadangan Chirp), atau chirp (Chirp 3 HD Fenrir)"
         default: "uji"
+      voxel:
+        description: "1 = animasi voxel, 0 = tanpa animasi (grafik saja)"
+        default: "1"
       berita_link:
         description: "paksa artikel berita (opsional, untuk topik berita_*)"
         default: ""
@@ -26,7 +29,8 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       BERITA_LINK: ${{ inputs.berita_link }}
-      SUARA_UJI: ${{ inputs.suara == 'chirp' && '0' || '1' }}
+      SUARA_UJI: ${{ inputs.suara == 'uji' && '1' || '0' }}
+      VOXEL: ${{ inputs.voxel }}
       TTS_MESIN: ${{ inputs.suara == 'chirp' && 'chirp' || 'gemini' }}
       GCP_TTS_KEY: ${{ secrets.GCP_TTS_KEY }}
       GCP_SA_JSON: ${{ secrets.GCP_SA_JSON }}
@@ -44,11 +48,11 @@ jobs:
           pip install -q -r pipeline/requirements.txt
           cd remotion && npm ci --no-audit --no-fund && npx remotion browser ensure
       - name: Model ASR (cache)
-        if: inputs.suara == 'chirp'
+        if: inputs.suara != 'uji'
         uses: actions/cache@v4
         with: { path: .asr, key: whisper-small-int8-v1 }
       - name: Unduh model ASR
-        if: inputs.suara == 'chirp'
+        if: inputs.suara != 'uji'
         run: |
           if [ ! -f "$ASR_DIR/small-tokens.txt" ]; then
             mkdir -p .asr && cd .asr
