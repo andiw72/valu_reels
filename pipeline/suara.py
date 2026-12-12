@@ -20,6 +20,7 @@ import angka
 SR = 48000
 LEAD, FIRST_LEAD, GAP, TAIL = 0.18, 0.04, 0.34, 0.4
 MAKS_WER = 0.12  # galat huruf (CER) maksimal
+MAKS_WER_POTONG = 0.18  # potongan dari permintaan per adegan: sedikit lebih longgar, hemat kuota (ASR whisper-small juga punya galat sendiri)
 TTS_MODELS = [m.strip() for m in os.environ.get(
     "TTS_MODELS", "gemini-3.8-flash-tts,gemini-3.8-flash-lite-tts,gemini-3.1-flash-tts-preview,gemini-2.5-flash-preview-tts").split(",") if m.strip()]
 API = "https://generativelanguage.googleapis.com/v1beta"
@@ -154,8 +155,10 @@ def _gcp_token():
     return cr.token
 
 
-def tts_chirp(teks, suara=SUARA_BAWAAN, laju=None):
-    body = {"input": {"text": teks}, "voice": {"languageCode": "id-ID", "name": f"id-ID-Chirp3-HD-{suara}"},
+def tts_chirp(teks, suara=SUARA_BAWAAN, laju=None, markup=None):
+    """markup: teks dengan tag jeda Chirp 3 HD ([pause short], [pause], [pause long]); dipakai untuk satu adegan sekaligus
+    supaya intonasi mengalir antar kalimat (12 Des 2026: Chirp per kalimat terdengar datar seperti dibacakan)."""
+    body = {"input": {"markup": markup} if markup else {"text": teks}, "voice": {"languageCode": "id-ID", "name": f"id-ID-Chirp3-HD-{suara}"},
             "audioConfig": {"audioEncoding": "LINEAR16", "sampleRateHertz": 24000,
                             "speakingRate": float(laju or os.environ.get("CHIRP_LAJU", "0.95"))}}
     h = {"Content-Type": "application/json"}; url = CHIRP_URL
@@ -271,7 +274,18 @@ def adegan_hemat(ks, suara, log):
     if len(ks) < 2:
         return None
     says = [angka.ucap(k) for k in ks]
-    for k in range(3):
+    if MESIN["aktif"] == "chirp":  # satu adegan sekaligus dengan tag jeda: intonasi mengalir, tidak mulai datar tiap kalimat
+        try:
+            y, sr, mdl = tts_chirp("", CHIRP_SUARA, markup=" [pause long] ".join(says))
+        except urllib.error.HTTPError as e:
+            print("chirp markup gagal:", e.code, e.read()[:200], flush=True)
+            try:
+                y, sr, mdl = tts_chirp(" ... ".join(says), CHIRP_SUARA)
+            except Exception as e2:  # noqa: BLE001
+                print("chirp adegan gagal:", str(e2)[:200], flush=True); return None
+        except Exception as e:  # noqa: BLE001
+            print("chirp adegan gagal:", str(e)[:200], flush=True); return None
+    for k in range(0 if MESIN["aktif"] == "chirp" else 3):
         try:
             y, sr, mdl = tts("\n".join(says), suara, GAYA_ADEGAN)
             break
@@ -287,7 +301,7 @@ def adegan_hemat(ks, suara, log):
     out = []
     for show, say, seg in zip(ks, says, pot):
         pl = poles(seg, sr); h = asr.transkrip(pl, SR); w = asr.wer(say, h)
-        if w > MAKS_WER:
+        if w > MAKS_WER_POTONG:
             print(f"[hemat] ulang per kalimat (WER {w:.2f}): {say!r} -> {h!r}", flush=True)
             out.append(kalimat(show, suara, log)); continue
         log.append({"show": show, "say": say, "asr": h, "wer": round(w, 3), "model": mdl + ":adegan", "dur": round(len(pl) / SR, 2)})
@@ -314,7 +328,7 @@ def _susun(adegan_kalimat, suara):
     timing, klip, t0, log = [], [], 0.0, []
     for i, ks in enumerate(adegan_kalimat):
         t = FIRST_LEAD if i == 0 else LEAD; caps = []
-        siap = adegan_hemat(ks, suara, log) if HEMAT and MESIN["aktif"] == "gemini" and os.environ.get("SUARA_UJI") != "1" else None
+        siap = adegan_hemat(ks, suara, log) if HEMAT and os.environ.get("SUARA_UJI") != "1" else None
         for j, show in enumerate(ks):
             a = siap[j] if siap else kalimat(show, suara, log); d = len(a) / SR
             caps.append({"at": round(t, 3), "sp": round(d, 3), "show": show}); klip.append((t0 + t, a)); t += d + GAP

@@ -1,12 +1,14 @@
 name: uji-suara
-# Contoh suara Google Cloud Chirp 3 HD (id-ID) untuk 4 suara yang dipakai reel; hasil di prerelease. Tidak posting.
+# Uji suara Google Cloud Chirp 3 HD (id-ID), 12 Des 2026: 16 suara pria, satu adegan sekaligus dengan tag jeda (markup)
+# dibanding per kalimat. Skor ekspresif = variasi nada (simpangan baku F0, semiton) dan variasi energi. Hasil mp3 + peringkat
+# di prerelease. Tidak posting, tidak mengubah suara produksi.
 on: workflow_dispatch
 permissions:
   contents: write
 jobs:
   uji:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     env:
       GH_TOKEN: ${{ github.token }}
       GCP_TTS_KEY: ${{ secrets.GCP_TTS_KEY }}
@@ -17,19 +19,42 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null && pip install -q numpy soundfile num2words google-auth requests
-      - name: Sintesis contoh
+      - name: Sintesis dan skor
         run: |
           mkdir -p contoh && python3 - <<'PY'
-          import sys; sys.path.insert(0, 'pipeline')
-          import numpy as np, soundfile as sf, suara
+          import sys, json; sys.path.insert(0, 'pipeline')
+          import numpy as np, soundfile as sf, suara, angka
           teks = ["Gaji Rp4 juta, kok selalu habis sebelum tanggal 25?", "Tapi ternyata, masalahnya bukan di gaji kamu.",
-                  "Harga emas dunia sekarang sekitar Rp2,2 juta per gram.", "Simpan video ini, lalu tulis di komen: kamu tim nabung atau tim jajan?"]
-          for v in ["Puck", "Charon", "Fenrir", "Orus"]:
+                  "Coba hitung: jajan Rp25 ribu sehari itu Rp750 ribu sebulan.", "Simpan video ini, lalu tulis di komen: kamu tim nabung atau tim jajan?"]
+          says = [angka.ucap(t) for t in teks]
+          def f0(y, sr):
+              n = int(0.04 * sr); h = n // 2; out = []; en = []
+              for i in range(0, len(y) - n, h):
+                  x = y[i:i + n] - y[i:i + n].mean(); e = float(np.sqrt(np.mean(x * x))); en.append(e)
+                  if e < 0.02: continue
+                  ac = np.correlate(x, x, 'full')[n - 1:]; lo, hi = int(sr / 300), int(sr / 70)
+                  k = lo + int(np.argmax(ac[lo:hi]))
+                  if ac[k] > 0.45 * ac[0]: out.append(sr / k)
+              st = 12 * np.log2(np.array(out) / np.median(out)) if out else np.zeros(1)
+              ev = np.array([e for e in en if e > 0.02]); return float(np.std(st)), float(np.std(ev) / max(1e-6, np.mean(ev)))
+          pria = ["Achird", "Algenib", "Algieba", "Alnilam", "Charon", "Enceladus", "Fenrir", "Iapetus", "Orus", "Puck",
+                  "Rasalgethi", "Sadachbia", "Sadaltager", "Schedar", "Umbriel", "Zubenelgenubi"]
+          hasil = []
+          for v in pria:
+              try:
+                  y, sr, m = suara.tts_chirp("", v, markup=" [pause long] ".join(says))
+              except Exception as e:
+                  print("gagal", v, str(e)[:150]); continue
+              p = suara.poles(y, sr); a, b = f0(p, suara.SR)
+              sf.write(f"contoh/adegan_{v}.wav", p, suara.SR); hasil.append({"suara": v, "nada_semiton": round(a, 2), "energi": round(b, 2), "skor": round(a + 2 * b, 2)})
+              print(v, hasil[-1], flush=True)
+          hasil.sort(key=lambda h: -h["skor"])
+          for h in hasil[:3]:  # pembanding: tiga teratas versi per kalimat (cara lama)
               part = []
-              for t in teks:
-                  y, sr, m = suara.tts_chirp(suara.angka.ucap(t) if hasattr(suara.angka, 'ucap') else t, v)
-                  part += [suara.poles(y, sr), np.zeros(int(0.35 * suara.SR), np.float32)]
-              sf.write(f"contoh/chirp_{v}.wav", np.concatenate(part), suara.SR); print("ok", v)
+              for t in says:
+                  y, sr, m = suara.tts_chirp(t, h["suara"]); part += [suara.poles(y, sr), np.zeros(int(0.34 * suara.SR), np.float32)]
+              sf.write(f"contoh/perkalimat_{h['suara']}.wav", np.concatenate(part), suara.SR)
+          json.dump(hasil, open("contoh/peringkat.json", "w"), indent=1); print(json.dumps(hasil, indent=1))
           PY
-          for f in contoh/*.wav; do ffmpeg -v error -y -i "$f" -b:a 160k "${f%.wav}.mp3"; done
-          gh release create "uji-suara-chirp-${{ github.run_id }}" contoh/*.mp3 --prerelease --title "uji suara chirp" --notes "contoh suara, bukan untuk posting" -R "$GITHUB_REPOSITORY"
+          for f in contoh/*.wav; do ffmpeg -v error -y -i "$f" -b:a 128k "${f%.wav}.mp3"; done
+          gh release create "uji-suara-chirp-${{ github.run_id }}" contoh/*.mp3 contoh/peringkat.json --prerelease --title "uji suara chirp" --notes "contoh suara, bukan untuk posting" -R "$GITHUB_REPOSITORY"
