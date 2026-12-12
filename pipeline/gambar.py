@@ -66,7 +66,9 @@ def buat(prompt, path, rasio="9:16", models=None):
                 open(path, "wb").write(base64.b64decode(b64))
                 return m
             except urllib.error.HTTPError as e:
-                galat.append(f"{m}: HTTP {e.code} {e.read()[:200]!r}")
+                t = e.read().decode(errors="replace"); import re
+                lim = re.findall(r'"quotaId": "([^"]+)"|"quotaValue": "([^"]+)"', t)
+                galat.append(f"{m}: HTTP {e.code} {lim[:4]} {t[:120]!r}"); print(galat[-1], flush=True)
                 if e.code == 429 and k == 0:
                     time.sleep(30); continue
                 break
