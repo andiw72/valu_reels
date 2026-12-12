@@ -1,22 +1,22 @@
-# Diagnosa views (2026-12-13 03:51 WIB)
+# Diagnosa views (2026-12-13 06:51 WIB)
 
 Pembanding = reel lain pada umur yang sama. Turun = views < 60% median pembanding.
 
 | Reel | Topik | Umur (jam) | Views | Median pembanding | Skip 3 dtk | Ditonton | Simpan+bagikan | Status |
 |---|---|---|---|---|---|---|---|---|
-| 2026-12-09-a | harga_wajar | 78 | 1915 | 1524 (3) | 55% | 47% | 2.2% | normal |
-| 2026-12-09-manual-1 | target_tabungan | 82 | 1602 | 1673 (2) | 48% | 38% | 1.6% | normal |
-| 2026-12-09-manual-3 | checklist | 82 | 1431 | 1758 (2) | 55% | 21% | 2.0% | normal |
-| 2026-12-10-a | anggaran_503020 | 63 | 1524 | 1456 (4) | 46% | 38% | 2.2% | normal |
-| 2026-12-10-c | untung_jualan | 56 | 1263 | 1512 (4) | 41% | 29% | 0.4% | normal |
-| 2026-12-11-a | harga_wajar | 40 | 16364 | 1406 (6) | 51% | 38% | 2.1% | normal |
+| 2026-12-09-a | harga_wajar | 81 | 1928 | 1524 (3) | 54% | 47% | 2.2% | normal |
+| 2026-12-09-manual-1 | target_tabungan | 85 | 1602 | 1680 (2) | 48% | 38% | 1.6% | normal |
+| 2026-12-09-manual-3 | checklist | 85 | 1432 | 1765 (2) | 55% | 21% | 2.0% | normal |
+| 2026-12-10-a | anggaran_503020 | 66 | 1524 | 1477 (4) | 46% | 38% | 2.2% | normal |
+| 2026-12-10-c | untung_jualan | 59 | 1264 | 1518 (4) | 41% | 29% | 0.4% | normal |
+| 2026-12-11-a | harga_wajar | 43 | 16481 | 1409 (6) | 51% | 38% | 2.1% | normal |
 | 2026-12-11-b | tren | 13 | 223 | 961 (6) | 45% | 19% | 1.0% | TURUN |
 | 2026-12-11-c | harga_waktu | 21 | 210 | 1176 (7) | 49% | 18% | 0.0% | TURUN |
-| 2026-12-11-d | anggaran_503020 | 36 | 1345 | 1466 (6) | 34% | 31% | 0.6% | normal |
+| 2026-12-11-d | anggaran_503020 | 39 | 1345 | 1468 (6) | 34% | 31% | 0.6% | normal |
 | 2026-12-12-a | checklist | 9 | 210 | 496 (6) | 44% | 35% | 0.0% | TURUN |
 
 ## Akar masalah dan hal baik per reel
-- 2026-12-09-a (harga_wajar): BURUK hook: skip 3 detik 55% vs median 46%; BAIK retensi: ditonton 47% durasi vs median 33%; BAIK nilai: simpan+bagikan 2.2% reach vs median 0.8%
+- 2026-12-09-a (harga_wajar): BURUK hook: skip 3 detik 54% vs median 46%; BAIK retensi: ditonton 47% durasi vs median 33%; BAIK nilai: simpan+bagikan 2.2% reach vs median 0.8%
 - 2026-12-09-manual-1 (target_tabungan): BAIK nilai: simpan+bagikan 1.6% reach vs median 0.8%
 - 2026-12-09-manual-3 (checklist): BURUK hook: skip 3 detik 55% vs median 46%; BURUK retensi: ditonton 21% durasi vs median 36%; BAIK nilai: simpan+bagikan 2.0% reach vs median 0.8%
 - 2026-12-10-a (anggaran_503020): BAIK nilai: simpan+bagikan 2.2% reach vs median 0.8%
