@@ -17,6 +17,13 @@ Claude dipakai manual untuk mengembangkan visual, audio, template, dan topik (ke
   pelan, warna hangat, label benda, penanda angka kiri atas (nilai wajib persis dari fakta), adegan data di panel semi-transparan di atas gambar.
   Bawaan `SINEMA=1`. Tetap dikembangkan dari data peer/konten viral (playbook, diagnosa), tanpa meniru.
 - Naskah wajib 4 langkah retensi: stakes, pertanyaan besar, belokan, re-hook tiap ~22 detik (`naskah.cek_rehook`).
+- Bahasa manusia (13 Des 2026, keputusan pemilik; humanizer github.com/blader/humanizer, MIT, diadaptasi): prompt naskah melarang pola
+  khas tulisan AI; `naskah.cek_manusiawi` menolak kata klise AI (> 1 per naskah) dan 3 kalimat berturut-turut berawalan sama (percobaan
+  terakhir hanya peringatan), serta istilah yang maknanya bergeser (`ISTILAH_SALAH`, mis. wajar riwayat 5 tahun disebut "rata-rata pasar").
+  Re-hook dan "Coba bayangkan" tetap dipakai. Istilah teknis terkunci.
+- Desain (13 Des 2026, keputusan pemilik): token di `DESIGN.md` (format google-labs-code/design.md, Apache-2.0) dan `remotion/src/kit.tsx`
+  (`C`, `R`, `PANEL`, `Z`). Panel data navy, sudut hanya 8/12/18/bulat, angka tabular-nums, huruf reels tetap Inter. Daftar "Cek sebelum render"
+  di DESIGN.md diadaptasi dari impeccable (github.com/pbakaus/impeccable, Apache-2.0). Ubah token di kedua tempat sekaligus.
 - Link aplikasi valu.id hanya di bio IG/TikTok (diatur pemilik manual), tidak di video maupun caption (keputusan pemilik 11 Des 2026).
 - Autopilot: pengembangan kreatif boleh langsung dipakai di produksi; hasil tidak perlu dikirim ke chat (pemilik memantau di Instagram).
 - Angka di video hanya dari rumus (`pipeline/topik.py`), data model valu.id (Supabase IHSG, baca publik), atau data pasar publik yang diambil
@@ -59,6 +66,7 @@ Claude dipakai manual untuk mengembangkan visual, audio, template, dan topik (ke
 | `pipeline/instrumen.py` | Kategori instrumen: obligasi (kupon contoh), emas, bitcoin, RDPU, komoditas dari data publik; workflow `uji-data` cek sumbernya |
 | `pipeline/berita.py` | Kategori makro, tokoh, pidato Presiden, insider IDX, Kongres AS dari RSS media (CNBC, CNN Indonesia, Republika, Antara); Gemini memilih dan mengutip, kode memverifikasi |
 | `pipeline/komentar.py` | Balas komentar otomatis tiap 2 jam (workflow `komentar`), pengaman kata/angka, tidak pernah menyembunyikan/menghapus komentar, catatan `data/komentar.jsonl` |
+| `DESIGN.md` | Token warna, huruf, sudut, area aman, cek sebelum render, larangan visual |
 | `docs/checklist-tampilan.md` | Area aman Instagram dan aturan tampilan (dari tinjauan pemilik) |
 
 ## Jadwal

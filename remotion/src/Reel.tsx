@@ -48,7 +48,7 @@ export const Reel: React.FC<{spec: Spec}> = ({spec}) => {
   const S = spec.scenes; let s = 0; const starts = S.map((x) => { const v = s; s += x.dur; return v; });
   const idx = Math.max(0, starts.findIndex((st, i) => tAbs >= st && tAbs < st + S[i].dur));
   return (
-    <AbsoluteFill>
+    <AbsoluteFill style={{fontVariantNumeric: 'tabular-nums'}}>
       {spec.sinema ? <SinemaLayer v={spec.sinema} starts={starts} durs={S.map((x) => x.dur)} t={tAbs} /> : spec.voxel ? <VoxelLayer spec={spec} starts={starts} /> : spec.latar ? (() => {
         // latar adegan hangat: terang saat adegan cerita, diredupkan di adegan data supaya kartu terbaca (transisi halus 0,4 dtk)
         const r = (i: number) => (S[i].tpl === 'cerita' ? 0 : 0.66);

@@ -33,6 +33,14 @@ REHOOK = ("tapi", "ternyata", "padahal", "nah", "masalahnya", "justru", "bedanya
           "rahasianya", "kuncinya", "anehnya", "lucunya", "di sinilah", "sekarang bayangkan", "terus", "eits", "jangan senang dulu",
           "bayangkan", "pertanyaannya", "kenapa", "gimana", "bagaimana", "selisihnya", "faktanya", "yang menarik", "lalu")
 LARANG_UMUM = ["valu", "link", "bio", "aplikasi", "download", "unduh", "promo", "dijamin", "pasti untung", "cuan pasti"]
+# Humanizer (github.com/blader/humanizer, MIT; diadaptasi ke bahasa Indonesia 13 Des 2026, keputusan pemilik):
+# pola khas tulisan AI. Penanda re-hook dan "Coba bayangkan" dari standar pemilik tetap boleh.
+POLA_AI = ["tidak hanya", "bukan sekadar", "bukan hanya soal", "di era", "krusial", "esensial", "mari kita", "perlu diingat",
+           "pada akhirnya", "menariknya", "tak dapat dipungkiri", "tidak dapat dipungkiri", "menyelami", "lanskap",
+           "sebuah perjalanan", "kunci sukses", "para ahli", "banyak pakar", "di dunia yang", "semakin kompleks",
+           "hal ini menunjukkan", "sangatlah", "luar biasa penting", "game changer", "revolusioner"]
+# Istilah terkunci: humanizer tidak boleh mengubah makna istilah teknis (temuan sampel: "rata-rata pasar" untuk wajar band).
+ISTILAH_SALAH = ["rata-rata pasar", "harga pasar rata-rata", "rata-rata harga pasar"]
 LARANG_SAHAM = ["beli", "jual", "murah", "mahal", "rekomendasi", "undervalued", "overvalued", "target harga", "saatnya", "borong"]
 
 
@@ -82,6 +90,17 @@ ATURAN KALIMAT:
 - Tulis angka dengan format Indonesia seperti di FAKTA (Rp8.124.000, Rp2,1 juta, 16,7 tahun, 6%).
 - Dilarang menyebut merek, aplikasi, situs, link, atau "link di bio". Dilarang menjanjikan hasil.
 - Jangan pakai emoji di kalimat.
+BAHASA MANUSIA (hindari pola khas tulisan AI; ini menambah, tidak mengganti aturan di atas):
+- Sampaikan fakta langsung. Jangan pola "bukan X, tapi Y" atau "tidak hanya X, tapi juga Y" lebih dari sekali per naskah.
+- Jangan pepatah yang terdengar dalam tapi kosong, jangan kalimat penutup dramatis satu-dua kata, jangan tiga hal berderet
+  hanya demi irama.
+- Jangan mulai kalimat berturut-turut dengan kata yang sama. Jangan menumpuk penguat ("sangat", "benar-benar", "luar biasa").
+- Jangan kata klise AI: krusial, esensial, menyelami, lanskap, di era, mari kita, perlu diingat, pada akhirnya, menariknya,
+  tak dapat dipungkiri. Jangan bahasa jualan. Jangan "para ahli bilang" tanpa nama sumber dari FAKTA.
+- Tebal hanya untuk angka atau kata kunci, bukan hiasan.
+- Pembuka loop dan "Coba bayangkan" dari aturan di atas tetap dipakai; itu bukan pola AI.
+ISTILAH TERKUNCI (jangan diganti padanan yang mengubah makna): "wajar model", "wajar riwayat 5 tahun" (riwayat valuasi, BUKAN
+rata-rata harga pasar), "harga wajar", "laba normal", nama sumber data. Boleh disederhanakan hanya bila maknanya tetap sama.
 {('CATATAN DARI DATA PERFORMA SEBELUMNYA:' + chr(10) + playbook) if playbook else ''}
 
 CAPTION: 2 sampai 4 baris pendek (boleh 1 sampai 2 emoji), baris terakhir pertanyaan ajakan komentar, lalu satu baris disclaimer:
@@ -128,6 +147,7 @@ def periksa(bahan, hasil):
     if ad and ad[0] and len(ad[0][0].replace("**", "").split()) > K1 + 1:
         salah.append(f"kalimat pertama lebih dari {K1} kata")
     salah += cek_rehook(ad)
+    salah += cek_manusiawi(ad)
     jc = (hasil.get("judul_cover") or "").replace("**", "")
     if not jc or len(jc) > 48 or angka.angka_sah(jc, z):
         salah.append("judul_cover kosong, terlalu panjang (> 48 huruf), atau angkanya tidak ada di FAKTA")
@@ -138,6 +158,24 @@ def periksa(bahan, hasil):
         salah.append(f"angka {angka.num(v, 2)} di caption tidak ada di FAKTA")
     if any(w in cap.lower() for w in ("link", "bio", "aplikasi")):
         salah.append("caption menyebut link/bio/aplikasi")
+    return salah
+
+
+def cek_manusiawi(ad):
+    """Humanizer: kata klise AI (maks 1 per naskah), awal kalimat berulang 3 kali berturut-turut, istilah yang maknanya bergeser."""
+    ks = [k.replace("**", "").lower() for a in ad if isinstance(a, list) for k in a]
+    salah = []
+    kena = [w for w in POLA_AI for k in ks if re.search(r"(?<![\w])" + re.escape(w) + r"(?![\w])", k)]
+    if len(kena) > 1:
+        salah.append(f"manusiawi: kata klise AI {sorted(set(kena))}")
+    awal = [k.split()[0] if k.split() else "" for k in ks]
+    for i in range(2, len(awal)):
+        if awal[i] and awal[i] == awal[i - 1] == awal[i - 2]:
+            salah.append(f"manusiawi: 3 kalimat berturut-turut diawali {awal[i]!r}")
+            break
+    for k in ks:
+        if any(w in k for w in ISTILAH_SALAH):
+            salah.append(f"istilah: makna wajar riwayat bergeser jadi rata-rata pasar: {k!r}")
     return salah
 
 
@@ -166,9 +204,9 @@ def tulis(bahan, gaya, playbook="", coba=4):
             catatan = ["jawaban bukan JSON valid"]
             continue
         catatan = periksa(bahan, h)
-        if i == coba - 1 and catatan and all(c.startswith("re-hook") for c in catatan):
-            print("naskah diterima dengan peringatan re-hook:", catatan[:3], flush=True)
-            catatan = []  # percobaan terakhir: re-hook hanya peringatan, reel tetap jalan
+        if i == coba - 1 and catatan and all(c.startswith(("re-hook", "manusiawi")) for c in catatan):
+            print("naskah diterima dengan peringatan re-hook/manusiawi:", catatan[:3], flush=True)
+            catatan = []  # percobaan terakhir: re-hook dan manusiawi hanya peringatan, reel tetap jalan
         if not catatan:
             h["model"] = model
             return h

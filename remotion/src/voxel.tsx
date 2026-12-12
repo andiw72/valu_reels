@@ -4,7 +4,7 @@
 // Angka tetap dari template data (tpl.tsx) di atas panel gelap. Tanpa CSS filter (aturan checklist).
 import React from 'react';
 import {AbsoluteFill, Img, interpolate, spring, staticFile} from 'remotion';
-import {C, Cap, FONT, H, W, Z, prog, springAt} from './kit';
+import {C, Cap, FONT, H, PANEL, R, W, Z, prog, springAt} from './kit';
 
 export type VTokoh = {id: string; pose: string[]; x: number; kaki: number; h: number; masuk?: number; bicara?: boolean; balik?: boolean; kilau?: boolean};
 export type VAdegan = {bg: string; panel?: boolean; tokoh: VTokoh[]; kamera?: 'maju' | 'kiri' | 'kanan'};
@@ -116,8 +116,8 @@ export const Panel: React.FC<{t: number; fps: number; children: React.ReactNode}
   const k = springAt(t, 0, fps, {damping: 16, stiffness: 170});
   return (
     <AbsoluteFill style={{transform: `translateY(${(1 - k) * 40}px) scale(${0.94 + 0.06 * k})`, transformOrigin: '50% 30%', opacity: Math.min(1, k * 1.6)}}>
-      <div style={{position: 'absolute', left: Z.x0 - 40, top: Z.y0 - 30, width: Z.x1 - Z.x0 + 80, height: Z.y1 - Z.y0 + 40, borderRadius: 40,
-        background: 'rgba(8,14,30,0.80)', backdropFilter: 'blur(26px)', border: '2px solid rgba(255,255,255,0.14)', boxShadow: '0 30px 80px rgba(0,0,0,0.55)'}} />
+      <div style={{position: 'absolute', left: Z.x0 - 40, top: Z.y0 - 30, width: Z.x1 - Z.x0 + 80, height: Z.y1 - Z.y0 + 40, borderRadius: R.lg,
+        background: PANEL.bg, backdropFilter: 'blur(26px)', border: `2px solid ${PANEL.border}`, boxShadow: '0 30px 80px rgba(0,0,0,0.55)'}} />
       {children}
     </AbsoluteFill>
   );
@@ -134,7 +134,7 @@ export const KartuVoxel: React.FC<{d: any; t: number; fps: number; caps: Cap[]; 
   const coret = prog(t, t2, t2 + 0.35);
   const nilai = String(k0.nilai); const size = Math.min(96, Math.floor(600 / Math.max(1, nilai.length * 0.62)));
   return (
-    <div style={{position: 'absolute', left: 540 - 330, top: 290, width: 660, padding: '26px 0 30px', borderRadius: 34, background: 'rgba(8,14,30,0.88)',
+    <div style={{position: 'absolute', left: 540 - 330, top: 290, width: 660, padding: '26px 0 30px', borderRadius: R.lg, background: PANEL.bgPekat,
       border: `3px solid ${accent}`, boxShadow: '0 24px 60px rgba(0,0,0,0.5)', textAlign: 'center', fontFamily: FONT,
       transform: `scale(${0.6 + 0.4 * k}) rotate(${(1 - k) * -6}deg)`, opacity: Math.min(1, k * 1.5)}}>
       <div style={{fontSize: 34, fontWeight: 700, color: C.sub}}>{dua && k0.label2 ? k0.label2 : k0.label}</div>

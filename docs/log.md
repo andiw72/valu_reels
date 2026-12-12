@@ -228,3 +228,11 @@
 - `topik.harga_wajar` memakai kartu.bedah_saham (gaya lama: gaya_lama=True). Pasangan = `kartu.bedah_duo` dengan keterkaitan bersumber.
 - Urutan pemilik setelah antrean detak: DEWA, BBCA, RATU+RAJA (RAJA pengendali RATU 68,68%, bisa terdilusi ke 62,43%; Bisnis.com 31 Jul 2026), WIFI, BMRI.
 - Makro: daftar angka resmi terbaru dari valu.id `meta/makro` (BI-Rate, JISDOR, HBA, ...). Aksi korporasi/tokoh: kartu emiten yang disebut di berita.
+
+## 13 Des 2026 — humanizer, impeccable, DESIGN.md (keputusan pemilik 02:09 WIB)
+- Evaluasi 7 skill (taste-skill, awesome-design-md, design.md, diagram-design, frontend-slides, humanizer, impeccable, ui-ux-pro-max):
+  hanya humanizer, impeccable (parsial), dan format design.md yang dipasang. Lainnya tidak dipasang. Sampel sebelum/sesudah di cabang
+  `eksperimen-skill` (prerelease `uji-skill-49012654854`), tidak dipakai produksi.
+- Naskah: blok BAHASA MANUSIA + ISTILAH TERKUNCI di prompt; `cek_manusiawi` (kata klise AI, awal kalimat berulang, istilah bergeser).
+- Tampilan: `DESIGN.md` baru; `kit.tsx` token `R` (8/12/18/bulat) dan `PANEL` (navy rgba(8,22,44,0.82)); Panel data, kartu hook, dan
+  kartu harga wajar memakai token itu (sudut 40/34/28 jadi 18); angka tabular-nums di akar `Reel.tsx`. Huruf tetap Inter.

@@ -7,6 +7,9 @@ export const C = {
   bg: '#0A0E14', text: '#F4F5F7', sub: '#B4BCC6', dim: '#6B7280', line: 'rgba(255,255,255,0.05)',
   hijau: '#10B981', emas: '#F59E0B', biru: '#5B8FD6', merah: '#EF4444', card: 'rgba(255,255,255,0.05)', cardBorder: 'rgba(255,255,255,0.12)',
 };
+/** Token DESIGN.md (13 Des 2026): sudut hanya 8/12/18/bulat; panel data navy semi-transparan. */
+export const R = {sm: 8, md: 12, lg: 18, full: 9999};
+export const PANEL = {bg: 'rgba(8,22,44,0.82)', bgPekat: 'rgba(8,22,44,0.88)', border: 'rgba(255,255,255,0.14)'};
 export type Warna = 'hijau' | 'emas' | 'biru' | 'merah' | 'abu';
 export const warna = (w?: string) => (w === 'emas' ? C.emas : w === 'biru' ? C.biru : w === 'merah' ? C.merah : w === 'abu' ? C.dim : C.hijau);
 

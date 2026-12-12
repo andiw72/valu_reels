@@ -2,7 +2,7 @@
 // penjelasan ringan. Semua angka dari data model (pipeline Python); grafik hanya memvisualkan angka itu (tanpa data karangan).
 import React from 'react';
 import {interpolate} from 'remotion';
-import {C, Cap, CX, FONT, VW, Z, fit, fmtAngka, prog, springAt} from './kit';
+import {C, Cap, CX, FONT, R, VW, Z, fit, fmtAngka, prog, springAt} from './kit';
 import type {TplProps} from './tpl';
 
 const at = (caps: Cap[], i: number) => (caps[Math.min(i, caps.length - 1)] ?? {at: 0}).at;
@@ -10,7 +10,7 @@ const rp = (v: number) => fmtAngka(Math.round(v), 'rp');
 const GOLD = '#E8B54A', TEAL = '#2DD4BF', BLUE = '#6EA8FE', LINE = 'rgba(255,255,255,0.10)';
 
 const Kartu: React.FC<{x: number; y: number; w: number; h: number; k?: number; children?: React.ReactNode; garis?: string}> = ({x, y, w, h, k = 1, children, garis}) => (
-  <div style={{position: 'absolute', left: x, top: y, width: w, height: h, borderRadius: 28, background: 'linear-gradient(180deg, rgba(255,255,255,0.075), rgba(255,255,255,0.03))',
+  <div style={{position: 'absolute', left: x, top: y, width: w, height: h, borderRadius: R.lg, background: 'linear-gradient(180deg, rgba(255,255,255,0.075), rgba(255,255,255,0.03))',
     border: `1.5px solid ${garis ?? 'rgba(255,255,255,0.13)'}`, boxShadow: '0 20px 50px rgba(0,0,0,0.35)', opacity: Math.min(1, k * 1.4),
     transform: `translateY(${(1 - k) * 30}px)`}}>{children}</div>
 );
