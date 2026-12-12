@@ -23,10 +23,21 @@ EKSTRA = [("2026-12-11", 15, 10, "c", "harga_waktu"),
           # e diproduksi tanpa posting lalu diterbitkan 17:15 (TERBIT) supaya tidak berdekatan dengan c (jangkauan saling makan).
           ("2026-12-12", 15, 0, "c", "rupiah_2027"),
           ("2026-12-12", 15, 2, "e", "wapres_lhkpn", {"posting": "false"}),
-          # Minggu 13 Des (pemilik 12 Des 20:09): BACH dan SIMP diproduksi ulang dengan suara Orus dan standar sinematik begitu kuota
-          # Gemini reset 15:00 WIB. SIMP menunggu jarak 2,5 jam setelah BACH terbit (aturan jarak detak).
-          ("2026-12-13", 15, 0, "g2", "harga_wajar", {"kode": "BACH"}),
-          ("2026-12-13", 15, 5, "h2", "harga_wajar", {"kode": "SIMP"})]
+          ]
+
+# Antrean pemilik (12 Des 2026 20:15), berurutan, semua standar sinematik + suara Orus. Diproduksi satu per satu tanpa posting
+# kapan pun kuota ada (malam pun boleh), lalu diterbitkan berurutan di jam tayang dengan jarak minimal 2,5 jam. Selama antrean belum
+# habis, slot rutin a/b tidak dipicu. Setelah semua terbit, jadwal rutin berjalan lagi.
+ANTREAN = [
+    ("q1", "harga_wajar", {"kode": "BACH"}),
+    ("q2", "andai_nabung", {}),
+    ("q3", "harga_wajar", {"kode": "SIMP"}),
+    ("q4", "wapres_lhkpn", {}),
+    ("q5", "rapikan_2027", {}),
+    ("q6", "simpanan_timpang", {}),
+    ("q7", "rupiah_2027", {}),
+    ("q8", "berita_makro", {"berita_link": "https://www.cnbcindonesia.com/news/20261211164840-4-793403/sudah-terserap-98-anggaran-subsidi-bbm-bisa-bengkak-ke-rp800-t"}),
+]
 # draf untuk direvisi pemilik (tidak diposting): workflow uji-reel suara Gemini, hasil di prerelease uji-*
 UJI = [("2026-12-13", 15, 30, {"topik": "berita_makro", "suara": "asli", "voxel": "0",
                                 "berita_link": "https://www.cnbcindonesia.com/news/20261211164840-4-793403/sudah-terserap-98-anggaran-subsidi-bbm-bisa-bengkak-ke-rp800-t"}),
@@ -34,7 +45,7 @@ UJI = [("2026-12-13", 15, 30, {"topik": "berita_makro", "suara": "asli", "voxel"
        ("2026-12-13", 16, 30, {"topik": "simpanan_timpang", "suara": "asli", "voxel": "0"})]
 
 # slot yang harus selesai diproduksi dulu sebelum slot rutin (a/b) hari itu boleh dipicu (kuota TTS gratis ~2-3 reel/hari)
-PRIORITAS = {"2026-12-12": ["c", "e", "k", "l"], "2026-12-13": ["g2", "h2"]}  # slot rutin menunggu reel prioritas hari itu
+PRIORITAS = {"2026-12-12": ["c", "e", "k", "l"]}  # slot rutin menunggu reel prioritas hari itu
 # terbitkan reel yang sudah diproduksi tanpa posting: (tanggal, jam, menit, id reel)
 # 2026-12-12-e (Wapres) TIDAK diterbitkan: suaranya Chirp, pemilik 12 Des 17:56 hanya mau suara Gemini.
 TERBIT = []  # 2026-12-12-l (SIMP suara Chirp) TIDAK diterbitkan: pemilik 20:09 hanya mau suara Orus
@@ -126,6 +137,53 @@ def sudah_jalan(wf, sejak, inputs=None):
     return False
 
 
+def _riwayat():
+    import base64
+    d = json.loads(gh(f"repos/{REPO}/contents/data/riwayat.jsonl"))
+    raw = base64.b64decode(d["content"]).decode() if d.get("content") else \
+        subprocess.run(["gh", "api", "-H", "Accept: application/vnd.github.raw", f"repos/{REPO}/contents/data/riwayat.jsonl"],
+                       check=True, text=True, capture_output=True).stdout
+    return [json.loads(x) for x in raw.splitlines() if x.strip()]
+
+
+def _jalan(wf):
+    runs = json.loads(gh(f"repos/{REPO}/actions/workflows/{wf}/runs?per_page=10"))["workflow_runs"]
+    return runs, any(r["status"] != "completed" for r in runs)
+
+
+def antrean(now):
+    """Jalankan antrean pemilik. True selama antrean belum habis (slot rutin ditahan)."""
+    riw = _riwayat(); st = {}
+    for q, *_ in ANTREAN:
+        rs = [r for r in riw if str(r.get("id", "")).endswith(f"-{q}")]
+        st[q] = ("terbit" if any(str(r.get("status", "")).startswith("terbit") for r in rs) else "draft" if rs else None,
+                 next((r["id"] for r in reversed(rs)), None))
+    if all(v[0] == "terbit" for v in st.values()):
+        return False
+    # produksi: item pertama yang belum ada sama sekali; satu per satu; gagal (kuota habis) diulang paling cepat 60 menit kemudian
+    runs, sibuk = _jalan("produksi.yml")
+    belum = [(q, t, kw) for q, t, kw in ANTREAN if st[q][0] is None]
+    if belum and not sibuk:
+        akhir = max((dt.datetime.fromisoformat(r["created_at"].replace("Z", "+00:00")) for r in runs), default=None)
+        # kuota Gemini reset 15:00 WIB: dua kali gagal sejak reset terakhir = tunggu reset berikutnya
+        reset = now.replace(hour=15, minute=0, second=0, microsecond=0)
+        if reset > now:
+            reset -= dt.timedelta(days=1)
+        gagal = sum(1 for r in runs if r.get("conclusion") == "failure"
+                    and dt.datetime.fromisoformat(r["created_at"].replace("Z", "+00:00")) >= reset)
+        if gagal < 2 and (not akhir or now - akhir >= dt.timedelta(minutes=60) or runs[0].get("conclusion") == "success"):
+            q, t, kw = belum[0]
+            picu("produksi.yml", {"slot": q, "topik": t, "posting": "false", **kw})
+    # terbit: berurutan; item pertama yang belum terbit harus sudah jadi draf
+    berikut = next((q for q, *_ in ANTREAN if st[q][0] != "terbit"), None)
+    if berikut and st[berikut][0] == "draft" and boleh_tayang(now):
+        akhir_t = terbit_terakhir()
+        _, sibuk_t = _jalan("terbit-rilis.yml")
+        if not sibuk_t and (not akhir_t or now - akhir_t >= JARAK_MIN):
+            picu("terbit-rilis.yml", {"id": st[berikut][1]})
+    return True
+
+
 def picu(wf, inputs):
     a = [f"repos/{REPO}/actions/workflows/{wf}/dispatches", "-X", "POST", "-f", "ref=main"]
     for k, v in inputs.items():
@@ -138,7 +196,13 @@ def main():
     mulai = time.time()
     while time.time() - mulai < BATAS:
         now = dt.datetime.now(WIB)
+        try:
+            aktif = antrean(now)
+        except subprocess.CalledProcessError as e:
+            print("antrean gagal", e.stderr[:200], flush=True); aktif = True
         for wf, t, inp in jatuh_tempo(now):
+            if aktif and wf in ("produksi.yml", "terbit-rilis.yml"):
+                continue  # antrean pemilik didahulukan; slot rutin menunggu
             # tugas produksi hanya dipicu dalam 6 jam setelah jatuh tempo (tidak mengejar jadwal lama)
             if now - t > dt.timedelta(hours=10 if wf == "produksi.yml" else 6):
                 continue

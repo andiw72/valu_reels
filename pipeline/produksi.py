@@ -211,15 +211,6 @@ def main():
     print("[naskah]", json.dumps(nk["adegan"], ensure_ascii=False), flush=True)
 
     pub = os.path.join(ROOT, "remotion", "public"); os.makedirs(pub, exist_ok=True)
-    sinema = None
-    if bahan.get("sinema"):  # gaya sinematik: gambar dibuat dulu (gagal = berhenti sebelum memakai kuota suara)
-        import gambar
-        sd = os.path.join(pub, "sinema", rid); os.makedirs(sd, exist_ok=True); ad_s = []
-        for i, x in enumerate(bahan["sinema"]["adegan"]):
-            m = gambar.buat(x["prompt"], os.path.join(sd, f"a{i}.jpg"))
-            print(f"[sinema] gambar {i} {m}", flush=True)
-            ad_s.append({"img": f"a{i}.jpg", "gerak": x.get("gerak", "masuk")})
-        sinema = {"dir": f"sinema/{rid}", "adegan": ad_s, "ticker": bahan["sinema"].get("ticker")}
     vo, timing, log = suara.susun(nk["adegan"], sv)
     mus = os.environ.get("MUSIK")
     if not mus:  # musik latar buatan sendiri (bebas lisensi), variasi per reel
@@ -227,6 +218,15 @@ def main():
         mus = f"/tmp/{rid}-musik.wav"; sf.write(mus, musik.buat(len(vo) / suara.SR + 2, seed), musik.SR)
     suara.mix(vo, timing, os.path.join(pub, f"{rid}.wav"), musik=mus)
     print("[suara]", json.dumps([(x["wer"], x["dur"]) for x in log]), flush=True)
+    sinema = None
+    if bahan.get("sinema"):  # gaya sinematik: gambar dibuat setelah suara jadi (kuota suara habis = tidak membuang kuota gambar)
+        import gambar
+        sd = os.path.join(pub, "sinema", rid); os.makedirs(sd, exist_ok=True); ad_s = []
+        for i, x in enumerate(bahan["sinema"]["adegan"]):
+            m = gambar.buat(x["prompt"], os.path.join(sd, f"a{i}.jpg"))
+            print(f"[sinema] gambar {i} {m}", flush=True)
+            ad_s.append({"img": f"a{i}.jpg", "gerak": x.get("gerak", "masuk")})
+        sinema = {"dir": f"sinema/{rid}", "adegan": ad_s, "ticker": bahan["sinema"].get("ticker")}
 
     scenes = [{"tpl": ad["tpl"], "data": ad["data"], "warna": ad.get("warna", "hijau"), **tm} for ad, tm in zip(bahan["adegan"], timing)]
     spec = {"id": rid, "fps": 30, "audio": f"{rid}.wav", "disclaimer": bahan["disclaimer"], "scenes": scenes,

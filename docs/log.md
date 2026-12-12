@@ -200,3 +200,11 @@
   produksi: `SINEMA=1` bawaan, gambar dibuat sebelum suara (gagal = berhenti sebelum memakai kuota suara). CF secret masuk produksi dan uji-reel.
 - Suara hanya Orus: `IZINKAN_CHIRP` bawaan 0; kuota habis = tunggu. SIMP versi Chirp (2026-12-12-l) tidak diterbitkan.
 - Minggu 13 Des 15:00: BACH (g2) dan SIMP (h2) diproduksi ulang dengan Orus + standar sinematik, slot rutin menunggu keduanya.
+
+## 12 Des 2026 20:15: antrean pemilik
+- `detak.ANTREAN` berurutan: BACH, nabung sejak lahir (andai_nabung), SIMP, Wapres LHKPN, rapikan 2027, LPS (simpanan_timpang),
+  rupiah 2027, subsidi BBM (berita_makro, artikel CNBC). Semua standar sinematik + suara Orus.
+- Produksi satu per satu tanpa posting kapan pun kuota ada (gagal 2x sejak reset 15:00 = tunggu reset berikutnya); terbit berurutan lewat
+  terbit-rilis di jam tayang 07:00-21:30 dengan jarak 2,5 jam. Slot rutin a/b ditahan sampai antrean habis.
+- produksi: gambar sinema dibuat SETELAH suara (kuota suara habis tidak membuang kuota gambar). Input baru `berita_link`.
+- naskah: pembawaan sinematik (narator film pendek, ajak membayangkan, detail kecil, alur cerita); arahan adegan 1 menang atas gaya hook.

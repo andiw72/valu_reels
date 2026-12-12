@@ -28,6 +28,9 @@ on:
       kode:
         description: "Paksa emiten untuk harga_wajar, contoh BACH"
         default: ""
+      berita_link:
+        description: "Paksa artikel berita (topik berita_*)"
+        default: ""
       otomatis:
         description: "Dipicu penjadwal detak (lewati bila slot hari ini sudah ada)"
         type: boolean
@@ -58,6 +61,7 @@ jobs:
       TOKOH: ${{ inputs.tokoh }}
       GAJI: ${{ inputs.gaji }}
       KODE: ${{ inputs.kode }}
+      BERITA_LINK: ${{ inputs.berita_link }}
     steps:
       - uses: actions/checkout@v4
       - name: Cek slot

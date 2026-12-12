@@ -53,7 +53,13 @@ TOPIK: {bahan['judul']}
 FAKTA (satu-satunya sumber angka; tulis angka PERSIS seperti di sini, boleh versi singkat yang juga ada di sini):
 {json.dumps(bahan['fakta'], ensure_ascii=False, indent=1)}
 
-GAYA HOOK: {GAYA_HOOK[gaya]}
+GAYA HOOK: {GAYA_HOOK[gaya]} (Bila arahan adegan 1 menentukan kalimat pembuka atau premis, ikuti arahan itu, bukan gaya hook ini.)
+
+PEMBAWAAN SINEMATIK (standar pemilik 12 Des 2026: draf "nabung sejak lahir"): video menampilkan gambar realistis per adegan.
+Bertutur seperti narator film pendek yang hangat: ajak penonton membayangkan satu orang atau satu tempat ("Coba bayangkan...",
+"Sekarang lihat..."), bangun suasana dengan detail kecil yang bisa dirasakan (suara celengan, struk belanja, antrean SPBU),
+lalu masuk ke angka. Alur seperti cerita: awal yang memancing rasa ingin tahu, tengah yang menanjak, belokan, akhir yang hangat
+dan meninggalkan satu kalimat yang layak disimpan. Bahasa sehari-hari yang enak didengar, bukan bahasa laporan.
 {('NADA: ' + bahan['nada']) if bahan.get('nada') else ''}
 Kalimat pertama maksimal {K1} kata dan harus membuat penasaran dalam 1 detik.
 

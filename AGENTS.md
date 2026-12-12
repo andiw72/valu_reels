@@ -58,6 +58,8 @@ Claude dipakai manual untuk mengembangkan visual, audio, template, dan topik (ke
 ## Jadwal
 - Cron GitHub tidak memicu workflow di repo ini (10 Des 2026). Penjadwal sebenarnya: workflow `detak` (`pipeline/detak.py`) yang berjalan terus,
   memicu tugas jatuh tempo lewat workflow_dispatch, dan memicu dirinya sendiri tiap ~5,6 jam. Cron di tiap workflow tetap sebagai cadangan.
+- Antrean pemilik (`detak.ANTREAN`, 12 Des 2026 20:15) didahulukan: diproduksi satu per satu tanpa posting kapan pun kuota ada, terbit
+  berurutan di jam tayang; slot rutin ditahan sampai semua terbit.
 - `produksi`: 11:17 dan 19:17 WIB (+ cadangan 40 menit). Posting hanya 07:00-21:30 WIB, jarak minimal 2,5 jam. Manual: Actions, produksi, Run workflow (posting bawaan mati).
 - `komentar`: tiap 2 jam menit ke-23 (balas komentar 7 hari terakhir, maks 30 per run). Manual bawaan dry.
 - `belajar`: Senin 07:07 WIB (perpanjang token, insight, bobot, laporan `data/laporan.md`).
