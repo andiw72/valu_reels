@@ -165,6 +165,29 @@ ARTIKEL:
     return bahan(kat, x, h, ang, kut, rantai)
 
 
+def _data_valu(kat, x, h, fakta):
+    import kartu
+    if kat == "makro":
+        d = kartu._get("dok", {"koleksi": "eq.meta", "id": "eq.makro", "select": "data"})
+        tiles = [t for t in ((d[0]["data"] or {}).get("tiles") or []) if t.get("k") and t.get("v") and "COE" not in t["k"]][:4] if d else []
+        if not tiles:
+            return []
+        for t in tiles:
+            fakta[f"valuid_{t['k']}"] = f"{t['v']} ({t.get('s', '')})"
+        return [{"tpl": "daftar", "data": {"judul": "angka resmi terbaru", "items": [{"t": t["k"], "s": t["v"]} for t in tiles]}, "n": 2, "warna": "biru",
+                 "arah": ("Dua kalimat: pilih 1-2 angka resmi di daftar yang paling terkait dengan berita ini dan jelaskan kaitannya dengan bahasa "
+                          "sederhana. Angka persis dari daftar: " + "; ".join(f"{t['k']} {t['v']} ({t.get('s', '')})" for t in tiles))}]
+    if kat in ("aksi", "tokoh"):
+        import topik
+        db = topik.emiten_db(); teks = " ".join([x.get("judul", ""), h.get("topik", "") or ""])
+        kode = next((k for k in re.findall(r"\b[A-Z]{4}\b", teks) if k in db and float(db[k].get("p") or 0) > 0 and float(db[k].get("f") or 0) > 0), None)
+        if not kode:
+            return []
+        kt = kartu.kartu(kode, db[kode]); fakta.update(kt["fakta"])
+        return kartu._adegan_kartu(kode, kt, duo=True)[:1]
+    return []
+
+
 def bahan(kat, x, h, ang, kut, rantai):
     tgl = _tanggal(x["waktu"]); utama = ang[0]; topik = (h.get("topik") or "berita ekonomi")[:40]
     fakta = {a["label"]: a["nilai"] for a in ang}
@@ -181,6 +204,10 @@ def bahan(kat, x, h, ang, kut, rantai):
         adegan.append({"tpl": "hook", "data": {"kicker": ("kata " + h.get("penutur", ""))[:44], "big": "“", "sub": kut}, "n": 2, "warna": "biru",
                        "arah": (f"Kalimat 1: HANYA kutipan persis ini tanpa tambahan: \"{kut}\". Kalimat 2: sebut nama singkat penuturnya "
                                 f"({(h.get('penutur') or '').split(',')[0][:30]}, tanpa jabatan panjang) dan maksud kutipan, sederhana dan netral, maks 12 kata.")})
+    try:  # data valu.id ikut dibahas (pemilik 13 Des 2026): angka makro resmi untuk makro, kartu emiten untuk aksi korporasi/tokoh
+        adegan += _data_valu(kat, x, h, fakta)
+    except Exception as e:  # noqa: BLE001
+        print("[berita] data valu.id dilewati:", str(e)[:120], flush=True)
     adegan.append({"tpl": "daftar", "data": {"judul": "rantai dampaknya", "items": [{"t": r} for r in rantai]}, "n": 3, "warna": "hijau",
                    "arah": "Tiga kalimat pendek, satu per poin daftar, tanpa angka baru, netral tanpa menilai tokoh atau kebijakan."})
     adegan.append({"tpl": "cta", "data": {"tanya": h.get("tanya") or "Menurutmu dampaknya ke kamu gimana?", "ketik": "terasa"}, "n": 1, "warna": "hijau",

@@ -220,3 +220,11 @@
   `topik.calon_wajar` tidak lagi menolak `cur` USD bila `kurs` ada; fakta + disclaimer caption menyebut kurs dan sumbernya.
 - Antrean permintaan: AADI, RATU, PTRO, BULL dari "tidak bisa" jadi "antre". PSAB tetap tidak bisa: ROE normal 1,6% (model tidak bermakna).
 - 13 Des 00:12: antrean q1 = AADI, q3 = PTRO (menggantikan BACH dan SIMP, keputusan pemilik).
+
+## 13 Des 2026 00:19: bedah saham dari kartu emiten valu.id + berita
+- `pipeline/kartu.py`: harga, wajar model, wajar band 5 tahun, laba vs normal, kas operasi vs laba, solvabilitas, dividen, harga 6 bulan, saham publik
+  dari data valu.id; berita emiten dari valu.id (notif), kurang dari 2 ditambah Google News RSS; Gemini menandai baik/waspada (tanpa angka baru).
+  Adegan: harga sekarang, kartu (banding), cek kesehatan (daftar), kabar terbaru (daftar), intinya, ajakan, penutup aplikasi.
+- `topik.harga_wajar` memakai kartu.bedah_saham (gaya lama: gaya_lama=True). Pasangan = `kartu.bedah_duo` dengan keterkaitan bersumber.
+- Urutan pemilik setelah antrean detak: DEWA, BBCA, RATU+RAJA (RAJA pengendali RATU 68,68%, bisa terdilusi ke 62,43%; Bisnis.com 31 Jul 2026), WIFI, BMRI.
+- Makro: daftar angka resmi terbaru dari valu.id `meta/makro` (BI-Rate, JISDOR, HBA, ...). Aksi korporasi/tokoh: kartu emiten yang disebut di berita.

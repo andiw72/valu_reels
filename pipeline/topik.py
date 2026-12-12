@@ -359,13 +359,28 @@ def calon_wajar(db, hindari=()):
     return [k for _, k in sorted(c, reverse=True)]
 
 
-def harga_wajar(rng, db=None, hindari=(), kode=None):
-    """kode: permintaan penonton dari antrean (pipeline/permintaan.py) bila datanya valid; selain itu acak dari 25 terlikuid."""
+BEDAH_URUTAN = ["DEWA", "BBCA", ("RATU", "RAJA"), "WIFI", "BMRI"]  # pemilik 13 Des 2026 00:19, setelah antrean detak; lalu aturan biasa
+KAITAN = {("RATU", "RAJA"): {"teks": ("PT Rukun Raharja Tbk (RAJA) adalah pemegang saham pengendali PT Raharja Energi Cepu Tbk (RATU), "
+                                     "anak usahanya di bisnis hulu migas. Kepemilikan RAJA di RATU 68,68% dan bisa terdilusi menjadi 62,43% "
+                                     "bila seluruh saham baru private placement RATU terserap."),
+                             "sumber": "Bisnis.com, 31 Juli 2026"}}
+
+
+def harga_wajar(rng, db=None, hindari=(), kode=None, gaya_lama=False):
+    """Bedah saham (sejak 13 Des 2026: isi kartu emiten valu.id + berita terkait, pipeline/kartu.py).
+    kode: dari urutan pemilik, antrean permintaan, atau dipaksa; selain itu acak dari 25 terlikuid. Pasangan (tuple) = bedah_duo."""
     db = db or emiten_db()
+    if isinstance(kode, (tuple, list)):
+        import kartu
+        return kartu.bedah_duo(rng, db, kode[0], kode[1], KAITAN[tuple(kode)])
     calon = calon_wajar(db, hindari)[:40]
     if not calon:
         raise RuntimeError("tidak ada emiten dengan data harga wajar lengkap")
-    k = kode if kode and kode in calon_wajar(db) else rng.choice(calon[:25]); d = db[k]
+    k = kode if kode and kode in db and float(db[kode].get("p") or 0) > 0 and float(db[kode].get("f") or 0) > 0 else rng.choice(calon[:25])
+    if not gaya_lama:
+        import kartu
+        return kartu.bedah_saham(rng, db, k)
+    d = db[k]
     p, f, bvps, rn, froe = (float(d[x]) for x in ("p", "f", "bvps", "rn", "froe"))
     bank = d.get("fam") == "A"
     kedua = float(d["fcfe"] if bank else d["fper"])

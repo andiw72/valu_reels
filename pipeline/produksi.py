@@ -104,8 +104,15 @@ def pilih(tgl, slot, paksa=None):
     hindari = {r.get("kode") for r in riw[-12:] if r.get("kode")} | rotasi.gugur(riw, tgl)["kode"]  # gugur setelah tayang minggu ini
     if nama == "harga_wajar":
         kw = {"hindari": hindari, "visual": kw.get("visual", "cerita")}
+        urut = None
+        if not os.environ.get("KODE"):  # urutan bedah dari pemilik (topik.BEDAH_URUTAN) didahulukan sampai habis
+            sudah = {tuple(r.get("kode_list") or [r.get("kode")]) for r in riw if str(r.get("status", "")).startswith("terbit")
+                     and str(r.get("tanggal", "")) >= "2026-12-13"}
+            urut = next((x for x in topik.BEDAH_URUTAN if (tuple(x) if isinstance(x, tuple) else (x,)) not in sudah), None)
         if os.environ.get("KODE"):  # emiten dipaksa (posting ulang atas permintaan pemilik)
             kw.update(db=topik.emiten_db(), kode=os.environ["KODE"].upper()); PILIHAN["dari_permintaan"] = True
+        elif urut:
+            kw.update(db=topik.emiten_db(), kode=urut); print("[bedah] urutan pemilik:", urut, flush=True)
         else:
             try:  # permintaan penonton dari komentar didahulukan (pipeline/permintaan.py)
                 import permintaan
