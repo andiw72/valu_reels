@@ -162,3 +162,8 @@
 - Pengisi slot kosong: simulasi hitungan (topik kalkulator, tanpa tokoh), bukan cerita karakter.
 - Slot b pindah 18:17 ke 19:17 WIB (detak dan cron cadangan).
 - Uji rotasi 14-20 Des: semua kuota terisi tepat (HW 4, makro 3, aksi 2, instrumen 2, tren 1, tokoh 1, simulasi 1).
+
+## 12 Des 2026 malam: hanya suara Gemini
+- Cadangan Chirp dimatikan (`IZINKAN_CHIRP`), kuota habis = tunggu. Reel 12 Des f/i/j/g/h dan Wapres (e) bersuara Chirp: diarsip/ditahan pemilik.
+- Minggu 13 Des: BACH (g2) dan SIMP (h2) diposting ulang dengan Gemini (`produksi` input `kode`), slot rutin menunggu keduanya.
+- Draf revisi (subsidi BBM, rapikan 2027, simpanan LPS) via `uji-reel` dari detak (`UJI`), tidak diposting; dikirim ke pemilik untuk revisi.

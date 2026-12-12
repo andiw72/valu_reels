@@ -137,7 +137,8 @@ MESIN = {"aktif": "chirp" if os.environ.get("TTS_MESIN") == "chirp" else "gemini
 
 
 def chirp_ada():
-    return bool(os.environ.get("GCP_TTS_KEY") or os.environ.get("GCP_SA_JSON"))
+    # pemilik 12 Des 2026 17:56: semua reel hanya suara Gemini; kuota habis = tunggu kuota, bukan pindah ke Chirp.
+    return os.environ.get("IZINKAN_CHIRP") == "1" and bool(os.environ.get("GCP_TTS_KEY") or os.environ.get("GCP_SA_JSON"))
 
 
 class KuotaHabis(RuntimeError):

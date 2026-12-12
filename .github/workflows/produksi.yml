@@ -25,6 +25,9 @@ on:
       gaji:
         description: "Paksa gaji untuk topik anggaran_503020, contoh 4000000"
         default: ""
+      kode:
+        description: "Paksa emiten untuk harga_wajar, contoh BACH"
+        default: ""
       otomatis:
         description: "Dipicu penjadwal detak (lewati bila slot hari ini sudah ada)"
         type: boolean
@@ -52,6 +55,7 @@ jobs:
       TZ: Asia/Jakarta
       TOKOH: ${{ inputs.tokoh }}
       GAJI: ${{ inputs.gaji }}
+      KODE: ${{ inputs.kode }}
     steps:
       - uses: actions/checkout@v4
       - name: Cek slot

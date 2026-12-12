@@ -22,12 +22,22 @@ EKSTRA = [("2026-12-11", 15, 10, "c", "harga_waktu"),
           # Sabtu 12 Des: rupiah (c) dan Wapres (e) diprioritaskan pemilik (11 Des 19:41): diproduksi begitu kuota TTS reset 15:00 WIB.
           # e diproduksi tanpa posting lalu diterbitkan 17:15 (TERBIT) supaya tidak berdekatan dengan c (jangkauan saling makan).
           ("2026-12-12", 15, 0, "c", "rupiah_2027"),
-          ("2026-12-12", 15, 2, "e", "wapres_lhkpn", {"posting": "false"})]
+          ("2026-12-12", 15, 2, "e", "wapres_lhkpn", {"posting": "false"}),
+          # Minggu 13 Des (pemilik 12 Des 17:56): BACH dan SIMP diposting ulang dengan suara Gemini setelah kuota reset 15:00 WIB
+          # (versi Chirp diarsipkan). SIMP otomatis menunggu jarak 2,5 jam setelah BACH terbit.
+          ("2026-12-13", 15, 0, "g2", "harga_wajar", {"kode": "BACH"}),
+          ("2026-12-13", 15, 10, "h2", "harga_wajar", {"kode": "SIMP"})]
+# draf untuk direvisi pemilik (tidak diposting): workflow uji-reel suara Gemini, hasil di prerelease uji-*
+UJI = [("2026-12-13", 15, 30, {"topik": "berita_makro", "suara": "asli", "voxel": "0",
+                                "berita_link": "https://www.cnbcindonesia.com/news/20261211164840-4-793403/sudah-terserap-98-anggaran-subsidi-bbm-bisa-bengkak-ke-rp800-t"}),
+       ("2026-12-13", 16, 0, {"topik": "rapikan_2027", "suara": "asli", "voxel": "0"}),
+       ("2026-12-13", 16, 30, {"topik": "simpanan_timpang", "suara": "asli", "voxel": "0"})]
 
 # slot yang harus selesai diproduksi dulu sebelum slot rutin (a/b) hari itu boleh dipicu (kuota TTS gratis ~2-3 reel/hari)
-PRIORITAS = {"2026-12-12": ["c", "e"]}
+PRIORITAS = {"2026-12-12": ["c", "e"], "2026-12-13": ["g2", "h2"]}
 # terbitkan reel yang sudah diproduksi tanpa posting: (tanggal, jam, menit, id reel)
-TERBIT = [("2026-12-12", 17, 15, "2026-12-12-e")]
+# 2026-12-12-e (Wapres) TIDAK diterbitkan: suaranya Chirp, pemilik 12 Des 17:56 hanya mau suara Gemini.
+TERBIT = []
 
 
 def gh(*a):
@@ -49,6 +59,10 @@ def jatuh_tempo(now):
         t = dt.datetime.combine(dt.date.fromisoformat(tgl), dt.time(jam, mnt), WIB)
         if t <= now and t.date() == hari:
             out.append(("produksi.yml", t, {"slot": slot, "topik": topik, "posting": "true", "otomatis": "true", **(tambah[0] if tambah else {})}))
+    for tgl, jam, mnt, inp in UJI:  # draf uji-reel untuk ditinjau pemilik
+        t = dt.datetime.combine(dt.date.fromisoformat(tgl), dt.time(jam, mnt), WIB)
+        if t <= now and t.date() == hari:
+            out.append(("uji-reel.yml", t, inp))
     k = now.replace(minute=23, second=0, microsecond=0)
     if k > now:
         k -= dt.timedelta(hours=1)

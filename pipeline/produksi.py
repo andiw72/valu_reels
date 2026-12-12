@@ -104,16 +104,19 @@ def pilih(tgl, slot, paksa=None):
     hindari = {r.get("kode") for r in riw[-12:] if r.get("kode")} | rotasi.gugur(riw, tgl)["kode"]  # gugur setelah tayang minggu ini
     if nama == "harga_wajar":
         kw = {"hindari": hindari, "visual": kw.get("visual", "cerita")}
-        try:  # permintaan penonton dari komentar didahulukan (pipeline/permintaan.py)
-            import permintaan
-            db = topik.emiten_db(); kode = permintaan.berikut(set(topik.calon_wajar(db)), hindari)
-            if kode and permintaan.terpakai_minggu_ini(riw, tgl) >= permintaan.JATAH:
-                print(f"[permintaan] jatah {permintaan.JATAH} slot antrean minggu ini habis; slot ini pilihan sistem", flush=True)
-            elif kode:
-                kw.update(db=db, kode=kode); PILIHAN["dari_permintaan"] = True
-                print("[permintaan] harga wajar dari antrean:", kode, flush=True)
-        except Exception as e:  # noqa: BLE001
-            print("[permintaan] lewati:", str(e)[:150], flush=True)
+        if os.environ.get("KODE"):  # emiten dipaksa (posting ulang atas permintaan pemilik)
+            kw.update(db=topik.emiten_db(), kode=os.environ["KODE"].upper()); PILIHAN["dari_permintaan"] = True
+        else:
+            try:  # permintaan penonton dari komentar didahulukan (pipeline/permintaan.py)
+                import permintaan
+                db = topik.emiten_db(); kode = permintaan.berikut(set(topik.calon_wajar(db)), hindari)
+                if kode and permintaan.terpakai_minggu_ini(riw, tgl) >= permintaan.JATAH:
+                    print(f"[permintaan] jatah {permintaan.JATAH} slot antrean minggu ini habis; slot ini pilihan sistem", flush=True)
+                elif kode:
+                    kw.update(db=db, kode=kode); PILIHAN["dari_permintaan"] = True
+                    print("[permintaan] harga wajar dari antrean:", kode, flush=True)
+            except Exception as e:  # noqa: BLE001
+                print("[permintaan] lewati:", str(e)[:150], flush=True)
     return nama, gaya, sv, kw, mm
 
 
