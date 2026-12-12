@@ -20,7 +20,7 @@ const Body: React.FC<{sc: Scene; first: boolean; voxel?: boolean}> = ({sc, first
   const t = f / fps;
   if (voxel && sc.tpl === 'cerita') return <KartuVoxel d={sc.data} t={t} fps={fps} caps={sc.caps} accent={warna(sc.warna)} />;
   const el = <T d={sc.data} caps={sc.caps} t={t} dur={sc.dur} accent={warna(sc.warna)} fps={fps} first={first} />;
-  return voxel ? <Panel t={t} fps={fps}>{el}</Panel> : el;
+  return voxel && !sc.tpl.startsWith('x_') ? <Panel t={t} fps={fps}>{el}</Panel> : el;  // x_*: eksperimen tanpa panel
 };
 
 // adegan voxel: latar + tokoh per adegan, potong silang 0,25 dtk

@@ -1,0 +1,45 @@
+name: uji-skill
+# EKSPERIMEN cabang eksperimen-skill: sampel 10 detik sebelum/sesudah skill desain. Jalan saat push ke cabang ini. Tidak posting.
+on:
+  push:
+    branches: [eksperimen-skill]
+permissions:
+  contents: write
+jobs:
+  uji:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GCP_TTS_KEY: ${{ secrets.GCP_TTS_KEY }}
+      GCP_SA_JSON: ${{ secrets.GCP_SA_JSON }}
+      CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+      CF_AI_TOKEN: ${{ secrets.CF_AI_TOKEN }}
+      TTS_MESIN: chirp
+      IZINKAN_CHIRP: "1"
+      CHIRP_SUARA: Umbriel
+      ASR_DIR: ${{ github.workspace }}/.asr/sherpa-onnx-whisper-small
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip, cache-dependency-path: pipeline/requirements.txt }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22", cache: npm, cache-dependency-path: remotion/package-lock.json }
+      - name: Pasang alat
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          pip install -q -r pipeline/requirements.txt
+          cd remotion && npm ci --no-audit --no-fund && npx remotion browser ensure
+      - uses: actions/cache@v4
+        with: { path: .asr, key: whisper-small-int8-v1 }
+      - name: Unduh model ASR
+        run: |
+          if [ ! -f "$ASR_DIR/small-tokens.txt" ]; then
+            mkdir -p .asr && cd .asr
+            curl -sSL -o w.tar.bz2 https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-whisper-small.tar.bz2
+            tar xjf w.tar.bz2 --wildcards '*/small-encoder.int8.onnx' '*/small-decoder.int8.onnx' '*/small-tokens.txt' && rm w.tar.bz2
+          fi
+      - run: python3 pipeline/uji_skill.py
+      - if: always()
+        run: |
+          ls uji/*.mp4 2>/dev/null && gh release create "uji-skill-${{ github.run_id }}" uji/*.mp4 --prerelease --title "uji skill sebelum/sesudah" --notes "eksperimen, bukan untuk posting" -R "$GITHUB_REPOSITORY" || true
