@@ -19,7 +19,7 @@ jobs:
       - name: Referensi suara (10 detik reel Gemini Orus 11 Des)
         run: |
           gh release download reel-2026-12-11-d -p "*.mp4" -D ref -R "$GITHUB_REPOSITORY"
-          ffmpeg -v error -y -ss 1 -t 10 -i ref/*.mp4 -vn -ac 1 -ar 24000 ref.wav
+          ffmpeg -v error -y -ss 1 -t 12 -i ref/*.mp4 -vn -ac 1 -ar 24000 -af "highpass=f=120,lowpass=f=7000,afftdn=nf=-25" ref.wav
       - name: Sintesis
         run: |
           mkdir -p out && python3 - <<'PY'
@@ -29,11 +29,16 @@ jobs:
           teks = ["Harga saham BACH sekarang sekitar seratus dua puluh rupiah.",
                   "Tapi ternyata, harga wajarnya menurut dua cara hitung kita bisa beda jauh.",
                   "Simpan video ini, lalu tulis di komen: emiten apa yang mau kita bedah berikutnya?"]
-          for i, t in enumerate(teks):
-              s = time.time()
-              w = m.generate(t, language_id="ms", audio_prompt_path="ref.wav")
-              torchaudio.save(f"out/chatterbox_{i+1}.wav", w, m.sr); print(i, round(time.time() - s, 1), "dtk", flush=True)
+          # varian untuk mengurangi logat Melayu: cfg rendah = prosodi lebih ikut referensi (Orus, logat Indonesia)
+          varian = {"A_cfg05": dict(cfg_weight=0.5, exaggeration=0.5), "B_cfg02": dict(cfg_weight=0.2, exaggeration=0.6),
+                    "C_cfg0": dict(cfg_weight=0.0, exaggeration=0.6)}
+          for nama, kw in varian.items():
+              for i, t in enumerate(teks):
+                  s = time.time()
+                  w = m.generate(t, language_id="ms", audio_prompt_path="ref.wav", **kw)
+                  torchaudio.save(f"out/{nama}_{i+1}.wav", w, m.sr); print(nama, i, round(time.time() - s, 1), "dtk", flush=True)
           PY
-          ffmpeg -v error -y -i "concat:out/chatterbox_1.wav|out/chatterbox_2.wav|out/chatterbox_3.wav" out/x.wav 2>/dev/null || true
-          for f in out/chatterbox_*.wav; do ffmpeg -v error -y -i "$f" -b:a 160k "${f%.wav}.mp3"; done
+          for v in A_cfg05 B_cfg02 C_cfg0; do
+            ffmpeg -v error -y -i out/${v}_1.wav -i out/${v}_2.wav -i out/${v}_3.wav -filter_complex "[0][1][2]concat=n=3:v=0:a=1" -b:a 160k out/chatterbox_${v}.mp3
+          done
           gh release create "uji-chatterbox-${{ github.run_id }}" out/*.mp3 --prerelease --title "uji chatterbox" --notes "uji suara, bukan untuk posting" -R "$GITHUB_REPOSITORY"
