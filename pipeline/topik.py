@@ -6,6 +6,7 @@ Kunci keluaran `bahan`:
 """
 import math
 import datetime as dt
+import json
 import os
 import random
 
@@ -328,6 +329,19 @@ def emiten_db():
         off += 500
 
 
+def _kurs(d):
+    """Kurs konversi laporan mata uang asing yang dipakai model valu.id (field `kurs`: {v, cur, src, tgl}); None bila IDR/tidak ada."""
+    k = d.get("kurs")
+    if isinstance(k, str):
+        try:
+            k = json.loads(k)
+        except ValueError:
+            return None
+    if (d.get("cur") or "IDR") == "IDR" or not isinstance(k, dict) or not k.get("v"):
+        return None
+    return k
+
+
 def calon_wajar(db, hindari=()):
     """Emiten likuid dengan data model lengkap; urut nilai transaksi (adv) terbesar."""
     c = []
@@ -337,7 +351,9 @@ def calon_wajar(db, hindari=()):
         except (TypeError, ValueError):
             continue
         pair = d.get("fcfe") if d.get("fam") == "A" else d.get("fper")
-        if min(p, f, b, fr) <= 0 or not pair or not (3 < rn <= 30) or k in hindari or (d.get("cur") or "IDR") != "IDR":
+        if min(p, f, b, fr) <= 0 or not pair or not (3 < rn <= 30) or k in hindari:
+            continue
+        if (d.get("cur") or "IDR") != "IDR" and not _kurs(d):  # laporan dolar: model valu.id sudah dikonversi ke rupiah (field kurs)
             continue
         c.append((float(d.get("adv") or 0), k))
     return [k for _, k in sorted(c, reverse=True)]
@@ -358,6 +374,7 @@ def harga_wajar(rng, db=None, hindari=(), kode=None):
     gap = (f / p - 1) * 100
     posisi = "di bawah" if gap > 0 else "di atas"
     asof = str(d.get("asof") or "").split(" ")[0]
+    kx = _kurs(d)
     rows = [{"label": "Harga kini", "nilai": p, "teks": rp(p), "warna": "biru"},
             {"label": "Fair ROE", "nilai": froe, "teks": rp(froe), "warna": "abu"},
             {"label": "FCFE" if bank else "Fair PER", "nilai": kedua, "teks": rp(kedua), "warna": "abu"},
@@ -374,7 +391,8 @@ def harga_wajar(rng, db=None, hindari=(), kode=None):
         "topik": "harga_wajar", "kode": k, "judul": f"Harga wajar {k}",
         "fakta": {"kode": k, "harga": rp(p), "bvps": rp(bvps), "roe_normal": num(rn, 1) + "%", "coe": "15%", "g": "3%",
                   "fair_roe": rp(froe), ("fcfe" if bank else "fair_per"): rp(kedua), **({} if bank else {"eps_normal": rp(eps_n), "per": str(per)}),
-                  "harga_wajar": rp(f), "selisih": f"{num(abs(gap), 0)}% {posisi} harga wajar", "data_per": asof},
+                  "harga_wajar": rp(f), "selisih": f"{num(abs(gap), 0)}% {posisi} harga wajar", "data_per": asof,
+                  **({"laporan": f"dalam dolar AS, dikonversi kurs {rp(float(kx['v']))} ({kx.get('src', '')}, {kx.get('tgl', '')})"} if kx else {})},
         "adegan": [
             {"tpl": "hw_hook", "data": {"kode": k, "teks": rp(p), "harga": p, "label": "harga saham sekarang", "sub": "harga pantas?"}, "n": 2, "warna": "biru",
              "arah": f"Kalimat 1: harga saham {k} sekarang {rp(p)}. Kalimat 2: tapi pantasnya berapa? Kita hitung pakai 2 cara gampang."},
@@ -389,7 +407,8 @@ def harga_wajar(rng, db=None, hindari=(), kode=None):
                      "harga wajar model. Jangan pakai kata beli, jual, murah, mahal, atau rekomendasi."},
             _cta("Emiten apa yang mau dihitung berikutnya?", "TLKM" if k != "TLKM" else "BBRI"),
         ],
-        "disclaimer": "Hitungan model sederhana. Bukan rekomendasi beli/jual.",
+        "disclaimer": ("Hitungan model sederhana. " + (f"Laporan keuangan {k} dalam dolar AS, dikonversi kurs {rp(float(kx['v']))} "
+                       f"({kx.get('src', '')}, {kx.get('tgl', '')}). " if kx else "") + "Bukan rekomendasi beli/jual."),
         "hashtag": ["#hargawajar", "#saham", "#valuasisaham", "#investasisaham", "#valuid"],
     }
 

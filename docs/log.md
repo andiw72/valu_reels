@@ -214,3 +214,8 @@
 - komentar.py: balasan boleh mengarahkan ke bit.ly/valuid-app bila ditanya saham lain/cara cek; alamat lain tetap ditolak.
 - Reel bedah saham: penutup `outro_app` (~4 dtk, kalimat tetap, suara Orus): logo valu.id, "cek harga wajar saham lain sendiri", bit.ly/valuid-app.
 - bit.ly/valuid-app menunjuk ke halaman /unduh/ yang membaca web/unduh.json (APK terbaru otomatis). APK dibangun ulang v1.0.1 (repo valu.id).
+
+## 13 Des 2026: emiten berlaporan dolar AS bisa dihitung
+- Model valu.id sudah mengonversi laporan dolar ke rupiah (field `kurs`, Google Finance; mis. AADI kurs Rp18.400 per 12 Des 2026).
+  `topik.calon_wajar` tidak lagi menolak `cur` USD bila `kurs` ada; fakta + disclaimer caption menyebut kurs dan sumbernya.
+- Antrean permintaan: AADI, RATU, PTRO, BULL dari "tidak bisa" jadi "antre". PSAB tetap tidak bisa: ROE normal 1,6% (model tidak bermakna).

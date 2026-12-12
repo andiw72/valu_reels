@@ -39,8 +39,13 @@ def deteksi(teks, kode_ada):
 
 
 def alasan_tidak_bisa(d):
-    if (d.get("cur") or "IDR") != "IDR":
-        return "laporan keuangannya dalam mata uang asing, belum bisa dihitung dengan format kami"
+    # laporan dolar AS kini bisa dihitung (model valu.id sudah dikonversi ke rupiah, 13 Des 2026)
+    try:
+        rn = float(d.get("rn") or 0)
+    except (TypeError, ValueError):
+        rn = 0
+    if 0 < rn <= 3:
+        return "kemampuan laba normalnya terlalu kecil, hitungan model tidak bermakna untuk saat ini"
     return "data modelnya belum lengkap untuk dihitung"
 
 
