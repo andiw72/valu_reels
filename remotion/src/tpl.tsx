@@ -5,6 +5,7 @@ import {interpolate} from 'remotion';
 import {Big, C, Cap, CX, FONT, Kicker, MAXW, Para, Stamp, VW, Z, fit, fmtAngka, prog, revealAt, springAt, warna} from './kit';
 import {Ekspresi, Tokoh} from './tokoh';
 import {HW} from './hw';
+import {OutroApp} from './outro';
 
 export type TplProps = {d: any; caps: Cap[]; t: number; dur: number; accent: string; fps: number; first: boolean};
 
@@ -249,4 +250,4 @@ export const Cerita: React.FC<TplProps> = ({d, caps, t, fps, accent}) => {
   );
 };
 
-export const TPL: Record<string, React.FC<TplProps>> = {cerita: Cerita, hook: Hook, angka: Angka, banding: Banding, daftar: Daftar, mitos: Mitos, cta: Cta, ...HW};
+export const TPL: Record<string, React.FC<TplProps>> = {cerita: Cerita, hook: Hook, angka: Angka, banding: Banding, daftar: Daftar, mitos: Mitos, cta: Cta, outro_app: (p: TplProps) => <OutroApp t={p.t} fps={p.fps} accent={p.accent} />, ...HW};

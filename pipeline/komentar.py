@@ -60,7 +60,9 @@ Caption reel (konteks; satu-satunya sumber angka):
 {caption[:900]}
 
 Aturan:
-- Jangan beri saran membeli/menjual saham atau produk tertentu, jangan janji hasil, jangan menyebut merek, aplikasi, link, atau bio.
+- Jangan beri saran membeli/menjual saham atau produk tertentu, jangan janji hasil, jangan menyebut merek, link lain, atau bio.
+- Bila komentator bertanya soal saham/emiten lain, harga wajar, atau cara mengecek sendiri: arahkan ke "cek sendiri di bit.ly/valuid-app"
+  (tulis persis begitu; satu-satunya alamat yang boleh disebut).
 - Pertanyaan pribadi (kondisi keuangan spesifik): beri arahan umum singkat, sarankan hitung sendiri atau konsultasi perencana keuangan.
 - Angka hanya dari caption. Jangan membuat angka baru.
 - Jawaban atas pertanyaan ajakan di reel: apresiasi jawabannya dan tambahkan satu tips singkat.
@@ -81,8 +83,11 @@ def aman(teks, caption):
     t = teks.strip()
     if not t or len(t) > 220:
         return False, "panjang"
-    if any(w in t.lower() for w in LARANG):
+    tl = t.lower().replace("bit.ly/valuid-app", "")
+    if any(w in tl for w in LARANG):
         return False, "kata terlarang"
+    if re.search(r"[a-z0-9-]+\.(ly|com|id|co|net|me|io|app)\b", tl):
+        return False, "alamat lain"
     izin = set(angka.angka_dalam(caption))
     if angka.angka_sah(t, izin):
         return False, "angka di luar caption"

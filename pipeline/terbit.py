@@ -98,6 +98,14 @@ def main(od):
         mid, link = ig.posting_reel(url, open(os.path.join(od, "caption.txt")).read().strip(), cover_url=cover)
         rec.update(media_id=mid, permalink=link, terbit=dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"), status="terbit")
         print("terbit di Instagram:", link)
+        try:  # komentar arahan cek mandiri (pemilik 12 Des 2026 21:08); link hanya di komentar, bukan caption
+            saham = meta.get("topik_dasar") in ("harga_wajar", "bedah_kilat") or meta.get("kode") or meta.get("kode_list")
+            teks = ("Mau cek harga wajar saham lain sendiri? Buka bit.ly/valuid-app 📲" if saham else
+                    "Mau cek harga wajar saham dan pantau instrumen lain sendiri? Buka bit.ly/valuid-app 📲")
+            rec["komentar_arahan"] = ig.komentari(mid, teks)
+            print("komentar arahan:", rec["komentar_arahan"])
+        except Exception as e:  # noqa: BLE001
+            print("komentar arahan gagal:", str(e)[:150])
         for kd in (meta.get("kode_list") or ([meta["kode"]] if meta.get("kode") else [])):  # permintaan: tandai dibahas + balas peminta
             try:
                 import permintaan

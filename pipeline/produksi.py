@@ -208,6 +208,9 @@ def main():
         bahan = sinemamod.rencana(bahan)
         print("[sinema] rencana", json.dumps({"ticker": bahan["sinema"].get("ticker"), "tpl": [x["tpl"] for x in bahan["adegan"]]}, ensure_ascii=False), flush=True)
     nk = naskah.tulis(bahan, gaya, belajar.playbook())
+    if nama in ("harga_wajar", "bedah_kilat"):  # penutup 3-5 dtk ke aplikasi/web (pemilik 12 Des 2026 21:08); kalimat tetap, bukan Gemini
+        nk["adegan"].append(["Mau cek harga wajar saham lain **sendiri**? Buka **valu.id**, link ada di komentar."])
+        bahan["adegan"].append({"tpl": "outro_app", "data": {}, "n": 1, "warna": "hijau", "arah": ""})
     print("[naskah]", json.dumps(nk["adegan"], ensure_ascii=False), flush=True)
 
     pub = os.path.join(ROOT, "remotion", "public"); os.makedirs(pub, exist_ok=True)

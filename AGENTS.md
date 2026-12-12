@@ -26,7 +26,9 @@ Claude dipakai manual untuk mengembangkan visual, audio, template, dan topik (ke
 - Harga wajar: edukasi cara menghitung, tanpa kata beli, jual, murah, mahal, rekomendasi. Selalu disclaimer "Bukan rekomendasi".
 - Referensi akun lain hanya bahan belajar prinsip (pemilik 10 Des 2026): jangan meniru hook, kalimat, judul, premis, tokoh, atau
   identitas visual khas mereka. Topik dan cover memakai sudut dan palet valu.id sendiri.
-- Tanpa promosi di video: tidak menyebut merek, aplikasi, situs, link, atau link di bio.
+- Tanpa promosi di video: tidak menyebut merek, aplikasi, situs, link, atau link di bio. Pengecualian (pemilik 12 Des 2026 21:08):
+  reel bedah saham (harga_wajar, bedah_kilat) ditutup 3-5 dtk `outro_app` (kalimat tetap) ke valu.id; tiap reel yang terbit diberi komentar
+  akun sendiri "cek sendiri di bit.ly/valuid-app"; balasan komentar boleh mengarahkan ke bit.ly/valuid-app (satu-satunya alamat). Caption tetap tanpa link.
 - Gagal QA (flicker, klik audio, loudness, spek, suara tidak jelas) = tidak terbit.
 - Rahasia hanya di GitHub Secrets: `GEMINI_API_KEY`, `IG_TOKEN`, `ARSIP_TOKEN`, `TIKTOK_CLIENT_KEY`, `TIKTOK_CLIENT_SECRET`, `GCP_TTS_KEY`, `CF_ACCOUNT_ID`, `CF_AI_TOKEN`. Repo ini publik.
   Token yang berganti (token IG diperpanjang, refresh token TikTok) disimpan di Supabase IHSG koleksi pribadi, tidak pernah dicetak ke log.

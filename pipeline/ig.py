@@ -96,6 +96,11 @@ METRIK = ["reach", "views", "saved", "shares", "likes", "comments", "total_inter
           "ig_reels_video_view_total_time"]
 
 
+def komentari(media_id, teks):
+    """Komentar dari akun sendiri di reel (arahan cek mandiri, pemilik 12 Des 2026)."""
+    return _req("POST", f"{media_id}/comments", {"message": teks}).get("id")
+
+
 def insight(media_id):
     out = {}
     for m in METRIK + ["reels_skip_rate"]:  # metrik satu per satu: metrik yang tidak didukung tidak menggagalkan yang lain

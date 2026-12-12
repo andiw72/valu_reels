@@ -208,3 +208,9 @@
   terbit-rilis di jam tayang 07:00-21:30 dengan jarak 2,5 jam. Slot rutin a/b ditahan sampai antrean habis.
 - produksi: gambar sinema dibuat SETELAH suara (kuota suara habis tidak membuang kuota gambar). Input baru `berita_link`.
 - naskah: pembawaan sinematik (narator film pendek, ajak membayangkan, detail kecil, alur cerita); arahan adegan 1 menang atas gaya hook.
+
+## 12 Des 2026 21:08: arahan ke aplikasi
+- Tiap reel yang terbit: komentar akun sendiri "Mau cek harga wajar saham lain sendiri? Buka bit.ly/valuid-app" (`ig.komentari`, terbit.py).
+- komentar.py: balasan boleh mengarahkan ke bit.ly/valuid-app bila ditanya saham lain/cara cek; alamat lain tetap ditolak.
+- Reel bedah saham: penutup `outro_app` (~4 dtk, kalimat tetap, suara Orus): logo valu.id, "cek harga wajar saham lain sendiri", bit.ly/valuid-app.
+- bit.ly/valuid-app menunjuk ke halaman /unduh/ yang membaca web/unduh.json (APK terbaru otomatis). APK dibangun ulang v1.0.1 (repo valu.id).
