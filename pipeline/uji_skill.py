@@ -10,9 +10,18 @@ pub = os.path.join(ROOT, "remotion", "public"); os.makedirs(os.path.join(pub, "s
 db = topik.emiten_db(); d = db["DEWA"]; kt = kartu.kartu("DEWA", d)
 p, f, b = kt["p"], kt["f"], kt["b"]
 img = os.path.join(pub, "sinema", "uji", "a0.jpg")
-print("gambar:", gambar.buat("Cinematic photograph, vertical 9:16, Indonesian setting, warm golden film color grade, 35mm film grain, realistic, "
-                             "no text, no letters, no logos: an open-pit coal mine in Kalimantan at golden hour, huge haul trucks on terraced benches, "
-                             "dust in the warm light, wide establishing shot.", img))
+try:
+    print("gambar:", gambar.buat("Cinematic photograph, vertical 9:16, Indonesian setting, warm golden film color grade, 35mm film grain, realistic, "
+                                 "no text, no letters, no logos: an open-pit coal mine in Kalimantan at golden hour, huge haul trucks on terraced benches, "
+                                 "dust in the warm light, wide establishing shot.", img))
+except Exception as e:  # kuota Cloudflare habis: latar gradasi pengganti, sama untuk kedua versi
+    print("gambar gagal, pakai gradasi:", str(e)[:120])
+    import numpy as np
+    from PIL import Image
+    y = np.linspace(0, 1, 1920)[:, None, None]
+    atas, bawah = np.array([14, 22, 38]), np.array([120, 72, 30])
+    a = (atas * (1 - y) + bawah * y) * np.ones((1, 1080, 1)) + np.random.default_rng(1).normal(0, 6, (1920, 1080, 3))
+    Image.fromarray(np.clip(a, 0, 255).astype("uint8")).save(img, quality=92)
 shutil.copy(img, os.path.join(pub, "sinema", "uji", "a1.jpg"))
 K = {"sebelum": [["**DEWA** lagi turun, wajarnya berapa?"],
                  [f"Harga DEWA sekarang {topik.rp(p)}, sedangkan wajar model sekitar **{topik.rp(f)}**.",
