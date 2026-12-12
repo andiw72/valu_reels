@@ -28,6 +28,8 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+      CF_AI_TOKEN: ${{ secrets.CF_AI_TOKEN }}
       BERITA_LINK: ${{ inputs.berita_link }}
       SUARA_UJI: ${{ inputs.suara == 'uji' && '1' || '0' }}
       VOXEL: ${{ inputs.voxel }}

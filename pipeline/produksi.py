@@ -203,6 +203,10 @@ def main():
         bahan["fakta"]["momen"] = mm["nama"]
     print(f"[{rid}] topik {bahan['topik']} | gaya {gaya} | suara {sv}", flush=True)
 
+    if os.environ.get("SINEMA", "1") == "1":  # standar sinematik semua reel (pemilik 12 Des 2026 20:09), pipeline/sinema.py
+        import sinema as sinemamod
+        bahan = sinemamod.rencana(bahan)
+        print("[sinema] rencana", json.dumps({"ticker": bahan["sinema"].get("ticker"), "tpl": [x["tpl"] for x in bahan["adegan"]]}, ensure_ascii=False), flush=True)
     nk = naskah.tulis(bahan, gaya, belajar.playbook())
     print("[naskah]", json.dumps(nk["adegan"], ensure_ascii=False), flush=True)
 
@@ -228,7 +232,7 @@ def main():
     spec = {"id": rid, "fps": 30, "audio": f"{rid}.wav", "disclaimer": bahan["disclaimer"], "scenes": scenes,
             "glow": "#10B981" if scenes[0]["warna"] == "hijau" else "#F59E0B", "latar": bahan.get("latar")}
     # animasi voxel = standar sejak 10 Des 2026 malam (keputusan pemilik), kecuali harga wajar emiten (gaya grafik profesional)
-    if nama not in ("harga_wajar", "bedah_kilat") and os.environ.get("VOXEL", "0") == "1":
+    if nama not in ("harga_wajar", "bedah_kilat") and os.environ.get("VOXEL", "0") == "1" and not bahan.get("sinema"):
         import voxel_aset
         import voxel_rencana
         vs, nama_tokoh = voxel_rencana.bangun(scenes, bahan.get("latar"))

@@ -192,3 +192,11 @@
   Hanya aktif bila spec punya `sinema`; template lain tidak berubah.
 - Topik uji `andai_nabung` (premis sendiri: Rp10 ribu sehari sejak lahir; angka rumus, 5% setahun ditandai simulasi). Belum masuk rotasi.
 - Workflow `uji-sinema`: draf ke prerelease, tidak posting.
+
+## 12 Des 2026 20:09: standar sinematik untuk semua reel, suara hanya Orus
+- Pemilik menyetujui draf uji-sinema (ide, tampilan, pembawaan, suasana) sebagai standar semua konten.
+- `pipeline/sinema.py`: rencana gambar per adegan untuk topik apa pun (Gemini teks menulis deskripsi gambar dan label; angka di label/penanda
+  wajib persis dari fakta). hook/cerita/mitos jadi adegan `sinema`; adegan data tetap template di panel semi-transparan (0,80) di atas gambar.
+  produksi: `SINEMA=1` bawaan, gambar dibuat sebelum suara (gagal = berhenti sebelum memakai kuota suara). CF secret masuk produksi dan uji-reel.
+- Suara hanya Orus: `IZINKAN_CHIRP` bawaan 0; kuota habis = tunggu. SIMP versi Chirp (2026-12-12-l) tidak diterbitkan.
+- Minggu 13 Des 15:00: BACH (g2) dan SIMP (h2) diproduksi ulang dengan Orus + standar sinematik, slot rutin menunggu keduanya.

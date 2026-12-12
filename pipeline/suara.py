@@ -138,9 +138,9 @@ MESIN = {"aktif": "chirp" if os.environ.get("TTS_MESIN") == "chirp" else "gemini
 
 
 def chirp_ada():
-    # pemilik 12 Des 2026 18:09: Orus tetap utama; kuota Gemini habis -> Chirp 3 HD Umbriel (per adegan, mengalir).
-    # (17:56 sempat hanya Gemini.) IZINKAN_CHIRP=0 mematikan cadangan ini.
-    return os.environ.get("IZINKAN_CHIRP", "1") == "1" and bool(os.environ.get("GCP_TTS_KEY") or os.environ.get("GCP_SA_JSON"))
+    # pemilik 12 Des 2026 20:09: semua reel HANYA suara Gemini Orus; kuota habis = tunggu kuota (detak mengulang tiap 60 menit).
+    # Cadangan Chirp Umbriel hanya bila IZINKAN_CHIRP=1 diset manual.
+    return os.environ.get("IZINKAN_CHIRP", "0") == "1" and bool(os.environ.get("GCP_TTS_KEY") or os.environ.get("GCP_SA_JSON"))
 
 
 class KuotaHabis(RuntimeError):

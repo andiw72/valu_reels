@@ -43,6 +43,8 @@ jobs:
     timeout-minutes: 75
     env:
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+      CF_AI_TOKEN: ${{ secrets.CF_AI_TOKEN }}
       GCP_TTS_KEY: ${{ secrets.GCP_TTS_KEY }}
       GCP_SA_JSON: ${{ secrets.GCP_SA_JSON }}
       TTS_MESIN: ${{ vars.TTS_MESIN || 'gemini' }}

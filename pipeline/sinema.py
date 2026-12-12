@@ -1,0 +1,81 @@
+"""Standar sinematik untuk SEMUA reel (pemilik 12 Des 2026 20:09: "semua aspek menggunakan standar seperti ini",
+acuan draf uji-sinema andai_nabung).
+
+rencana(bahan) mengubah bahan topik apa pun menjadi reel sinematik:
+- tiap adegan punya satu gambar realistis (prompt dibuat Gemini teks dari arah adegan, gaya SINEMA_GAYA, tanpa tulisan di gambar);
+- adegan pembuka/cerita (hook, cerita, mitos) jadi adegan `sinema`: gambar penuh + label kecil pada benda;
+- adegan data (angka, banding, daftar, harga wajar, cta) tetap template datanya, tampil di panel di atas gambar;
+- penanda angka di kiri atas (ticker): nilainya HARUS persis salah satu nilai di fakta (dicek kode), kalau tidak dibuang.
+Label tidak boleh memuat angka kecuali teksnya persis ada di fakta. Gemini hanya menulis deskripsi gambar dan label.
+Topik yang sudah punya rencana sendiri (`bahan["sinema"]`, mis. andai_nabung) dipakai apa adanya.
+"""
+import json
+import re
+
+import gemini
+
+SINEMA_GAYA = ("Cinematic photograph, vertical 9:16, Indonesian setting, warm golden film color grade, soft natural light, shallow depth of field, "
+               "35mm film grain, realistic, no text, no letters, no numbers, no logos, no watermark, no real famous people. ")
+JADI_SINEMA = {"hook", "cerita", "mitos"}
+GERAK = ["masuk", "kanan", "keluar", "kiri"]
+
+
+def _nilai_fakta(fakta):
+    out = set()
+    for v in fakta.values():
+        if isinstance(v, (list, tuple)):
+            out |= {str(x).strip() for x in v}
+        else:
+            out.add(str(v).strip())
+            out |= {p.strip() for p in re.split(r"[;,]", str(v)) if p.strip()}
+    return out
+
+
+def _bersih_label(lbl, nf):
+    t = str(lbl.get("t", "")).strip()[:28]
+    if not t or (re.search(r"\d", t) and t not in nf):
+        return None
+    try:
+        return {"t": t, "x": min(0.85, max(0.15, float(lbl.get("x", 0.5)))), "y": min(0.55, max(0.2, float(lbl.get("y", 0.4))))}
+    except (TypeError, ValueError):
+        return None
+
+
+def rencana(bahan):
+    if bahan.get("sinema"):
+        return bahan
+    nf = _nilai_fakta(bahan.get("fakta", {}))
+    ad = bahan["adegan"]
+    daftar = [{"adegan": i + 1, "template": a["tpl"], "arahan": a.get("arah", "")[:400]} for i, a in enumerate(ad)]
+    p = f"""Kamu sutradara reel Instagram edukasi keuangan Indonesia bergaya sinematik (gambar realistis, suasana hangat, seperti film).
+Topik: {bahan.get('judul')}
+Fakta (satu-satunya sumber angka): {json.dumps(bahan.get('fakta', {}), ensure_ascii=False)}
+Adegan: {json.dumps(daftar, ensure_ascii=False)}
+
+Untuk SETIAP adegan buat satu deskripsi gambar dalam bahasa Inggris (1-2 kalimat): suasana sehari-hari Indonesia yang paling
+membantu penonton MERASAKAN isi adegan itu (orang biasa, tempat, benda: pasar, warung, rumah, kantor, SPBU, sawah, pelabuhan,
+dompet, celengan, struk belanja, layar ponsel tanpa tulisan). Tanpa tulisan/angka di gambar, tanpa tokoh terkenal/nyata, tanpa logo merek.
+Adegan pembuka harus paling kuat secara visual. Gambar berurutan seperti cerita satu orang atau satu tempat bila cocok.
+Tambahkan 0-2 label pendek (maks 3 kata, bahasa Indonesia) untuk benda di gambar, dengan posisi x,y (0-1; y antara 0.2 dan 0.55).
+Label tanpa angka, kecuali teksnya persis sama dengan salah satu nilai di fakta.
+Pilih satu penanda angka premis untuk pojok kiri atas: label pendek dan nilai yang PERSIS salah satu nilai di fakta (atau kosong).
+
+Jawab JSON: {{"ticker": {{"label": "...", "nilai": "...", "sub": "..."}}, "adegan": [{{"gambar": "...", "label": [{{"t": "...", "x": 0.5, "y": 0.4}}]}}]}}"""
+    _, teks = gemini.tanya(p, as_json=True, temperature=0.7)
+    d = json.loads(teks)
+    rows = d.get("adegan") or []
+    if len(rows) < len(ad):
+        rows += [{"gambar": rows[-1]["gambar"] if rows else "A quiet Indonesian street at golden hour"}] * (len(ad) - len(rows))
+    tk = d.get("ticker") or {}
+    tk = {"label": str(tk.get("label", ""))[:24], "nilai": str(tk.get("nilai", "")).strip(), "sub": str(tk.get("sub", ""))[:28]} \
+        if str(tk.get("nilai", "")).strip() in nf and tk.get("label") else None
+    if tk and re.search(r"\d", tk["sub"]) and tk["sub"] not in nf:
+        tk["sub"] = ""
+    plan = []
+    for i, (a, r) in enumerate(zip(ad, rows)):
+        lbl = [x for x in (_bersih_label(l, nf) for l in (r.get("label") or [])[:2]) if x]
+        plan.append({"prompt": SINEMA_GAYA + str(r.get("gambar", ""))[:500], "gerak": GERAK[i % len(GERAK)]})
+        if a["tpl"] in JADI_SINEMA:
+            a["tpl"] = "sinema"; a["data"] = {"label": lbl}
+    bahan["sinema"] = {"ticker": tk, "adegan": plan}
+    return bahan

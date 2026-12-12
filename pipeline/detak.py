@@ -23,9 +23,10 @@ EKSTRA = [("2026-12-11", 15, 10, "c", "harga_waktu"),
           # e diproduksi tanpa posting lalu diterbitkan 17:15 (TERBIT) supaya tidak berdekatan dengan c (jangkauan saling makan).
           ("2026-12-12", 15, 0, "c", "rupiah_2027"),
           ("2026-12-12", 15, 2, "e", "wapres_lhkpn", {"posting": "false"}),
-          # BACH dan SIMP diposting ulang 12 Des malam (pemilik 18:09: Orus utama, kuota habis -> Chirp Umbriel). Keduanya dipicu
-          # manual 18:1x: BACH (slot k) langsung terbit; SIMP (slot l) diproduksi tanpa posting lalu terbit 21:10 lewat TERBIT (jarak 2,5 jam).
-          ]
+          # Minggu 13 Des (pemilik 12 Des 20:09): BACH dan SIMP diproduksi ulang dengan suara Orus dan standar sinematik begitu kuota
+          # Gemini reset 15:00 WIB. SIMP menunggu jarak 2,5 jam setelah BACH terbit (aturan jarak detak).
+          ("2026-12-13", 15, 0, "g2", "harga_wajar", {"kode": "BACH"}),
+          ("2026-12-13", 15, 5, "h2", "harga_wajar", {"kode": "SIMP"})]
 # draf untuk direvisi pemilik (tidak diposting): workflow uji-reel suara Gemini, hasil di prerelease uji-*
 UJI = [("2026-12-13", 15, 30, {"topik": "berita_makro", "suara": "asli", "voxel": "0",
                                 "berita_link": "https://www.cnbcindonesia.com/news/20261211164840-4-793403/sudah-terserap-98-anggaran-subsidi-bbm-bisa-bengkak-ke-rp800-t"}),
@@ -33,10 +34,10 @@ UJI = [("2026-12-13", 15, 30, {"topik": "berita_makro", "suara": "asli", "voxel"
        ("2026-12-13", 16, 30, {"topik": "simpanan_timpang", "suara": "asli", "voxel": "0"})]
 
 # slot yang harus selesai diproduksi dulu sebelum slot rutin (a/b) hari itu boleh dipicu (kuota TTS gratis ~2-3 reel/hari)
-PRIORITAS = {"2026-12-12": ["c", "e", "k", "l"]}  # slot rutin b 12 Des menunggu BACH (k) dan SIMP (l)
+PRIORITAS = {"2026-12-12": ["c", "e", "k", "l"], "2026-12-13": ["g2", "h2"]}  # slot rutin menunggu reel prioritas hari itu
 # terbitkan reel yang sudah diproduksi tanpa posting: (tanggal, jam, menit, id reel)
 # 2026-12-12-e (Wapres) TIDAK diterbitkan: suaranya Chirp, pemilik 12 Des 17:56 hanya mau suara Gemini.
-TERBIT = [("2026-12-12", 21, 10, "2026-12-12-l")]
+TERBIT = []  # 2026-12-12-l (SIMP suara Chirp) TIDAK diterbitkan: pemilik 20:09 hanya mau suara Orus
 
 
 def gh(*a):

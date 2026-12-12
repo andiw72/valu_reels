@@ -117,7 +117,7 @@ export const Panel: React.FC<{t: number; fps: number; children: React.ReactNode}
   return (
     <AbsoluteFill style={{transform: `translateY(${(1 - k) * 40}px) scale(${0.94 + 0.06 * k})`, transformOrigin: '50% 30%', opacity: Math.min(1, k * 1.6)}}>
       <div style={{position: 'absolute', left: Z.x0 - 40, top: Z.y0 - 30, width: Z.x1 - Z.x0 + 80, height: Z.y1 - Z.y0 + 40, borderRadius: 40,
-        background: 'rgba(8,14,30,0.97)', backdropFilter: 'blur(26px)', border: '2px solid rgba(255,255,255,0.14)', boxShadow: '0 30px 80px rgba(0,0,0,0.55)'}} />
+        background: 'rgba(8,14,30,0.80)', backdropFilter: 'blur(26px)', border: '2px solid rgba(255,255,255,0.14)', boxShadow: '0 30px 80px rgba(0,0,0,0.55)'}} />
       {children}
     </AbsoluteFill>
   );

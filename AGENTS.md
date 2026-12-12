@@ -12,9 +12,10 @@ Claude dipakai manual untuk mengembangkan visual, audio, template, dan topik (ke
   komoditas, obligasi. Kongres AS, insider terpisah, cerita karakter, dan kategori pidato Presiden dikeluarkan 12 Des 2026.
 - Tanpa animasi karakter (pemilik 12 Des 2026: reel karakter < 500 views, diarsipkan): bawaan `VOXEL=0`, grafik data saja, tanpa tokoh.
   Animasi voxel/tokoh hanya bila pemilik minta lagi (`VOXEL=1`).
-- Acuan MINIMAL tampilan tanpa karakter: reel harga wajar BUVA 11 Des 2026 (`2026-12-11-a`, ramai). Tiap reel berikutnya harus
-  lebih baik tampilannya dari sebelumnya, tidak boleh di bawah acuan ini (pemilik 12 Des 2026). Desain baru sedang dibahas pemilik di sesi lain:
-  jangan ubah template visual sampai ada keputusan.
+- STANDAR TAMPILAN SEMUA REEL (pemilik 12 Des 2026 20:09): gaya sinematik draf `uji-sinema-andai_nabung` (ide, tampilan, pembawaan,
+  suasana). `pipeline/sinema.py` mengubah tiap topik: gambar realistis per adegan (Cloudflare Workers AI, `pipeline/gambar.py`), gerak kamera
+  pelan, warna hangat, label benda, penanda angka kiri atas (nilai wajib persis dari fakta), adegan data di panel semi-transparan di atas gambar.
+  Bawaan `SINEMA=1`. Tetap dikembangkan dari data peer/konten viral (playbook, diagnosa), tanpa meniru.
 - Naskah wajib 4 langkah retensi: stakes, pertanyaan besar, belokan, re-hook tiap ~22 detik (`naskah.cek_rehook`).
 - Link aplikasi valu.id hanya di bio IG/TikTok (diatur pemilik manual), tidak di video maupun caption (keputusan pemilik 11 Des 2026).
 - Autopilot: pengembangan kreatif boleh langsung dipakai di produksi; hasil tidak perlu dikirim ke chat (pemilik memantau di Instagram).
@@ -27,14 +28,13 @@ Claude dipakai manual untuk mengembangkan visual, audio, template, dan topik (ke
   identitas visual khas mereka. Topik dan cover memakai sudut dan palet valu.id sendiri.
 - Tanpa promosi di video: tidak menyebut merek, aplikasi, situs, link, atau link di bio.
 - Gagal QA (flicker, klik audio, loudness, spek, suara tidak jelas) = tidak terbit.
-- Rahasia hanya di GitHub Secrets: `GEMINI_API_KEY`, `IG_TOKEN`, `ARSIP_TOKEN`, `TIKTOK_CLIENT_KEY`, `TIKTOK_CLIENT_SECRET`, `GCP_TTS_KEY`. Repo ini publik.
+- Rahasia hanya di GitHub Secrets: `GEMINI_API_KEY`, `IG_TOKEN`, `ARSIP_TOKEN`, `TIKTOK_CLIENT_KEY`, `TIKTOK_CLIENT_SECRET`, `GCP_TTS_KEY`, `CF_ACCOUNT_ID`, `CF_AI_TOKEN`. Repo ini publik.
   Token yang berganti (token IG diperpanjang, refresh token TikTok) disimpan di Supabase IHSG koleksi pribadi, tidak pernah dicetak ke log.
 - TikTok ikut jadwal Instagram (keputusan pemilik 10 Des 2026): tiap reel yang terbit di IG juga diposting ke TikTok. Gagal TikTok tidak menggagalkan IG.
   Jeda: buat file `data/tiktok_jeda` (dinyalakan lagi atas permintaan pemilik 11 Des 2026 11:45 WIB). Selama aplikasi belum lolos audit, video masuk inbox TikTok pemilik.
 - Musik latar dibuat sendiri (`pipeline/musik.py`), bebas lisensi. JANGAN menaruh musik atau aset berlisensi pihak lain di repo.
-- Suara: Gemini TTS suara Orus sebagai utama. Kuota Gemini habis = seluruh reel pakai Chirp 3 HD Umbriel, per adegan dengan tag jeda
-  (pemilik 12 Des 2026 18:09, menggantikan keputusan 17:56). `IZINKAN_CHIRP=0` mematikan cadangan. VITS Wikidepia tidak dipakai
-  (lisensinya melarang penggunaan komersial).
+- Suara: HANYA Gemini TTS suara Orus (pemilik 12 Des 2026 20:09). Kuota Gemini habis = reel menunggu kuota (reset 15:00 WIB; detak
+  mengulang produksi tiap 60 menit), tidak pindah suara. Chirp Umbriel hanya bila `IZINKAN_CHIRP=1` diset manual. VITS Wikidepia tidak dipakai.
 
 ## Peta
 | Bagian | Isi |
