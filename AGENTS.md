@@ -12,6 +12,8 @@ Claude dipakai manual untuk mengembangkan visual, audio, template, dan topik (ke
   dilewati; slot kosong diisi cerita (`pengisi: true`). Pembuat kategori baru didaftarkan di `topik.KATEGORI_BARU`.
 - Tanpa animasi karakter (pemilik 12 Des 2026: reel karakter < 500 views, diarsipkan): bawaan `VOXEL=0`, grafik data saja, tanpa tokoh.
   Animasi voxel/tokoh hanya bila pemilik minta lagi (`VOXEL=1`).
+- Acuan tampilan tanpa karakter: reel harga wajar BUVA 11 Des 2026 (`2026-12-11-a`, ramai). Desain baru sedang dibahas pemilik di sesi lain:
+  jangan ubah template visual sampai ada keputusan.
 - Naskah wajib 4 langkah retensi: stakes, pertanyaan besar, belokan, re-hook tiap ~22 detik (`naskah.cek_rehook`).
 - Link aplikasi valu.id hanya di bio IG/TikTok (diatur pemilik manual), tidak di video maupun caption (keputusan pemilik 11 Des 2026).
 - Autopilot: pengembangan kreatif boleh langsung dipakai di produksi; hasil tidak perlu dikirim ke chat (pemilik memantau di Instagram).
