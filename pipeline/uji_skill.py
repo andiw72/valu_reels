@@ -16,12 +16,10 @@ try:
                                  "dust in the warm light, wide establishing shot.", img))
 except Exception as e:  # kuota Cloudflare habis: latar gradasi pengganti, sama untuk kedua versi
     print("gambar gagal, pakai gradasi:", str(e)[:120])
-    import numpy as np
-    from PIL import Image
-    y = np.linspace(0, 1, 1920)[:, None, None]
-    atas, bawah = np.array([14, 22, 38]), np.array([120, 72, 30])
-    a = (atas * (1 - y) + bawah * y) * np.ones((1, 1080, 1)) + np.random.default_rng(1).normal(0, 6, (1920, 1080, 3))
-    Image.fromarray(np.clip(a, 0, 255).astype("uint8")).save(img, quality=92)
+    import subprocess
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i",
+                    "gradients=s=1080x1920:c0=0x0E1626:c1=0x78481E:x0=540:y0=0:x1=540:y1=1920:nb_colors=2",
+                    "-vf", "noise=alls=8:allf=u", "-frames:v", "1", "-q:v", "2", img], check=True)
 shutil.copy(img, os.path.join(pub, "sinema", "uji", "a1.jpg"))
 K = {"sebelum": [["**DEWA** lagi turun, wajarnya berapa?"],
                  [f"Harga DEWA sekarang {topik.rp(p)}, sedangkan wajar model sekitar **{topik.rp(f)}**.",
