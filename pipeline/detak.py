@@ -66,6 +66,26 @@ def jatuh_tempo(now):
     return out
 
 
+JENDELA = (7, 0), (21, 30)  # jam tayang yang boleh (WIB): reel yang terbit 23:00-05:00 kalah jauh (data 11-12 Des: ~210 views vs ~1.300)
+JARAK_MIN = dt.timedelta(hours=2, minutes=30)  # jarak minimal antar posting: dua reel berdekatan saling memakan jangkauan
+
+
+def boleh_tayang(now):
+    a, b = (dt.time(*x) for x in JENDELA)
+    return a <= now.timetz().replace(tzinfo=None) <= b
+
+
+def terbit_terakhir():
+    import base64
+    d = json.loads(gh(f"repos/{REPO}/contents/data/riwayat.jsonl"))
+    raw = base64.b64decode(d["content"]).decode() if d.get("content") else \
+        subprocess.run(["gh", "api", "-H", "Accept: application/vnd.github.raw", f"repos/{REPO}/contents/data/riwayat.jsonl"],
+                       check=True, text=True, capture_output=True).stdout
+    ts = [json.loads(x).get("terbit") for x in raw.splitlines() if x.strip()]
+    ts = [dt.datetime.fromisoformat(t) for t in ts if t]
+    return max(ts) if ts else None
+
+
 def _riwayat_ids():
     import base64
     d = json.loads(gh(f"repos/{REPO}/contents/data/riwayat.jsonl"))
@@ -115,6 +135,13 @@ def main():
                     continue  # slot rutin menunggu reel prioritas hari itu selesai diproduksi
                 if wf == "terbit-rilis.yml" and inp["id"] not in _riwayat_ids():
                     continue  # reel belum selesai diproduksi
+                posting = (wf == "produksi.yml" and inp.get("posting") != "false") or wf == "terbit-rilis.yml"
+                if posting and not boleh_tayang(now):
+                    continue  # di luar jam tayang: tunggu (slot yang lewat 21:30 gugur, tidak tayang tengah malam)
+                if posting:
+                    akhir = terbit_terakhir()
+                    if akhir and now - akhir < JARAK_MIN:
+                        continue
                 if not sudah_jalan(wf, t, inp):
                     picu(wf, inp)
             except subprocess.CalledProcessError as e:

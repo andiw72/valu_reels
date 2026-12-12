@@ -148,3 +148,8 @@
 
 ## 12 Des 2026 sore: karakter dimatikan
 - Bawaan `VOXEL` jadi 0 di produksi dan topik: tanpa voxel, tanpa tokoh cerita. Alasan pemilik: reel karakter di bawah 500 views, membosankan.
+
+## 12 Des 2026 sore: jam tayang dan jarak posting
+- Temuan: reel yang terbit tengah malam karena ulang produksi (11-b 23:31 WIB, 12-a 04:13 WIB) hanya ~210-220 views, reel siang ~1.100-1.500.
+- `detak`: posting (produksi dan terbit-rilis) hanya 07:00-21:30 WIB dan minimal 2,5 jam setelah reel terakhir terbit.
+  Slot yang lewat 21:30 gugur, tidak tayang tengah malam.
