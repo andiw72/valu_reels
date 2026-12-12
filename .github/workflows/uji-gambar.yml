@@ -1,0 +1,18 @@
+name: uji-gambar
+# Cek model gambar Gemini yang bisa dipakai kunci ini + satu contoh gambar (prerelease). Tidak posting.
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  uji:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 pipeline/gambar.py
+      - if: always()
+        run: |
+          [ -f uji-gambar.jpg ] && gh release create "uji-gambar-${{ github.run_id }}" uji-gambar.jpg --prerelease --title "uji gambar" --notes "uji" -R "$GITHUB_REPOSITORY" || true
