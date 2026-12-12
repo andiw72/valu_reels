@@ -85,6 +85,9 @@ def tiktok_saja(od):
 
 def main(od):
     meta = json.load(open(os.path.join(od, "meta.json")))
+    if str(meta.get("suara", "")).startswith("chirp") and os.environ.get("IZINKAN_CHIRP") != "1":
+        print(f"{meta.get('id')}: suara Chirp, tidak diterbitkan (pemilik 12 Des 2026: hanya suara Gemini)")
+        sys.exit(0)
     rec = {k: meta.get(k) for k in ("id", "tanggal", "slot", "topik", "topik_dasar", "kode", "gaya", "suara", "visual", "durasi")}
     rec.update({k: meta[k] for k in ("kategori", "skor_rotasi", "pengisi", "instrumen", "kode_list", "dari_permintaan", "berita_link") if meta.get(k) is not None})  # rotasi mingguan
     rec["hook"] = meta["naskah"][0][0].replace("**", "")
