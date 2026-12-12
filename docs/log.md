@@ -153,3 +153,12 @@
 - Temuan: reel yang terbit tengah malam karena ulang produksi (11-b 23:31 WIB, 12-a 04:13 WIB) hanya ~210-220 views, reel siang ~1.100-1.500.
 - `detak`: posting (produksi dan terbit-rilis) hanya 07:00-21:30 WIB dan minimal 2,5 jam setelah reel terakhir terbit.
   Slot yang lewat 21:30 gugur, tidak tayang tengah malam.
+
+## 12 Des 2026 sore: susunan rotasi baru (pemilik: "pasang")
+- `rotasi.KUOTA`: harga wajar 4 (Sen/Rab/Jum a + 1 slot bebas, antrean permintaan didahulukan), makro dan kebijakan 3, aksi korporasi 2,
+  instrumen 2, tren 1, tokoh 1, simulasi 1. Dikeluarkan: Kongres AS, insider terpisah, cerita karakter, kategori pidato Presiden.
+- `berita.py`: kategori `aksi` (dividen, buyback, rights issue, stock split, IPO, merger, transaksi orang dalam); `makro` mencakup kebijakan
+  pemerintah termasuk pernyataan Presiden soal ekonomi (dibahas sebagai kebijakan). Kategori insider, kongres, prabowo dihapus.
+- Pengisi slot kosong: simulasi hitungan (topik kalkulator, tanpa tokoh), bukan cerita karakter.
+- Slot b pindah 18:17 ke 19:17 WIB (detak dan cron cadangan).
+- Uji rotasi 14-20 Des: semua kuota terisi tepat (HW 4, makro 3, aksi 2, instrumen 2, tren 1, tokoh 1, simulasi 1).

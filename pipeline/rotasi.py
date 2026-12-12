@@ -6,7 +6,11 @@ yang bisa tidak sinkron. Aturan "gugur setelah tayang": topik, emiten, atau inst
 lagi sampai Senin berikutnya.
 
 Kategori yang pembuatnya belum ada di topik.py dilewati (tercatat di status). Slot yang tidak bisa diisi kategori
-berkuota diisi cerita karakter sebagai pengisi (ditandai `pengisi: true` di riwayat).
+berkuota diisi simulasi hitungan sebagai pengisi (ditandai `pengisi: true` di riwayat).
+
+Susunan 12 Des 2026 (pemilik setuju "pasang"): harga wajar 4 (format terkuat: BUVA 14 ribu views), makro dan kebijakan 3
+(pidato Presiden masuk sini sebagai kebijakan), aksi korporasi 2 (dividen, buyback, rights issue, IPO, transaksi orang dalam),
+instrumen 2, tren 1, tokoh 1, simulasi 1. Kongres AS, insider terpisah, cerita karakter, dan kategori pidato Presiden dikeluarkan.
 
 python3 pipeline/rotasi.py [YYYY-MM-DD]   # cetak status minggu itu
 """
@@ -19,18 +23,17 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 
 MULAI = dt.date(2026, 12, 14)
 KUOTA = {  # kategori: kali per minggu
-    "harga_wajar": 3,   # bedah harga wajar saham IHSG (Senin, Rabu, Jumat slot a: keputusan pemilik 9 Des 2026)
-    "makro": 2,         # berita makroekonomi global dan nasional
-    "tokoh": 1,         # tokoh politik/pengusaha dan dampaknya ke emiten
-    "kongres": 1,       # saham AS dan transaksi anggota Kongres
-    "insider": 1,       # transaksi orang dalam emiten IDX
-    "cerita": 1,        # cerita naratif atau simulasi karakter
-    "prabowo": 1,       # pidato Presiden terbaru: poin kunci (kutipan teks dan sumber saja, tanpa potongan video atau suara)
-    "tren": 2,          # tren non-finansial yang berdampak ke perilaku uang
+    "harga_wajar": 4,   # Senin, Rabu, Jumat slot a (keputusan pemilik 9 Des 2026) + 1 slot bebas, diutamakan antrean permintaan
+    "makro": 3,         # berita makro global/nasional dan kebijakan pemerintah (termasuk pernyataan Presiden soal ekonomi)
+    "aksi": 2,          # aksi korporasi emiten BEI: dividen, buyback, rights issue, stock split, IPO, transaksi orang dalam
     "instrumen": 2,     # rotasi instrumen, satu instrumen sekali per minggu
+    "tren": 1,          # tren non-finansial yang berdampak ke perilaku uang
+    "tokoh": 1,         # tokoh politik/pengusaha dan dampaknya ke emiten
+    "simulasi": 1,      # hitungan/simulasi tanpa tokoh (pengganti cerita karakter, 12 Des 2026)
 }
 INSTRUMEN = ["crypto", "emas", "rdpu", "komoditas", "obligasi"]  # obligasi: kupon, yield, harga (tambahan pemilik 11 Des 2026)
-BERITA_KATEGORI = {"rupiah_2027": "makro", "wapres_lhkpn": "tokoh", "berita_makro": "makro", "berita_tokoh": "tokoh", "berita_prabowo": "prabowo", "berita_insider": "insider", "berita_kongres": "kongres"}
+BERITA_KATEGORI = {"rupiah_2027": "makro", "wapres_lhkpn": "tokoh", "berita_makro": "makro", "berita_tokoh": "tokoh", "berita_prabowo": "makro",
+                   "berita_insider": "aksi", "berita_aksi": "aksi", "berita_kongres": "kongres"}
 
 
 def kategori_dari(r):
@@ -39,7 +42,7 @@ def kategori_dari(r):
     t = r.get("topik_dasar") or r.get("topik")
     if t in ("harga_wajar", "tren"):
         return t
-    return BERITA_KATEGORI.get(t, "cerita")
+    return BERITA_KATEGORI.get(t, "simulasi")
 
 
 def senin(tgl):
@@ -55,7 +58,8 @@ def pembuat():
     """Kategori yang sudah punya pembuat topik: {kategori: [nama topik]}."""
     import topik
     ada = {"harga_wajar": ["harga_wajar"], "tren": ["tren"],
-           "cerita": [t for t in topik.TOPIK if t not in ("harga_wajar", "tren")]}
+           "simulasi": [t for t in topik.TOPIK if t not in ("harga_wajar", "tren", "bedah_kilat") and t not in getattr(topik, "KATEGORI_BARU", {})
+                        and not t.startswith("berita_") and t not in BERITA_KATEGORI]}
     for nama, kat in getattr(topik, "KATEGORI_BARU", {}).items():  # pembuat kategori baru mendaftar di sini (tahap 2)
         ada.setdefault(kat, []).append(nama)
     return ada
@@ -93,7 +97,7 @@ def skor(kat, st, tgl, slot, riw, b=None):
     perf = (b or {}).get(kat, {}).get("rata", 50.0) / 100
     akhir = kategori_dari(riw[-1]) if riw else None
     var = 0.0 if kat == akhir else 1.0
-    segar = 1.0 if kat in ("tren", "makro", "tokoh", "prabowo", "kongres", "insider") else 0.5
+    segar = 1.0 if kat in ("tren", "makro", "tokoh", "aksi") else 0.5
     return round(40 * urg + 30 * perf + 20 * var + 10 * segar, 1)
 
 
@@ -103,8 +107,12 @@ def pilih_kategori(tgl, slot, riw, ada_tren=False):
     import belajar
     b = belajar.bobot().get("kategori", {})
     calon = [k for k, s in st.items() if s["sisa"] > 0 and s["pembuat"] and k != "harga_wajar" and (k != "tren" or ada_tren)]
+    # slot harga wajar bebas = kuota - terpakai - slot terkunci (Senin/Rabu/Jumat a) yang belum lewat minggu ini
+    a = senin(tgl); kunci = sum(1 for i in (0, 2, 4) if a + dt.timedelta(days=i) > tgl)
+    if st["harga_wajar"]["sisa"] - kunci > 0:
+        calon.append("harga_wajar")
     if not calon:
-        return "cerita", 0.0, True
+        return "simulasi", 0.0, True
     sk = {k: skor(k, st, tgl, slot, riw, b) for k in calon}
     k = max(sk, key=sk.get)
     return k, sk[k], False

@@ -37,7 +37,7 @@ def gh(*a):
 def jatuh_tempo(now):
     """Daftar (workflow, waktu jatuh tempo terakhir <= now, inputs)."""
     hari = now.date(); out = []
-    for jam, mnt, slot in ((11, 17, "a"), (18, 17, "b")):
+    for jam, mnt, slot in ((11, 17, "a"), (19, 17, "b")):  # slot b 19:17 sejak 12 Des 2026 (puncak penonton malam)
         t = dt.datetime.combine(hari, dt.time(jam, mnt), WIB)
         if t <= now:
             out.append(("produksi.yml", t, {"slot": slot, "posting": "true", "otomatis": "true"}))

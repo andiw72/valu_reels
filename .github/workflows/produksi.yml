@@ -1,12 +1,12 @@
 name: produksi
 # Produksi dan posting otomatis 2 Reel per hari (keputusan pemilik 9 Des 2026: tanpa persetujuan manual).
-# Slot a 11:17 WIB (Sen/Rab/Jum = harga wajar), slot b 18:17 WIB. Cadangan 40 menit kemudian, berhenti bila slot sudah terbit.
+# Slot a 11:17 WIB (Sen/Rab/Jum = harga wajar), slot b 19:17 WIB (sejak 12 Des 2026). Cadangan 40 menit kemudian, berhenti bila slot sudah terbit.
 on:
   schedule:
     - cron: "17 4 * * *"
     - cron: "57 4 * * *"
-    - cron: "17 11 * * *"
-    - cron: "57 11 * * *"
+    - cron: "17 12 * * *"
+    - cron: "57 12 * * *"
   workflow_dispatch:
     inputs:
       topik:

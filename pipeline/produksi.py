@@ -56,17 +56,19 @@ def pilih(tgl, slot, paksa=None):
             nama, kw = "bedah_kilat", {"db": db, "kode": kilat}
             PILIHAN.update(kategori="bedah_kilat", dari_permintaan=True)
             print("[permintaan] bedah kilat:", kilat, flush=True)
+        elif kat == "harga_wajar":  # slot harga wajar ke-4 (bebas), antrean permintaan didahulukan di bawah
+            nama = "harga_wajar"
         elif kat == "tren":
             nama, kw = "tren", {"data": t}
         else:
-            daftar = rotasi.pembuat().get(kat) or rotasi.pembuat()["cerita"]
+            daftar = rotasi.pembuat().get(kat) or rotasi.pembuat()["simulasi"]
             jeda = {}
             try:
                 jeda = json.load(open(os.path.join(ROOT, "data", "diagnosa.json"))).get("hindari_topik", {})
             except (OSError, ValueError):
                 pass
             calon = [x for x in daftar if x not in gg["topik"] and jeda.get(x, "") < tgl.isoformat()]
-            if mm and kat == "cerita":
+            if mm and kat == "simulasi":
                 calon = [x for x in mm["topik"] if x in calon] or calon
             nama = belajar.pilih("topik", calon or daftar)
             if nama.startswith("berita_"):  # berita yang sudah dibahas 30 hari terakhir tidak dipakai lagi
@@ -180,13 +182,13 @@ def main():
     try:
         bahan = topik.buat(nama, seed, **kw)
     except Exception as e:  # noqa: BLE001
-        if PILIHAN.get("kategori") in (None, "cerita", "harga_wajar") or a.topik:
+        if PILIHAN.get("kategori") in (None, "simulasi", "harga_wajar") or a.topik:
             raise
         # data kategori baru gagal diambil (sumber publik down): slot tetap jalan dengan cerita
         print(f"[rotasi] {nama} gagal ({str(e)[:150]}); ganti cerita pengisi", flush=True)
         gg = rotasi.gugur(belajar.riwayat(), tgl)
-        nama = belajar.pilih("topik", [x for x in rotasi.pembuat()["cerita"] if x not in gg["topik"]] or rotasi.pembuat()["cerita"])
-        PILIHAN.update(kategori="cerita", pengisi=True); kw = {"visual": "cerita"}
+        nama = belajar.pilih("topik", [x for x in rotasi.pembuat()["simulasi"] if x not in gg["topik"]] or rotasi.pembuat()["simulasi"])
+        PILIHAN.update(kategori="simulasi", pengisi=True); kw = {"visual": "cerita"}
         bahan = topik.buat(nama, seed, **kw)
     for k in ("instrumen", "berita_link"):
         if bahan.get(k):

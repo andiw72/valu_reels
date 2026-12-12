@@ -32,18 +32,15 @@ HASHTAG = ["#ekonomi", "#beritaekonomi", "#literasikeuangan", "#valuid"]
 
 KATEGORI = {
     "makro": ("berita makroekonomi Indonesia atau global yang berdampak ke dompet atau pasar: suku bunga, inflasi, rupiah, harga BBM/pangan, "
-              "pertumbuhan ekonomi, neraca dagang, kebijakan The Fed, harga komoditas, APBN, pajak. Bukan berita perusahaan tunggal, "
-              "bukan acara seremonial, bukan iklan/promo."),
+              "pertumbuhan ekonomi, neraca dagang, kebijakan The Fed, harga komoditas, APBN, pajak, dan kebijakan pemerintah termasuk "
+              "pernyataan resmi Presiden soal ekonomi (dibahas sebagai kebijakan dan dampaknya, bukan tokohnya). Bukan berita perusahaan "
+              "tunggal, bukan acara seremonial, bukan iklan/promo."),
     "tokoh": ("berita tentang pernyataan atau langkah tokoh politik atau pengusaha besar (menteri, pejabat, konglomerat, pemilik grup usaha) "
               "yang menyebut dampak ke perusahaan tercatat atau sektor tertentu. BUKAN Presiden (ada kategori sendiri). "
               "Bukan gosip, bukan kasus hukum, bukan kampanye."),
-    "insider": ("berita transaksi orang dalam emiten Bursa Efek Indonesia: direksi, komisaris, atau pemegang saham pengendali/utama "
-                "menambah atau mengurangi kepemilikan saham perusahaannya sendiri (berdasarkan keterbukaan informasi), termasuk siapa "
-                "orangnya, jumlah saham, dan harga transaksinya."),
-    "kongres": ("berita saham Amerika Serikat terkait transaksi saham anggota Kongres AS (DPR/Senat AS) atau pejabat AS: siapa, saham apa, "
-                "nilai transaksinya, dan konteksnya."),
-    "prabowo": ("berita tentang pidato atau pernyataan resmi Presiden Prabowo Subianto terbaru yang menyangkut ekonomi, investasi, "
-                "anggaran, harga, atau program pemerintah, dengan kutipan langsung ucapannya."),
+    "aksi": ("berita aksi korporasi emiten Bursa Efek Indonesia: pembagian dividen (nilai per saham dan jadwal), buyback, rights issue/HMETD, "
+             "stock split, IPO baru, merger/akuisisi, atau transaksi orang dalam (direksi, komisaris, pengendali menambah/mengurangi saham) "
+             "berdasarkan keterbukaan informasi, dengan angka yang jelas (nilai, jumlah saham, harga, tanggal)."),
 }
 
 
