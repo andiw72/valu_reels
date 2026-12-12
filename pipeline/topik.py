@@ -394,6 +394,47 @@ def harga_wajar(rng, db=None, hindari=(), kode=None):
     }
 
 
+def simpanan_timpang(rng):
+    """Riset 12 Des 2026 (pemilik minta konten berpotensi viral): distribusi simpanan bank LPS Mei 2026.
+    Data dari berita: total simpanan Rp10.330 T, 682,06 juta rekening, tier < Rp100 jt = 98,91% rekening dan 11,06% nominal,
+    tier > Rp5 M = Rp6.026,7 T (58,34%), tumbuh 21,4% yoy (tier lain < 5%), didominasi dana korporasi. Rata-rata dihitung di sini."""
+    tot, rek = 10_330e12, 682.06e6
+    n_kecil = rek * 0.9891; v_kecil = tot * 0.1106; rata = v_kecil / n_kecil
+    fakta = {"total_simpanan_bank": "Rp10.330 triliun", "jumlah_rekening": "682,06 juta rekening", "porsi_rekening_di_bawah_100_juta": "98,91%",
+             "porsi_uang_rekening_di_bawah_100_juta": "11,06%", "rekening_di_bawah_100_juta": f"{num(n_kecil / 1e6, 0)} juta rekening",
+             "uang_rekening_di_bawah_100_juta": f"Rp{num(v_kecil / 1e12, 0)} triliun", "rata_rata_per_rekening_kecil": rp(round(rata, -3)),
+             "rata_rata_singkat": "Rp1,7 juta", "simpanan_di_atas_5_miliar": "Rp6.026,7 triliun", "porsi_di_atas_5_miliar": "58,34%",
+             "pertumbuhan_di_atas_5_miliar": "21,4% setahun", "pertumbuhan_tier_lain": "di bawah 5%", "data_per": "Mei 2026"}
+    rows = [{"label": "98,91% rekening", "nilai": 11.06, "teks": "11,06% uang", "warna": "biru"},
+            {"label": "rekening di atas Rp5 miliar", "nilai": 58.34, "teks": "58,34% uang", "warna": "emas", "sorot": True}]
+    return {
+        "topik": "simpanan_timpang", "judul": "Isi rekening orang Indonesia", "tanpa_tokoh": True, "fakta": fakta,
+        "sumber": "data distribusi simpanan LPS Mei 2026, diberitakan Bisnis.com, Kontan, Warta Ekonomi",
+        "nada": "Bikin penasaran dan kaget tapi tetap faktual dan netral; jangan menyindir orang kaya atau miskin. Simpanan di atas Rp5 miliar banyak berupa dana perusahaan, sebutkan itu.",
+        "adegan": [
+            {"tpl": "hook", "data": {"kicker": "rata-rata isi rekening bank", "big": "Rp1,7 juta", "sub": "untuk 98,91% rekening di Indonesia"}, "n": 2, "warna": "emas",
+             "arah": ("Kalimat 1: rata-rata isi 98,91% rekening bank di Indonesia cuma sekitar Rp1,7 juta. Kalimat 2: padahal total uang di bank "
+                      "Rp10.330 triliun, terus uangnya ke mana?")},
+            {"tpl": "angka", "data": {"label": "rekening dengan saldo di bawah Rp100 juta", "nilai": n_kecil / 1e6, "teks": f"{num(n_kecil / 1e6, 0)} juta", "fmt": "num",
+                                      "sub": "dari 682,06 juta rekening, data LPS Mei 2026"}, "n": 2, "warna": "biru",
+             "arah": (f"Kalimat 1: dari 682,06 juta rekening, sekitar {num(n_kecil / 1e6, 0)} juta saldonya di bawah Rp100 juta. "
+                      f"Kalimat 2: semua rekening itu kalau digabung cuma pegang Rp{num(v_kecil / 1e12, 0)} triliun.")},
+            {"tpl": "banding", "data": {"judul": "porsi uang di bank", "rows": rows}, "n": 3, "warna": "emas",
+             "arah": ("Kalimat 1: tapi ternyata, 98,91% rekening itu cuma memegang 11,06% uang di bank. Kalimat 2: rekening di atas Rp5 miliar memegang "
+                      "58,34%, sekitar Rp6.026,7 triliun. Kalimat 3: sebagian besar itu dana perusahaan, bukan cuma perorangan.")},
+            {"tpl": "angka", "data": {"label": "pertumbuhan simpanan di atas Rp5 miliar", "nilai": 21.4, "teks": "21,4%", "fmt": "pct",
+                                      "sub": "setahun; kelompok lain di bawah 5%"}, "n": 2, "warna": "merah",
+             "arah": "Nah, yang bikin jarak makin lebar: simpanan di atas Rp5 miliar tumbuh 21,4% setahun, kelompok lain di bawah 5%. Dua kalimat."},
+            {"tpl": "daftar", "data": {"judul": "biar saldo kamu ikut tumbuh", "items": [{"t": "Sisihkan di awal, bukan sisa"},
+                                                                                        {"t": "Pisahkan rekening tabungan"}, {"t": "Uang nganggur jangan cuma diam"}]},
+             "n": 3, "warna": "hijau", "arah": "Tiga kalimat pendek tanpa angka baru, satu per poin, praktis."},
+            _cta("Saldo kamu masuk kelompok yang mana?", "98%"),
+        ],
+        "disclaimer": "Data LPS Mei 2026; rata-rata dihitung per rekening, satu orang bisa punya banyak rekening.",
+        "hashtag": ["#tabungan", "#faktaunik", "#keuanganpribadi", "#literasikeuangan", "#valuid"],
+    }
+
+
 def rapikan_2027(rng):
     """Remake 'rapikan keuangan sebelum 2027' (pemilik 12 Des 2026): hitung mundur, kebocoran langganan, dana darurat, 5 langkah."""
     hari = (dt.date(2027, 1, 1) - dt.datetime.now(dt.timezone(dt.timedelta(hours=7))).date()).days
@@ -710,7 +751,7 @@ def wapres_lhkpn(rng):
     }
 
 
-BERITA = {"rapikan_2027": rapikan_2027, "rupiah_2027": rupiah_2027, "wapres_lhkpn": wapres_lhkpn, "bedah_kilat": bedah_kilat}
+BERITA = {"simpanan_timpang": simpanan_timpang, "rapikan_2027": rapikan_2027, "rupiah_2027": rupiah_2027, "wapres_lhkpn": wapres_lhkpn, "bedah_kilat": bedah_kilat}
 
 # pembuat kategori rotasi mingguan (pipeline/rotasi.py) di luar bank cerita: {nama topik: kategori}
 import instrumen  # noqa: E402
