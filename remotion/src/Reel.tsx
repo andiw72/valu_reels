@@ -6,14 +6,16 @@ import {Background, C, Cap, Captions, FONT, SceneShell, VW, XFADE, Z, fit, warna
 import {TPL} from './tpl';
 import {Latar} from './tokoh';
 import {KartuVoxel, Panel, VSpec, VoxelAdegan} from './voxel';
+import {SSpec, SinemaLabel, SinemaLayer, Ticker} from './sinema';
 
 export type Scene = {tpl: string; dur: number; caps: Cap[]; data: any; warna?: string};
-export type Spec = {id: string; fps: number; scenes: Scene[]; audio: string; disclaimer?: string; glow?: string; latar?: string; voxel?: VSpec};
+export type Spec = {id: string; fps: number; scenes: Scene[]; audio: string; disclaimer?: string; glow?: string; latar?: string; voxel?: VSpec; sinema?: SSpec};
 
 const WEIGHTS: [string, string][] = [['500', 'Medium'], ['600', 'SemiBold'], ['700', 'Bold'], ['800', 'ExtraBold'], ['900', 'Black']];
 
 const Body: React.FC<{sc: Scene; first: boolean; voxel?: boolean}> = ({sc, first, voxel}) => {
   const f = useCurrentFrame(); const {fps} = useVideoConfig(); const T = TPL[sc.tpl];
+  if (sc.tpl === 'sinema') return <SinemaLabel d={sc.data} t={f / fps} fps={fps} caps={sc.caps} />;
   if (!T) throw new Error('template tidak dikenal: ' + sc.tpl);
   const t = f / fps;
   if (voxel && sc.tpl === 'cerita') return <KartuVoxel d={sc.data} t={t} fps={fps} caps={sc.caps} accent={warna(sc.warna)} />;
@@ -47,7 +49,7 @@ export const Reel: React.FC<{spec: Spec}> = ({spec}) => {
   const idx = Math.max(0, starts.findIndex((st, i) => tAbs >= st && tAbs < st + S[i].dur));
   return (
     <AbsoluteFill>
-      {spec.voxel ? <VoxelLayer spec={spec} starts={starts} /> : spec.latar ? (() => {
+      {spec.sinema ? <SinemaLayer v={spec.sinema} starts={starts} durs={S.map((x) => x.dur)} t={tAbs} /> : spec.voxel ? <VoxelLayer spec={spec} starts={starts} /> : spec.latar ? (() => {
         // latar adegan hangat: terang saat adegan cerita, diredupkan di adegan data supaya kartu terbaca (transisi halus 0,4 dtk)
         const r = (i: number) => (S[i].tpl === 'cerita' ? 0 : 0.66);
         const tIn = tAbs - starts[idx]; const prev = idx > 0 ? r(idx - 1) : r(idx);
@@ -58,7 +60,7 @@ export const Reel: React.FC<{spec: Spec}> = ({spec}) => {
         const last = i === S.length - 1;
         return (
           <Sequence key={i} from={Math.round(starts[i] * fps)} durationInFrames={Math.round(sc.dur * fps) + (last ? 0 : Math.round(XFADE * fps))} name={`${i}-${sc.tpl}`}>
-            <SceneShell dur={sc.dur} last={last} first={i === 0}><Body sc={sc} first={i === 0} voxel={!!spec.voxel} /></SceneShell>
+            <SceneShell dur={sc.dur} last={last} first={i === 0}><Body sc={sc} first={i === 0} voxel={!!spec.voxel || !!spec.sinema} /></SceneShell>
           </Sequence>
         );
       })}
@@ -67,6 +69,7 @@ export const Reel: React.FC<{spec: Spec}> = ({spec}) => {
           <Captions caps={sc.caps} accent={warna(sc.warna)} />
         </Sequence>
       ))}
+      {spec.sinema?.ticker && <Ticker tk={spec.sinema.ticker} t={tAbs} fps={fps} />}
       {/* disclaimer kecil di video dihapus (pemilik 12 Des 2026): cukup di caption */}
       <Audio src={staticFile(spec.audio)} />
     </AbsoluteFill>

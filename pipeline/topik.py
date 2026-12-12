@@ -775,6 +775,69 @@ PROP = {"harga_waktu": {"jenis": "kalender", "teks": "JAM KERJA"}, "gaji_habis":
         "inst_komoditas": {"jenis": "kalender", "teks": "HARGA"}}
 
 
+# ------------------------------------------------------------------ gaya sinematik "gimana kalau" (uji pemilik 12 Des 2026)
+# Gambar realistis per adegan (pipeline/gambar.py), gerak kamera pelan, label pada benda, penanda angka premis tetap di kiri atas.
+# Premis sendiri (bukan tiruan akun lain), angka murni dari rumus. Belum masuk rotasi: hanya lewat produksi --topik (uji).
+SINEMA_GAYA = ("Cinematic photograph, vertical 9:16, Indonesian setting, warm golden film color grade, soft natural light, shallow depth of field, "
+               "35mm film grain, realistic, no text, no letters, no logos, no watermark. ")
+
+
+def andai_nabung(rng):
+    harian = rng.choice([10e3, 10e3, 20e3]); r = 0.05
+    th = lambda n: harian * 365 * n
+    bln = harian * 365 / 12; rb = r / 12; n = 360
+    fv = bln * ((1 + rb) ** n - 1) / rb
+    u7, u17, u30 = th(7), th(17), th(30)
+    lbl = rp_singkat(harian)
+    adegan = [
+        {"tpl": "sinema", "data": {"label": [{"t": "hari ke-1", "x": 0.30, "y": 0.42}, {"t": f"+{lbl}", "x": 0.68, "y": 0.55}]}, "n": 3, "warna": "emas",
+         "arah": (f"Kalimat 1 (maks 6 kata): gimana jadinya kalau sejak lahir kamu disisihkan {lbl} sehari? Kalimat 2: bukan diinvestasikan, cuma ditabung, "
+                  "tiap hari tanpa bolos. Kalimat 3: janji jawaban di akhir, angkanya bikin kaget.")},
+        {"tpl": "sinema", "data": {"label": [{"t": "celengan umur 7", "x": 0.5, "y": 0.5}, {"t": rp_singkat(u7), "x": 0.5, "y": 0.6}]}, "n": 2, "warna": "emas",
+         "arah": f"Kalimat 1: umur 7 tahun, celengannya sudah {rp_singkat(u7)}. Kalimat 2: cukup untuk uang pangkal sekolah."},
+        {"tpl": "sinema", "data": {"label": [{"t": "umur 17", "x": 0.32, "y": 0.4}, {"t": rp_singkat(u17), "x": 0.62, "y": 0.52}]}, "n": 2, "warna": "emas",
+         "arah": f"Kalimat 1: umur 17, saat teman-temannya baru dapat motor, tabungannya {rp_singkat(u17)}. Kalimat 2: dan dia belum pernah kerja sehari pun."},
+        {"tpl": "angka", "data": {"label": "umur 30, cuma ditabung", "nilai": u30, "teks": rp(u30), "fmt": "rp", "sub": f"{lbl} x 365 hari x 30 tahun"}, "n": 2, "warna": "emas",
+         "arah": f"Kalimat 1: umur 30, totalnya {rp_singkat(u30)}. Kalimat 2: itu tanpa bunga sama sekali."},
+        {"tpl": "banding", "data": {"judul": "umur 30", "rows": [
+            {"label": "Cuma ditabung", "nilai": u30, "teks": rp_label(u30), "warna": "abu"},
+            {"label": "Tumbuh 5% setahun", "nilai": fv, "teks": rp_label(fv), "warna": "hijau", "sorot": True}]}, "n": 3, "warna": "hijau",
+         "arah": (f"Kalimat 1: belokan: kalau uang yang sama tumbuh 5% setahun, umur 30 jadi sekitar {rp_singkat(fv)}. Kalimat 2: lebih dari dua kali lipat, "
+                  "dari uang yang sama. Kalimat 3: bedanya cuma waktu yang dibiarkan bekerja. Sebut ini simulasi ilustrasi.")},
+        {"tpl": "sinema", "data": {"label": [{"t": "umur 30", "x": 0.5, "y": 0.45}]}, "n": 3, "warna": "hijau",
+         "arah": (f"Kalimat 1: kebanyakan kita tidak mulai dari lahir, dan itu tidak apa-apa. Kalimat 2: yang menentukan bukan besarnya, tapi lamanya. "
+                  "Kalimat 3: mulai hari ini, dengan angka berapa pun yang sanggup kamu jaga.")},
+        _cta("Kamu mulai nabung umur berapa?", "17"),
+    ]
+    sinema = {"ticker": {"label": "disisihkan", "nilai": f"{lbl}/hari", "sub": "sejak lahir"}, "adegan": [
+        {"prompt": SINEMA_GAYA + "A sleeping newborn baby in a simple wooden crib in a modest Indonesian home bedroom at dawn, a small clay piggy bank "
+                   "on the windowsill, warm sunrise light through thin curtains.", "gerak": "masuk"},
+        {"prompt": SINEMA_GAYA + "A heavy traditional clay piggy bank (celengan ayam) full of rupiah coins and banknotes on a wooden study table, an elementary "
+                   "school uniform and a backpack in soft focus behind, afternoon light.", "gerak": "kanan"},
+        {"prompt": SINEMA_GAYA + "An Indonesian high school student in white and grey uniform sitting on a motorbike parking area at a school, friends with "
+                   "motorbikes blurred in background, late afternoon golden light, contemplative mood.", "gerak": "kiri"},
+        {"prompt": SINEMA_GAYA + "Close-up of stacks of rupiah banknotes neatly arranged on an old wooden table next to a worn savings passbook, dramatic "
+                   "warm side light, dark background.", "gerak": "masuk"},
+        {"prompt": SINEMA_GAYA + "A young sapling growing into a tall tree in an Indonesian rice field landscape at golden hour, time passing, hopeful mood.",
+         "gerak": "keluar"},
+        {"prompt": SINEMA_GAYA + "A 30-year-old Indonesian office worker seen from behind looking at a city skyline at dusk from a modest apartment balcony, "
+                   "calm and hopeful mood.", "gerak": "masuk"},
+        {"prompt": SINEMA_GAYA + "A clay piggy bank on a wooden table by a window at night, warm lamp light, a city of lights softly blurred outside.",
+         "gerak": "keluar"},
+    ]}
+    return {
+        "topik": "andai_nabung", "judul": f"Kalau sejak lahir disisihkan {lbl} sehari",
+        "fakta": {"per_hari": rp(harian), "per_hari_singkat": lbl, "umur_7": rp_singkat(u7), "umur_17": rp_singkat(u17), "umur_30": rp(u30),
+                  "umur_30_singkat": rp_singkat(u30), "tumbuh": "5%", "umur_30_tumbuh": rp_singkat(fv), "hari_setahun": "365", "tahun": "30", "umur": "7, 17, 30 tahun"},
+        "adegan": adegan, "sinema": sinema, "tanpa_tokoh": True,
+        "disclaimer": "Simulasi ilustrasi: 5% setahun hanya asumsi, bukan janji imbal hasil. Bukan nasihat keuangan.",
+        "hashtag": ["#gimanakalau", "#nabung", "#bungamajemuk"] + HASHTAG_DASAR,
+    }
+
+
+SINEMA = {"andai_nabung": andai_nabung}
+
+
 def jadikan_cerita(b, rng):
     """Adegan pertama (hook) diceritakan lewat tokoh di latar hangat (gaya referensi pemilik 9 Des 2026)."""
     a = b["adegan"][0]
@@ -840,10 +903,11 @@ def perpanjang(b):
 def buat(nama, seed, visual="cerita", **kw):
     """visual: 'cerita' (tokoh di latar hangat) atau 'angka' (pembuka angka besar, latar gelap). Dipilih bobot belajar."""
     rng = random.Random(seed)
-    b = (TOPIK.get(nama) or BERITA[nama])(rng, **kw)
+    b = (TOPIK.get(nama) or SINEMA.get(nama) or BERITA[nama])(rng, **kw)
     if visual == "cerita" and not b.get("tanpa_tokoh") and os.environ.get("VOXEL", "0") != "0":  # VOXEL=0: grafik saja, tanpa tokoh  # tanpa_tokoh: berita tentang orang nyata, tidak ada tokoh fiktif
         b = jadikan_cerita(b, rng)
-    b = perpanjang(b)
+    if not b.get("sinema"):  # adegan sinema sudah disusun lengkap (jumlah adegan = jumlah gambar)
+        b = perpanjang(b)
     if visual == "cerita" and b["adegan"][0]["tpl"] == "cerita":  # adegan "intinya" juga dibawakan tokoh (porsi animasi lebih banyak)
         tk = b["adegan"][0]["data"]["tokoh"]
         for a in b["adegan"]:

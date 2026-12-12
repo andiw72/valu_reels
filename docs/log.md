@@ -184,3 +184,11 @@
 - Pemilik: Orus tetap utama; kuota Gemini habis -> Chirp 3 HD Umbriel (cara per adegan). `IZINKAN_CHIRP` bawaan 1, `CHIRP_SUARA` bawaan Umbriel.
 - BACH dan SIMP (versi Chirp Fenrir sudah dihapus dari IG): BACH slot 2026-12-12-k langsung terbit; SIMP slot 2026-12-12-l diproduksi
   tanpa posting, terbit 21:10 WIB lewat detak TERBIT. Jadwal ulang 13 Des untuk keduanya dihapus. Slot rutin b 12 Des menunggu keduanya.
+
+## 12 Des 2026 malam: uji gaya sinematik "gimana kalau"
+- Permintaan pemilik (contoh reel gambar realistis + label + penanda angka). Model gambar Gemini: kuota tier gratis 0 (semua 429 FreeTier).
+- Jalur gambar: Cloudflare Workers AI (`pipeline/gambar.py`, secret CF_ACCOUNT_ID + CF_AI_TOKEN), dipotong 1080x1920.
+- `remotion/src/sinema.tsx`: gambar per adegan dengan gerak kamera pelan, warna hangat, vignette, grain, label benda, penanda angka kiri atas.
+  Hanya aktif bila spec punya `sinema`; template lain tidak berubah.
+- Topik uji `andai_nabung` (premis sendiri: Rp10 ribu sehari sejak lahir; angka rumus, 5% setahun ditandai simulasi). Belum masuk rotasi.
+- Workflow `uji-sinema`: draf ke prerelease, tidak posting.

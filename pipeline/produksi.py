@@ -207,6 +207,15 @@ def main():
     print("[naskah]", json.dumps(nk["adegan"], ensure_ascii=False), flush=True)
 
     pub = os.path.join(ROOT, "remotion", "public"); os.makedirs(pub, exist_ok=True)
+    sinema = None
+    if bahan.get("sinema"):  # gaya sinematik: gambar dibuat dulu (gagal = berhenti sebelum memakai kuota suara)
+        import gambar
+        sd = os.path.join(pub, "sinema", rid); os.makedirs(sd, exist_ok=True); ad_s = []
+        for i, x in enumerate(bahan["sinema"]["adegan"]):
+            m = gambar.buat(x["prompt"], os.path.join(sd, f"a{i}.jpg"))
+            print(f"[sinema] gambar {i} {m}", flush=True)
+            ad_s.append({"img": f"a{i}.jpg", "gerak": x.get("gerak", "masuk")})
+        sinema = {"dir": f"sinema/{rid}", "adegan": ad_s, "ticker": bahan["sinema"].get("ticker")}
     vo, timing, log = suara.susun(nk["adegan"], sv)
     mus = os.environ.get("MUSIK")
     if not mus:  # musik latar buatan sendiri (bebas lisensi), variasi per reel
@@ -226,13 +235,15 @@ def main():
         voxel_aset.pustaka(os.path.join(pub, "voxel", "pustaka"), nama_tokoh)
         spec["voxel"] = vs; spec.pop("latar", None)
         print("[voxel]", json.dumps([[a["bg"]] + [t["pose"] for t in a["tokoh"]] for a in vs["adegan"]], ensure_ascii=False), flush=True)
+    if sinema:
+        spec["sinema"] = sinema; spec.pop("latar", None)
     od = os.path.join(ROOT, a.keluar, rid); shutil.rmtree(od, ignore_errors=True); os.makedirs(od)
     mp4 = os.path.join(od, "video.mp4")
     render(spec, rid, mp4)
     hasil_qa = qa.periksa(mp4)
     print("[qa]", json.dumps(hasil_qa), flush=True)
     seri = {"harga_wajar": "harga wajar", "bedah_kilat": "bedah kilat", "tren": "lagi rame", "checklist": "checklist", "mitos_fakta": "mitos vs fakta",
-            "harga_waktu": "harga waktu", "gaji_habis": "relate", "untung_jualan": "bongkar usaha",
+            "harga_waktu": "harga waktu", "gaji_habis": "relate", "untung_jualan": "bongkar usaha", "andai_nabung": "gimana kalau",
             "berita_makro": "makro", "berita_tokoh": "tokoh", "berita_prabowo": "pidato", "berita_insider": "insider",
             "berita_kongres": "saham AS"}.get(nama, "instrumen" if nama.startswith("inst_") else "hitung-hitungan")
     try:  # cover tipografi seragam untuk grid profil
