@@ -5,6 +5,7 @@ Kunci keluaran `bahan`:
   topik, judul, fakta (teks angka yang boleh dipakai), adegan [{tpl, data, n, arah, warna}], disclaimer, hashtag
 """
 import math
+import datetime as dt
 import os
 import random
 
@@ -393,6 +394,39 @@ def harga_wajar(rng, db=None, hindari=(), kode=None):
     }
 
 
+def rapikan_2027(rng):
+    """Remake 'rapikan keuangan sebelum 2027' (pemilik 12 Des 2026): hitung mundur, kebocoran langganan, dana darurat, 5 langkah."""
+    hari = (dt.date(2027, 1, 1) - dt.datetime.now(dt.timezone(dt.timedelta(hours=7))).date()).days
+    lang = rng.choice([3, 4]); per = rng.choice([49000, 59000, 65000]); setahun = lang * per * 12
+    keluar = rng.choice([4_000_000, 5_000_000, 6_000_000]); darurat3, darurat6 = keluar * 3, keluar * 6
+    fakta = {"hari_menuju_2027": f"{hari} hari", "langganan": f"{lang} langganan", "per_langganan": rp(per) + " per bulan",
+             "langganan_setahun": rp(setahun), "pengeluaran_bulanan": rp(keluar), "dana_darurat_3_bulan": rp(darurat3),
+             "dana_darurat_6_bulan": rp(darurat6), "langkah": "5 langkah"}
+    rows = [{"label": "3 bulan", "nilai": darurat3, "teks": rp_singkat(darurat3), "warna": "biru"},
+            {"label": "6 bulan", "nilai": darurat6, "teks": rp_singkat(darurat6), "warna": "hijau", "sorot": True}]
+    return {
+        "topik": "rapikan_2027", "judul": "Rapikan keuangan sebelum 2027",
+        "fakta": fakta,
+        "adegan": [
+            {"tpl": "hook", "data": {"kicker": "menuju 2027", "big": f"{hari} hari", "sub": "keuanganmu sudah siap?"}, "n": 2, "warna": "emas",
+             "arah": f"Kalimat 1: tinggal {hari} hari lagi ke 2027. Kalimat 2: kalau keuanganmu masih berantakan, ini saatnya dirapikan, simpan video ini."},
+            {"tpl": "angka", "data": {"label": f"{lang} langganan x {rp_singkat(per)} x 12 bulan", "nilai": setahun, "teks": rp(setahun), "fmt": "rp",
+                                      "sub": "bocor diam-diam setahun"}, "n": 3, "warna": "merah",
+             "arah": (f"Kalimat 1: langkah pertama, cek langganan. Kalimat 2: {lang} langganan masing-masing {rp(per)} per bulan, setahun jadi {rp(setahun)}. "
+                      "Kalimat 3: tapi ternyata, banyak yang lupa langganannya masih jalan.")},
+            {"tpl": "banding", "data": {"judul": f"dana darurat, pengeluaran {rp_singkat(keluar)}/bulan", "rows": rows}, "n": 3, "warna": "hijau",
+             "arah": (f"Kalimat 1: langkah kedua, dana darurat. Kalimat 2: kalau pengeluaranmu {rp(keluar)} sebulan, minimal {rp(darurat3)} untuk 3 bulan. "
+                      f"Kalimat 3: idealnya {rp(darurat6)} untuk 6 bulan.")},
+            {"tpl": "daftar", "data": {"judul": "sisanya sebelum 2027", "items": [{"t": "Catat total aset dan utang"}, {"t": "Bayar utang bunga tertinggi dulu"},
+                                                                                   {"t": "Tulis 1 target keuangan 2027"}]},
+             "n": 3, "warna": "biru", "arah": "Nah, tiga langkah sisanya: tiga kalimat pendek tanpa angka baru, satu per poin, mulai 'Tiga,', 'Empat,', 'Lima,'."},
+            _cta("Langkah nomor berapa yang paling berat buat kamu?", "nomor 2"),
+        ],
+        "disclaimer": "Ilustrasi angka contoh. Informasi umum, bukan nasihat keuangan.",
+        "hashtag": ["#keuanganpribadi", "#resolusi2027", "#danadarurat", "#literasikeuangan", "#valuid"],
+    }
+
+
 def bedah_kilat(rng, db=None, kode=(), hindari=()):
     """Bedah kilat 3 emiten dari antrean request (pemilik 11 Des 2026): tiap emiten harga sekarang, dua cara, harga wajar model.
     Dipakai saat antrean valid > permintaan.KILAT, di slot pengisi rotasi. Gaya grafik profesional tanpa tokoh."""
@@ -676,7 +710,7 @@ def wapres_lhkpn(rng):
     }
 
 
-BERITA = {"rupiah_2027": rupiah_2027, "wapres_lhkpn": wapres_lhkpn, "bedah_kilat": bedah_kilat}
+BERITA = {"rapikan_2027": rapikan_2027, "rupiah_2027": rupiah_2027, "wapres_lhkpn": wapres_lhkpn, "bedah_kilat": bedah_kilat}
 
 # pembuat kategori rotasi mingguan (pipeline/rotasi.py) di luar bank cerita: {nama topik: kategori}
 import instrumen  # noqa: E402
