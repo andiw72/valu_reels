@@ -133,13 +133,14 @@ CHIRP_URL = "https://texttospeech.googleapis.com/v1/text:synthesize"
 
 # Keputusan pemilik 11 Des 2026 22:35: suara utama Gemini Orus; kuota Gemini habis -> seluruh reel diulang dengan Chirp Fenrir
 # (satu reel tidak pernah mencampur dua suara). TTS_MESIN=chirp memaksa Chirp dari awal (uji).
-CHIRP_SUARA = os.environ.get("CHIRP_SUARA", "Fenrir")
+CHIRP_SUARA = os.environ.get("CHIRP_SUARA", "Umbriel")  # pemilik 12 Des 2026 18:09: Umbriel (uji 16 suara, cara per adegan)
 MESIN = {"aktif": "chirp" if os.environ.get("TTS_MESIN") == "chirp" else "gemini"}
 
 
 def chirp_ada():
-    # pemilik 12 Des 2026 17:56: semua reel hanya suara Gemini; kuota habis = tunggu kuota, bukan pindah ke Chirp.
-    return os.environ.get("IZINKAN_CHIRP") == "1" and bool(os.environ.get("GCP_TTS_KEY") or os.environ.get("GCP_SA_JSON"))
+    # pemilik 12 Des 2026 18:09: Orus tetap utama; kuota Gemini habis -> Chirp 3 HD Umbriel (per adegan, mengalir).
+    # (17:56 sempat hanya Gemini.) IZINKAN_CHIRP=0 mematikan cadangan ini.
+    return os.environ.get("IZINKAN_CHIRP", "1") == "1" and bool(os.environ.get("GCP_TTS_KEY") or os.environ.get("GCP_SA_JSON"))
 
 
 class KuotaHabis(RuntimeError):

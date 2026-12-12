@@ -179,3 +179,8 @@
 - Potongan dari permintaan per adegan lolos bila CER <= 0,18 (sebelumnya 0,12), supaya kuota Gemini tidak habis untuk ulang per kalimat.
 - Uji 16 suara pria Chirp (workflow `uji-suara`, prerelease uji-suara-chirp-48966541311): skor variasi nada tertinggi Sadachbia 6,60,
   Iapetus 6,45, Umbriel 6,19; Fenrir 5,52. Contoh dikirim ke pemilik untuk dipilih. Chirp tetap mati (IZINKAN_CHIRP) sesuai keputusan 12 Des 17:56.
+
+## 12 Des 2026 18:09: Chirp Umbriel sebagai cadangan, BACH dan SIMP diposting ulang
+- Pemilik: Orus tetap utama; kuota Gemini habis -> Chirp 3 HD Umbriel (cara per adegan). `IZINKAN_CHIRP` bawaan 1, `CHIRP_SUARA` bawaan Umbriel.
+- BACH dan SIMP (versi Chirp Fenrir sudah dihapus dari IG): BACH slot 2026-12-12-k langsung terbit; SIMP slot 2026-12-12-l diproduksi
+  tanpa posting, terbit 21:10 WIB lewat detak TERBIT. Jadwal ulang 13 Des untuk keduanya dihapus. Slot rutin b 12 Des menunggu keduanya.
