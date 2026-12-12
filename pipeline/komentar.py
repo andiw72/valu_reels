@@ -16,6 +16,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 import angka  # noqa: E402
+import belajar  # noqa: E402
 import gemini  # noqa: E402
 import ig  # noqa: E402
 import permintaan  # noqa: E402
@@ -100,9 +101,28 @@ def kirim_tertunda(dry=False):
             print("gagal:", str(e)[:150])
 
 
+def pulihkan_media_id(dry=False):
+    """Riwayat yang terbit tapi media_id kosong (commit riwayat sempat bentrok): cocokkan permalink dengan daftar media IG."""
+    rows = belajar.riwayat(); kosong = [r for r in rows if r.get("permalink") and not r.get("media_id")]
+    if not kosong:
+        return
+    media = ig._req("GET", f"{ig.IG_USER_ID}/media", {"fields": "id,permalink", "limit": 50}).get("data", [])
+    peta = {m.get("permalink", "").rstrip("/"): m["id"] for m in media}
+    for r in kosong:
+        mid = peta.get(r["permalink"].rstrip("/"))
+        if mid:
+            r["media_id"] = mid; print("media_id dipulihkan:", r["id"], mid)
+    if not dry:
+        belajar.tulis_riwayat(rows)
+
+
 def main(dry=False):
     ok = sudah(); n = 0
     kirim_tertunda(dry)
+    try:
+        pulihkan_media_id(dry)
+    except Exception as e:  # noqa: BLE001
+        print("pulihkan media_id gagal:", str(e)[:150])
     try:  # data model emiten untuk mengenali permintaan "coba AADI" (pipeline/permintaan.py)
         db = topik.emiten_db(); kode_ada = set(db); valid = set(topik.calon_wajar(db))
     except Exception as e:  # noqa: BLE001
