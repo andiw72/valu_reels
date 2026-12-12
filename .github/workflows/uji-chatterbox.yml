@@ -1,0 +1,39 @@
+name: uji-chatterbox
+# Uji suara lokal open-source: Chatterbox Multilingual (Resemble AI, MIT; engine di voicebox). Tidak ada bahasa Indonesia,
+# dicoba dengan language_id Melayu (ms) + kloning suara dari potongan reel Gemini Orus sendiri. CPU, hasil di prerelease.
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  uji:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+      - run: pip install -q --extra-index-url https://download.pytorch.org/whl/cpu torch torchaudio && pip install -q chatterbox-tts
+      - name: Referensi suara (10 detik reel Gemini Orus 11 Des)
+        run: |
+          gh release download reel-2026-12-11-d -p "*.mp4" -D ref -R "$GITHUB_REPOSITORY"
+          ffmpeg -v error -y -ss 1 -t 10 -i ref/*.mp4 -vn -ac 1 -ar 24000 ref.wav
+      - name: Sintesis
+        run: |
+          mkdir -p out && python3 - <<'PY'
+          import time, torch, torchaudio
+          from chatterbox.mtl_tts import ChatterboxMultilingualTTS
+          m = ChatterboxMultilingualTTS.from_pretrained(device="cpu")
+          teks = ["Harga saham BACH sekarang sekitar seratus dua puluh rupiah.",
+                  "Tapi ternyata, harga wajarnya menurut dua cara hitung kita bisa beda jauh.",
+                  "Simpan video ini, lalu tulis di komen: emiten apa yang mau kita bedah berikutnya?"]
+          for i, t in enumerate(teks):
+              s = time.time()
+              w = m.generate(t, language_id="ms", audio_prompt_path="ref.wav")
+              torchaudio.save(f"out/chatterbox_{i+1}.wav", w, m.sr); print(i, round(time.time() - s, 1), "dtk", flush=True)
+          PY
+          ffmpeg -v error -y -i "concat:out/chatterbox_1.wav|out/chatterbox_2.wav|out/chatterbox_3.wav" out/x.wav 2>/dev/null || true
+          for f in out/chatterbox_*.wav; do ffmpeg -v error -y -i "$f" -b:a 160k "${f%.wav}.mp3"; done
+          gh release create "uji-chatterbox-${{ github.run_id }}" out/*.mp3 --prerelease --title "uji chatterbox" --notes "uji suara, bukan untuk posting" -R "$GITHUB_REPOSITORY"
