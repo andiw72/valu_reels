@@ -172,3 +172,10 @@
 - `suara.adegan_hemat`: satu permintaan TTS per adegan, dipotong di jeda hening terpanjang, tiap potongan dicek ASR; potongan kurang jelas
   atau jeda tidak cocok -> jalur per kalimat. Matikan dengan `TTS_HEMAT=0`. Belum diuji dengan kuota asli (uji pertama Minggu 13 Des 15:00).
 
+
+## 12 Des 2026 malam: Chirp lebih mengalir, hemat kuota
+- `suara.tts_chirp(markup=...)`: bila Chirp dipakai, satu adegan disintesis sekaligus dengan tag `[pause long]`, lalu dipotong di jeda
+  (jalur hemat sekarang juga untuk Chirp). Gagal markup: teks biasa, lalu per kalimat.
+- Potongan dari permintaan per adegan lolos bila CER <= 0,18 (sebelumnya 0,12), supaya kuota Gemini tidak habis untuk ulang per kalimat.
+- Uji 16 suara pria Chirp (workflow `uji-suara`, prerelease uji-suara-chirp-48966541311): skor variasi nada tertinggi Sadachbia 6,60,
+  Iapetus 6,45, Umbriel 6,19; Fenrir 5,52. Contoh dikirim ke pemilik untuk dipilih. Chirp tetap mati (IZINKAN_CHIRP) sesuai keputusan 12 Des 17:56.
