@@ -233,6 +233,68 @@ def kalimat(show, suara, log):
     return best[1]
 
 
+# ------------------------------------------------------------------ hemat kuota (pemilik 12 Des 2026): satu permintaan TTS per adegan
+# Semua kalimat satu adegan dibacakan sekali (jeda jelas antar kalimat), dipotong di jeda hening terpanjang, tiap potongan dicek ASR.
+# Potongan yang kurang jelas dibuat ulang per kalimat (jalur lama). Pemotongan gagal (jumlah jeda tidak cocok): seluruh adegan jalur lama.
+HEMAT = os.environ.get("TTS_HEMAT", "1") == "1"
+GAYA_ADEGAN = GAYA + (" Read each line as its own sentence and leave a clear pause of about half a second between lines. "
+                      "Do not read line breaks or punctuation names aloud.")
+
+
+def _potong(y, sr, n):
+    """Bagi audio jadi n potongan di n-1 jeda hening terpanjang (>= 0,18 dtk). None bila jeda kurang."""
+    f = int(sr * 0.01); m = len(y) // f
+    if m < 10:
+        return None
+    e = np.sqrt(np.mean(y[: m * f].reshape(m, f) ** 2, axis=1)); ambang = max(1e-4, np.percentile(e, 95) * 0.06)
+    diam = e < ambang; jeda = []; i = 0
+    while i < m:
+        if diam[i]:
+            j = i
+            while j < m and diam[j]:
+                j += 1
+            if i > 5 and j < m - 5 and (j - i) >= 18:
+                jeda.append((j - i, (i + j) // 2))
+            i = j
+        else:
+            i += 1
+    if len(jeda) < n - 1:
+        return None
+    titik = sorted(c for _, c in sorted(jeda, reverse=True)[: n - 1])
+    batas = [0] + [c * f for c in titik] + [len(y)]
+    return [y[a:b] for a, b in zip(batas, batas[1:])]
+
+
+def adegan_hemat(ks, suara, log):
+    """Audio per kalimat untuk satu adegan dengan satu permintaan TTS. None = pakai jalur per kalimat."""
+    import asr
+    if len(ks) < 2:
+        return None
+    says = [angka.ucap(k) for k in ks]
+    for k in range(3):
+        try:
+            y, sr, mdl = tts("\n".join(says), suara, GAYA_ADEGAN)
+            break
+        except RuntimeError as e:
+            msg = str(e); print("tts adegan gagal:", msg[-300:] if "429" in msg else msg[:200], flush=True)
+            if "429" not in msg or k == 2:
+                return None
+            time.sleep(40)
+    pot = _potong(y, sr, len(ks))
+    if not pot:
+        print(f"[hemat] jeda tidak cocok ({len(ks)} kalimat): jalur per kalimat", flush=True)
+        return None
+    out = []
+    for show, say, seg in zip(ks, says, pot):
+        pl = poles(seg, sr); h = asr.transkrip(pl, SR); w = asr.wer(say, h)
+        if w > MAKS_WER:
+            print(f"[hemat] ulang per kalimat (WER {w:.2f}): {say!r} -> {h!r}", flush=True)
+            out.append(kalimat(show, suara, log)); continue
+        log.append({"show": show, "say": say, "asr": h, "wer": round(w, 3), "model": mdl + ":adegan", "dur": round(len(pl) / SR, 2)})
+        out.append(pl)
+    return out
+
+
 def susun(adegan_kalimat, suara):
     """adegan_kalimat: [[show, ...], ...]. Kembalikan (vo float32, timing [{dur, caps}], log).
     Kuota Gemini habis di tengah jalan: seluruh reel disusun ulang dengan Chirp (suara konsisten)."""
@@ -252,8 +314,9 @@ def _susun(adegan_kalimat, suara):
     timing, klip, t0, log = [], [], 0.0, []
     for i, ks in enumerate(adegan_kalimat):
         t = FIRST_LEAD if i == 0 else LEAD; caps = []
-        for show in ks:
-            a = kalimat(show, suara, log); d = len(a) / SR
+        siap = adegan_hemat(ks, suara, log) if HEMAT and MESIN["aktif"] == "gemini" and os.environ.get("SUARA_UJI") != "1" else None
+        for j, show in enumerate(ks):
+            a = siap[j] if siap else kalimat(show, suara, log); d = len(a) / SR
             caps.append({"at": round(t, 3), "sp": round(d, 3), "show": show}); klip.append((t0 + t, a)); t += d + GAP
         dur = t - GAP + TAIL
         for j, c in enumerate(caps):

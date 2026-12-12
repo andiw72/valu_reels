@@ -167,3 +167,8 @@
 - Cadangan Chirp dimatikan (`IZINKAN_CHIRP`), kuota habis = tunggu. Reel 12 Des f/i/j/g/h dan Wapres (e) bersuara Chirp: diarsip/ditahan pemilik.
 - Minggu 13 Des: BACH (g2) dan SIMP (h2) diposting ulang dengan Gemini (`produksi` input `kode`), slot rutin menunggu keduanya.
 - Draf revisi (subsidi BBM, rapikan 2027, simpanan LPS) via `uji-reel` dari detak (`UJI`), tidak diposting; dikirim ke pemilik untuk revisi.
+
+## 12 Des 2026 malam: hemat kuota Gemini
+- `suara.adegan_hemat`: satu permintaan TTS per adegan, dipotong di jeda hening terpanjang, tiap potongan dicek ASR; potongan kurang jelas
+  atau jeda tidak cocok -> jalur per kalimat. Matikan dengan `TTS_HEMAT=0`. Belum diuji dengan kuota asli (uji pertama Minggu 13 Des 15:00).
+
