@@ -69,7 +69,7 @@ export const Reel: React.FC<{spec: Spec}> = ({spec}) => {
           <Captions caps={sc.caps} accent={warna(sc.warna)} />
         </Sequence>
       ))}
-      {spec.sinema?.ticker && <Ticker tk={spec.sinema.ticker} t={tAbs} fps={fps} />}
+      {spec.sinema?.ticker && S[idx].tpl === 'sinema' && <Ticker tk={spec.sinema.ticker} t={tAbs - (idx > 0 && S[idx - 1].tpl !== 'sinema' ? starts[idx] : 0)} fps={fps} />}
       {/* disclaimer kecil di video dihapus (pemilik 12 Des 2026): cukup di caption */}
       <Audio src={staticFile(spec.audio)} />
     </AbsoluteFill>
