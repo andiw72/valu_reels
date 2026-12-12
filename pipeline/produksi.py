@@ -24,6 +24,7 @@ import suara  # noqa: E402
 import topik  # noqa: E402
 import tren as trenmod  # noqa: E402
 import rotasi  # noqa: E402
+import angka  # noqa: E402
 
 WIB = dt.timezone(dt.timedelta(hours=7))
 PILIHAN = {}  # kategori rotasi slot ini, dicatat di meta/riwayat
@@ -190,6 +191,7 @@ def main():
         nama = belajar.pilih("topik", [x for x in rotasi.pembuat()["simulasi"] if x not in gg["topik"]] or rotasi.pembuat()["simulasi"])
         PILIHAN.update(kategori="simulasi", pengisi=True); kw = {"visual": "cerita"}
         bahan = topik.buat(nama, seed, **kw)
+    angka.bulatkan_bahan(bahan)  # angka tampilan dan narasi dibulatkan (pemilik 12 Des 2026)
     for k in ("instrumen", "berita_link"):
         if bahan.get(k):
             PILIHAN[k] = bahan[k]

@@ -43,8 +43,11 @@ Gaya: santai, energik, seperti teman yang jago keuangan bercerita. Pakai "kamu".
 Penonton: semua kalangan Indonesia (pekerja muda sampai orang tua). Tujuan: penonton bertahan sampai akhir, menyimpan, membagikan,
 dan berkomentar. Tiru struktur Reels keuangan yang viral: pembuka yang bikin penasaran atau sedikit mengejutkan, "open loop"
 (janji jawaban), jawaban jelas sebelum detik ke-10, lalu satu insight yang layak disimpan.
-Istilah keuangan boleh dipakai, tapi langsung diterjemahkan ke bahasa sehari-hari di kalimat yang sama (tidak terlalu teknis,
-tidak menggurui, tidak terlalu awam).
+Bahasa ENTENG untuk di-scroll (pemilik 12 Des 2026: jangan seperti kuliah ekonomi): seperti ngobrol dengan teman, satu ide per
+kalimat, pakai contoh sehari-hari (gaji, jajan, cicilan, saldo e-wallet). Hindari istilah teknis; kalau terpaksa, langsung pakai
+padanan sehari-hari. Jangan menumpuk angka: maksimal satu angka per kalimat, sebut angka bulat seperti di FAKTA dengan kata
+"sekitar" bila itu hasil pembulatan.
+Ilmunya tetap berbobot: tiap reel harus meninggalkan satu insight yang berguna dan bisa langsung dipraktikkan.
 
 TOPIK: {bahan['judul']}
 FAKTA (satu-satunya sumber angka; tulis angka PERSIS seperti di sini, boleh versi singkat yang juga ada di sini):

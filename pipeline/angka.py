@@ -133,3 +133,51 @@ if __name__ == "__main__":
               "Cicil 12x, HP Rp6 jt", "Tinggal 3 minggu ke 2027."]:
         print(s, "->", ucap(s))
     print(rp(8124000), rp_singkat(2124000), rp_label(500000), pct(2.95, 2), durasi(200), durasi(20), num(16.666, 1))
+
+
+# ------------------------------------------------------------------ pembulatan tampilan (pemilik 12 Des 2026)
+# Persen tanpa desimal; ribuan dibulatkan ke ratusan terdekat; jutaan ke 2 angka penting; angka < 10 dengan satuan boleh 1 desimal.
+_ANGKA = re.compile(r"(?<![\d.,])(\d{1,3}(?:\.\d{3})+|\d+)(,\d+)?(\s*%|\s*persen)?")
+
+
+def _bulat1(m, harga):
+    bulat, des, pers = m.group(1), m.group(2) or "", m.group(3) or ""
+    v = float(bulat.replace(".", "") + ("." + des[1:] if des else ""))
+    if pers:
+        return f"{int(v + 0.5):d}{pers}" if v >= 1 else m.group(0)
+    if not des and "." not in bulat and 1900 <= v <= 2100:
+        return m.group(0)  # tahun
+    if harga:
+        return m.group(0)  # harga saham/harga wajar tetap apa adanya
+    if v < 10:
+        return m.group(0) if not des else f"{v:.1f}".replace(".", ",").replace(",0", "")
+    if v < 1000:
+        return f"{int(v + 0.5):d}"
+    if v < 1_000_000:
+        r = int((v + 50) // 100 * 100)
+    else:
+        k = 10 ** (len(str(int(v))) - 2); r = int((v + k / 2) // k * k)
+    return f"{r:,}".replace(",", ".")
+
+
+def bulatkan(teks, harga=False):
+    """Bulatkan angka dalam teks untuk tampilan dan narasi."""
+    return _ANGKA.sub(lambda m: _bulat1(m, harga), teks) if isinstance(teks, str) else teks
+
+
+def bulatkan_bahan(b):
+    """Terapkan bulatkan ke fakta, data adegan (teks), arahan, judul. Nilai numerik grafik tidak diubah."""
+    harga = b.get("topik") in ("harga_wajar", "bedah_kilat") or str(b.get("topik", "")).startswith("harga_wajar")
+
+    def jalan(x):
+        if isinstance(x, str):
+            return bulatkan(x, harga)
+        if isinstance(x, list):
+            return [jalan(i) for i in x]
+        if isinstance(x, dict):
+            return {k: (v if k in ("tpl", "warna", "kode", "fmt") else jalan(v)) for k, v in x.items()}
+        return x
+    for k in ("fakta", "adegan", "judul"):
+        if k in b:
+            b[k] = jalan(b[k])
+    return b

@@ -45,7 +45,6 @@ export const Reel: React.FC<{spec: Spec}> = ({spec}) => {
   }, [handle]);
   const S = spec.scenes; let s = 0; const starts = S.map((x) => { const v = s; s += x.dur; return v; });
   const idx = Math.max(0, starts.findIndex((st, i) => tAbs >= st && tAbs < st + S[i].dur));
-  const disc = spec.disclaimer ?? '';
   return (
     <AbsoluteFill>
       {spec.voxel ? <VoxelLayer spec={spec} starts={starts} /> : spec.latar ? (() => {
@@ -68,10 +67,7 @@ export const Reel: React.FC<{spec: Spec}> = ({spec}) => {
           <Captions caps={sc.caps} accent={warna(sc.warna)} />
         </Sequence>
       ))}
-      {disc && idx >= 1 && (
-        <div style={{position: 'absolute', left: Z.x0, width: VW, top: 1030, textAlign: 'center', fontFamily: FONT, fontSize: fit(disc, VW, 28, 28, 0.5),
-          fontWeight: 600, color: C.dim, whiteSpace: 'nowrap'}}>{disc}</div>
-      )}
+      {/* disclaimer kecil di video dihapus (pemilik 12 Des 2026): cukup di caption */}
       <Audio src={staticFile(spec.audio)} />
     </AbsoluteFill>
   );
