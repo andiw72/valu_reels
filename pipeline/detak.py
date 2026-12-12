@@ -29,9 +29,9 @@ EKSTRA = [("2026-12-11", 15, 10, "c", "harga_waktu"),
 # kapan pun kuota ada (malam pun boleh), lalu diterbitkan berurutan di jam tayang dengan jarak minimal 2,5 jam. Selama antrean belum
 # habis, slot rutin a/b tidak dipicu. Setelah semua terbit, jadwal rutin berjalan lagi.
 ANTREAN = [
-    ("q1", "harga_wajar", {"kode": "BACH"}),
+    ("q1", "harga_wajar", {"kode": "AADI"}),  # 13 Des 00:12: AADI dan PTRO menggantikan BACH dan SIMP
     ("q2", "andai_nabung", {}),
-    ("q3", "harga_wajar", {"kode": "SIMP"}),
+    ("q3", "harga_wajar", {"kode": "PTRO"}),
     ("q4", "wapres_lhkpn", {}),
     ("q5", "rapikan_2027", {}),
     ("q6", "simpanan_timpang", {}),

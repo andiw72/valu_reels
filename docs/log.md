@@ -219,3 +219,4 @@
 - Model valu.id sudah mengonversi laporan dolar ke rupiah (field `kurs`, Google Finance; mis. AADI kurs Rp18.400 per 12 Des 2026).
   `topik.calon_wajar` tidak lagi menolak `cur` USD bila `kurs` ada; fakta + disclaimer caption menyebut kurs dan sumbernya.
 - Antrean permintaan: AADI, RATU, PTRO, BULL dari "tidak bisa" jadi "antre". PSAB tetap tidak bisa: ROE normal 1,6% (model tidak bermakna).
+- 13 Des 00:12: antrean q1 = AADI, q3 = PTRO (menggantikan BACH dan SIMP, keputusan pemilik).
