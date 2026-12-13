@@ -1,0 +1,24 @@
+name: uji-eleven
+# Uji cadangan suara ElevenLabs: satu kalimat ke prerelease (didengar pemilik). Tidak posting. ~100 kredit.
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  uji:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      ELEVENLABS_API: ${{ secrets.ELEVENLABS_API }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q numpy soundfile
+      - run: |
+          cd pipeline && python3 -c "
+          import suara, soundfile as sf
+          vid, nama = suara.eleven_suara(); print('suara:', nama, vid)
+          y, sr, m = suara.tts_eleven('Harga saham DEWA hari ini dua ratus enam puluh dua rupiah. Model kami menghitung wajarnya sekitar seratus sembilan rupiah.')
+          sf.write('../uji-eleven.wav', y, sr); print('model:', m, 'durasi', round(len(y)/sr, 2), 'detik')"
+      - run: gh release create "uji-eleven-${{ github.run_id }}" uji-eleven.wav --prerelease --title "uji eleven" --notes "uji" -R "$GITHUB_REPOSITORY"

@@ -29,7 +29,7 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       ELEVENLABS_API: ${{ secrets.ELEVENLABS_API }}
-      ELEVENLABS_AKTIF: ${{ vars.ELEVENLABS_AKTIF || '0' }}
+      ELEVENLABS_AKTIF: ${{ vars.ELEVENLABS_AKTIF || '1' }}
       CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
       CF_AI_TOKEN: ${{ secrets.CF_AI_TOKEN }}
       PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}

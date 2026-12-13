@@ -47,9 +47,9 @@ Claude dipakai manual untuk mengembangkan visual, audio, template, dan topik (ke
 - TikTok ikut jadwal Instagram (keputusan pemilik 10 Des 2026): tiap reel yang terbit di IG juga diposting ke TikTok. Gagal TikTok tidak menggagalkan IG.
   Jeda: buat file `data/tiktok_jeda` (dinyalakan lagi atas permintaan pemilik 11 Des 2026 11:45 WIB). Selama aplikasi belum lolos audit, video masuk inbox TikTok pemilik.
 - Musik latar dibuat sendiri (`pipeline/musik.py`), bebas lisensi. JANGAN menaruh musik atau aset berlisensi pihak lain di repo.
-- Suara: utama Gemini TTS suara Orus (pemilik 12 Des 2026 20:09). Kuota Gemini habis: bila variabel repo `ELEVENLABS_AKTIF=1`, seluruh reel
+- Suara: utama Gemini TTS suara Orus (pemilik 12 Des 2026 20:09). Kuota Gemini habis: seluruh reel (bawaan aktif sejak pemilik 13 Des 2026 17:07; matikan dengan variabel repo `ELEVENLABS_AKTIF=0`)
   disusun ulang dengan ElevenLabs (`ELEVENLABS_API`, pemilik 13 Des 2026 17:02; paket gratis tanpa lisensi komersial dan wajib atribusi, caption
-  "Suara: ElevenLabs."); bila tidak, reel menunggu kuota (reset 15:00 WIB). Chirp Umbriel hanya bila `IZINKAN_CHIRP=1`. VITS Wikidepia tidak dipakai.
+  "Suara: ElevenLabs."); bila mati, reel menunggu kuota (reset 15:00 WIB). Chirp Umbriel hanya bila `IZINKAN_CHIRP=1`. VITS Wikidepia tidak dipakai.
 
 ## Peta
 | Bagian | Isi |

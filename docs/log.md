@@ -254,3 +254,4 @@
   pribadi/canva, model `craft_v1_2k`, rasio `portrait_1_2` lalu dipotong 9:16) di antara Cloudflare dan foto stok; workflow `canva-izin`.
   TTS cadangan ElevenLabs (`ELEVENLABS_API`, model `eleven_multilingual_v2`, suara pria bawaan pertama yang tersedia) bila kuota Gemini habis,
   hanya bila variabel repo `ELEVENLABS_AKTIF=1` (paket gratis: nonkomersial + wajib atribusi, menunggu keputusan pemilik). Satu reel satu suara.
+- ElevenLabs paket gratis dinyalakan (pemilik 17:07 WIB): bawaan `ELEVENLABS_AKTIF` = 1, matikan dengan variabel repo `ELEVENLABS_AKTIF=0`.
