@@ -1,0 +1,42 @@
+name: ig-hapus
+# Hapus satu reel Instagram milik @valu.id. HANYA atas permintaan pemilik (tidak dipanggil detak). Tidak bisa dibatalkan.
+on:
+  workflow_dispatch:
+    inputs:
+      id:
+        description: "ID reel di data/riwayat.jsonl (contoh 2026-12-13-q1)"
+        required: true
+      alasan:
+        description: "Alasan (dicatat di riwayat)"
+        required: true
+permissions:
+  contents: write
+jobs:
+  hapus:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      IG_TOKEN: ${{ secrets.IG_TOKEN }}
+      ARSIP_TOKEN: ${{ secrets.ARSIP_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Hapus
+        env: { ID: "${{ inputs.id }}", ALASAN: "${{ inputs.alasan }}" }
+        run: |
+          python3 - <<'PY'
+          import json, os, sys, datetime as dt
+          sys.path.insert(0, "pipeline"); import ig
+          rid = os.environ["ID"]; f = "data/riwayat.jsonl"
+          rows = [json.loads(x) for x in open(f) if x.strip()]
+          r = next(x for x in rows if x.get("id") == rid and x.get("media_id"))
+          print("hapus", rid, r["media_id"], r.get("permalink"))
+          print(ig.hapus(r["media_id"]))
+          r["status"] = "dihapus"; r["dihapus"] = dt.datetime.now(dt.timezone.utc).isoformat(); r["alasan_hapus"] = os.environ["ALASAN"]
+          open(f, "w").write("".join(json.dumps(x, ensure_ascii=False) + "\n" for x in rows))
+          PY
+      - name: Simpan riwayat
+        run: |
+          git config user.name valu-reels-bot; git config user.email actions@users.noreply.github.com
+          git add data/riwayat.jsonl && git commit -m "riwayat: hapus ${{ inputs.id }}" && for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done

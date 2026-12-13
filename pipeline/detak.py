@@ -156,7 +156,8 @@ def antrean(now):
     riw = _riwayat(); st = {}
     for q, *_ in ANTREAN:
         rs = [r for r in riw if str(r.get("id", "")).endswith(f"-{q}")]
-        st[q] = ("terbit" if any(str(r.get("status", "")).startswith("terbit") for r in rs) else "draft" if rs else None,
+        # status "dihapus" (pemilik minta ganti versi baru, mis. 2026-12-13-q1 diganti q1b) = sudah selesai, draf lama tidak diterbitkan ulang
+        st[q] = ("terbit" if any(str(r.get("status", "")).startswith(("terbit", "dihapus")) for r in rs) else "draft" if rs else None,
                  next((r["id"] for r in reversed(rs)), None))
     if all(v[0] == "terbit" for v in st.values()):
         return False

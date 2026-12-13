@@ -154,7 +154,9 @@ def chirp_ada():
 # Paket gratis ElevenLabs: tanpa lisensi komersial dan wajib atribusi; aktif hanya bila ELEVENLABS_AKTIF=1 (keputusan pemilik).
 # Satu reel tetap satu suara: kuota Orus habis di tengah jalan = seluruh reel disusun ulang dengan ElevenLabs.
 ELEVEN_URL = "https://api.elevenlabs.io/v1"
-ELEVEN_MODEL = os.environ.get("ELEVENLABS_MODEL", "eleven_multilingual_v2")
+# 13 Des 2026 (evaluasi pemilik: lebih enerjik, bercerita, bernada): Liam + eleven_v3, variasi nada 5,5 semitone (Brian 3,0), ASR WER 0,068
+ELEVEN_MODEL = os.environ.get("ELEVENLABS_MODEL", "eleven_v3")
+ELEVEN_BAWAAN = ("TX3LPaxmHKxFdv7VOQHJ", "Liam")
 ELEVEN_PILIH = ["Brian", "Adam", "Daniel", "George", "Bill", "Liam"]  # suara pria bawaan, dipilih yang tersedia di akun
 _ELEVEN = {}
 
@@ -169,8 +171,8 @@ def eleven_ada():
 
 def eleven_suara():
     if "id" not in _ELEVEN:
-        vid = os.environ.get("ELEVENLABS_SUARA", "").strip()
-        nama = vid
+        vid = os.environ.get("ELEVENLABS_SUARA", "").strip() or ELEVEN_BAWAAN[0]
+        nama = vid if vid != ELEVEN_BAWAAN[0] else ELEVEN_BAWAAN[1]
         if not vid:
             req = urllib.request.Request(f"{ELEVEN_URL}/voices", headers={"xi-api-key": _eleven_key()})
             try:

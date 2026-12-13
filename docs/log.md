@@ -277,3 +277,6 @@
 - Subtitle: waktu potongan memakai panjang ucapan (angka dieja) supaya tidak mendahului suara.
 - ElevenLabs: setelan lebih ekspresif (stability 0,35, style 0,55); workflow `uji-eleven` menguji beberapa suara (Brian, Liam, Will, Chris, Liam v3).
 - Dipertahankan: tahapan penjelasan, gambar, suara.
+- Suara cadangan ElevenLabs bawaan: Liam + eleven_v3 (uji 19:00 WIB: variasi nada 5,5 semitone vs Brian 3,0; Chris v2 4,5; ASR WER 0,068).
+- Pemilik 19:00 WIB: AADI (2026-12-13-q1, terbit 18:43 WIB) dihapus dan diganti versi aturan baru (2026-12-13-q1b). Workflow `ig-hapus`
+  (manual, hanya atas permintaan pemilik) + `ig.hapus`; status riwayat "dihapus" dianggap selesai oleh antrean detak (draf lama tidak terbit ulang).

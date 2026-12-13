@@ -54,8 +54,8 @@ def _req(method, path, params=None, base=None):
     params = {**(params or {}), "access_token": token()}
     q = urllib.parse.urlencode(params)
     url = f"{base}/{path}" if path else base
-    if method == "GET":
-        req = urllib.request.Request(f"{url}?{q}")
+    if method in ("GET", "DELETE"):
+        req = urllib.request.Request(f"{url}?{q}", method=method)
     else:
         req = urllib.request.Request(url, data=q.encode(), method="POST")
     try:
@@ -94,6 +94,11 @@ def posting_reel(video_url, caption, cover_ms=1200, cover_url=None):
 
 METRIK = ["reach", "views", "saved", "shares", "likes", "comments", "total_interactions", "ig_reels_avg_watch_time",
           "ig_reels_video_view_total_time"]
+
+
+def hapus(media_id):
+    """Hapus reel milik akun sendiri (hanya atas permintaan pemilik)."""
+    return _req("DELETE", str(media_id))
 
 
 def komentari(media_id, teks):
