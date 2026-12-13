@@ -52,7 +52,9 @@ def _calon():
     return gen + pre
 
 
-CF_MODELS = [m.strip() for m in os.environ.get("CF_GAMBAR_MODELS", "@cf/leonardo/lucid-origin,@cf/black-forest-labs/flux-1-schnell").split(",") if m.strip()]
+# 13 Des 2026: flux-1-schnell bawaan (~100 neuron/gambar). lucid-origin ~5.000+ neuron/gambar 1080x1920, jatah gratis Cloudflare
+# 10.000 neuron/hari hanya cukup ~2 gambar; pakai hanya bila CF_GAMBAR_MODELS diset (mis. setelah Workers Paid).
+CF_MODELS = [m.strip() for m in os.environ.get("CF_GAMBAR_MODELS", "@cf/black-forest-labs/flux-1-schnell").split(",") if m.strip()]
 
 
 def _cf(prompt, path):

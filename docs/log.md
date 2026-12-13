@@ -242,3 +242,5 @@
   suara Orus AADI berhasil; gagal di gambar (Cloudflare Workers AI 10.000 neuron harian habis, HTTP 429).
 - `detak.antrean`: batas "2 kali gagal sejak reset" kini memakai reset terakhir dari 07:00 WIB (Cloudflare, 00:00 UTC) atau 15:00 WIB (Gemini),
   supaya antrean dicoba lagi pagi hari setelah kuota gambar pulih.
+- Gambar: bawaan Cloudflare kini `flux-1-schnell` (~100 neuron per gambar). `lucid-origin` 1080x1920 ~5.000+ neuron per gambar (636 per tile
+  512x512), jatah gratis 10.000 neuron/hari hanya ~2 gambar; pemakaian 12 Des 45.520 neuron. lucid hanya lewat `CF_GAMBAR_MODELS`.
