@@ -17,8 +17,12 @@ jobs:
       - run: pip install -q -r pipeline/requirements.txt
       - run: |
           cd pipeline && python3 -c "
-          import suara, soundfile as sf
+          import os, suara, soundfile as sf, urllib.error
+          print('panjang kunci:', len(suara._eleven_key()))
           vid, nama = suara.eleven_suara(); print('suara:', nama, vid)
-          y, sr, m = suara.tts_eleven('Harga saham DEWA hari ini dua ratus enam puluh dua rupiah. Model kami menghitung wajarnya sekitar seratus sembilan rupiah.')
+          try:
+              y, sr, m = suara.tts_eleven('Harga saham DEWA hari ini dua ratus enam puluh dua rupiah. Model kami menghitung wajarnya sekitar seratus sembilan rupiah.')
+          except urllib.error.HTTPError as e:
+              print('tts:', e.code, e.read()[:300]); raise SystemExit(1)
           sf.write('../uji-eleven.wav', y, sr); print('model:', m, 'durasi', round(len(y)/sr, 2), 'detik')"
       - run: gh release create "uji-eleven-${{ github.run_id }}" uji-eleven.wav --prerelease --title "uji eleven" --notes "uji" -R "$GITHUB_REPOSITORY"

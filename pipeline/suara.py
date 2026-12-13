@@ -173,8 +173,12 @@ def eleven_suara():
         nama = vid
         if not vid:
             req = urllib.request.Request(f"{ELEVEN_URL}/voices", headers={"xi-api-key": _eleven_key()})
-            with urllib.request.urlopen(req, timeout=60) as f:
-                vs = json.load(f).get("voices", [])
+            try:
+                with urllib.request.urlopen(req, timeout=60) as f:
+                    vs = json.load(f).get("voices", [])
+            except urllib.error.HTTPError as e:  # kunci tanpa izin baca suara: pakai suara bawaan Brian
+                print("elevenlabs /voices:", e.code, e.read()[:200], flush=True)
+                vs = [{"voice_id": "nPczCjzI2devNBz1zQrb", "name": "Brian"}]
             by = {v.get("name", "").split(" ")[0]: v for v in vs}
             v = next((by[n] for n in ELEVEN_PILIH if n in by), vs[0] if vs else None)
             if not v:
