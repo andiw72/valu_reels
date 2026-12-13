@@ -285,3 +285,4 @@
   masih bahasa aplikasi. Perbaikan: buang berita kembar (`kartu._mirip`), ringkas maks 34 huruf tanpa elipsis, arahan berita membedakan
   kas perusahaan vs transaksi pemegang saham dan melarang menjumlahkan angka antar berita, label kartu ramah ("sekitar biasanya, 0,75 kali
   laba normal", "kas cukup menutup utang", "Rp532 per saham setahun"), angka di narasi wajib lengkap dengan pembandingnya.
+- Draf q1c: Saratoga sudah benar, tapi dividen interim yang sama (Rp9,2/Rp9,21 triliun, 3 berita) masih dinarasikan dua kali. `_mirip` kini membandingkan angka dibulatkan 1 desimal. Produksi ulang q1d.

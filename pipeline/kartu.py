@@ -86,13 +86,20 @@ def _potong(t, n=38):
 
 
 def _mirip(a, b):
-    """Berita kembar (mis. AADI dan Adaro Andalan = perusahaan yang sama, dividen interim yang sama)."""
+    """Berita kembar (mis. AADI dan Adaro Andalan = perusahaan yang sama, dividen interim Rp9,2 / Rp9,21 triliun yang sama)."""
     import re as _re
-    na = {x.replace(",", ".")[:4] for x in _re.findall(r"\d+(?:[.,]\d+)?", a)}
-    nb = {x.replace(",", ".")[:4] for x in _re.findall(r"\d+(?:[.,]\d+)?", b)}
+
+    def angka(t):
+        out = set()
+        for x in _re.findall(r"\d+(?:[.,]\d+)?", t):
+            try:
+                out.add(round(float(x.replace(".", "").replace(",", ".")) if "," in x else float(x.replace(".", "")), 1))
+            except ValueError:
+                pass
+        return out
     wa, wb = set(_re.findall(r"[a-z]{4,}", a.lower())), set(_re.findall(r"[a-z]{4,}", b.lower()))
     jac = len(wa & wb) / max(1, len(wa | wb))
-    return jac >= 0.45 or (bool(na & nb) and jac >= 0.2)
+    return jac >= 0.45 or (bool(angka(a) & angka(b)) and jac >= 0.2)
 
 
 def nada_berita(kode, items):
