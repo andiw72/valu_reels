@@ -13,6 +13,7 @@ import json
 import os
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 
 API = "https://generativelanguage.googleapis.com/v1beta"
@@ -52,34 +53,51 @@ def _calon():
     return gen + pre
 
 
-# 13 Des 2026: flux-1-schnell bawaan (~100 neuron/gambar). lucid-origin ~5.000+ neuron/gambar 1080x1920, jatah gratis Cloudflare
-# 10.000 neuron/hari hanya cukup ~2 gambar; pakai hanya bila CF_GAMBAR_MODELS diset (mis. setelah Workers Paid).
-CF_MODELS = [m.strip() for m in os.environ.get("CF_GAMBAR_MODELS", "@cf/black-forest-labs/flux-1-schnell").split(",") if m.strip()]
+# Urutan (13 Des 2026, keputusan pemilik): flux-2-klein-4b (~200 neuron/gambar 1080x1920), flux-1-schnell (~100 neuron), lalu foto
+# Pexels (PEXELS_API_KEY; gratis, komersial boleh, kredit "Foto: Pexels" di caption). lucid-origin ~5.000+ neuron/gambar 1080x1920,
+# jatah gratis Cloudflare 10.000 neuron/hari hanya ~2 gambar: pakai hanya lewat CF_GAMBAR_MODELS (mis. setelah Workers Paid).
+CF_MODELS = [m.strip() for m in os.environ.get("CF_GAMBAR_MODELS",
+             "@cf/black-forest-labs/flux-2-klein-4b,@cf/black-forest-labs/flux-1-schnell").split(",") if m.strip()]
+
+
+def _multipart(fields):
+    batas = "----valu" + os.urandom(8).hex(); out = b""
+    for k, v in fields.items():
+        out += f"--{batas}\r\nContent-Disposition: form-data; name=\"{k}\"\r\n\r\n{v}\r\n".encode()
+    return out + f"--{batas}--\r\n".encode(), f"multipart/form-data; boundary={batas}"
+
+
+def _potong(data, path):
+    import subprocess  # potong tengah ke 1080x1920 (gambar persegi atau ukuran lain)
+    tmp = path + ".src"; open(tmp, "wb").write(data)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", tmp, "-vf", "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920",
+                    "-q:v", "3", path], check=True)
+    os.remove(tmp)
 
 
 def _cf(prompt, path):
     acc, tok = os.environ["CF_ACCOUNT_ID"], os.environ["CF_AI_TOKEN"]; galat = []
     for m in CF_MODELS:
-        body = {"prompt": prompt}
-        if "flux-1-schnell" in m:
-            body["steps"] = 8
+        if "flux-2" in m:  # FLUX.2 di Workers AI: input multipart/form-data
+            data, ct = _multipart({"prompt": prompt, "width": 1080, "height": 1920})
         else:
-            body.update(width=1080, height=1920 if "lucid" not in m else 1920)
-        req = urllib.request.Request(f"https://api.cloudflare.com/client/v4/accounts/{acc}/ai/run/{m}", data=json.dumps(body).encode(),
-                                     headers={"Authorization": f"Bearer {tok}", "Content-Type": "application/json"}, method="POST")
+            body = {"prompt": prompt}
+            if "flux-1-schnell" in m:
+                body["steps"] = 8
+            else:
+                body.update(width=1080, height=1920)
+            data, ct = json.dumps(body).encode(), "application/json"
+        req = urllib.request.Request(f"https://api.cloudflare.com/client/v4/accounts/{acc}/ai/run/{m}", data=data,
+                                     headers={"Authorization": f"Bearer {tok}", "Content-Type": ct}, method="POST")
         try:
             with urllib.request.urlopen(req, timeout=180) as f:
-                ct = f.headers.get("Content-Type", ""); raw = f.read()
-            if ct.startswith("image/"):
-                data = raw
+                rct = f.headers.get("Content-Type", ""); raw = f.read()
+            if rct.startswith("image/"):
+                img = raw
             else:
                 d = json.loads(raw); r = d.get("result") or {}
-                data = base64.b64decode(r["image"] if isinstance(r, dict) else r)
-            tmp = path + ".src"; open(tmp, "wb").write(data)
-            import subprocess  # potong tengah ke 1080x1920 (gambar persegi atau ukuran lain)
-            subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", tmp, "-vf", "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920",
-                            "-q:v", "3", path], check=True)
-            os.remove(tmp)
+                img = base64.b64decode(r["image"] if isinstance(r, dict) else r)
+            _potong(img, path)
             return m
         except urllib.error.HTTPError as e:
             galat.append(f"{m}: HTTP {e.code} {e.read()[:200]!r}"); print(galat[-1], flush=True)
@@ -88,9 +106,49 @@ def _cf(prompt, path):
     raise RuntimeError("gambar cloudflare gagal: " + " | ".join(galat))
 
 
-def buat(prompt, path, rasio="9:16", models=None):
+_PEXELS_DIPAKAI = set()
+_BUANG = set("a an the of in on at with and or to for from by into over under near its his her their very small large slightly "
+             "is are while background foreground focus out".split())
+
+
+def _kata_kunci(prompt):
+    """Kata kunci cadangan dari deskripsi gambar (tanpa awalan gaya)."""
+    import re
+    inti = prompt.split("famous people. ")[-1] if "famous people. " in prompt else prompt.split(":")[-1]
+    kata = [w for w in re.findall(r"[A-Za-z]+", inti.lower()) if w not in _BUANG and len(w) > 2]
+    return " ".join(kata[:4])
+
+
+def _pexels(cari, path):
+    """Foto stok Pexels (cadangan terakhir). Hasil: 'pexels:<id>:<fotografer>' untuk kredit caption."""
+    key = os.environ.get("PEXELS_API_KEY")
+    if not key or not cari:
+        raise RuntimeError("pexels: tidak ada PEXELS_API_KEY atau kata kunci")
+    import hashlib
+    q = urllib.parse.quote(cari)
+    req = urllib.request.Request(f"https://api.pexels.com/v1/search?query={q}&orientation=portrait&size=large&per_page=15",
+                                 headers={"Authorization": key, "User-Agent": "valu-reels"})
+    with urllib.request.urlopen(req, timeout=60) as f:
+        foto = [x for x in json.load(f).get("photos", []) if x["id"] not in _PEXELS_DIPAKAI]
+    if not foto:
+        raise RuntimeError(f"pexels: tidak ada foto untuk {cari!r}")
+    x = foto[int(hashlib.md5(path.encode()).hexdigest(), 16) % min(5, len(foto))]
+    _PEXELS_DIPAKAI.add(x["id"])
+    src = x["src"].get("large2x") or x["src"]["original"]
+    with urllib.request.urlopen(urllib.request.Request(src, headers={"User-Agent": "valu-reels"}), timeout=120) as f:
+        _potong(f.read(), path)
+    return f"pexels:{x['id']}:{x.get('photographer', '')}"
+
+
+def buat(prompt, path, rasio="9:16", models=None, cari=""):
     if os.environ.get("CF_ACCOUNT_ID") and os.environ.get("CF_AI_TOKEN"):
-        return _cf(prompt, path)
+        try:
+            return _cf(prompt, path)
+        except RuntimeError as e:
+            if not os.environ.get("PEXELS_API_KEY"):
+                raise
+            print("cloudflare gagal, pakai foto Pexels:", str(e)[:160], flush=True)
+            return _pexels(cari or _kata_kunci(prompt), path)
     galat = []
     for m in models or _calon():
         for k in range(2):
@@ -125,4 +183,9 @@ if __name__ == "__main__":
     p = ("Cinematic photograph, vertical 9:16, warm golden-hour light, film grain, shallow depth of field: an Indonesian traditional "
          "market stall at dusk, sacks of rice with small blank price tags, a middle-aged vendor in the background slightly out of focus. "
          "Realistic, no text, no logos, no watermark.")
-    print("dipakai:", buat(p, "uji-gambar.jpg"))
+    try:
+        print("dipakai:", buat(p, "uji-gambar.jpg", cari="traditional market vendor rice"))
+    except RuntimeError as e:
+        print("gagal:", str(e)[:300])
+    if os.environ.get("PEXELS_API_KEY"):
+        print("pexels:", _pexels("traditional market vendor rice", "uji-pexels.jpg"))

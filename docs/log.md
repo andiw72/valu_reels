@@ -244,3 +244,7 @@
   supaya antrean dicoba lagi pagi hari setelah kuota gambar pulih.
 - Gambar: bawaan Cloudflare kini `flux-1-schnell` (~100 neuron per gambar). `lucid-origin` 1080x1920 ~5.000+ neuron per gambar (636 per tile
   512x512), jatah gratis 10.000 neuron/hari hanya ~2 gambar; pemakaian 12 Des 45.520 neuron. lucid hanya lewat `CF_GAMBAR_MODELS`.
+- Rantai gambar (keputusan pemilik 16:38 WIB): `flux-2-klein-4b` (multipart, 1080x1920, ~200 neuron), `flux-1-schnell`, lalu foto Pexels
+  (`PEXELS_API_KEY`; kata kunci `cari` dari `sinema.rencana`, cadangan dari deskripsi gambar). Foto Pexels = kredit "Foto: Pexels (fotografer)"
+  di caption (syarat API Pexels). Ditolak: Gemini image (tanpa tier gratis), Hugging Face (kredit < $0,10/bulan), Together schnell-Free
+  (promo, deprecation), NVIDIA (FLUX.1 dev nonkomersial), Pollinations (watermark, lisensi tidak jelas), akun Cloudflare kedua.

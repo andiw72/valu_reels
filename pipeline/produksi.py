@@ -228,13 +228,15 @@ def main():
         mus = f"/tmp/{rid}-musik.wav"; sf.write(mus, musik.buat(len(vo) / suara.SR + 2, seed), musik.SR)
     suara.mix(vo, timing, os.path.join(pub, f"{rid}.wav"), musik=mus)
     print("[suara]", json.dumps([(x["wer"], x["dur"]) for x in log]), flush=True)
-    sinema = None
+    sinema = None; foto_pexels = []
     if bahan.get("sinema"):  # gaya sinematik: gambar dibuat setelah suara jadi (kuota suara habis = tidak membuang kuota gambar)
         import gambar
         sd = os.path.join(pub, "sinema", rid); os.makedirs(sd, exist_ok=True); ad_s = []
         for i, x in enumerate(bahan["sinema"]["adegan"]):
-            m = gambar.buat(x["prompt"], os.path.join(sd, f"a{i}.jpg"))
+            m = gambar.buat(x["prompt"], os.path.join(sd, f"a{i}.jpg"), cari=x.get("cari", ""))
             print(f"[sinema] gambar {i} {m}", flush=True)
+            if str(m).startswith("pexels:"):
+                foto_pexels.append(m.split(":", 2)[2])
             ad_s.append({"img": f"a{i}.jpg", "gerak": x.get("gerak", "masuk")})
         sinema = {"dir": f"sinema/{rid}", "adegan": ad_s, "ticker": bahan["sinema"].get("ticker")}
 
@@ -284,6 +286,9 @@ def main():
             kredit = f"Request dari {', '.join('@' + u for u in orang)}, makasih! 🙌"
             cap = nk["caption"].strip(); dis = bahan.get("disclaimer", "")
             nk["caption"] = cap.replace(dis, kredit + "\n" + dis, 1) if dis and dis in cap else cap + "\n\n" + kredit
+    if foto_pexels:  # syarat API Pexels: tampilkan kredit
+        nama_f = ", ".join(dict.fromkeys(n for n in foto_pexels if n))
+        nk["caption"] = nk["caption"].strip() + f"\n\nFoto: Pexels{' (' + nama_f + ')' if nama_f else ''}."
     if bahan.get("sumber"):  # topik berita: kredit sumber di caption (tidak disebut di video)
         nk["caption"] = nk["caption"].strip() + f"\n\nSumber: {bahan['sumber']}."
     open(os.path.join(od, "caption.txt"), "w").write(nk["caption"].strip() + "\n")

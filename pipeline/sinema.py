@@ -58,9 +58,11 @@ dompet, celengan, struk belanja, layar ponsel tanpa tulisan). Tanpa tulisan/angk
 Adegan pembuka harus paling kuat secara visual. Gambar berurutan seperti cerita satu orang atau satu tempat bila cocok.
 Tambahkan 0-2 label pendek (maks 3 kata, bahasa Indonesia) untuk benda di gambar, dengan posisi x,y (0-1; y antara 0.2 dan 0.55).
 Label tanpa angka, kecuali teksnya persis sama dengan salah satu nilai di fakta.
+Untuk tiap adegan tulis juga "cari": 2-4 kata kunci bahasa Inggris untuk mencari foto stok yang mirip (cadangan bila gambar AI gagal),
+mis. "coal mine trucks", "traditional market vendor".
 Pilih satu penanda angka premis untuk pojok kiri atas: label pendek dan nilai yang PERSIS salah satu nilai di fakta (atau kosong).
 
-Jawab JSON: {{"ticker": {{"label": "...", "nilai": "...", "sub": "..."}}, "adegan": [{{"gambar": "...", "label": [{{"t": "...", "x": 0.5, "y": 0.4}}]}}]}}"""
+Jawab JSON: {{"ticker": {{"label": "...", "nilai": "...", "sub": "..."}}, "adegan": [{{"gambar": "...", "cari": "...", "label": [{{"t": "...", "x": 0.5, "y": 0.4}}]}}]}}"""
     _, teks = gemini.tanya(p, as_json=True, temperature=0.7)
     d = json.loads(teks)
     rows = d.get("adegan") or []
@@ -74,7 +76,8 @@ Jawab JSON: {{"ticker": {{"label": "...", "nilai": "...", "sub": "..."}}, "adega
     plan = []
     for i, (a, r) in enumerate(zip(ad, rows)):
         lbl = [x for x in (_bersih_label(l, nf) for l in (r.get("label") or [])[:2]) if x]
-        plan.append({"prompt": SINEMA_GAYA + str(r.get("gambar", ""))[:500], "gerak": GERAK[i % len(GERAK)]})
+        plan.append({"prompt": SINEMA_GAYA + str(r.get("gambar", ""))[:500], "cari": str(r.get("cari", ""))[:60],
+                     "gerak": GERAK[i % len(GERAK)]})
         if a["tpl"] in JADI_SINEMA:
             a["tpl"] = "sinema"; a["data"] = {"label": lbl}
     bahan["sinema"] = {"ticker": tk, "adegan": plan}

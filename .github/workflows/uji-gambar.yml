@@ -12,9 +12,10 @@ jobs:
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
       CF_AI_TOKEN: ${{ secrets.CF_AI_TOKEN }}
+      PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
     steps:
       - uses: actions/checkout@v4
       - run: python3 pipeline/gambar.py
       - if: always()
         run: |
-          [ -f uji-gambar.jpg ] && gh release create "uji-gambar-${{ github.run_id }}" uji-gambar.jpg --prerelease --title "uji gambar" --notes "uji" -R "$GITHUB_REPOSITORY" || true
+          ls uji-*.jpg && gh release create "uji-gambar-${{ github.run_id }}" uji-*.jpg --prerelease --title "uji gambar" --notes "uji" -R "$GITHUB_REPOSITORY" || true
