@@ -264,3 +264,4 @@
   luar negeri dengan merek. Penyaring `gambar.ada_teks` (tesseract, token berkeyakinan tinggi: >= 3 digit, 2 digit yakin >= 80, kata >= 5 huruf
   yakin >= 85) menolak gambar Pollinations/stok berisi angka/kata (Pollinations coba 3 seed, Pixabay 4 foto). Pixabay mencari "<kata> indonesia"
   dulu. Batas: merek kecil di foto stok tidak selalu terbaca OCR.
+- QA durasi 20-90 jadi 20-120 detik: AADI bedah saham 100,7 detik (kartu + berita + outro); Reels IG maks 3 menit.
