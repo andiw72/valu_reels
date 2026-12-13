@@ -39,7 +39,7 @@ Claude dipakai manual untuk mengembangkan visual, audio, template, dan topik (ke
   hook-isi-penutup, bukan membacakan kartu; tiap video variatif (sudut pembuka + gaya tutur acak `kartu._variasi`, kalimat video bedah
   sebelumnya dari riwayat `naskah` dilarang diulang) tanpa mengubah maksud penyampaian. Urutan pemilik `topik.BEDAH_URUTAN` (DEWA, BBCA, RATU+RAJA gabungan dengan keterkaitan bersumber, WIFI, BMRI) setelah antrean detak.
   Makro memakai angka resmi `meta/makro` valu.id; aksi korporasi/tokoh menampilkan kartu emiten yang disebut. Tanpa kata beli, jual, murah, mahal,
-  rekomendasi. Selalu disclaimer "Bukan rekomendasi".
+  rekomendasi. Disclaimer tidak ditampilkan di video (12 Des 2026) maupun caption (pemilik 13 Des 2026 21:36).
 - Referensi akun lain hanya bahan belajar prinsip (pemilik 10 Des 2026): jangan meniru hook, kalimat, judul, premis, tokoh, atau
   identitas visual khas mereka. Topik dan cover memakai sudut dan palet valu.id sendiri.
 - Tanpa promosi di video: tidak menyebut merek, aplikasi, situs, link, atau link di bio. Pengecualian (pemilik 12 Des 2026 21:08):

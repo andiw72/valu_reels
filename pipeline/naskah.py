@@ -126,8 +126,8 @@ Boleh disederhanakan hanya bila maknanya tetap sama.
   'dan penutup berikut (maksud penyampaian tetap sama, susunan kata dan contoh harus baru):' + chr(10) + chr(10).join('- ' + x for x in bahan['hindari_kalimat'][-60:])) if bahan.get('hindari_kalimat') else ''}
 {('CATATAN DARI DATA PERFORMA SEBELUMNYA:' + chr(10) + playbook) if playbook else ''}
 
-CAPTION: 2 sampai 4 baris pendek (boleh 1 sampai 2 emoji), baris terakhir pertanyaan ajakan komentar, lalu satu baris disclaimer:
-"{bahan['disclaimer']}", lalu hashtag: {' '.join(bahan['hashtag'])}. Angka di caption juga hanya dari FAKTA.
+CAPTION: 2 sampai 4 baris pendek (boleh 1 sampai 2 emoji), baris terakhir pertanyaan ajakan komentar, lalu hashtag:
+{' '.join(bahan['hashtag'])}. Tanpa disclaimer, catatan sumber data, atau "bukan rekomendasi" (pemilik 13 Des 2026). Angka di caption juga hanya dari FAKTA.
 
 JUDUL COVER: 3 sampai 6 kata, bikin penasaran, satu kata kunci boleh **tebal**, angka hanya dari FAKTA.
 
@@ -246,6 +246,10 @@ def tulis(bahan, gaya, playbook="", coba=4):
                     k = k.replace("harga harga wajar", "harga wajar")
                     k = re.sub(r"(\d+(?:,\d+)?)x(?![\w])", r"\1 kali", k)  # "0,75x laba" diucapkan "0,75 kali laba"
                     a[j] = (k[:1].upper() + k[1:]) if besar else k
+        if bahan.get("disclaimer") and h.get("caption"):  # caption tanpa disclaimer (pemilik 13 Des 2026 21:36)
+            h["caption"] = "\n".join(x for x in h["caption"].split("\n") if bahan["disclaimer"][:40] not in x
+                                     and not re.search(r"bukan rekomendasi|data kartu emiten|hitungan (model )?sederhana", x, re.I))
+            h["caption"] = re.sub(r"\n{3,}", "\n\n", h["caption"]).strip()
         catatan = periksa(bahan, h)
         if i == coba - 1 and catatan and all(c.startswith(("re-hook", "manusiawi")) for c in catatan):
             print("naskah diterima dengan peringatan re-hook/manusiawi:", catatan[:3], flush=True)
