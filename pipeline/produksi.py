@@ -293,15 +293,18 @@ def main():
             kredit = f"Request dari {', '.join('@' + u for u in orang)}, makasih! 🙌"
             cap = nk["caption"].strip(); dis = bahan.get("disclaimer", "")
             nk["caption"] = cap.replace(dis, kredit + "\n" + dis, 1) if dis and dis in cap else cap + "\n\n" + kredit
+    def _sisip(cap, baris):  # kredit sebelum baris hashtag
+        ls = cap.strip().split("\n"); i = max((k for k, x in enumerate(ls) if x.strip().startswith("#")), default=len(ls))
+        return "\n".join(ls[:i] + [baris] + ls[i:])
     if suara.MESIN["aktif"] == "eleven":  # paket gratis ElevenLabs wajib atribusi
-        nk["caption"] = nk["caption"].strip() + "\n\nSuara: ElevenLabs."
+        nk["caption"] = _sisip(nk["caption"], "Suara: ElevenLabs.")
     if foto_pexels:  # syarat API Pexels/Pixabay: tampilkan sumber foto
         sumber_f = []
         for situs in ("pexels", "pixabay"):
             nama_f = ", ".join(dict.fromkeys(m.split(":", 2)[2] for m in foto_pexels if m.startswith(situs + ":") and m.split(":", 2)[2]))
             if any(m.startswith(situs + ":") for m in foto_pexels):
                 sumber_f.append(situs.capitalize() + (f" ({nama_f})" if nama_f else ""))
-        nk["caption"] = nk["caption"].strip() + f"\n\nFoto: {', '.join(sumber_f)}."
+        nk["caption"] = _sisip(nk["caption"], f"Foto: {', '.join(sumber_f)}.")
     if bahan.get("sumber"):  # topik berita: kredit sumber di caption (tidak disebut di video)
         nk["caption"] = nk["caption"].strip() + f"\n\nSumber: {bahan['sumber']}."
     open(os.path.join(od, "caption.txt"), "w").write(nk["caption"].strip() + "\n")
