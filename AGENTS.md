@@ -33,7 +33,11 @@ Claude dipakai manual untuk mengembangkan visual, audio, template, dan topik (ke
   `pipeline/naskah.py` menolak naskah dengan angka yang tidak ada di fakta. JANGAN menambah jalur yang membuat AI mengarang angka.
 - Harga wajar / bedah saham (sejak 13 Des 2026, `pipeline/kartu.py`): isi kartu emiten valu.id (harga, wajar model, wajar band, laba vs normal,
   kas, solvabilitas, dividen, harga 6 bulan) + berita emiten (valu.id notif; kurang dari 2: Google News RSS) ditandai kabar baik/perlu diwaspadai,
-  bahasa sederhana. Urutan pemilik `topik.BEDAH_URUTAN` (DEWA, BBCA, RATU+RAJA gabungan dengan keterkaitan bersumber, WIFI, BMRI) setelah antrean detak.
+  bahasa sederhana. Evaluasi pemilik 13 Des 2026 (reel AADI): sebut "harga wajar" (bukan "wajar model"); wajar band disebut "rata-rata pasar
+  menilai 5 tahun ke belakang"; tanpa kata "kartu" di narasi (perumpamaan barang bekas: "lihat harga wajarnya dulu biar bisa dijual kembali");
+  berita tanpa label baik/buruk, ceritakan dampaknya ke perusahaan (transaksi antar pemegang saham tidak mengubah kas perusahaan); bercerita
+  hook-isi-penutup, bukan membacakan kartu; tiap video variatif (sudut pembuka + gaya tutur acak `kartu._variasi`, kalimat video bedah
+  sebelumnya dari riwayat `naskah` dilarang diulang) tanpa mengubah maksud penyampaian. Urutan pemilik `topik.BEDAH_URUTAN` (DEWA, BBCA, RATU+RAJA gabungan dengan keterkaitan bersumber, WIFI, BMRI) setelah antrean detak.
   Makro memakai angka resmi `meta/makro` valu.id; aksi korporasi/tokoh menampilkan kartu emiten yang disebut. Tanpa kata beli, jual, murah, mahal,
   rekomendasi. Selalu disclaimer "Bukan rekomendasi".
 - Referensi akun lain hanya bahan belajar prinsip (pemilik 10 Des 2026): jangan meniru hook, kalimat, judul, premis, tokoh, atau

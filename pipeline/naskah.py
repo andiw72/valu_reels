@@ -40,9 +40,14 @@ POLA_AI = ["tidak hanya", "bukan sekadar", "bukan hanya soal", "di era", "krusia
            "sebuah perjalanan", "kunci sukses", "para ahli", "banyak pakar", "di dunia yang", "semakin kompleks",
            "hal ini menunjukkan", "sangatlah", "luar biasa penting", "game changer", "revolusioner"]
 # Istilah terkunci: humanizer tidak boleh mengubah makna istilah teknis (temuan sampel: "rata-rata pasar" untuk wajar band).
-ISTILAH_SALAH = ["rata-rata pasar", "harga pasar rata-rata", "rata-rata harga pasar"]
+# pemilik 13 Des 2026 20:18: wajar band DISEBUT "rata-rata pasar menilai 5 tahun ke belakang" (aturan lama "bukan rata-rata pasar" dicabut)
+ISTILAH_SALAH = []
 # pemilik 13 Des 2026: sebut "harga wajar", bukan "wajar model"; berita tidak dilabeli langsung baik/buruk (ceritakan dampaknya)
-ISTILAH_GANTI = {"wajar model": "harga wajar", "harga wajar model": "harga wajar"}
+ISTILAH_GANTI = {"wajar model": "harga wajar", "harga wajar model": "harga wajar", "wajar band": "rata-rata pasar 5 tahun",
+                 "wajar riwayat 5 tahun": "rata-rata pasar 5 tahun ke belakang"}
+# perumpamaan barang sehari-hari di pembuka (pemilik 13 Des 2026 20:18: "lihat harga wajar biar bisa dijual kembali"); beli/jual SAHAM tetap dilarang
+BOLEH_SAHAM = [r"(di|men)?jual kembali", r"(mem|di)?beli (motor|mobil|rumah|tanah|hp|ponsel|sepeda|barang|laptop|emas perhiasan)( bekas| second)?",
+               r"(men|di)?jual (motor|mobil|rumah|tanah|hp|ponsel|sepeda|barang|laptop)( bekas| second)?"]
 LABEL_BERITA = ["kabar baik", "kabar buruk", "berita baik", "berita buruk"]
 LABEL_KARTU = ["lolos cek", "level biasa", "laba normal ("]  # label kartu yang tidak boleh dibacakan apa adanya ("0,75x" diganti otomatis "0,75 kali")
 LARANG_SAHAM = ["beli", "jual", "murah", "mahal", "rekomendasi", "undervalued", "overvalued", "target harga", "saatnya", "borong"]
@@ -112,8 +117,12 @@ BERCERITA, BUKAN MEMBACA KARTU (pemilik 13 Des 2026, evaluasi reel AADI):
 - JANGAN menyalin label kartu atau data apa adanya ("level biasa", "lolos cek", "0,75x laba normal", "kas operasi 1,1x laba bersih");
   terjemahkan jadi arti dan akibatnya bagi perusahaan dan pemegang saham. Angkanya boleh tetap disebut ("0,75 kali"), tapi dibungkus
   penjelasan: "laba tahun ini sekitar 0,75 kali laba normalnya, jadi bisnisnya sedang tidak di puncak".
-ISTILAH TERKUNCI (jangan diganti padanan yang mengubah makna): "harga wajar" (hitungan valu.id; JANGAN sebut "wajar model"), "wajar riwayat 5 tahun" (riwayat valuasi, BUKAN
-rata-rata harga pasar), "harga wajar", "laba normal", nama sumber data. Boleh disederhanakan hanya bila maknanya tetap sama.
+ISTILAH TERKUNCI (jangan diganti padanan yang mengubah makna): "harga wajar" (hitungan valu.id; JANGAN sebut "wajar model"),
+"rata-rata pasar menilai 5 tahun ke belakang" (untuk angka wajar band/riwayat 5 tahun; JANGAN sebut "wajar band" atau "wajar riwayat"),
+"laba normal", nama sumber data. JANGAN memakai kata "kartu" di narasi (sebut "harga wajar" atau "datanya").
+Boleh disederhanakan hanya bila maknanya tetap sama.
+{('VARIASI: video ini harus terasa beda dari video bedah saham sebelumnya. JANGAN mengulang kalimat, perumpamaan, atau pola pembuka '
+  'dan penutup berikut (maksud penyampaian tetap sama, susunan kata dan contoh harus baru):' + chr(10) + chr(10).join('- ' + x for x in bahan['hindari_kalimat'][-60:])) if bahan.get('hindari_kalimat') else ''}
 {('CATATAN DARI DATA PERFORMA SEBELUMNYA:' + chr(10) + playbook) if playbook else ''}
 
 CAPTION: 2 sampai 4 baris pendek (boleh 1 sampai 2 emoji), baris terakhir pertanyaan ajakan komentar, lalu satu baris disclaimer:
@@ -147,11 +156,16 @@ def periksa(bahan, hasil):
             continue
         for k in ks:
             polos = k.replace("**", "")
+            uji = polos
+            for w in BOLEH_SAHAM:
+                uji = re.sub(w, " ", uji, flags=re.I)
             if len(polos) > 70 or len(polos.split()) < 2:
                 salah.append(f"kalimat terlalu panjang/pendek: {polos!r}")
             if k.count("**") % 2:
                 salah.append(f"tanda ** tidak berpasangan: {k!r}")
-            if any(re.search(r"(?<![\w])" + re.escape(w), polos.lower()) for w in larang):
+            if bahan["topik"] in ("harga_wajar", "bedah_kilat") and re.search(r"(?<![\w])kartu", polos.lower()):
+                salah.append(f"istilah: jangan sebut 'kartu', sebut harga wajar atau datanya: {polos!r}")
+            if any(re.search(r"(?<![\w])" + re.escape(w), uji.lower()) for w in larang):
                 salah.append(f"kata terlarang di: {polos!r}")
             if re.search(r"[\U0001F300-\U0001FAFF]", polos):
                 salah.append(f"emoji di kalimat: {polos!r}")

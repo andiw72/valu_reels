@@ -288,3 +288,8 @@
 - Draf q1c: Saratoga sudah benar, tapi dividen interim yang sama (Rp9,2/Rp9,21 triliun, 3 berita) masih dinarasikan dua kali. `_mirip` kini membandingkan angka dibulatkan 1 desimal. Produksi ulang q1d.
 - 20:5x WIB: hapus AADI lama lewat API gagal (`(#10) Insufficient permissions`, Instagram API tidak mengizinkan hapus media); pemilik hapus
   manual. AADI versi aturan baru (2026-12-13-q1d, suara Orus, gambar Pollinations) diterbitkan lewat `terbit-rilis`.
+- Evaluasi pemilik 20:18 WIB untuk bedah saham berikutnya (AADI tetap): tanpa kata "kartu" di narasi (dicek `naskah.periksa`); perumpamaan
+  barang bekas boleh "lihat harga wajarnya dulu biar bisa dijual kembali" (`BOLEH_SAHAM`: jual kembali, beli/jual barang sehari-hari; beli/jual
+  saham tetap dilarang); wajar band = "rata-rata pasar menilai 5 tahun ke belakang" (label layar "Rata-rata pasar 5 tahun", aturan humanizer
+  "bukan rata-rata pasar" dicabut); variasi naskah: sudut pembuka dan gaya tutur acak per video, kalimat bedah saham yang sudah tayang
+  (riwayat `naskah`, diisi `terbit.py`) masuk prompt sebagai larangan mengulang.

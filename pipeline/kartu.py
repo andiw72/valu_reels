@@ -157,7 +157,7 @@ def kartu(kode, d):
     asof = _tgl(str(d.get("asof") or "").split(" ")[0])
     fakta = {f"{kode}_harga": rp(p), f"{kode}_harga_wajar": rp(f), f"{kode}_data_per": asof}
     if b:
-        fakta[f"{kode}_wajar_band"] = rp(b)
+        fakta[f"{kode}_rata_rata_pasar_menilai_5_tahun"] = rp(b)
     gap = (f / p - 1) * 100 if p and f else None
     if gap is not None:
         fakta[f"{kode}_selisih_harga_wajar"] = f"{num(abs(gap), 0)}% {'di bawah' if gap > 0 else 'di atas'} harga wajar"
@@ -197,12 +197,12 @@ def _adegan_kartu(kode, k, duo=False):
     rows = [{"label": "Harga sekarang", "nilai": k["p"], "teks": rp(k["p"]), "warna": "abu"},
             {"label": "Harga wajar valu.id", "nilai": k["f"], "teks": rp(k["f"]), "warna": "hijau" if (k["gap"] or 0) > 0 else "emas", "sorot": True}]
     if k["b"]:
-        rows.append({"label": "Wajar riwayat 5 tahun", "nilai": k["b"], "teks": rp(k["b"]), "warna": "biru"})
+        rows.append({"label": "Rata-rata pasar 5 tahun", "nilai": k["b"], "teks": rp(k["b"]), "warna": "biru"})
     pos = "di bawah" if (k["gap"] or 0) > 0 else "di atas"
     a1 = {"tpl": "banding", "data": {"judul": f"{kode}, data {k['asof']}", "rows": rows}, "n": 3 if not duo else 2, "warna": "biru",
           "arah": (f"Kalimat 1: harga {kode} sekarang {rp(k['p'])}, harga wajarnya menurut hitungan valu.id sekitar {rp(k['f'])}, "
                    f"jadi harga {pos} harga wajar. Sebut 'harga wajar', jangan 'wajar model'. "
-                   + (f"Kalimat 2: kalau pakai rata-rata valuasi 5 tahun terakhir, wajarnya sekitar {rp(k['b'])}. " if k["b"] else
+                   + (f"Kalimat 2: rata-rata pasar menilai {kode} 5 tahun ke belakang sekitar {rp(k['b'])} (pakai istilah 'rata-rata pasar menilai 5 tahun ke belakang', bukan 'wajar band' atau 'wajar riwayat'). " if k["b"] else
                       "Kalimat 2: riwayat valuasinya belum cukup panjang untuk pembanding 5 tahun. ")
                    + ("" if duo else "Kalimat 3: jelaskan dengan bahasa awam kenapa dua angka itu bisa beda (laba sekarang vs kebiasaan pasar menilainya). ")
                    + "Jangan pakai kata beli, jual, murah, mahal, atau rekomendasi.")}
@@ -233,16 +233,45 @@ def _adegan_berita(kode, br):
                      + " | ".join(f"[{x['nada']}; dampak: {x.get('dampak', '')}] {x['isi']}" for x in br[:3]))}
 
 
+SUDUT_HOOK = [
+    "buka dengan pertanyaan yang dekat dengan dompet penonton",
+    "buka dengan satu fakta paling mengejutkan dari data",
+    "buka dengan perumpamaan sehari-hari (barang bekas, warung, kontrakan, gaji)",
+    "buka dengan kontras antara harga sekarang dan harga wajar",
+    "buka dengan cerita singkat orang yang tergiur ikut-ikutan",
+    "buka dengan tebakan untuk penonton lalu janji jawabannya di akhir",
+]
+GAYA_TUTUR = ["santai seperti ngobrol di warung kopi", "seperti kakak yang menjelaskan ke adik", "seperti podcaster yang antusias",
+              "tenang dan meyakinkan seperti teman yang paham angka"]
+
+
+def _variasi(rng):
+    """Variasi sudut pembuka dan gaya tutur per video (pemilik 13 Des 2026 20:18: jangan terasa satu template)."""
+    return f"Sudut pembuka video ini: {rng.choice(SUDUT_HOOK)}; gaya tutur: {rng.choice(GAYA_TUTUR)}."
+
+
+def kalimat_lama(n=4):
+    """Kalimat naskah bedah saham yang sudah tayang (riwayat), supaya video berikutnya tidak mengulang pola dan kalimat yang sama."""
+    try:
+        import belajar
+        rows = [r for r in belajar.riwayat() if r.get("naskah") and str(r.get("status", "")).startswith("terbit")]
+    except Exception:  # noqa: BLE001
+        return []
+    return [k.replace("**", "") for r in rows[-n:] for k in r["naskah"]][-80:]
+
+
 def bedah_saham(rng, db, kode):
     d = db[kode]; k = kartu(kode, d)
     br = nada_berita(kode, berita(kode))
     fakta = {"kode": kode, **k["fakta"], **{f"berita_{i+1}": x["isi"] for i, x in enumerate(br)}, "ringkasan_analisa": k["ringkas"]}
     bid = f", {k['bidang'].lower()}" if k["bidang"] else (f", sektor {k['sektor'].lower()}" if k["sektor"] else "")
     gerak = (f"harganya {'naik' if k['m6'] >= 0 else 'turun'} {pct(abs(k['m6']), 1)} dalam 6 bulan" if k["m6"] is not None else "")
-    adegan = [{"tpl": "hw_hook", "data": {"kode": kode, "teks": rp(k["p"]), "harga": k["p"], "label": "harga saham sekarang", "sub": "isi kartunya apa?"},
+    adegan = [{"tpl": "hw_hook", "data": {"kode": kode, "teks": rp(k["p"]), "harga": k["p"], "label": "harga saham sekarang", "sub": "harga wajarnya berapa?"},
                "n": 2, "warna": "biru",
                "arah": (f"Kalimat 1 (maks 6 kata): buka dengan {kode}{bid} dan pertanyaan yang memancing. "
-                        f"Kalimat 2: {gerak + ', ' if gerak else ''}kita bongkar isi kartu datanya dan beritanya, pakai bahasa sederhana.")}]
+                        f"Kalimat 2: {gerak + ', ' if gerak else ''}kita cek harga wajarnya dan beritanya, pakai bahasa sederhana. "
+                        "JANGAN memakai kata 'kartu'. Bila memakai perumpamaan membeli barang bekas (mis. motor), katakan kita lihat harga "
+                        "wajarnya dulu biar bisa dijual kembali, bukan 'lihat kartunya'. " + _variasi(rng))}]
     adegan += _adegan_kartu(kode, k)
     if br:
         adegan.append(_adegan_berita(kode, br))
@@ -258,7 +287,7 @@ def bedah_saham(rng, db, kode):
             "disclaimer": ("Data kartu emiten dari valu.id (data " + k["asof"] + "). " +
                            (f"Laporan keuangan {kode} dalam dolar AS, dikonversi ke rupiah. " if (d.get("cur") or "IDR") != "IDR" else "") +
                            "Harga wajar dari hitungan sederhana valu.id. Bukan rekomendasi beli/jual."),
-            "hashtag": ["#hargawajar", "#saham", f"#{kode.lower()}", "#belajarsaham", "#valuid"]}
+            "hashtag": ["#hargawajar", "#saham", f"#{kode.lower()}", "#belajarsaham", "#valuid"], "hindari_kalimat": kalimat_lama()}
 
 
 def bedah_duo(rng, db, k1, k2, kaitan):
@@ -269,7 +298,8 @@ def bedah_duo(rng, db, k1, k2, kaitan):
              **{f"berita_{k1}_{i+1}": x["isi"] for i, x in enumerate(b1)}, **{f"berita_{k2}_{i+1}": x["isi"] for i, x in enumerate(b2)}}
     adegan = [{"tpl": "hook", "data": {"kicker": "satu keluarga bisnis", "big": f"{k1} · {k2}", "sub": "apa hubungannya?"}, "n": 3, "warna": "biru",
                "arah": (f"Kalimat 1 (maks 6 kata): pancing rasa ingin tahu soal {k1} dan {k2}. Kalimat 2 dan 3: jelaskan keterkaitannya dengan "
-                        f"bahasa sederhana, hanya dari fakta ini (sebut sumbernya {kaitan['sumber']}): {kaitan['teks']}")}]
+                        f"bahasa sederhana, hanya dari fakta ini (sebut sumbernya {kaitan['sumber']}): {kaitan['teks']}. "
+                        "JANGAN memakai kata 'kartu'. " + _variasi(rng))}]
     adegan += _adegan_kartu(k1, ka, duo=True)
     if b1:
         adegan.append(_adegan_berita(k1, b1))
@@ -285,4 +315,4 @@ def bedah_duo(rng, db, k1, k2, kaitan):
             "tanpa_tokoh": True, "sumber": kaitan["sumber"],
             "disclaimer": (f"Data kartu emiten dari valu.id (data {ka['asof']}). Laporan keuangan {k1} dan {k2} dalam dolar AS, "
                            "dikonversi ke rupiah. Harga wajar dari hitungan sederhana valu.id. Bukan rekomendasi beli/jual."),
-            "hashtag": ["#hargawajar", "#saham", f"#{k1.lower()}", f"#{k2.lower()}", "#belajarsaham", "#valuid"]}
+            "hashtag": ["#hargawajar", "#saham", f"#{k1.lower()}", f"#{k2.lower()}", "#belajarsaham", "#valuid"], "hindari_kalimat": kalimat_lama()}
