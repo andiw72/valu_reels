@@ -255,3 +255,4 @@
   TTS cadangan ElevenLabs (`ELEVENLABS_API`, model `eleven_multilingual_v2`, suara pria bawaan pertama yang tersedia) bila kuota Gemini habis,
   hanya bila variabel repo `ELEVENLABS_AKTIF=1` (paket gratis: nonkomersial + wajib atribusi, menunggu keputusan pemilik). Satu reel satu suara.
 - ElevenLabs paket gratis dinyalakan (pemilik 17:07 WIB): bawaan `ELEVENLABS_AKTIF` = 1, matikan dengan variabel repo `ELEVENLABS_AKTIF=0`.
+- ASR: koma ribuan gaya Inggris dari Whisper ("Rp 9,125") dinormalkan jadi ribuan, bukan desimal; AADI gagal QA suara karena ini (WER 0,34, setelah perbaikan 0,115).

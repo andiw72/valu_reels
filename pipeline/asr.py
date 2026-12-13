@@ -27,6 +27,7 @@ def _num(m):
     return num2words(int(a), lang="id")
 def norm(t):
     t = t.lower().replace("rp", " ").replace("-", " ").replace("%", " persen")
+    t = re.sub(r"(?<=\d),(?=\d{3}(?!\d))", "", t)  # ASR gaya Inggris: 9,125 / 16,815 = ribuan (13 Des 2026), bukan desimal
     t = re.sub(r"(\d+)\.(\d{1,2})(?!\d)", r"\1,\2", t)  # 0.5 / 6.5 = desimal (ribuan selalu 3 digit)
     t = re.sub(r"\d[\d.]*(,\d+)?", _num, t)
     t = t.replace("seratus", "seratus").replace("se ratus", "seratus")
