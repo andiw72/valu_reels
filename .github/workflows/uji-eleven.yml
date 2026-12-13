@@ -16,11 +16,21 @@ jobs:
       ELEVENLABS_API: ${{ secrets.ELEVENLABS_API }}
       GH_TOKEN: ${{ github.token }}
       DAFTAR: ${{ inputs.suara }}
+      ASR_DIR: ${{ github.workspace }}/.asr/sherpa-onnx-whisper-small
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: pip install -q -r pipeline/requirements.txt && sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+      - uses: actions/cache@v4
+        with: { path: .asr, key: whisper-small-int8-v1 }
+      - name: Unduh model ASR
+        run: |
+          if [ ! -f "$ASR_DIR/small-tokens.txt" ]; then
+            mkdir -p .asr && cd .asr
+            curl -sSL -o w.tar.bz2 https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-whisper-small.tar.bz2
+            tar xjf w.tar.bz2 --wildcards '*/small-encoder.int8.onnx' '*/small-decoder.int8.onnx' '*/small-tokens.txt' && rm w.tar.bz2
+          fi
       - run: |
           cd pipeline && python3 -c "
           import os, subprocess, suara, soundfile as sf, urllib.error
@@ -34,5 +44,7 @@ jobs:
                   print(nama, 'gagal', e.code, e.read()[:200]); continue
               sf.write(f'../{nama}.wav', y, sr)
               subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', f'../{nama}.wav', '-b:a', '128k', f'../suara-{nama}.mp3'], check=True)
-              print(nama, model, 'durasi', round(len(y) / sr, 2))"
+              import asr, angka
+              p = suara.poles(y, sr); h = asr.transkrip(p, suara.SR)
+              print(nama, model, 'durasi', round(len(y) / sr, 2), 'WER', round(asr.wer(teks, h), 3), '|', h)"
       - run: gh release create "uji-eleven-${{ github.run_id }}" suara-*.mp3 --prerelease --title "uji suara eleven" --notes "uji" -R "$GITHUB_REPOSITORY"
