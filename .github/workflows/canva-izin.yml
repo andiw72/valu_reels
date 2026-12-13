@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       isian:
-        description: "url = buat tautan izin; atau tempel alamat lengkap setelah izin (berisi code=...)"
+        description: "url = buat tautan izin; uji = satu gambar contoh; atau tempel alamat lengkap setelah izin (berisi code=...)"
         required: true
         default: "url"
 jobs:
@@ -24,7 +24,8 @@ jobs:
       - name: Izin
         env: { ISIAN: "${{ inputs.isian }}" }
         run: |
-          if [ "$ISIAN" = "url" ]; then python3 pipeline/canva.py url; else python3 pipeline/canva.py tukar "$ISIAN"; fi
+          if [ "$ISIAN" = "url" ]; then python3 pipeline/canva.py url
+          elif [ "$ISIAN" != "uji" ]; then python3 pipeline/canva.py tukar "$ISIAN"; fi
       - name: Uji koneksi dan satu gambar
         if: inputs.isian != 'url'
         run: |

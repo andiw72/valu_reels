@@ -47,8 +47,8 @@ def _baca():
     return _rpc("baca_dok", {"p_token": os.environ["ARSIP_TOKEN"], "p_koleksi": "pribadi", "p_id": "canva"}) or {}
 
 
-def _tulis(data):
-    _rpc("tulis_dok", {"p_token": os.environ["ARSIP_TOKEN"], "p_koleksi": "pribadi", "p_id": "canva", "p_merge": False,
+def _tulis(data, gabung=False):
+    _rpc("tulis_dok", {"p_token": os.environ["ARSIP_TOKEN"], "p_koleksi": "pribadi", "p_id": "canva", "p_merge": gabung,
                        "p_data": {**data, "kunci": os.environ["CANVA_CLIENT_ID"].strip()[-6:],
                                   "upd": dt.datetime.now(dt.timezone.utc).isoformat()}})
 
@@ -71,7 +71,7 @@ def url_izin():
     ver = secrets.token_urlsafe(64)[:96]
     chal = base64.urlsafe_b64encode(hashlib.sha256(ver.encode()).digest()).decode().rstrip("=")
     st = secrets.token_urlsafe(16)
-    _tulis({"verifier": ver, "state": st})
+    _tulis({"verifier": ver, "state": st}, gabung=True)  # gabung: izin lama tetap ada sampai izin baru ditukar
     q = {"code_challenge": chal, "code_challenge_method": "s256", "scope": SCOPE, "response_type": "code",
          "client_id": os.environ["CANVA_CLIENT_ID"].strip(), "state": st, "redirect_uri": REDIRECT}
     return AUTH + "?" + urllib.parse.urlencode(q, quote_via=urllib.parse.quote)
@@ -142,8 +142,8 @@ if __name__ == "__main__":
         print(url_izin())
     elif len(a) == 2 and a[0] == "tukar":
         tukar(a[1])
-    elif a == ["cek"]:
-        print("kapabilitas:", json.dumps(_api("GET", "/users/me/capabilities")))
+    elif a == ["cek"]:  # kapabilitas butuh scope profile:read (tidak diminta); cukup cek token bisa diperbarui
+        akses(); print("token Canva bisa diperbarui")
     elif a == ["uji"]:
         sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
         import gambar as g
