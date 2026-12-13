@@ -44,7 +44,7 @@ ISTILAH_SALAH = ["rata-rata pasar", "harga pasar rata-rata", "rata-rata harga pa
 # pemilik 13 Des 2026: sebut "harga wajar", bukan "wajar model"; berita tidak dilabeli langsung baik/buruk (ceritakan dampaknya)
 ISTILAH_GANTI = {"wajar model": "harga wajar", "harga wajar model": "harga wajar"}
 LABEL_BERITA = ["kabar baik", "kabar buruk", "berita baik", "berita buruk"]
-LABEL_KARTU = ["lolos cek", "level biasa", "laba normal (", "x laba normal", "x laba bersih"]  # label kartu yang tidak boleh dibacakan apa adanya
+LABEL_KARTU = ["lolos cek", "level biasa", "laba normal ("]  # label kartu yang tidak boleh dibacakan apa adanya ("0,75x" diganti otomatis "0,75 kali")
 LARANG_SAHAM = ["beli", "jual", "murah", "mahal", "rekomendasi", "undervalued", "overvalued", "target harga", "saatnya", "borong"]
 
 
@@ -110,7 +110,8 @@ BERCERITA, BUKAN MEMBACA KARTU (pemilik 13 Des 2026, evaluasi reel AADI):
 - Kalimat lengkap dengan subjek, predikat, dan imbuhan yang benar (me-, ber-, di-, ter-, -kan, -nya), seperti orang Indonesia bercerita.
   Contoh buruk: "Laba level biasa." Contoh baik: "Labanya sekarang berada di level biasa, tidak sedang di puncak."
 - JANGAN menyalin label kartu atau data apa adanya ("level biasa", "lolos cek", "0,75x laba normal", "kas operasi 1,1x laba bersih");
-  terjemahkan jadi arti dan akibatnya bagi perusahaan dan pemegang saham.
+  terjemahkan jadi arti dan akibatnya bagi perusahaan dan pemegang saham. Angkanya boleh tetap disebut ("0,75 kali"), tapi dibungkus
+  penjelasan: "laba tahun ini sekitar 0,75 kali laba normalnya, jadi bisnisnya sedang tidak di puncak".
 ISTILAH TERKUNCI (jangan diganti padanan yang mengubah makna): "harga wajar" (hitungan valu.id; JANGAN sebut "wajar model"), "wajar riwayat 5 tahun" (riwayat valuasi, BUKAN
 rata-rata harga pasar), "harga wajar", "laba normal", nama sumber data. Boleh disederhanakan hanya bila maknanya tetap sama.
 {('CATATAN DARI DATA PERFORMA SEBELUMNYA:' + chr(10) + playbook) if playbook else ''}
@@ -228,6 +229,7 @@ def tulis(bahan, gaya, playbook="", coba=4):
                     for lama, baru in sorted(ISTILAH_GANTI.items(), key=lambda x: -len(x[0])):
                         k = re.sub(re.escape(lama), baru, k, flags=re.I)
                     k = k.replace("harga harga wajar", "harga wajar")
+                    k = re.sub(r"(\d+(?:,\d+)?)x(?![\w])", r"\1 kali", k)  # "0,75x laba" diucapkan "0,75 kali laba"
                     a[j] = (k[:1].upper() + k[1:]) if besar else k
         catatan = periksa(bahan, h)
         if i == coba - 1 and catatan and all(c.startswith(("re-hook", "manusiawi")) for c in catatan):
