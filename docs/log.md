@@ -286,3 +286,5 @@
   kas perusahaan vs transaksi pemegang saham dan melarang menjumlahkan angka antar berita, label kartu ramah ("sekitar biasanya, 0,75 kali
   laba normal", "kas cukup menutup utang", "Rp532 per saham setahun"), angka di narasi wajib lengkap dengan pembandingnya.
 - Draf q1c: Saratoga sudah benar, tapi dividen interim yang sama (Rp9,2/Rp9,21 triliun, 3 berita) masih dinarasikan dua kali. `_mirip` kini membandingkan angka dibulatkan 1 desimal. Produksi ulang q1d.
+- 20:5x WIB: hapus AADI lama lewat API gagal (`(#10) Insufficient permissions`, Instagram API tidak mengizinkan hapus media); pemilik hapus
+  manual. AADI versi aturan baru (2026-12-13-q1d, suara Orus, gambar Pollinations) diterbitkan lewat `terbit-rilis`.
