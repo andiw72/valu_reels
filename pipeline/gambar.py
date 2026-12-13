@@ -175,10 +175,18 @@ def buat(prompt, path, rasio="9:16", models=None, cari=""):
         try:
             return _cf(prompt, path)
         except RuntimeError as e:
-            if not (os.environ.get("PEXELS_API_KEY") or os.environ.get("PIXABAY_API_KEY")):
-                raise
-            print("cloudflare gagal, pakai foto stok:", str(e)[:160], flush=True)
-            return _stok(cari or _kata_kunci(prompt), path)
+            galat_cf = e
+            print("cloudflare gagal:", str(e)[:160], flush=True)
+        import canva  # cadangan kedua: Canva Craft (kredit AI akun Canva pemilik)
+        if canva.aktif():
+            try:
+                return canva.gambar(prompt, path, _potong)
+            except (RuntimeError, urllib.error.URLError, KeyError, ValueError, TimeoutError) as e:
+                print("canva gagal:", str(e)[:200], flush=True)
+        if not (os.environ.get("PEXELS_API_KEY") or os.environ.get("PIXABAY_API_KEY")):
+            raise galat_cf
+        print("pakai foto stok", flush=True)
+        return _stok(cari or _kata_kunci(prompt), path)
     galat = []
     for m in models or _calon():
         for k in range(2):

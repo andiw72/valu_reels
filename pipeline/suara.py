@@ -82,6 +82,13 @@ def tts(teks, suara=SUARA_BAWAAN, gaya=GAYA):
     """Kembalikan (audio float32, sr, model). Mencoba Interactions API lalu generateContent untuk tiap model.
     Permintaan diberi jeda supaya tidak kena batas 429; bila tetap 429, langsung pindah model berikutnya."""
     galat = []
+    if MESIN["aktif"] == "eleven":
+        try:
+            return tts_eleven(teks.replace("\n", "\n\n"))
+        except urllib.error.HTTPError as e:
+            raise RuntimeError(f"elevenlabs HTTP {e.code} {e.read()[:300]!r}")
+        except (urllib.error.URLError, TimeoutError, KeyError, ValueError) as e:
+            raise RuntimeError(f"elevenlabs {type(e).__name__}")
     if MESIN["aktif"] == "chirp":
         try:
             return tts_chirp(teks, CHIRP_SUARA)
@@ -134,13 +141,62 @@ CHIRP_URL = "https://texttospeech.googleapis.com/v1/text:synthesize"
 # Keputusan pemilik 11 Des 2026 22:35: suara utama Gemini Orus; kuota Gemini habis -> seluruh reel diulang dengan Chirp Fenrir
 # (satu reel tidak pernah mencampur dua suara). TTS_MESIN=chirp memaksa Chirp dari awal (uji).
 CHIRP_SUARA = os.environ.get("CHIRP_SUARA", "Umbriel")  # pemilik 12 Des 2026 18:09: Umbriel (uji 16 suara, cara per adegan)
-MESIN = {"aktif": "chirp" if os.environ.get("TTS_MESIN") == "chirp" else "gemini"}
+MESIN = {"aktif": os.environ.get("TTS_MESIN") if os.environ.get("TTS_MESIN") in ("chirp", "eleven") else "gemini"}
 
 
 def chirp_ada():
     # pemilik 12 Des 2026 20:09: semua reel HANYA suara Gemini Orus; kuota habis = tunggu kuota (detak mengulang tiap 60 menit).
     # Cadangan Chirp Umbriel hanya bila IZINKAN_CHIRP=1 diset manual.
     return os.environ.get("IZINKAN_CHIRP", "0") == "1" and bool(os.environ.get("GCP_TTS_KEY") or os.environ.get("GCP_SA_JSON"))
+
+
+# Cadangan ElevenLabs (pemilik 13 Des 2026 17:02: fallback TTS bila kuota Gemini Orus habis). Kunci: ELEVENLABS_API.
+# Paket gratis ElevenLabs: tanpa lisensi komersial dan wajib atribusi; aktif hanya bila ELEVENLABS_AKTIF=1 (keputusan pemilik).
+# Satu reel tetap satu suara: kuota Orus habis di tengah jalan = seluruh reel disusun ulang dengan ElevenLabs.
+ELEVEN_URL = "https://api.elevenlabs.io/v1"
+ELEVEN_MODEL = os.environ.get("ELEVENLABS_MODEL", "eleven_multilingual_v2")
+ELEVEN_PILIH = ["Brian", "Adam", "Daniel", "George", "Bill", "Liam"]  # suara pria bawaan, dipilih yang tersedia di akun
+_ELEVEN = {}
+
+
+def _eleven_key():
+    return (os.environ.get("ELEVENLABS_API") or os.environ.get("ELEVENLABS_API_KEY") or "").strip()
+
+
+def eleven_ada():
+    return os.environ.get("ELEVENLABS_AKTIF", "0") == "1" and bool(_eleven_key())
+
+
+def eleven_suara():
+    if "id" not in _ELEVEN:
+        vid = os.environ.get("ELEVENLABS_SUARA", "").strip()
+        nama = vid
+        if not vid:
+            req = urllib.request.Request(f"{ELEVEN_URL}/voices", headers={"xi-api-key": _eleven_key()})
+            with urllib.request.urlopen(req, timeout=60) as f:
+                vs = json.load(f).get("voices", [])
+            by = {v.get("name", "").split(" ")[0]: v for v in vs}
+            v = next((by[n] for n in ELEVEN_PILIH if n in by), vs[0] if vs else None)
+            if not v:
+                raise RuntimeError("elevenlabs: tidak ada suara di akun")
+            vid, nama = v["voice_id"], v.get("name", "")
+        _ELEVEN.update(id=vid, nama=nama)
+    return _ELEVEN["id"], _ELEVEN["nama"]
+
+
+def tts_eleven(teks):
+    vid, _ = eleven_suara()
+    body = {"text": teks, "model_id": ELEVEN_MODEL, "voice_settings": {"stability": 0.45, "similarity_boost": 0.8, "style": 0.3}}
+    req = urllib.request.Request(f"{ELEVEN_URL}/text-to-speech/{vid}?output_format=pcm_24000", data=json.dumps(body).encode(),
+                                 headers={"xi-api-key": _eleven_key(), "Content-Type": "application/json"}, method="POST")
+    with urllib.request.urlopen(req, timeout=180) as f:
+        raw = f.read()
+    y, sr = _pcm(raw, "audio/L16;rate=24000")
+    return y, sr, "elevenlabs:" + ELEVEN_MODEL
+
+
+def cadangan_ada():
+    return eleven_ada() or chirp_ada()
 
 
 class KuotaHabis(RuntimeError):
@@ -214,7 +270,7 @@ def kalimat(show, suara, log):
         except RuntimeError as e:
             msg = str(e)
             print("tts gagal:", msg[-420:] if "429" in msg else msg[:200])
-            if "429" in msg and MESIN["aktif"] == "gemini" and chirp_ada():
+            if "429" in msg and MESIN["aktif"] == "gemini" and cadangan_ada():
                 MESIN["n429"] = MESIN.get("n429", 0) + 1
                 if "PerDay" in msg or MESIN["n429"] >= 2:  # kuota harian (atau 429 berulang): pindah ke Chirp Fenrir untuk seluruh reel
                     raise KuotaHabis(msg[-200:])
@@ -316,12 +372,18 @@ def susun(adegan_kalimat, suara):
     try:
         return _susun(adegan_kalimat, suara)
     except KuotaHabis as e:
+        if eleven_ada():
+            print(f"[suara] kuota Gemini habis ({str(e)[:120]}); seluruh reel pakai ElevenLabs", flush=True)
+            MESIN["aktif"] = "eleven"
+            return _susun(adegan_kalimat, "eleven")
         print(f"[suara] kuota Gemini habis ({str(e)[:120]}); seluruh reel pakai Chirp {CHIRP_SUARA}", flush=True)
         MESIN["aktif"] = "chirp"
         return _susun(adegan_kalimat, CHIRP_SUARA)
 
 
 def suara_dipakai(suara):
+    if MESIN["aktif"] == "eleven":
+        return "elevenlabs:" + (_ELEVEN.get("nama") or "")
     return f"chirp:{CHIRP_SUARA}" if MESIN["aktif"] == "chirp" else suara
 
 

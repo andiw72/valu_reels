@@ -1,0 +1,37 @@
+name: canva-izin
+# Izin Canva Craft (sekali, dan bila izin hilang). Langkah 1: jalankan dengan isian "url", buka URL di log, setujui.
+# Langkah 2: jalankan lagi dengan isian alamat lengkap dari address bar setelah izin (http://127.0.0.1:8765/callback?code=...).
+# Kode sekali pakai dan cepat kedaluwarsa. Token disimpan di Supabase (koleksi pribadi), tidak dicetak ke log.
+on:
+  workflow_dispatch:
+    inputs:
+      isian:
+        description: "url = buat tautan izin; atau tempel alamat lengkap setelah izin (berisi code=...)"
+        required: true
+        default: "url"
+jobs:
+  izin:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      CANVA_CLIENT_ID: ${{ secrets.CANVA_CLIENT_ID }}
+      CANVA_CLIENT_SECRET: ${{ secrets.CANVA_CLIENT_SECRET }}
+      ARSIP_TOKEN: ${{ secrets.ARSIP_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Izin
+        env: { ISIAN: "${{ inputs.isian }}" }
+        run: |
+          if [ "$ISIAN" = "url" ]; then python3 pipeline/canva.py url; else python3 pipeline/canva.py tukar "$ISIAN"; fi
+      - name: Uji koneksi dan satu gambar
+        if: inputs.isian != 'url'
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          python3 pipeline/canva.py cek
+          python3 pipeline/canva.py uji
+      - if: always() && inputs.isian != 'url'
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          [ -f uji-canva.jpg ] && gh release create "uji-canva-${{ github.run_id }}" uji-canva.jpg --prerelease --title "uji canva" --notes "uji" -R "$GITHUB_REPOSITORY" || true

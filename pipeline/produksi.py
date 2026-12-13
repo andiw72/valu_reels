@@ -286,6 +286,8 @@ def main():
             kredit = f"Request dari {', '.join('@' + u for u in orang)}, makasih! 🙌"
             cap = nk["caption"].strip(); dis = bahan.get("disclaimer", "")
             nk["caption"] = cap.replace(dis, kredit + "\n" + dis, 1) if dis and dis in cap else cap + "\n\n" + kredit
+    if suara.MESIN["aktif"] == "eleven":  # paket gratis ElevenLabs wajib atribusi
+        nk["caption"] = nk["caption"].strip() + "\n\nSuara: ElevenLabs."
     if foto_pexels:  # syarat API Pexels/Pixabay: tampilkan sumber foto
         sumber_f = []
         for situs in ("pexels", "pixabay"):

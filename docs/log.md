@@ -250,3 +250,7 @@
   (promo, deprecation), NVIDIA (FLUX.1 dev nonkomersial), Pollinations (watermark, lisensi tidak jelas), akun Cloudflare kedua.
 - Pexels menghentikan penerbitan kunci API baru (13 Des 2026). Tambah Pixabay (`PIXABAY_API_KEY`, 100 permintaan/60 detik, foto diunduh,
   sumber di caption). Urutan foto stok: Pexels bila kunci ada, lalu Pixabay.
+- Cadangan (pemilik 17:02 WIB): Canva Craft (`pipeline/canva.py`, Image generation API preview, OAuth PKCE, refresh token rotasi di Supabase
+  pribadi/canva, model `craft_v1_2k`, rasio `portrait_1_2` lalu dipotong 9:16) di antara Cloudflare dan foto stok; workflow `canva-izin`.
+  TTS cadangan ElevenLabs (`ELEVENLABS_API`, model `eleven_multilingual_v2`, suara pria bawaan pertama yang tersedia) bila kuota Gemini habis,
+  hanya bila variabel repo `ELEVENLABS_AKTIF=1` (paket gratis: nonkomersial + wajib atribusi, menunggu keputusan pemilik). Satu reel satu suara.

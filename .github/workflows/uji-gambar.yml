@@ -14,6 +14,9 @@ jobs:
       CF_AI_TOKEN: ${{ secrets.CF_AI_TOKEN }}
       PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
       PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+      CANVA_CLIENT_ID: ${{ secrets.CANVA_CLIENT_ID }}
+      CANVA_CLIENT_SECRET: ${{ secrets.CANVA_CLIENT_SECRET }}
+      ARSIP_TOKEN: ${{ secrets.ARSIP_TOKEN }}
     steps:
       - uses: actions/checkout@v4
       - run: python3 pipeline/gambar.py
