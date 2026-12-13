@@ -43,7 +43,8 @@ POLA_AI = ["tidak hanya", "bukan sekadar", "bukan hanya soal", "di era", "krusia
 # pemilik 13 Des 2026 20:18: wajar band DISEBUT "rata-rata pasar menilai 5 tahun ke belakang" (aturan lama "bukan rata-rata pasar" dicabut)
 ISTILAH_SALAH = []
 # pemilik 13 Des 2026: sebut "harga wajar", bukan "wajar model"; berita tidak dilabeli langsung baik/buruk (ceritakan dampaknya)
-ISTILAH_GANTI = {"wajar model": "harga wajar", "harga wajar model": "harga wajar", "wajar band": "rata-rata pasar 5 tahun",
+ISTILAH_GANTI = {"wajar model": "harga wajar", "harga wajar model": "harga wajar", "harga wajar valu.id": "harga wajar",
+                 "wajar valu.id": "harga wajar", "harga wajar valu titik i de": "harga wajar", "wajar band": "rata-rata pasar 5 tahun",
                  "wajar riwayat 5 tahun": "rata-rata pasar 5 tahun ke belakang"}
 # perumpamaan barang sehari-hari di pembuka (pemilik 13 Des 2026 20:18: "lihat harga wajar biar bisa dijual kembali"); beli/jual SAHAM tetap dilarang
 BOLEH_SAHAM = [r"(di|men)?jual kembali", r"(mem|di)?beli (motor|mobil|rumah|tanah|hp|ponsel|sepeda|barang|laptop|emas perhiasan)( bekas| second)?",

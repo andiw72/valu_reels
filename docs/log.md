@@ -293,3 +293,4 @@
   saham tetap dilarang); wajar band = "rata-rata pasar menilai 5 tahun ke belakang" (label layar "Rata-rata pasar 5 tahun", aturan humanizer
   "bukan rata-rata pasar" dicabut); variasi naskah: sudut pembuka dan gaya tutur acak per video, kalimat bedah saham yang sudah tayang
   (riwayat `naskah`, diisi `terbit.py`) masuk prompt sebagai larangan mengulang.
+- Pemilik 21:24 WIB: "wajar valu.id" jadi "harga wajar" saja (label layar banding, arahan, ganti otomatis di naskah).

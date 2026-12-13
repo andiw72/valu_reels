@@ -195,13 +195,13 @@ def kartu(kode, d):
 
 def _adegan_kartu(kode, k, duo=False):
     rows = [{"label": "Harga sekarang", "nilai": k["p"], "teks": rp(k["p"]), "warna": "abu"},
-            {"label": "Harga wajar valu.id", "nilai": k["f"], "teks": rp(k["f"]), "warna": "hijau" if (k["gap"] or 0) > 0 else "emas", "sorot": True}]
+            {"label": "Harga wajar", "nilai": k["f"], "teks": rp(k["f"]), "warna": "hijau" if (k["gap"] or 0) > 0 else "emas", "sorot": True}]
     if k["b"]:
         rows.append({"label": "Rata-rata pasar 5 tahun", "nilai": k["b"], "teks": rp(k["b"]), "warna": "biru"})
     pos = "di bawah" if (k["gap"] or 0) > 0 else "di atas"
     a1 = {"tpl": "banding", "data": {"judul": f"{kode}, data {k['asof']}", "rows": rows}, "n": 3 if not duo else 2, "warna": "biru",
-          "arah": (f"Kalimat 1: harga {kode} sekarang {rp(k['p'])}, harga wajarnya menurut hitungan valu.id sekitar {rp(k['f'])}, "
-                   f"jadi harga {pos} harga wajar. Sebut 'harga wajar', jangan 'wajar model'. "
+          "arah": (f"Kalimat 1: harga {kode} sekarang {rp(k['p'])}, harga wajarnya sekitar {rp(k['f'])}, "
+                   f"jadi harga {pos} harga wajar. Sebut 'harga wajar' saja, jangan 'wajar model' atau 'wajar valu.id'. "
                    + (f"Kalimat 2: rata-rata pasar menilai {kode} 5 tahun ke belakang sekitar {rp(k['b'])} (pakai istilah 'rata-rata pasar menilai 5 tahun ke belakang', bukan 'wajar band' atau 'wajar riwayat'). " if k["b"] else
                       "Kalimat 2: riwayat valuasinya belum cukup panjang untuk pembanding 5 tahun. ")
                    + ("" if duo else "Kalimat 3: jelaskan dengan bahasa awam kenapa dua angka itu bisa beda (laba sekarang vs kebiasaan pasar menilainya). ")
