@@ -256,3 +256,6 @@
   hanya bila variabel repo `ELEVENLABS_AKTIF=1` (paket gratis: nonkomersial + wajib atribusi, menunggu keputusan pemilik). Satu reel satu suara.
 - ElevenLabs paket gratis dinyalakan (pemilik 17:07 WIB): bawaan `ELEVENLABS_AKTIF` = 1, matikan dengan variabel repo `ELEVENLABS_AKTIF=0`.
 - ASR: koma ribuan gaya Inggris dari Whisper ("Rp 9,125") dinormalkan jadi ribuan, bukan desimal; AADI gagal QA suara karena ini (WER 0,34, setelah perbaikan 0,115).
+- Uji produksi AADI 17:40 WIB: naskah + Orus lolos (ASR diperbaiki), gambar 0-4 dari Canva Craft, gambar 5 gagal: Canva `credit_quota_exceeded`
+  (kredit AI akun Canva habis setelah ~7 gambar termasuk uji). Tanpa kunci foto stok, reel gagal. Perbaikan: bila semua sumber gambar gagal
+  dan sudah ada >= 3 gambar unik, adegan sisanya memakai ulang gambar sebelumnya (gerak kamera beda), ditandai `ulang` di spec.

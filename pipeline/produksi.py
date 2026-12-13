@@ -233,11 +233,18 @@ def main():
         import gambar
         sd = os.path.join(pub, "sinema", rid); os.makedirs(sd, exist_ok=True); ad_s = []
         for i, x in enumerate(bahan["sinema"]["adegan"]):
-            m = gambar.buat(x["prompt"], os.path.join(sd, f"a{i}.jpg"), cari=x.get("cari", ""))
+            try:
+                m = gambar.buat(x["prompt"], os.path.join(sd, f"a{i}.jpg"), cari=x.get("cari", ""))
+            except RuntimeError as e:  # semua sumber gambar habis: pakai ulang gambar adegan sebelumnya (gerak kamera berbeda)
+                ok = [a for a in ad_s if not a.get("ulang")]
+                if len(ok) < 3:
+                    raise
+                src = ok[i % len(ok)]["img"]; shutil.copy(os.path.join(sd, src), os.path.join(sd, f"a{i}.jpg"))
+                m = f"ulang:{src}"; print("gambar gagal, pakai ulang", src, str(e)[:120], flush=True)
             print(f"[sinema] gambar {i} {m}", flush=True)
             if str(m).startswith(("pexels:", "pixabay:")):
                 foto_pexels.append(m)
-            ad_s.append({"img": f"a{i}.jpg", "gerak": x.get("gerak", "masuk")})
+            ad_s.append({"img": f"a{i}.jpg", "gerak": x.get("gerak", "masuk"), **({"ulang": True} if str(m).startswith("ulang:") else {})})
         sinema = {"dir": f"sinema/{rid}", "adegan": ad_s, "ticker": bahan["sinema"].get("ticker")}
 
     scenes = [{"tpl": ad["tpl"], "data": ad["data"], "warna": ad.get("warna", "hijau"), **tm} for ad, tm in zip(bahan["adegan"], timing)]
