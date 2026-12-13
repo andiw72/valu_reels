@@ -265,3 +265,15 @@
   yakin >= 85) menolak gambar Pollinations/stok berisi angka/kata (Pollinations coba 3 seed, Pixabay 4 foto). Pixabay mencari "<kata> indonesia"
   dulu. Batas: merek kecil di foto stok tidak selalu terbaca OCR.
 - QA durasi 20-90 jadi 20-120 detik: AADI bedah saham 100,7 detik (kartu + berita + outro); Reels IG maks 3 menit.
+
+## 13 Des 2026 malam: evaluasi pemilik atas reel AADI (18:55 WIB), berlaku untuk video berikutnya
+- Istilah: "harga wajar", bukan "wajar model" (label layar, arahan, disclaimer; naskah diganti otomatis lewat `ISTILAH_GANTI`).
+- Berita emiten: tanpa label "kabar baik/buruk"; tampil "dampak: ..." ke perusahaan (Gemini, tanpa angka baru) dan narasi menimbang dampaknya.
+  Label baik/buruk di naskah ditolak.
+- Kartu kondisi: tanpa tanda centang (ikon nomor), dinarasikan sebagai alur sebab-akibat; label kartu ("level biasa", "lolos cek",
+  "0,75x laba normal") tidak boleh dibacakan apa adanya (`LABEL_KARTU`).
+- Prompt naskah: BERCERITA, BUKAN MEMBACA KARTU (hook, isi, penutup; kalimat lengkap dengan imbuhan; sambung antar adegan; olah bahasa
+  aplikasi valu.id jadi bahasa konten, seperti analisa sendiri yang diceritakan ke teman).
+- Subtitle: waktu potongan memakai panjang ucapan (angka dieja) supaya tidak mendahului suara.
+- ElevenLabs: setelan lebih ekspresif (stability 0,35, style 0,55); workflow `uji-eleven` menguji beberapa suara (Brian, Liam, Will, Chris, Liam v3).
+- Dipertahankan: tahapan penjelasan, gambar, suara.

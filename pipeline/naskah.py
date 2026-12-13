@@ -44,6 +44,7 @@ ISTILAH_SALAH = ["rata-rata pasar", "harga pasar rata-rata", "rata-rata harga pa
 # pemilik 13 Des 2026: sebut "harga wajar", bukan "wajar model"; berita tidak dilabeli langsung baik/buruk (ceritakan dampaknya)
 ISTILAH_GANTI = {"wajar model": "harga wajar", "harga wajar model": "harga wajar"}
 LABEL_BERITA = ["kabar baik", "kabar buruk", "berita baik", "berita buruk"]
+LABEL_KARTU = ["lolos cek", "level biasa", "laba normal (", "x laba normal", "x laba bersih"]  # label kartu yang tidak boleh dibacakan apa adanya
 LARANG_SAHAM = ["beli", "jual", "murah", "mahal", "rekomendasi", "undervalued", "overvalued", "target harga", "saatnya", "borong"]
 
 
@@ -102,6 +103,14 @@ BAHASA MANUSIA (hindari pola khas tulisan AI; ini menambah, tidak mengganti atur
   tak dapat dipungkiri. Jangan bahasa jualan. Jangan "para ahli bilang" tanpa nama sumber dari FAKTA.
 - Tebal hanya untuk angka atau kata kunci, bukan hiasan.
 - Pembuka loop dan "Coba bayangkan" dari aturan di atas tetap dipakai; itu bukan pola AI.
+BERCERITA, BUKAN MEMBACA KARTU (pemilik 13 Des 2026, evaluasi reel AADI):
+- Rencanakan naskah sebagai satu cerita utuh: HOOK (adegan 1: satu pertanyaan atau kejutan yang membuat penasaran), ISI (tiap adegan
+  menjawab sebagian dan memancing adegan berikutnya, sebab-akibat jelas), PENUTUP (kesimpulan satu kalimat yang menjawab hook, lalu ajakan).
+- Kalimat pertama tiap adegan menyambung dari adegan sebelumnya ("Nah, laba sebesar itu ternyata...", "Uang masuknya pun..."), bukan mulai baru.
+- Kalimat lengkap dengan subjek, predikat, dan imbuhan yang benar (me-, ber-, di-, ter-, -kan, -nya), seperti orang Indonesia bercerita.
+  Contoh buruk: "Laba level biasa." Contoh baik: "Labanya sekarang berada di level biasa, tidak sedang di puncak."
+- JANGAN menyalin label kartu atau data apa adanya ("level biasa", "lolos cek", "0,75x laba normal", "kas operasi 1,1x laba bersih");
+  terjemahkan jadi arti dan akibatnya bagi perusahaan dan pemegang saham.
 ISTILAH TERKUNCI (jangan diganti padanan yang mengubah makna): "harga wajar" (hitungan valu.id; JANGAN sebut "wajar model"), "wajar riwayat 5 tahun" (riwayat valuasi, BUKAN
 rata-rata harga pasar), "harga wajar", "laba normal", nama sumber data. Boleh disederhanakan hanya bila maknanya tetap sama.
 {('CATATAN DARI DATA PERFORMA SEBELUMNYA:' + chr(10) + playbook) if playbook else ''}
@@ -181,8 +190,10 @@ def cek_manusiawi(ad):
             salah.append(f"istilah: makna wajar riwayat bergeser jadi rata-rata pasar: {k!r}")
         if "wajar model" in k:
             salah.append(f"istilah: sebut 'harga wajar', bukan 'wajar model': {k!r}")
+        if any(w in k for w in LABEL_KARTU):
+            salah.append(f"manusiawi: jangan membacakan label kartu, ceritakan artinya: {k!r}")
         if any(w in k for w in LABEL_BERITA):
-            salah.append(f"manusiawi: jangan label kabar baik/buruk, ceritakan dampaknya ke perusahaan: {k!r}")
+            salah.append(f"istilah: jangan label kabar baik/buruk, ceritakan dampaknya ke perusahaan: {k!r}")
     return salah
 
 
@@ -210,6 +221,14 @@ def tulis(bahan, gaya, playbook="", coba=4):
         except json.JSONDecodeError:
             catatan = ["jawaban bukan JSON valid"]
             continue
+        for a in h.get("adegan") or []:  # "wajar model" diganti otomatis jadi "harga wajar" (pemilik 13 Des 2026)
+            if isinstance(a, list):
+                for j, k in enumerate(a):
+                    besar = k[:1].isupper()
+                    for lama, baru in sorted(ISTILAH_GANTI.items(), key=lambda x: -len(x[0])):
+                        k = re.sub(re.escape(lama), baru, k, flags=re.I)
+                    k = k.replace("harga harga wajar", "harga wajar")
+                    a[j] = (k[:1].upper() + k[1:]) if besar else k
         catatan = periksa(bahan, h)
         if i == coba - 1 and catatan and all(c.startswith(("re-hook", "manusiawi")) for c in catatan):
             print("naskah diterima dengan peringatan re-hook/manusiawi:", catatan[:3], flush=True)
