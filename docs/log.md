@@ -236,3 +236,9 @@
 - Naskah: blok BAHASA MANUSIA + ISTILAH TERKUNCI di prompt; `cek_manusiawi` (kata klise AI, awal kalimat berulang, istilah bergeser).
 - Tampilan: `DESIGN.md` baru; `kit.tsx` token `R` (8/12/18/bulat) dan `PANEL` (navy rgba(8,22,44,0.82)); Panel data, kartu hook, dan
   kartu harga wajar memakai token itu (sudut 40/34/28 jadi 18); angka tabular-nums di akar `Reel.tsx`. Huruf tetap Inter.
+
+## 13 Des 2026 sore — kunci Gemini baru (tier gratis), reset kuota gambar
+- Pemilik mengganti `GEMINI_API_KEY` ke project tanpa billing (project lama Tier 1 Prepay, saldo habis, HTTP 402). Uji 16:17 WIB: naskah dan
+  suara Orus AADI berhasil; gagal di gambar (Cloudflare Workers AI 10.000 neuron harian habis, HTTP 429).
+- `detak.antrean`: batas "2 kali gagal sejak reset" kini memakai reset terakhir dari 07:00 WIB (Cloudflare, 00:00 UTC) atau 15:00 WIB (Gemini),
+  supaya antrean dicoba lagi pagi hari setelah kuota gambar pulih.

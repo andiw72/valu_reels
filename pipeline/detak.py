@@ -165,10 +165,10 @@ def antrean(now):
     belum = [(q, t, kw) for q, t, kw in ANTREAN if st[q][0] is None]
     if belum and not sibuk:
         akhir = max((dt.datetime.fromisoformat(r["created_at"].replace("Z", "+00:00")) for r in runs), default=None)
-        # kuota Gemini reset 15:00 WIB: dua kali gagal sejak reset terakhir = tunggu reset berikutnya
-        reset = now.replace(hour=15, minute=0, second=0, microsecond=0)
-        if reset > now:
-            reset -= dt.timedelta(days=1)
+        # kuota reset 15:00 WIB (Gemini) dan 07:00 WIB (gambar Cloudflare, 00:00 UTC): dua kali gagal sejak reset terakhir
+        # = tunggu reset berikutnya
+        reset = max(r - dt.timedelta(days=1) if r > now else r
+                    for r in (now.replace(hour=h, minute=0, second=0, microsecond=0) for h in (7, 15)))
         gagal = sum(1 for r in runs if r.get("conclusion") == "failure"
                     and dt.datetime.fromisoformat(r["created_at"].replace("Z", "+00:00")) >= reset)
         if gagal < 2 and (not akhir or now - akhir >= dt.timedelta(minutes=60) or runs[0].get("conclusion") == "success"):
