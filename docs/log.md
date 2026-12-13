@@ -260,3 +260,7 @@
   (kredit AI akun Canva habis setelah ~7 gambar termasuk uji). Tanpa kunci foto stok, reel gagal. Perbaikan: bila semua sumber gambar gagal
   dan sudah ada >= 3 gambar unik, adegan sisanya memakai ulang gambar sebelumnya (gerak kamera beda), ditandai `ulang` di spec.
 - Pemilik menambah secret `POLLINATIONS_API` dan `PIXABAY_API` (18:03 WIB). Urutan gambar: flux-2-klein-4b, flux-1-schnell, Canva Craft, Pollinations (gen.pollinations.ai, flux, nologo, private), foto stok Pixabay; semua habis = pakai ulang gambar (min 3 unik).
+- Uji 18:08 WIB: Pollinations dan Pixabay jalan. Pollinations menggambar label harga dengan angka karangan ("1640"); Pixabay memberi foto
+  luar negeri dengan merek. Penyaring `gambar.ada_teks` (tesseract, token berkeyakinan tinggi: >= 3 digit, 2 digit yakin >= 80, kata >= 5 huruf
+  yakin >= 85) menolak gambar Pollinations/stok berisi angka/kata (Pollinations coba 3 seed, Pixabay 4 foto). Pixabay mencari "<kata> indonesia"
+  dulu. Batas: merek kecil di foto stok tidak selalu terbaca OCR.

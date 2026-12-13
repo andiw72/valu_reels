@@ -119,6 +119,35 @@ def _kata_kunci(prompt):
     return " ".join(kata[:4])
 
 
+def ada_teks(path):
+    """OCR (tesseract, bila terpasang): True bila gambar memuat angka terbaca (angka karangan di gambar dilarang) atau kata jelas
+    (merek, label). Ambang dari uji 13 Des 2026: OCR di foto ramai berderau, jadi hanya token berkeyakinan tinggi yang dihitung.
+    Dipakai untuk Pollinations dan foto stok; tanpa tesseract dianggap bersih."""
+    import re
+    import shutil
+    import subprocess
+    if not shutil.which("tesseract"):
+        return False
+    r = subprocess.run(["tesseract", path, "-", "--psm", "11", "tsv"], capture_output=True, text=True, timeout=60)
+    kena = []
+    for baris in r.stdout.splitlines()[1:]:
+        c = baris.split("\t")
+        if len(c) < 12 or not c[11].strip():
+            continue
+        try:
+            yakin = float(c[10])
+        except ValueError:
+            continue
+        t = c[11].strip()
+        if (re.search(r"\d{3,}", t) and yakin >= 50) or (re.search(r"\d{2,}", t) and yakin >= 80) \
+                or (re.fullmatch(r"[A-Za-z]{5,}", t) and yakin >= 85):
+            kena.append(t)
+    if kena:
+        print("gambar ditolak (teks/angka terbaca):", kena[:6], flush=True)
+        return True
+    return False
+
+
 def _pixabay_key():
     return (os.environ.get("PIXABAY_API") or os.environ.get("PIXABAY_API_KEY") or "").strip()
 
@@ -133,38 +162,45 @@ def _pollinations(prompt, path):
     if not key:
         raise RuntimeError("pollinations: tidak ada POLLINATIONS_API")
     import random
-    q = urllib.parse.urlencode({"model": os.environ.get("POLLINATIONS_MODEL", "flux"), "width": 1080, "height": 1920,
-                                "nologo": "true", "private": "true", "seed": random.randint(1, 10**6)})
-    url = f"https://gen.pollinations.ai/image/{urllib.parse.quote(prompt[:1500])}?{q}"
-    req = urllib.request.Request(url, headers={"Authorization": "Bearer " + key, "User-Agent": "valu-reels"})
-    try:
-        with urllib.request.urlopen(req, timeout=180) as f:
-            ct = f.headers.get("Content-Type", ""); data = f.read()
-    except urllib.error.HTTPError as e:
-        raise RuntimeError(f"pollinations HTTP {e.code} {e.read()[:200]!r}") from None
-    if not ct.startswith("image/"):
-        raise RuntimeError(f"pollinations bukan gambar: {ct} {data[:200]!r}")
-    _potong(data, path)
-    return "pollinations:" + os.environ.get("POLLINATIONS_MODEL", "flux")
+    for _ in range(3):
+        q = urllib.parse.urlencode({"model": os.environ.get("POLLINATIONS_MODEL", "flux"), "width": 1080, "height": 1920,
+                                    "nologo": "true", "private": "true", "seed": random.randint(1, 10**6),
+                                    "negative_prompt": "text, letters, numbers, price tags, labels, logos, watermark"})
+        url = f"https://gen.pollinations.ai/image/{urllib.parse.quote(prompt[:1500])}?{q}"
+        req = urllib.request.Request(url, headers={"Authorization": "Bearer " + key, "User-Agent": "valu-reels"})
+        try:
+            with urllib.request.urlopen(req, timeout=180) as f:
+                ct = f.headers.get("Content-Type", ""); data = f.read()
+        except urllib.error.HTTPError as e:
+            raise RuntimeError(f"pollinations HTTP {e.code} {e.read()[:200]!r}") from None
+        if not ct.startswith("image/"):
+            raise RuntimeError(f"pollinations bukan gambar: {ct} {data[:200]!r}")
+        _potong(data, path)
+        if not ada_teks(path):
+            return "pollinations:" + os.environ.get("POLLINATIONS_MODEL", "flux")
+    raise RuntimeError("pollinations: 3 gambar berisi teks/angka")
 
 
 def _pixabay(cari, path):
-    """Foto stok Pixabay (cadangan bila Pexels tidak ada). Unduh lalu simpan sendiri (Pixabay melarang hotlink permanen)."""
+    """Foto stok Pixabay (cadangan terakhir). Unduh lalu simpan sendiri (Pixabay melarang hotlink permanen).
+    Kata kunci + "indonesia" dulu; foto dengan teks/angka terbaca (merek, label harga) ditolak."""
     key = _pixabay_key()
     if not key or not cari:
-        raise RuntimeError("pixabay: tidak ada PIXABAY_API_KEY atau kata kunci")
+        raise RuntimeError("pixabay: tidak ada PIXABAY_API atau kata kunci")
     import hashlib
-    q = urllib.parse.urlencode({"key": key, "q": cari[:100], "image_type": "photo", "orientation": "vertical", "safesearch": "true",
-                                "per_page": 20, "min_height": 1200})
-    with urllib.request.urlopen(urllib.request.Request(f"https://pixabay.com/api/?{q}", headers={"User-Agent": "valu-reels"}), timeout=60) as f:
-        foto = [x for x in json.load(f).get("hits", []) if ("pixabay", x["id"]) not in _PEXELS_DIPAKAI]
-    if not foto:
-        raise RuntimeError(f"pixabay: tidak ada foto untuk {cari!r}")
-    x = foto[int(hashlib.md5(path.encode()).hexdigest(), 16) % min(5, len(foto))]
-    _PEXELS_DIPAKAI.add(("pixabay", x["id"]))
-    with urllib.request.urlopen(urllib.request.Request(x["largeImageURL"], headers={"User-Agent": "valu-reels"}), timeout=120) as f:
-        _potong(f.read(), path)
-    return f"pixabay:{x['id']}:{x.get('user', '')}"
+    for q_cari in (cari + " indonesia", cari):
+        q = urllib.parse.urlencode({"key": key, "q": q_cari[:100], "image_type": "photo", "orientation": "vertical", "safesearch": "true",
+                                    "per_page": 20, "min_height": 1200})
+        with urllib.request.urlopen(urllib.request.Request(f"https://pixabay.com/api/?{q}", headers={"User-Agent": "valu-reels"}), timeout=60) as f:
+            foto = [x for x in json.load(f).get("hits", []) if ("pixabay", x["id"]) not in _PEXELS_DIPAKAI]
+        mulai = int(hashlib.md5(path.encode()).hexdigest(), 16) % max(1, min(5, len(foto)))
+        for x in (foto[mulai:] + foto[:mulai])[:4]:
+            _PEXELS_DIPAKAI.add(("pixabay", x["id"]))
+            with urllib.request.urlopen(urllib.request.Request(x["largeImageURL"], headers={"User-Agent": "valu-reels"}), timeout=120) as f:
+                _potong(f.read(), path)
+            if not ada_teks(path):
+                return f"pixabay:{x['id']}:{x.get('user', '')}"
+    raise RuntimeError(f"pixabay: tidak ada foto bersih untuk {cari!r}")
 
 
 def _stok(cari, path):
