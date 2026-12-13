@@ -31,7 +31,10 @@ Claude dipakai manual untuk mengembangkan visual, audio, template, dan topik (ke
   kode saat produksi (`pipeline/instrumen.py`: FRED, Yahoo Finance, CoinGecko; sumber ditulis di caption). Sumber berproteksi bot tidak dipakai.
   Kategori berita (`pipeline/berita.py`): angka dan kutipan hanya yang tertulis persis di artikel media (dicek kode), sumber di caption, netral. Gemini hanya menulis kalimat;
   `pipeline/naskah.py` menolak naskah dengan angka yang tidak ada di fakta. JANGAN menambah jalur yang membuat AI mengarang angka.
-- Harga wajar / bedah saham (sejak 13 Des 2026, `pipeline/kartu.py`): isi kartu emiten valu.id (harga, wajar model, wajar band, laba vs normal,
+- Harga wajar / bedah saham: struktur sejak 13 Des 2026 21:54 (pemilik, belajar dari reel BUVA yang ringan dan langsung ditangkap):
+  tulang punggung harga wajar (hook "pantasnya berapa?", cara 1, cara 2, garis ukur; rata-rata pasar 5 tahun hanya satu kalimat bila searah),
+  lalu maksimal 2 fakta data valu.id yang menjelaskan selisih, 1 berita paling relevan dengan dampaknya, penutup yang menjawab hook, ajakan
+  komentar, outro; target sekitar 60 detik (`kartu.bedah_saham`). Bahan (`pipeline/kartu.py`): isi kartu emiten valu.id (harga, wajar model, wajar band, laba vs normal,
   kas, solvabilitas, dividen, harga 6 bulan) + berita emiten (valu.id notif; kurang dari 2: Google News RSS) ditandai kabar baik/perlu diwaspadai,
   bahasa sederhana. Evaluasi pemilik 13 Des 2026 (reel AADI): sebut "harga wajar" (bukan "wajar model"); wajar band disebut "rata-rata pasar
   menilai 5 tahun ke belakang"; tanpa kata "kartu" di narasi (perumpamaan barang bekas: "lihat harga wajarnya dulu biar bisa dijual kembali");

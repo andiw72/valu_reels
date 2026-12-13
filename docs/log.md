@@ -295,3 +295,8 @@
   (riwayat `naskah`, diisi `terbit.py`) masuk prompt sebagai larangan mengulang.
 - Pemilik 21:24 WIB: "wajar valu.id" jadi "harga wajar" saja (label layar banding, arahan, ganti otomatis di naskah).
 - Pemilik 21:36 WIB: caption tanpa disclaimer/catatan sumber data/"bukan rekomendasi" (prompt caption + baris disclaimer dibuang otomatis). Disclaimer di video sudah dihapus sejak 12 Des 2026.
+- Pemilik 21:54 WIB: pembawaan BUVA (11 Des, 53 dtk) lebih ringan dan harga wajarnya langsung ditangkap dibanding AADI (87 dtk). Analisa:
+  BUVA satu benang merah (pantasnya berapa, 1 angka + 1 perumpamaan per adegan, garis ukur, kesimpulan jelas); AADI melebar ke banyak data,
+  3-5 angka per adegan, dua angka wajar bertentangan (harga wajar vs rata-rata pasar 5 tahun), penutup mengambang. `kartu.bedah_saham`
+  ditulis ulang: kerangka BUVA (`topik.harga_wajar` gaya lama) + adegan "kenapa" (maks 2 fakta) + 1 berita + penutup menjawab hook,
+  13 kalimat. Rata-rata pasar 5 tahun hanya disebut bila searah dengan harga wajar. `bedah_duo` (RATU+RAJA) belum diubah.

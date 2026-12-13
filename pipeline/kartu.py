@@ -261,32 +261,53 @@ def kalimat_lama(n=4):
 
 
 def bedah_saham(rng, db, kode):
+    """Bedah saham bertulang punggung harga wajar (pemilik 13 Des 2026 21:54, belajar dari reel BUVA yang lebih ringan dan langsung
+    ditangkap): satu pertanyaan "pantasnya berapa?" dijawab bertahap (cara 1, cara 2, garis ukur), lalu maksimal 2 fakta data valu.id
+    yang menjelaskan selisihnya, 1 berita paling relevan dengan dampaknya, penutup yang menjawab hook. Target sekitar 60 detik."""
+    import topik
     d = db[kode]; k = kartu(kode, d)
+    base = topik.harga_wajar(rng, db, kode=kode, gaya_lama=True)  # hw_hook, hw_roe, hw_per/hw_bar, hw_garis, cta
     br = nada_berita(kode, berita(kode))
-    fakta = {"kode": kode, **k["fakta"], **{f"berita_{i+1}": x["isi"] for i, x in enumerate(br)}, "ringkasan_analisa": k["ringkas"]}
-    bid = f", {k['bidang'].lower()}" if k["bidang"] else (f", sektor {k['sektor'].lower()}" if k["sektor"] else "")
-    gerak = (f"harganya {'naik' if k['m6'] >= 0 else 'turun'} {pct(abs(k['m6']), 1)} dalam 6 bulan" if k["m6"] is not None else "")
-    adegan = [{"tpl": "hw_hook", "data": {"kode": kode, "teks": rp(k["p"]), "harga": k["p"], "label": "harga saham sekarang", "sub": "harga wajarnya berapa?"},
-               "n": 2, "warna": "biru",
-               "arah": (f"Kalimat 1 (maks 6 kata): buka dengan {kode}{bid} dan pertanyaan yang memancing. "
-                        f"Kalimat 2: {gerak + ', ' if gerak else ''}kita cek harga wajarnya dan beritanya, pakai bahasa sederhana. "
-                        "JANGAN memakai kata 'kartu'. Bila memakai perumpamaan membeli barang bekas (mis. motor), katakan kita lihat harga "
-                        "wajarnya dulu biar bisa dijual kembali, bukan 'lihat kartunya'. " + _variasi(rng))}]
-    adegan += _adegan_kartu(kode, k)
+    unik = []
+    for x in br:
+        if not any(_mirip(x["isi"], y["isi"]) for y in unik):
+            unik.append(x)
+    br = unik[:1]  # satu berita paling baru/relevan
+    hook, cara1, cara2, garis = base["adegan"][:4]
+    bid = f" ({k['bidang'].lower()})" if k["bidang"] else (f" (sektor {k['sektor'].lower()})" if k["sektor"] else "")
+    hook["data"]["sub"] = "pantasnya berapa?"
+    hook["arah"] = (f"Kalimat 1 (maks 7 kata): harga saham {kode}{bid} sekarang {rp(k['p'])}, dibuat memancing. "
+                    "Kalimat 2: tapi pantasnya berapa? Kita hitung pakai 2 cara gampang. Boleh perumpamaan barang bekas: lihat harga wajarnya "
+                    "dulu biar bisa dijual kembali. JANGAN memakai kata 'kartu'. " + _variasi(rng))
+    gap = k["gap"] or 0; pos = "di bawah" if gap > 0 else "di atas"
+    searah = bool(k["b"]) and ((k["b"] > k["p"]) == (k["f"] > k["p"]))  # rata-rata pasar 5 tahun searah dengan harga wajar
+    if searah:
+        garis["n"] = 3
+        garis["arah"] += (f" Kalimat 3: sebagai pembanding, rata-rata pasar menilai {kode} 5 tahun ke belakang sekitar {rp(k['b'])}, "
+                          "jadi arahnya sama. Pakai istilah 'rata-rata pasar menilai 5 tahun ke belakang'.")
+    fakta = {**base["fakta"], **k["fakta"], **{f"berita_{i+1}": x["isi"] for i, x in enumerate(br)}}
+    alasan = "; ".join(f"{j}: {ket}" for j, ket, _ in k["sehat"])
+    adegan = [hook, cara1, cara2, garis,
+              {"tpl": "hook", "data": {"kicker": "kenapa bisa begitu", "big": kode, "sub": "dari datanya"}, "n": 2, "warna": "emas",
+               "arah": (f"Jelaskan KENAPA harga {pos} harga wajar dengan memilih maksimal 2 fakta paling menjelaskan dari bahan ini, "
+                        "satu fakta per kalimat, tiap angka lengkap dengan pembandingnya, bahasa awam, sambung dari adegan sebelumnya. "
+                        "Tanpa label baik/buruk, tanpa kata 'kartu'. Bahan: " + alasan)}]
     if br:
-        adegan.append(_adegan_berita(kode, br))
-    adegan.append({"tpl": "hook", "data": {"kicker": "intinya", "big": kode, "sub": "yang perlu dipantau"}, "n": 2, "warna": "hijau",
-                   "arah": ("Kalimat 1: rangkum ceritanya dengan jujur dalam bahasa awam: kekuatan perusahaan dan hal yang masih jadi pertanyaan, "
-                            "sambungkan dengan cerita sebelumnya, tanpa label baik/buruk. "
-                            "Kalimat 2: satu hal yang paling perlu dipantau ke depan. Tanpa saran beli/jual. Ringkasan analisa: " + k["ringkas"][:500])})
-    from topik import _cta
-    adegan.append(_cta("Emiten apa yang mau dibongkar berikutnya?", "BBRI" if kode != "BBRI" else "TLKM"))
+        x = br[0]
+        adegan.append({"tpl": "hook", "data": {"kicker": "kabar terbaru", "big": kode, "sub": x["ringkas"]}, "n": 2, "warna": "biru",
+                       "arah": ("Kalimat 1: apa yang terjadi (siapa pelakunya). Kalimat 2: dampaknya ke perusahaan "
+                                f"({x.get('dampak') or 'pendapatan, biaya, kas, utang, atau pemegang saham'}). Tanpa label kabar baik/buruk. "
+                                "Jual-beli saham antar pemegang saham tidak mengubah kas perusahaan. Berita: " + x["isi"])})
+    adegan.append({"tpl": "hook", "data": {"kicker": "jadi", "big": kode, "sub": f"{pct(abs(gap), 0)} {pos} harga wajar" if gap else "harga wajar"},
+                   "n": 2, "warna": "hijau",
+                   "arah": (f"Kalimat 1: jawab pertanyaan pembuka dengan jelas: harga {kode} sekarang {pos} harga wajarnya. "
+                            "Kalimat 2: satu hal yang perlu dipantau ke depan, dari ringkasan analisa. Tanpa saran beli/jual. "
+                            "Ringkasan analisa: " + k["ringkas"][:400])})
+    adegan.append(base["adegan"][-1])  # ajakan komentar
     media = ", ".join(dict.fromkeys(x["media"] for x in br if x.get("media")))
-    return {"topik": "harga_wajar", "kode": kode, "judul": f"Isi kartu {kode}", "fakta": fakta, "adegan": adegan, "tanpa_tokoh": True,
+    return {"topik": "harga_wajar", "kode": kode, "judul": f"Harga wajar {kode}", "fakta": fakta, "adegan": adegan, "tanpa_tokoh": True,
             **({"sumber": "berita " + media} if media else {}),
-            "disclaimer": ("Data kartu emiten dari valu.id (data " + k["asof"] + "). " +
-                           (f"Laporan keuangan {kode} dalam dolar AS, dikonversi ke rupiah. " if (d.get("cur") or "IDR") != "IDR" else "") +
-                           "Harga wajar dari hitungan sederhana valu.id. Bukan rekomendasi beli/jual."),
+            "disclaimer": base["disclaimer"],
             "hashtag": ["#hargawajar", "#saham", f"#{kode.lower()}", "#belajarsaham", "#valuid"], "hindari_kalimat": kalimat_lama()}
 
 
