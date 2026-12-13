@@ -41,6 +41,9 @@ POLA_AI = ["tidak hanya", "bukan sekadar", "bukan hanya soal", "di era", "krusia
            "hal ini menunjukkan", "sangatlah", "luar biasa penting", "game changer", "revolusioner"]
 # Istilah terkunci: humanizer tidak boleh mengubah makna istilah teknis (temuan sampel: "rata-rata pasar" untuk wajar band).
 ISTILAH_SALAH = ["rata-rata pasar", "harga pasar rata-rata", "rata-rata harga pasar"]
+# pemilik 13 Des 2026: sebut "harga wajar", bukan "wajar model"; berita tidak dilabeli langsung baik/buruk (ceritakan dampaknya)
+ISTILAH_GANTI = {"wajar model": "harga wajar", "harga wajar model": "harga wajar"}
+LABEL_BERITA = ["kabar baik", "kabar buruk", "berita baik", "berita buruk"]
 LARANG_SAHAM = ["beli", "jual", "murah", "mahal", "rekomendasi", "undervalued", "overvalued", "target harga", "saatnya", "borong"]
 
 
@@ -99,7 +102,7 @@ BAHASA MANUSIA (hindari pola khas tulisan AI; ini menambah, tidak mengganti atur
   tak dapat dipungkiri. Jangan bahasa jualan. Jangan "para ahli bilang" tanpa nama sumber dari FAKTA.
 - Tebal hanya untuk angka atau kata kunci, bukan hiasan.
 - Pembuka loop dan "Coba bayangkan" dari aturan di atas tetap dipakai; itu bukan pola AI.
-ISTILAH TERKUNCI (jangan diganti padanan yang mengubah makna): "wajar model", "wajar riwayat 5 tahun" (riwayat valuasi, BUKAN
+ISTILAH TERKUNCI (jangan diganti padanan yang mengubah makna): "harga wajar" (hitungan valu.id; JANGAN sebut "wajar model"), "wajar riwayat 5 tahun" (riwayat valuasi, BUKAN
 rata-rata harga pasar), "harga wajar", "laba normal", nama sumber data. Boleh disederhanakan hanya bila maknanya tetap sama.
 {('CATATAN DARI DATA PERFORMA SEBELUMNYA:' + chr(10) + playbook) if playbook else ''}
 
@@ -176,6 +179,10 @@ def cek_manusiawi(ad):
     for k in ks:
         if any(w in k for w in ISTILAH_SALAH):
             salah.append(f"istilah: makna wajar riwayat bergeser jadi rata-rata pasar: {k!r}")
+        if "wajar model" in k:
+            salah.append(f"istilah: sebut 'harga wajar', bukan 'wajar model': {k!r}")
+        if any(w in k for w in LABEL_BERITA):
+            salah.append(f"manusiawi: jangan label kabar baik/buruk, ceritakan dampaknya ke perusahaan: {k!r}")
     return salah
 
 

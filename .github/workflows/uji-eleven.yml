@@ -1,28 +1,38 @@
 name: uji-eleven
-# Uji cadangan suara ElevenLabs: satu kalimat ke prerelease (didengar pemilik). Tidak posting. ~100 kredit.
-on: workflow_dispatch
+# Uji suara cadangan ElevenLabs: beberapa suara/model untuk dipilih pemilik, hasil ke prerelease. Tidak posting. ~120 kredit per contoh.
+on:
+  workflow_dispatch:
+    inputs:
+      suara:
+        description: "daftar nama:voice_id:model dipisah koma"
+        default: "Brian:nPczCjzI2devNBz1zQrb:eleven_multilingual_v2,Liam:TX3LPaxmHKxFdv7VOQHJ:eleven_multilingual_v2,Will:bIHbv24MWmeRgasZH58o:eleven_multilingual_v2,Chris:iP95p4xoKVk53GoZ742B:eleven_multilingual_v2,Liam-v3:TX3LPaxmHKxFdv7VOQHJ:eleven_v3"
 permissions:
   contents: write
 jobs:
   uji:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 10
     env:
       ELEVENLABS_API: ${{ secrets.ELEVENLABS_API }}
       GH_TOKEN: ${{ github.token }}
+      DAFTAR: ${{ inputs.suara }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-      - run: pip install -q -r pipeline/requirements.txt
+      - run: pip install -q -r pipeline/requirements.txt && sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
       - run: |
           cd pipeline && python3 -c "
-          import os, suara, soundfile as sf, urllib.error
-          print('panjang kunci:', len(suara._eleven_key()))
-          vid, nama = suara.eleven_suara(); print('suara:', nama, vid)
-          try:
-              y, sr, m = suara.tts_eleven('Harga saham DEWA hari ini dua ratus enam puluh dua rupiah. Model kami menghitung wajarnya sekitar seratus sembilan rupiah.')
-          except urllib.error.HTTPError as e:
-              print('tts:', e.code, e.read()[:300]); raise SystemExit(1)
-          sf.write('../uji-eleven.wav', y, sr); print('model:', m, 'durasi', round(len(y)/sr, 2), 'detik')"
-      - run: gh release create "uji-eleven-${{ github.run_id }}" uji-eleven.wav --prerelease --title "uji eleven" --notes "uji" -R "$GITHUB_REPOSITORY"
+          import os, subprocess, suara, soundfile as sf, urllib.error
+          teks = 'Coba tebak. Harga AADI sembilan ribu seratus dua puluh lima rupiah. Tapi kasnya justru lagi tebal-tebalnya!'
+          for x in os.environ['DAFTAR'].split(','):
+              nama, vid, model = x.split(':')
+              suara._ELEVEN.update(id=vid, nama=nama); suara.ELEVEN_MODEL = model
+              try:
+                  y, sr, m = suara.tts_eleven(teks)
+              except urllib.error.HTTPError as e:
+                  print(nama, 'gagal', e.code, e.read()[:200]); continue
+              sf.write(f'../{nama}.wav', y, sr)
+              subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', f'../{nama}.wav', '-b:a', '128k', f'../suara-{nama}.mp3'], check=True)
+              print(nama, model, 'durasi', round(len(y) / sr, 2))"
+      - run: gh release create "uji-eleven-${{ github.run_id }}" suara-*.mp3 --prerelease --title "uji suara eleven" --notes "uji" -R "$GITHUB_REPOSITORY"

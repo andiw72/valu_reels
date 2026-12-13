@@ -86,13 +86,15 @@ def _potong(t, n=38):
 
 
 def nada_berita(kode, items):
-    """Gemini menandai tiap berita: baik / waspada / netral, plus ringkasan sangat sederhana (tanpa angka baru)."""
+    """Gemini menandai tiap berita: baik / waspada / netral, ringkasan sangat sederhana, dan dampaknya ke perusahaan (tanpa angka baru).
+    Pemilik 13 Des 2026: di video jangan langsung label baik/buruk; tampilkan dan ceritakan dampaknya ke perusahaan."""
     if not items:
         return []
     import gemini
-    p = (f"Untuk investor pemula, tandai tiap berita tentang saham {kode}: 'baik' (kabar baik untuk perusahaan/pemegang saham), "
-         "'waspada' (perlu diwaspadai), atau 'netral'. Tulis ringkas maksimal 9 kata dengan bahasa sederhana, angka hanya yang "
-         "tertulis di berita. Jawab JSON: [{\"i\": 0, \"nada\": \"baik\", \"ringkas\": \"...\"}]\n" +
+    p = (f"Untuk investor pemula, nilai tiap berita tentang saham {kode}: 'baik' (kabar baik untuk perusahaan/pemegang saham), "
+         "'waspada' (perlu diwaspadai), atau 'netral'. Tulis 'ringkas' maksimal 9 kata dengan bahasa sederhana, dan 'dampak' maksimal "
+         "6 kata: akibatnya ke perusahaan (pendapatan, biaya, kas, utang, produksi, atau pemegang saham), tanpa kata baik/buruk. "
+         "Angka hanya yang tertulis di berita. Jawab JSON: [{\"i\": 0, \"nada\": \"baik\", \"ringkas\": \"...\", \"dampak\": \"...\"}]\n" +
          json.dumps([{"i": i, "berita": x["isi"]} for i, x in enumerate(items)], ensure_ascii=False))
     try:
         _, t = gemini.tanya(p, as_json=True, temperature=0.2)
@@ -105,7 +107,10 @@ def nada_berita(kode, items):
         ring = _potong(str(r.get("ringkas") or x["isi"]))
         if set(re.findall(r"\d+", ring)) - set(re.findall(r"\d+", x["isi"])):  # angka baru di ringkasan: pakai teks asli
             ring = _potong(x["isi"])
-        out.append({**x, "nada": nada, "ringkas": ring})
+        dmp = _potong(str(r.get("dampak") or ""), 40)
+        if set(re.findall(r"\d+", dmp)) - set(re.findall(r"\d+", x["isi"])):
+            dmp = ""
+        out.append({**x, "nada": nada, "ringkas": ring, "dampak": dmp})
     return out
 
 
@@ -133,12 +138,12 @@ def kartu(kode, d):
     nr, cfo, ni, ff, dps, m6 = (_f(d, k) for k in ("nr", "cfo", "nittm", "ff", "dps", "m6"))
     nrl = d.get("nrl") or ""; svf = d.get("svf") or "na"; bank = d.get("fam") == "A"
     asof = _tgl(str(d.get("asof") or "").split(" ")[0])
-    fakta = {f"{kode}_harga": rp(p), f"{kode}_wajar_model": rp(f), f"{kode}_data_per": asof}
+    fakta = {f"{kode}_harga": rp(p), f"{kode}_harga_wajar": rp(f), f"{kode}_data_per": asof}
     if b:
         fakta[f"{kode}_wajar_band"] = rp(b)
     gap = (f / p - 1) * 100 if p and f else None
     if gap is not None:
-        fakta[f"{kode}_selisih_model"] = f"{num(abs(gap), 0)}% {'di bawah' if gap > 0 else 'di atas'} harga wajar model"
+        fakta[f"{kode}_selisih_harga_wajar"] = f"{num(abs(gap), 0)}% {'di bawah' if gap > 0 else 'di atas'} harga wajar"
     sehat = []  # (judul, keterangan, nada)
     if nr is not None and not bank:
         ket = {"puncak": "sedang puncak", "normal": "level biasa", "stabil": "stabil", "bawah": "di bawah biasa"}.get(nrl, nrl)
@@ -173,29 +178,34 @@ def kartu(kode, d):
 
 def _adegan_kartu(kode, k, duo=False):
     rows = [{"label": "Harga sekarang", "nilai": k["p"], "teks": rp(k["p"]), "warna": "abu"},
-            {"label": "Wajar model valu.id", "nilai": k["f"], "teks": rp(k["f"]), "warna": "hijau" if (k["gap"] or 0) > 0 else "emas", "sorot": True}]
+            {"label": "Harga wajar valu.id", "nilai": k["f"], "teks": rp(k["f"]), "warna": "hijau" if (k["gap"] or 0) > 0 else "emas", "sorot": True}]
     if k["b"]:
         rows.append({"label": "Wajar riwayat 5 tahun", "nilai": k["b"], "teks": rp(k["b"]), "warna": "biru"})
     pos = "di bawah" if (k["gap"] or 0) > 0 else "di atas"
     a1 = {"tpl": "banding", "data": {"judul": f"{kode}, data {k['asof']}", "rows": rows}, "n": 3 if not duo else 2, "warna": "biru",
-          "arah": (f"Kalimat 1: harga {kode} sekarang {rp(k['p'])}, hitungan wajar model sekitar {rp(k['f'])}, jadi harga {pos} wajar model. "
+          "arah": (f"Kalimat 1: harga {kode} sekarang {rp(k['p'])}, harga wajarnya menurut hitungan valu.id sekitar {rp(k['f'])}, "
+                   f"jadi harga {pos} harga wajar. Sebut 'harga wajar', jangan 'wajar model'. "
                    + (f"Kalimat 2: kalau pakai rata-rata valuasi 5 tahun terakhir, wajarnya sekitar {rp(k['b'])}. " if k["b"] else
                       "Kalimat 2: riwayat valuasinya belum cukup panjang untuk pembanding 5 tahun. ")
                    + ("" if duo else "Kalimat 3: jelaskan dengan bahasa awam kenapa dua angka itu bisa beda (laba sekarang vs kebiasaan pasar menilainya). ")
                    + "Jangan pakai kata beli, jual, murah, mahal, atau rekomendasi.")}
     items = [{"t": j, "s": ket} for j, ket, _ in k["sehat"][:4]]
-    a2 = {"tpl": "daftar", "data": {"judul": f"cek kesehatan {kode}", "items": items}, "n": min(4, len(items)) if not duo else 2, "warna": "emas",
-          "arah": ("Bacakan isi daftar dengan bahasa sederhana, satu kalimat per baris, tandai mana yang kabar baik dan mana yang perlu diwaspadai: "
-                   + "; ".join(f"{j}: {ket} ({nd})" for j, ket, nd in k["sehat"][:4]))}
+    a2 = {"tpl": "daftar", "data": {"judul": f"kondisi {kode}", "items": items, "ikon": "nomor"}, "n": min(4, len(items)) if not duo else 2, "warna": "emas",
+          "arah": ("JANGAN membacakan seperti ceklis. Ceritakan kesehatan perusahaan sebagai satu alur sebab-akibat yang menyambung "
+                   "antar kalimat (mis. laba, lalu apakah laba itu benar jadi uang masuk, lalu apakah cukup untuk bayar utang, lalu sisa untuk "
+                   "pemegang saham). Tiap kalimat: apa artinya bagi perusahaan dan pemegang saham, bahasa awam, tanpa label 'baik'/'buruk'. "
+                   "Bahan: " + "; ".join(f"{j}: {ket} ({nd})" for j, ket, nd in k["sehat"][:4]))}
     return [a1, a2] if items else [a1]
 
 
 def _adegan_berita(kode, br):
-    items = [{"t": x["ringkas"], "s": ("kabar baik" if x["nada"] == "baik" else "perlu diwaspadai" if x["nada"] == "waspada" else "kabar netral")}
-             for x in br[:3]]
-    return {"tpl": "daftar", "data": {"judul": f"kabar terbaru {kode}", "items": items}, "n": len(items), "warna": "biru",
-            "arah": ("Satu kalimat per berita, bahasa sederhana, sebut apakah ini kabar baik atau perlu diwaspadai dan kenapa: "
-                     + " | ".join(f"[{x['nada']}] {x['isi']}" for x in br[:3]))}
+    # pemilik 13 Des 2026: jangan langsung label baik/buruk; tampilkan dampaknya ke perusahaan dan ceritakan pertimbangannya
+    items = [{"t": x["ringkas"], "s": ("dampak: " + x["dampak"]) if x.get("dampak") else ""} for x in br[:3]]
+    return {"tpl": "daftar", "data": {"judul": f"kabar terbaru {kode}", "items": items, "ikon": "nomor"}, "n": len(items), "warna": "biru",
+            "arah": ("Satu kalimat per berita, bercerita: apa yang terjadi lalu apa dampaknya ke perusahaan (pendapatan, biaya, kas, utang, "
+                     "produksi, atau pemegang saham) dan apa yang perlu ditimbang penonton. JANGAN memakai label 'kabar baik', 'kabar buruk', "
+                     "atau 'perlu diwaspadai'; biarkan penonton menilai dari dampaknya. Bahan: "
+                     + " | ".join(f"[{x['nada']}; dampak: {x.get('dampak', '')}] {x['isi']}" for x in br[:3]))}
 
 
 def bedah_saham(rng, db, kode):
@@ -212,7 +222,8 @@ def bedah_saham(rng, db, kode):
     if br:
         adegan.append(_adegan_berita(kode, br))
     adegan.append({"tpl": "hook", "data": {"kicker": "intinya", "big": kode, "sub": "yang perlu dipantau"}, "n": 2, "warna": "hijau",
-                   "arah": ("Kalimat 1: rangkum kondisinya dengan jujur dalam bahasa awam (yang bagus dan yang perlu diwaspadai) berdasarkan ringkasan analisa. "
+                   "arah": ("Kalimat 1: rangkum ceritanya dengan jujur dalam bahasa awam: kekuatan perusahaan dan hal yang masih jadi pertanyaan, "
+                            "sambungkan dengan cerita sebelumnya, tanpa label baik/buruk. "
                             "Kalimat 2: satu hal yang paling perlu dipantau ke depan. Tanpa saran beli/jual. Ringkasan analisa: " + k["ringkas"][:500])})
     from topik import _cta
     adegan.append(_cta("Emiten apa yang mau dibongkar berikutnya?", "BBRI" if kode != "BBRI" else "TLKM"))
@@ -221,7 +232,7 @@ def bedah_saham(rng, db, kode):
             **({"sumber": "berita " + media} if media else {}),
             "disclaimer": ("Data kartu emiten dari valu.id (data " + k["asof"] + "). " +
                            (f"Laporan keuangan {kode} dalam dolar AS, dikonversi ke rupiah. " if (d.get("cur") or "IDR") != "IDR" else "") +
-                           "Hitungan model sederhana. Bukan rekomendasi beli/jual."),
+                           "Harga wajar dari hitungan sederhana valu.id. Bukan rekomendasi beli/jual."),
             "hashtag": ["#hargawajar", "#saham", f"#{kode.lower()}", "#belajarsaham", "#valuid"]}
 
 
@@ -248,5 +259,5 @@ def bedah_duo(rng, db, k1, k2, kaitan):
     return {"topik": "harga_wajar", "kode": k1, "kode_list": [k1, k2], "judul": f"{k1} dan {k2}: satu keluarga", "fakta": fakta, "adegan": adegan,
             "tanpa_tokoh": True, "sumber": kaitan["sumber"],
             "disclaimer": (f"Data kartu emiten dari valu.id (data {ka['asof']}). Laporan keuangan {k1} dan {k2} dalam dolar AS, "
-                           "dikonversi ke rupiah. Hitungan model sederhana. Bukan rekomendasi beli/jual."),
+                           "dikonversi ke rupiah. Harga wajar dari hitungan sederhana valu.id. Bukan rekomendasi beli/jual."),
             "hashtag": ["#hargawajar", "#saham", f"#{k1.lower()}", f"#{k2.lower()}", "#belajarsaham", "#valuid"]}

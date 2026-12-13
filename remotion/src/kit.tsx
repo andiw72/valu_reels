@@ -111,6 +111,34 @@ export const Stamp: React.FC<{x: number; y: number; k: number; color: string; ch
 
 /** Subtitle potongan pendek (1-3 kata) seperti referensi pemilik 9 Des 2026: besar, putih, berganti mengikuti ucapan.
  *  Pita aman x 120-850, y 1080-1340. Kata kunci (**tebal**) berwarna aksen. */
+// Panjang ucapan (huruf) satu kata tampilan: angka dieja seperti narasi ("Rp9.125" = "sembilan ribu seratus dua puluh lima rupiah").
+// Dipakai untuk waktu potongan subtitle supaya selaras dengan audio (pemilik 13 Des 2026: subtitle mendahului suara saat ada angka).
+const SATUAN = ['', 'satu', 'dua', 'tiga', 'empat', 'lima', 'enam', 'tujuh', 'delapan', 'sembilan', 'sepuluh', 'sebelas'];
+const eja = (n: number): string => {
+  n = Math.floor(n);
+  if (n < 12) return SATUAN[n];
+  if (n < 20) return eja(n - 10) + ' belas';
+  if (n < 100) return eja(Math.floor(n / 10)) + ' puluh ' + eja(n % 10);
+  if (n < 200) return 'seratus ' + eja(n - 100);
+  if (n < 1000) return eja(Math.floor(n / 100)) + ' ratus ' + eja(n % 100);
+  if (n < 2000) return 'seribu ' + eja(n - 1000);
+  if (n < 1e6) return eja(Math.floor(n / 1000)) + ' ribu ' + eja(n % 1000);
+  if (n < 1e9) return eja(Math.floor(n / 1e6)) + ' juta ' + eja(n % 1e6);
+  if (n < 1e12) return eja(Math.floor(n / 1e9)) + ' miliar ' + eja(n % 1e9);
+  return eja(Math.floor(n / 1e12)) + ' triliun ' + eja(n % 1e12);
+};
+export const ucapLen = (w: string): number => {
+  const m = w.match(/\d[\d.]*(,\d+)?/);
+  if (!m) return w.length;
+  const [bulat, desimal] = m[0].replace(/\./g, '').split(',');
+  let t = eja(parseInt(bulat, 10) || 0) || 'nol';
+  if (desimal) t += ' koma ' + desimal.split('').map((c) => SATUAN[+c] || 'nol').join(' ');
+  if (/rp/i.test(w)) t += ' rupiah';
+  if (w.includes('%')) t += ' persen';
+  const sisa = w.replace(/rp/i, '').replace(m[0], '').replace(/[%.,!?:;]/g, '').trim();
+  return t.replace(/\s+/g, ' ').trim().length + (sisa ? sisa.length + 1 : 0);
+};
+
 export const Captions: React.FC<{caps: Cap[]; accent: string}> = ({caps, accent}) => {
   const t = useT();
   const cap = caps.find((c) => t >= c.at && t < c.at + c.dur);
@@ -132,7 +160,7 @@ export const Captions: React.FC<{caps: Cap[]; accent: string}> = ({caps, accent}
     if (cur.length >= 3 || /[.,!?:;]$/.test(o.w)) { chunks.push(cur); cur = []; }
   });
   if (cur.length) chunks.push(cur);
-  const lens = chunks.map((c) => c.map((x) => x.w).join(' ').length + 3); const tot = lens.reduce((a, b) => a + b, 0);
+  const lens = chunks.map((c) => c.reduce((a, x) => a + ucapLen(x.w) + 1, 0) + 2); const tot = lens.reduce((a, b) => a + b, 0);
   let acc = 0; const at = lens.map((l) => { const v = cap.at + (acc / tot) * cap.sp; acc += l; return v; });
   let idx = 0; at.forEach((v, i) => { if (t >= v - 0.02) idx = i; });
   const ch = chunks[idx]; const k = interpolate(t, [at[idx], at[idx] + 0.08], [0.85, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});

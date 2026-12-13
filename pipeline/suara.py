@@ -190,7 +190,9 @@ def eleven_suara():
 
 def tts_eleven(teks):
     vid, _ = eleven_suara()
-    body = {"text": teks, "model_id": ELEVEN_MODEL, "voice_settings": {"stability": 0.45, "similarity_boost": 0.8, "style": 0.3}}
+    vs = {"stability": 0.5, "similarity_boost": 0.8} if ELEVEN_MODEL == "eleven_v3" else \
+        {"stability": 0.35, "similarity_boost": 0.8, "style": 0.55, "use_speaker_boost": True}  # lebih ekspresif (pemilik 13 Des 2026)
+    body = {"text": teks, "model_id": ELEVEN_MODEL, "voice_settings": vs}
     req = urllib.request.Request(f"{ELEVEN_URL}/text-to-speech/{vid}?output_format=pcm_24000", data=json.dumps(body).encode(),
                                  headers={"xi-api-key": _eleven_key(), "Content-Type": "application/json"}, method="POST")
     with urllib.request.urlopen(req, timeout=180) as f:

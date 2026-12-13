@@ -112,7 +112,8 @@ export const Daftar: React.FC<TplProps> = ({d, caps, t, fps, accent}) => {
             gap: 22, padding: '0 24px', fontFamily: FONT, opacity: Math.min(1, k * 1.5), transform: `translateY(${(1 - k) * 24}px)`}}>
             <div style={{width: 54, height: 54, borderRadius: 27, flexShrink: 0, background: done > 0 ? accent : 'transparent',
               border: `3px solid ${accent}`, display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#07130E', fontSize: 30, fontWeight: 900}}>
-              {done > 0.5 ? '✓' : <span style={{color: accent}}>{i + 1}</span>}
+              {/* ikon 'nomor' (kartu emiten, pemilik 13 Des 2026): tanpa tanda centang, supaya tidak terasa ceklis lolos/gagal */}
+              {done > 0.5 && d.ikon !== 'nomor' ? '✓' : <span style={{color: done > 0 ? '#07130E' : accent}}>{i + 1}</span>}
             </div>
             <div style={{flex: 1, minWidth: 0}}>
               <div style={{fontSize: fit(it.t, VW - 140, 42, 30, 0.56), fontWeight: 800, color: C.text, whiteSpace: 'nowrap'}}>{it.t}</div>

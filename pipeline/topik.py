@@ -418,8 +418,8 @@ def harga_wajar(rng, db=None, hindari=(), kode=None, gaya_lama=False):
             adeg2,
             {"tpl": "hw_garis", "data": {"judul": f"{k}, data {asof}", "sub": "rata-rata dua cara", "harga": p, "cara1": froe, "cara2": kedua, "wajar": f,
                                          "lab1": "cara 1", "lab2": "cara 2"}, "n": 2, "warna": "hijau" if gap > 0 else "emas",
-             "arah": f"Kalimat 1: rata-rata kedua cara, harga wajar model sekitar {rp(f)}. Kalimat 2: harga sekarang {num(abs(gap), 0)}% {posisi} "
-                     "harga wajar model. Jangan pakai kata beli, jual, murah, mahal, atau rekomendasi."},
+             "arah": f"Kalimat 1: rata-rata kedua cara, harga wajar sekitar {rp(f)}. Kalimat 2: harga sekarang {num(abs(gap), 0)}% {posisi} "
+                     "harga wajar. Jangan pakai kata beli, jual, murah, mahal, atau rekomendasi."},
             _cta("Emiten apa yang mau dihitung berikutnya?", "TLKM" if k != "TLKM" else "BBRI"),
         ],
         "disclaimer": ("Hitungan model sederhana. " + (f"Laporan keuangan {k} dalam dolar AS, dikonversi kurs {rp(float(kx['v']))} "
@@ -493,7 +493,7 @@ def rapikan_2027(rng):
 
 
 def bedah_kilat(rng, db=None, kode=(), hindari=()):
-    """Bedah kilat 3 emiten dari antrean request (pemilik 11 Des 2026): tiap emiten harga sekarang, dua cara, harga wajar model.
+    """Bedah kilat 3 emiten dari antrean request (pemilik 11 Des 2026): tiap emiten harga sekarang, dua cara, harga wajar.
     Dipakai saat antrean valid > permintaan.KILAT, di slot pengisi rotasi. Gaya grafik profesional tanpa tokoh."""
     db = db or emiten_db(); valid = set(calon_wajar(db))
     ks = [k for k in kode if k in valid][:3]
@@ -514,7 +514,7 @@ def bedah_kilat(rng, db=None, kode=(), hindari=()):
                                                     "harga": p, "cara1": froe, "cara2": kedua, "wajar": f, "lab1": "cara 1", "lab2": "cara 2"},
                        "n": 2, "warna": "hijau" if gap > 0 else "emas", "pas": True,
                        "arah": (f"Kalimat 1: {k} sekarang {rp(p)}; cara 1 sekitar {rp(froe)}, cara 2 sekitar {rp(kedua)}. "
-                                f"Kalimat 2: rata-ratanya {rp(f)}, harga sekarang {num(abs(gap), 0)}% {posisi} harga wajar model. "
+                                f"Kalimat 2: rata-ratanya {rp(f)}, harga sekarang {num(abs(gap), 0)}% {posisi} harga wajar. "
                                 "Jangan pakai kata beli, jual, murah, mahal, atau rekomendasi.")})
     adegan.append(_cta("Emiten apa yang mau dihitung berikutnya?", "TLKM" if "TLKM" not in ks else "BBRI"))
     return {"topik": "bedah_kilat", "kode_list": ks, "judul": "Bedah kilat " + ", ".join(ks), "fakta": fakta, "adegan": adegan, "tanpa_tokoh": True,

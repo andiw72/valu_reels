@@ -167,11 +167,11 @@ export const HwGaris: React.FC<TplProps> = ({d, caps, t, fps}) => {
       {pin(d.cara1, C.dim, d.lab1 ?? 'cara 1', rp(d.cara1), prog(t, t0 + 0.3, t0 + 0.6), false, false, sisi(d.cara1, d.cara2))}
       {pin(d.cara2, C.dim, d.lab2 ?? 'cara 2', rp(d.cara2), prog(t, t0 + 0.5, t0 + 0.8), false, false, sisi(d.cara2, d.cara1))}
       {pin(d.harga, BLUE, 'harga kini', rp(d.harga), prog(t, t0 + 0.1, t0 + 0.4), true, false, sisi(d.harga, d.wajar))}
-      {pin(d.wajar, bawah ? TEAL : GOLD, 'harga wajar model', rp(d.wajar), kW, true, true, sisi(d.wajar, d.harga))}
+      {pin(d.wajar, bawah ? TEAL : GOLD, 'harga wajar', rp(d.wajar), kW, true, true, sisi(d.wajar, d.harga))}
       <div style={{position: 'absolute', left: Z.x0, top: 900, width: VW, textAlign: 'center', fontFamily: FONT, opacity: kBand,
         transform: `scale(${interpolate(kBand, [0, 1], [0.9, 1])})`}}>
         <span style={{fontSize: 44, fontWeight: 900, color: bawah ? TEAL : GOLD}}>{pct}%</span>
-        <span style={{fontSize: 36, fontWeight: 700, color: C.text}}>{bawah ? ' di bawah harga wajar model' : ' di atas harga wajar model'}</span>
+        <span style={{fontSize: 36, fontWeight: 700, color: C.text}}>{bawah ? ' di bawah harga wajar' : ' di atas harga wajar'}</span>
       </div>
     </>
   );
