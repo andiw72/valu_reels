@@ -280,3 +280,8 @@
 - Suara cadangan ElevenLabs bawaan: Liam + eleven_v3 (uji 19:00 WIB: variasi nada 5,5 semitone vs Brian 3,0; Chris v2 4,5; ASR WER 0,068).
 - Pemilik 19:00 WIB: AADI (2026-12-13-q1, terbit 18:43 WIB) dihapus dan diganti versi aturan baru (2026-12-13-q1b). Workflow `ig-hapus`
   (manual, hanya atas permintaan pemilik) + `ig.hapus`; status riwayat "dihapus" dianggap selesai oleh antrean detak (draf lama tidak terbit ulang).
+- Draf AADI q1b (19:45 WIB) tidak diterbitkan: naskah menyebut transaksi Saratoga Rp17,5 triliun seolah kas AADI berkurang (salah: jual-beli
+  antar pemegang saham tidak mengubah kas perusahaan), berita dividen kembar (AADI = Adaro Andalan), teks berita terpotong "…", label kartu
+  masih bahasa aplikasi. Perbaikan: buang berita kembar (`kartu._mirip`), ringkas maks 34 huruf tanpa elipsis, arahan berita membedakan
+  kas perusahaan vs transaksi pemegang saham dan melarang menjumlahkan angka antar berita, label kartu ramah ("sekitar biasanya, 0,75 kali
+  laba normal", "kas cukup menutup utang", "Rp532 per saham setahun"), angka di narasi wajib lengkap dengan pembandingnya.

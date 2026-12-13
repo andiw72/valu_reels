@@ -82,7 +82,17 @@ def berita_rss(kode, maks=4, hari=30):
 
 
 def _potong(t, n=38):
-    return t if len(t) <= n else t[:n].rsplit(" ", 1)[0] + "…"
+    return t if len(t) <= n else t[:n].rsplit(" ", 1)[0].rstrip(",;:-")  # tanpa elipsis di layar (13 Des 2026)
+
+
+def _mirip(a, b):
+    """Berita kembar (mis. AADI dan Adaro Andalan = perusahaan yang sama, dividen interim yang sama)."""
+    import re as _re
+    na = {x.replace(",", ".")[:4] for x in _re.findall(r"\d+(?:[.,]\d+)?", a)}
+    nb = {x.replace(",", ".")[:4] for x in _re.findall(r"\d+(?:[.,]\d+)?", b)}
+    wa, wb = set(_re.findall(r"[a-z]{4,}", a.lower())), set(_re.findall(r"[a-z]{4,}", b.lower()))
+    jac = len(wa & wb) / max(1, len(wa | wb))
+    return jac >= 0.45 or (bool(na & nb) and jac >= 0.2)
 
 
 def nada_berita(kode, items):
@@ -92,7 +102,7 @@ def nada_berita(kode, items):
         return []
     import gemini
     p = (f"Untuk investor pemula, nilai tiap berita tentang saham {kode}: 'baik' (kabar baik untuk perusahaan/pemegang saham), "
-         "'waspada' (perlu diwaspadai), atau 'netral'. Tulis 'ringkas' maksimal 9 kata dengan bahasa sederhana, dan 'dampak' maksimal "
+         "'waspada' (perlu diwaspadai), atau 'netral'. Tulis 'ringkas' maksimal 6 kata (maks 34 huruf) dengan bahasa sederhana, dan 'dampak' maksimal "
          "6 kata: akibatnya ke perusahaan (pendapatan, biaya, kas, utang, produksi, atau pemegang saham), tanpa kata baik/buruk. "
          "Angka hanya yang tertulis di berita. Jawab JSON: [{\"i\": 0, \"nada\": \"baik\", \"ringkas\": \"...\", \"dampak\": \"...\"}]\n" +
          json.dumps([{"i": i, "berita": x["isi"]} for i, x in enumerate(items)], ensure_ascii=False))
@@ -146,21 +156,21 @@ def kartu(kode, d):
         fakta[f"{kode}_selisih_harga_wajar"] = f"{num(abs(gap), 0)}% {'di bawah' if gap > 0 else 'di atas'} harga wajar"
     sehat = []  # (judul, keterangan, nada)
     if nr is not None and not bank:
-        ket = {"puncak": "sedang puncak", "normal": "level biasa", "stabil": "stabil", "bawah": "di bawah biasa"}.get(nrl, nrl)
-        sehat.append(("Laba", f"{num(nr, 2)}x laba normal ({ket})", "waspada" if nrl == "puncak" else "baik" if nrl in ("normal", "stabil") else "netral"))
-        fakta[f"{kode}_laba_vs_normal"] = f"{num(nr, 2)}x laba normal ({nrl})"
+        ket = {"puncak": "sedang di puncak", "normal": "sekitar biasanya", "stabil": "stabil", "bawah": "di bawah biasanya"}.get(nrl, nrl)
+        sehat.append(("Laba", f"{ket}, {num(nr, 2)} kali laba normal", "waspada" if nrl == "puncak" else "baik" if nrl in ("normal", "stabil") else "netral"))
+        fakta[f"{kode}_laba_vs_normal"] = f"laba sekarang {num(nr, 2)} kali laba normalnya ({ket})"
     elif nr is not None:
         sehat.append(("Laba", "laba stabil" if nrl == "stabil" else f"laba {nrl}", "baik" if nrl == "stabil" else "netral"))
     if cfo is not None and ni and ni > 0 and not bank:
         r = cfo / ni
-        sehat.append(("Uang masuk nyata", f"kas operasi {num(r, 1)}x laba bersih", "baik" if r >= 0.8 else "waspada" if r < 0.5 else "netral"))
-        fakta[f"{kode}_kas_vs_laba"] = f"kas operasi {num(r, 1)}x laba bersih"
+        sehat.append(("Uang masuk nyata", f"kas dari usaha {num(r, 1)} kali laba bersih", "baik" if r >= 0.8 else "waspada" if r < 0.5 else "netral"))
+        fakta[f"{kode}_kas_vs_laba"] = f"uang tunai dari usaha {num(r, 1)} kali laba bersih"
     if svf in ("ok", "fail", "warn"):
-        sehat.append(("Kemampuan bayar utang", {"ok": "lolos cek", "fail": "gagal cek", "warn": "perlu perhatian"}[svf],
+        sehat.append(("Kemampuan bayar utang", {"ok": "kas cukup menutup utang", "fail": "kas kurang untuk utang", "warn": "perlu perhatian"}[svf],
                       {"ok": "baik", "fail": "waspada", "warn": "waspada"}[svf]))
     if dps is not None and p:
         dy = dps / p * 100
-        sehat.append(("Dividen", f"{rp(dps)}/saham setahun ({pct(dy, 1)})" if dps > 0 else "belum ada dividen rutin",
+        sehat.append(("Dividen", f"{rp(dps)} per saham setahun ({pct(dy, 1)})" if dps > 0 else "belum ada dividen rutin",
                       "baik" if dy >= 3 else "netral"))
         fakta[f"{kode}_dividen"] = f"{rp(dps)} per saham ({pct(dy, 1)})"
     if m6 is not None:
@@ -191,7 +201,8 @@ def _adegan_kartu(kode, k, duo=False):
                    + "Jangan pakai kata beli, jual, murah, mahal, atau rekomendasi.")}
     items = [{"t": j, "s": ket} for j, ket, _ in k["sehat"][:4]]
     a2 = {"tpl": "daftar", "data": {"judul": f"kondisi {kode}", "items": items, "ikon": "nomor"}, "n": min(4, len(items)) if not duo else 2, "warna": "emas",
-          "arah": ("JANGAN membacakan seperti ceklis. Ceritakan kesehatan perusahaan sebagai satu alur sebab-akibat yang menyambung "
+          "arah": ("JANGAN membacakan seperti ceklis. Tiap angka disebut lengkap dengan pembandingnya (mis. '0,75 kali laba normalnya', "
+                   "'Rp532 per saham setahun'), tidak menggantung.  Ceritakan kesehatan perusahaan sebagai satu alur sebab-akibat yang menyambung "
                    "antar kalimat (mis. laba, lalu apakah laba itu benar jadi uang masuk, lalu apakah cukup untuk bayar utang, lalu sisa untuk "
                    "pemegang saham). Tiap kalimat: apa artinya bagi perusahaan dan pemegang saham, bahasa awam, tanpa label 'baik'/'buruk'. "
                    "Bahan: " + "; ".join(f"{j}: {ket} ({nd})" for j, ket, nd in k["sehat"][:4]))}
@@ -200,11 +211,18 @@ def _adegan_kartu(kode, k, duo=False):
 
 def _adegan_berita(kode, br):
     # pemilik 13 Des 2026: jangan langsung label baik/buruk; tampilkan dampaknya ke perusahaan dan ceritakan pertimbangannya
+    unik = []
+    for x in br:  # buang berita kembar (judul berbeda, peristiwa sama)
+        if not any(_mirip(x["isi"], y["isi"]) for y in unik):
+            unik.append(x)
+    br = unik
     items = [{"t": x["ringkas"], "s": ("dampak: " + x["dampak"]) if x.get("dampak") else ""} for x in br[:3]]
     return {"tpl": "daftar", "data": {"judul": f"kabar terbaru {kode}", "items": items, "ikon": "nomor"}, "n": len(items), "warna": "biru",
             "arah": ("Satu kalimat per berita, bercerita: apa yang terjadi lalu apa dampaknya ke perusahaan (pendapatan, biaya, kas, utang, "
                      "produksi, atau pemegang saham) dan apa yang perlu ditimbang penonton. JANGAN memakai label 'kabar baik', 'kabar buruk', "
-                     "atau 'perlu diwaspadai'; biarkan penonton menilai dari dampaknya. Bahan: "
+                     "atau 'perlu diwaspadai'; biarkan penonton menilai dari dampaknya. Bedakan uang perusahaan dan transaksi pemegang saham: "
+                     "jual-beli saham antar pemegang saham (mis. investor membeli saham dari pemegang lama) TIDAK mengubah kas perusahaan. "
+                     "Jangan menjumlahkan atau menggabungkan angka dari berita yang berbeda. Sebut siapa pelakunya. Bahan: "
                      + " | ".join(f"[{x['nada']}; dampak: {x.get('dampak', '')}] {x['isi']}" for x in br[:3]))}
 
 
