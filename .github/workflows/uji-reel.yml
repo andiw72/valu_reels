@@ -31,6 +31,7 @@ jobs:
       CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
       CF_AI_TOKEN: ${{ secrets.CF_AI_TOKEN }}
       PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+      PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
       BERITA_LINK: ${{ inputs.berita_link }}
       SUARA_UJI: ${{ inputs.suara == 'uji' && '1' || '0' }}
       VOXEL: ${{ inputs.voxel }}

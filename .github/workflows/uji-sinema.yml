@@ -19,6 +19,7 @@ jobs:
       CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
       CF_AI_TOKEN: ${{ secrets.CF_AI_TOKEN }}
       PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+      PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
       GCP_TTS_KEY: ${{ secrets.GCP_TTS_KEY }}
       GCP_SA_JSON: ${{ secrets.GCP_SA_JSON }}
       VOXEL: "0"

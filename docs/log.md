@@ -248,3 +248,5 @@
   (`PEXELS_API_KEY`; kata kunci `cari` dari `sinema.rencana`, cadangan dari deskripsi gambar). Foto Pexels = kredit "Foto: Pexels (fotografer)"
   di caption (syarat API Pexels). Ditolak: Gemini image (tanpa tier gratis), Hugging Face (kredit < $0,10/bulan), Together schnell-Free
   (promo, deprecation), NVIDIA (FLUX.1 dev nonkomersial), Pollinations (watermark, lisensi tidak jelas), akun Cloudflare kedua.
+- Pexels menghentikan penerbitan kunci API baru (13 Des 2026). Tambah Pixabay (`PIXABAY_API_KEY`, 100 permintaan/60 detik, foto diunduh,
+  sumber di caption). Urutan foto stok: Pexels bila kunci ada, lalu Pixabay.

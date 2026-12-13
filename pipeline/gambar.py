@@ -119,6 +119,36 @@ def _kata_kunci(prompt):
     return " ".join(kata[:4])
 
 
+def _pixabay(cari, path):
+    """Foto stok Pixabay (cadangan bila Pexels tidak ada). Unduh lalu simpan sendiri (Pixabay melarang hotlink permanen)."""
+    key = os.environ.get("PIXABAY_API_KEY")
+    if not key or not cari:
+        raise RuntimeError("pixabay: tidak ada PIXABAY_API_KEY atau kata kunci")
+    import hashlib
+    q = urllib.parse.urlencode({"key": key, "q": cari[:100], "image_type": "photo", "orientation": "vertical", "safesearch": "true",
+                                "per_page": 20, "min_height": 1200})
+    with urllib.request.urlopen(urllib.request.Request(f"https://pixabay.com/api/?{q}", headers={"User-Agent": "valu-reels"}), timeout=60) as f:
+        foto = [x for x in json.load(f).get("hits", []) if ("pixabay", x["id"]) not in _PEXELS_DIPAKAI]
+    if not foto:
+        raise RuntimeError(f"pixabay: tidak ada foto untuk {cari!r}")
+    x = foto[int(hashlib.md5(path.encode()).hexdigest(), 16) % min(5, len(foto))]
+    _PEXELS_DIPAKAI.add(("pixabay", x["id"]))
+    with urllib.request.urlopen(urllib.request.Request(x["largeImageURL"], headers={"User-Agent": "valu-reels"}), timeout=120) as f:
+        _potong(f.read(), path)
+    return f"pixabay:{x['id']}:{x.get('user', '')}"
+
+
+def _stok(cari, path):
+    galat = []
+    for fn, env in ((_pexels, "PEXELS_API_KEY"), (_pixabay, "PIXABAY_API_KEY")):
+        if os.environ.get(env):
+            try:
+                return fn(cari, path)
+            except (RuntimeError, urllib.error.URLError, KeyError, ValueError) as e:
+                galat.append(str(e)[:160]); print(galat[-1], flush=True)
+    raise RuntimeError("foto stok gagal: " + " | ".join(galat) if galat else "foto stok: tidak ada kunci Pexels/Pixabay")
+
+
 def _pexels(cari, path):
     """Foto stok Pexels (cadangan terakhir). Hasil: 'pexels:<id>:<fotografer>' untuk kredit caption."""
     key = os.environ.get("PEXELS_API_KEY")
@@ -145,10 +175,10 @@ def buat(prompt, path, rasio="9:16", models=None, cari=""):
         try:
             return _cf(prompt, path)
         except RuntimeError as e:
-            if not os.environ.get("PEXELS_API_KEY"):
+            if not (os.environ.get("PEXELS_API_KEY") or os.environ.get("PIXABAY_API_KEY")):
                 raise
-            print("cloudflare gagal, pakai foto Pexels:", str(e)[:160], flush=True)
-            return _pexels(cari or _kata_kunci(prompt), path)
+            print("cloudflare gagal, pakai foto stok:", str(e)[:160], flush=True)
+            return _stok(cari or _kata_kunci(prompt), path)
     galat = []
     for m in models or _calon():
         for k in range(2):
@@ -187,5 +217,5 @@ if __name__ == "__main__":
         print("dipakai:", buat(p, "uji-gambar.jpg", cari="traditional market vendor rice"))
     except RuntimeError as e:
         print("gagal:", str(e)[:300])
-    if os.environ.get("PEXELS_API_KEY"):
-        print("pexels:", _pexels("traditional market vendor rice", "uji-pexels.jpg"))
+    if os.environ.get("PEXELS_API_KEY") or os.environ.get("PIXABAY_API_KEY"):
+        print("stok:", _stok("traditional market vendor rice", "uji-stok.jpg"))

@@ -235,8 +235,8 @@ def main():
         for i, x in enumerate(bahan["sinema"]["adegan"]):
             m = gambar.buat(x["prompt"], os.path.join(sd, f"a{i}.jpg"), cari=x.get("cari", ""))
             print(f"[sinema] gambar {i} {m}", flush=True)
-            if str(m).startswith("pexels:"):
-                foto_pexels.append(m.split(":", 2)[2])
+            if str(m).startswith(("pexels:", "pixabay:")):
+                foto_pexels.append(m)
             ad_s.append({"img": f"a{i}.jpg", "gerak": x.get("gerak", "masuk")})
         sinema = {"dir": f"sinema/{rid}", "adegan": ad_s, "ticker": bahan["sinema"].get("ticker")}
 
@@ -286,9 +286,13 @@ def main():
             kredit = f"Request dari {', '.join('@' + u for u in orang)}, makasih! 🙌"
             cap = nk["caption"].strip(); dis = bahan.get("disclaimer", "")
             nk["caption"] = cap.replace(dis, kredit + "\n" + dis, 1) if dis and dis in cap else cap + "\n\n" + kredit
-    if foto_pexels:  # syarat API Pexels: tampilkan kredit
-        nama_f = ", ".join(dict.fromkeys(n for n in foto_pexels if n))
-        nk["caption"] = nk["caption"].strip() + f"\n\nFoto: Pexels{' (' + nama_f + ')' if nama_f else ''}."
+    if foto_pexels:  # syarat API Pexels/Pixabay: tampilkan sumber foto
+        sumber_f = []
+        for situs in ("pexels", "pixabay"):
+            nama_f = ", ".join(dict.fromkeys(m.split(":", 2)[2] for m in foto_pexels if m.startswith(situs + ":") and m.split(":", 2)[2]))
+            if any(m.startswith(situs + ":") for m in foto_pexels):
+                sumber_f.append(situs.capitalize() + (f" ({nama_f})" if nama_f else ""))
+        nk["caption"] = nk["caption"].strip() + f"\n\nFoto: {', '.join(sumber_f)}."
     if bahan.get("sumber"):  # topik berita: kredit sumber di caption (tidak disebut di video)
         nk["caption"] = nk["caption"].strip() + f"\n\nSumber: {bahan['sumber']}."
     open(os.path.join(od, "caption.txt"), "w").write(nk["caption"].strip() + "\n")
