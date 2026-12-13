@@ -300,3 +300,5 @@
   3-5 angka per adegan, dua angka wajar bertentangan (harga wajar vs rata-rata pasar 5 tahun), penutup mengambang. `kartu.bedah_saham`
   ditulis ulang: kerangka BUVA (`topik.harga_wajar` gaya lama) + adegan "kenapa" (maks 2 fakta) + 1 berita + penutup menjawab hook,
   13 kalimat. Rata-rata pasar 5 tahun hanya disebut bila searah dengan harga wajar. `bedah_duo` (RATU+RAJA) belum diubah.
+- Pemilik 21:56 WIB: struktur corong (ala BUVA) jadi bawaan semua kategori sebelum revisi pemilik per kategori; tiap kategori akan
+  dievaluasi pemilik setelah terbit. Bedah saham sudah memakai kerangka harga wajar (commit 5a15b6f); kategori lain lewat prompt naskah.

@@ -88,6 +88,13 @@ STRUKTUR WAJIB (4 langkah retensi, bahan belajar pemilik 11 Des 2026; ikuti renc
 4. RE-HOOK: kira-kira tiap 20-25 detik (tiap ~{REHOOK_KATA} kata narasi) buka alasan baru untuk terus menonton dengan kalimat
    pembuka loop seperti "Tapi ternyata...", "Masalahnya belum selesai...", "Nah, bagian ini yang sering kelewat...".
 
+STRUKTUR CORONG (bawaan SEMUA kategori sejak 13 Des 2026, belajar dari reel BUVA; berlaku sampai pemilik merevisi kategori itu):
+- Satu pertanyaan utama di hook. Semua adegan sesudahnya adalah langkah yang menjawab pertanyaan itu, mengerucut ke SATU angka atau
+  kesimpulan inti yang langsung ditangkap penonton.
+- Tiap adegan: satu angka utama dan satu perumpamaan sehari-hari. Fakta pendukung hanya yang menjelaskan kesimpulan inti; sisanya lewati.
+- Bila ada dua angka yang terkesan bertentangan, utamakan angka inti dan jelaskan yang lain sebagai pembanding singkat, atau lewati.
+- Penutup menjawab pertanyaan hook dengan jelas dalam satu kalimat, baru ajakan komentar. Bahasa ringan, langsung ke inti.
+
 RENCANA ADEGAN (ikuti jumlah kalimat per adegan dengan tepat):
 {json.dumps(rencana, ensure_ascii=False, indent=1)}
 

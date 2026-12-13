@@ -17,6 +17,10 @@ Claude dipakai manual untuk mengembangkan visual, audio, template, dan topik (ke
   pelan, warna hangat, label benda (gambar: Cloudflare flux-2-klein-4b, lalu flux-1-schnell, lalu Canva Craft (`pipeline/canva.py`, kredit AI akun Canva pemilik, izin lewat workflow `canva-izin`), lalu Pollinations (`POLLINATIONS_API`, flux tanpa watermark), lalu foto stok Pexels (`PEXELS_API_KEY`) atau Pixabay (`PIXABAY_API`),
   sumber "Foto: Pexels/Pixabay (fotografer)" otomatis di caption; lucid-origin hanya lewat `CF_GAMBAR_MODELS`), penanda angka kiri atas (nilai wajib persis dari fakta), adegan data di panel semi-transparan di atas gambar.
   Bawaan `SINEMA=1`. Tetap dikembangkan dari data peer/konten viral (playbook, diagnosa), tanpa meniru.
+- Struktur corong (pemilik 13 Des 2026 21:56): bawaan semua kategori (prompt `naskah.py`): satu pertanyaan di hook, tiap adegan satu langkah
+  menuju satu angka/kesimpulan inti, satu angka + satu perumpamaan per adegan, penutup menjawab hook. Bedah saham: `kartu.bedah_saham`
+  (hook, cara 1, cara 2, garis harga wajar, kenapa, 1 berita, penutup, ajakan, outro; sekitar 60 detik). Alur evaluasi: tiap kategori terbit
+  dulu dengan struktur corong, lalu pemilik mengevaluasi dan merevisi per kategori; revisi pemilik dicatat di sini dan di `docs/log.md`.
 - Naskah wajib 4 langkah retensi: stakes, pertanyaan besar, belokan, re-hook tiap ~22 detik (`naskah.cek_rehook`).
 - Bahasa manusia (13 Des 2026, keputusan pemilik; humanizer github.com/blader/humanizer, MIT, diadaptasi): prompt naskah melarang pola
   khas tulisan AI; `naskah.cek_manusiawi` menolak kata klise AI (> 1 per naskah) dan 3 kalimat berturut-turut berawalan sama (percobaan
