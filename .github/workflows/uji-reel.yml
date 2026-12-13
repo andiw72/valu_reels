@@ -33,7 +33,8 @@ jobs:
       CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
       CF_AI_TOKEN: ${{ secrets.CF_AI_TOKEN }}
       PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
-      PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+      PIXABAY_API: ${{ secrets.PIXABAY_API }}
+      POLLINATIONS_API: ${{ secrets.POLLINATIONS_API }}
       CANVA_CLIENT_ID: ${{ secrets.CANVA_CLIENT_ID }}
       CANVA_CLIENT_SECRET: ${{ secrets.CANVA_CLIENT_SECRET }}
       ARSIP_TOKEN: ${{ secrets.ARSIP_TOKEN }}

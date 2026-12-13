@@ -14,7 +14,7 @@ Claude dipakai manual untuk mengembangkan visual, audio, template, dan topik (ke
   Animasi voxel/tokoh hanya bila pemilik minta lagi (`VOXEL=1`).
 - STANDAR TAMPILAN SEMUA REEL (pemilik 12 Des 2026 20:09): gaya sinematik draf `uji-sinema-andai_nabung` (ide, tampilan, pembawaan,
   suasana). `pipeline/sinema.py` mengubah tiap topik: gambar realistis per adegan (Cloudflare Workers AI, `pipeline/gambar.py`), gerak kamera
-  pelan, warna hangat, label benda (gambar: Cloudflare flux-2-klein-4b, lalu flux-1-schnell, lalu Canva Craft (`pipeline/canva.py`, kredit AI akun Canva pemilik, izin lewat workflow `canva-izin`), lalu foto stok Pexels (`PEXELS_API_KEY`) atau Pixabay (`PIXABAY_API_KEY`),
+  pelan, warna hangat, label benda (gambar: Cloudflare flux-2-klein-4b, lalu flux-1-schnell, lalu Canva Craft (`pipeline/canva.py`, kredit AI akun Canva pemilik, izin lewat workflow `canva-izin`), lalu Pollinations (`POLLINATIONS_API`, flux tanpa watermark), lalu foto stok Pexels (`PEXELS_API_KEY`) atau Pixabay (`PIXABAY_API`),
   sumber "Foto: Pexels/Pixabay (fotografer)" otomatis di caption; lucid-origin hanya lewat `CF_GAMBAR_MODELS`), penanda angka kiri atas (nilai wajib persis dari fakta), adegan data di panel semi-transparan di atas gambar.
   Bawaan `SINEMA=1`. Tetap dikembangkan dari data peer/konten viral (playbook, diagnosa), tanpa meniru.
 - Naskah wajib 4 langkah retensi: stakes, pertanyaan besar, belokan, re-hook tiap ~22 detik (`naskah.cek_rehook`).
@@ -42,7 +42,7 @@ Claude dipakai manual untuk mengembangkan visual, audio, template, dan topik (ke
   reel bedah saham (harga_wajar, bedah_kilat) ditutup 3-5 dtk `outro_app` (kalimat tetap) ke valu.id; tiap reel yang terbit diberi komentar
   akun sendiri "cek sendiri di bit.ly/valuid-app"; balasan komentar boleh mengarahkan ke bit.ly/valuid-app (satu-satunya alamat). Caption tetap tanpa link.
 - Gagal QA (flicker, klik audio, loudness, spek, suara tidak jelas) = tidak terbit.
-- Rahasia hanya di GitHub Secrets: `GEMINI_API_KEY`, `IG_TOKEN`, `ARSIP_TOKEN`, `TIKTOK_CLIENT_KEY`, `TIKTOK_CLIENT_SECRET`, `GCP_TTS_KEY`, `CF_ACCOUNT_ID`, `CF_AI_TOKEN`, `PEXELS_API_KEY`, `PIXABAY_API_KEY`, `CANVA_CLIENT_ID`, `CANVA_CLIENT_SECRET`, `ELEVENLABS_API`. Repo ini publik.
+- Rahasia hanya di GitHub Secrets: `GEMINI_API_KEY`, `IG_TOKEN`, `ARSIP_TOKEN`, `TIKTOK_CLIENT_KEY`, `TIKTOK_CLIENT_SECRET`, `GCP_TTS_KEY`, `CF_ACCOUNT_ID`, `CF_AI_TOKEN`, `PEXELS_API_KEY`, `PIXABAY_API`, `POLLINATIONS_API`, `CANVA_CLIENT_ID`, `CANVA_CLIENT_SECRET`, `ELEVENLABS_API`. Repo ini publik.
   Token yang berganti (token IG diperpanjang, refresh token TikTok dan Canva) disimpan di Supabase IHSG koleksi pribadi, tidak pernah dicetak ke log.
 - TikTok ikut jadwal Instagram (keputusan pemilik 10 Des 2026): tiap reel yang terbit di IG juga diposting ke TikTok. Gagal TikTok tidak menggagalkan IG.
   Jeda: buat file `data/tiktok_jeda` (dinyalakan lagi atas permintaan pemilik 11 Des 2026 11:45 WIB). Selama aplikasi belum lolos audit, video masuk inbox TikTok pemilik.

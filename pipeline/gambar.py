@@ -119,9 +119,38 @@ def _kata_kunci(prompt):
     return " ".join(kata[:4])
 
 
+def _pixabay_key():
+    return (os.environ.get("PIXABAY_API") or os.environ.get("PIXABAY_API_KEY") or "").strip()
+
+
+def _pollinations_key():
+    return (os.environ.get("POLLINATIONS_API") or os.environ.get("POLLINATIONS_API_KEY") or "").strip()
+
+
+def _pollinations(prompt, path):
+    """Pollinations (gen.pollinations.ai, kunci akun pemilik, tanpa watermark): cadangan setelah Canva."""
+    key = _pollinations_key()
+    if not key:
+        raise RuntimeError("pollinations: tidak ada POLLINATIONS_API")
+    import random
+    q = urllib.parse.urlencode({"model": os.environ.get("POLLINATIONS_MODEL", "flux"), "width": 1080, "height": 1920,
+                                "nologo": "true", "private": "true", "seed": random.randint(1, 10**6)})
+    url = f"https://gen.pollinations.ai/image/{urllib.parse.quote(prompt[:1500])}?{q}"
+    req = urllib.request.Request(url, headers={"Authorization": "Bearer " + key, "User-Agent": "valu-reels"})
+    try:
+        with urllib.request.urlopen(req, timeout=180) as f:
+            ct = f.headers.get("Content-Type", ""); data = f.read()
+    except urllib.error.HTTPError as e:
+        raise RuntimeError(f"pollinations HTTP {e.code} {e.read()[:200]!r}") from None
+    if not ct.startswith("image/"):
+        raise RuntimeError(f"pollinations bukan gambar: {ct} {data[:200]!r}")
+    _potong(data, path)
+    return "pollinations:" + os.environ.get("POLLINATIONS_MODEL", "flux")
+
+
 def _pixabay(cari, path):
     """Foto stok Pixabay (cadangan bila Pexels tidak ada). Unduh lalu simpan sendiri (Pixabay melarang hotlink permanen)."""
-    key = os.environ.get("PIXABAY_API_KEY")
+    key = _pixabay_key()
     if not key or not cari:
         raise RuntimeError("pixabay: tidak ada PIXABAY_API_KEY atau kata kunci")
     import hashlib
@@ -140,8 +169,8 @@ def _pixabay(cari, path):
 
 def _stok(cari, path):
     galat = []
-    for fn, env in ((_pexels, "PEXELS_API_KEY"), (_pixabay, "PIXABAY_API_KEY")):
-        if os.environ.get(env):
+    for fn, ada in ((_pexels, bool(os.environ.get("PEXELS_API_KEY"))), (_pixabay, bool(_pixabay_key()))):
+        if ada:
             try:
                 return fn(cari, path)
             except (RuntimeError, urllib.error.URLError, KeyError, ValueError) as e:
@@ -183,7 +212,12 @@ def buat(prompt, path, rasio="9:16", models=None, cari=""):
                 return canva.gambar(prompt, path, _potong)
             except (RuntimeError, urllib.error.URLError, KeyError, ValueError, TimeoutError) as e:
                 print("canva gagal:", str(e)[:200], flush=True)
-        if not (os.environ.get("PEXELS_API_KEY") or os.environ.get("PIXABAY_API_KEY")):
+        if _pollinations_key():  # cadangan ketiga: Pollinations
+            try:
+                return _pollinations(prompt, path)
+            except (RuntimeError, urllib.error.URLError, TimeoutError) as e:
+                print("pollinations gagal:", str(e)[:200], flush=True)
+        if not (os.environ.get("PEXELS_API_KEY") or _pixabay_key()):
             raise galat_cf
         print("pakai foto stok", flush=True)
         return _stok(cari or _kata_kunci(prompt), path)
@@ -225,5 +259,9 @@ if __name__ == "__main__":
         print("dipakai:", buat(p, "uji-gambar.jpg", cari="traditional market vendor rice"))
     except RuntimeError as e:
         print("gagal:", str(e)[:300])
-    if os.environ.get("PEXELS_API_KEY") or os.environ.get("PIXABAY_API_KEY"):
-        print("stok:", _stok("traditional market vendor rice", "uji-stok.jpg"))
+    for nama, fn in (("pollinations", lambda: _pollinations(p, "uji-pollinations.jpg")),
+                     ("pixabay", lambda: _pixabay("traditional market vendor rice", "uji-pixabay.jpg"))):
+        try:
+            print(nama + ":", fn())
+        except Exception as e:  # noqa: BLE001
+            print(nama, "gagal:", str(e)[:300])

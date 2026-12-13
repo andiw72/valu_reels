@@ -259,3 +259,4 @@
 - Uji produksi AADI 17:40 WIB: naskah + Orus lolos (ASR diperbaiki), gambar 0-4 dari Canva Craft, gambar 5 gagal: Canva `credit_quota_exceeded`
   (kredit AI akun Canva habis setelah ~7 gambar termasuk uji). Tanpa kunci foto stok, reel gagal. Perbaikan: bila semua sumber gambar gagal
   dan sudah ada >= 3 gambar unik, adegan sisanya memakai ulang gambar sebelumnya (gerak kamera beda), ditandai `ulang` di spec.
+- Pemilik menambah secret `POLLINATIONS_API` dan `PIXABAY_API` (18:03 WIB). Urutan gambar: flux-2-klein-4b, flux-1-schnell, Canva Craft, Pollinations (gen.pollinations.ai, flux, nologo, private), foto stok Pixabay; semua habis = pakai ulang gambar (min 3 unik).
