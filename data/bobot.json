@@ -1,5 +1,96 @@
 {
- "topik": {},
- "gaya": {},
- "suara": {}
+ "topik": {
+  "target_tabungan": {
+   "n": 1,
+   "rata": 51.5
+  },
+  "cicilan_flat": {
+   "n": 1,
+   "rata": 17.5
+  },
+  "checklist": {
+   "n": 2,
+   "rata": 31.6
+  },
+  "harga_wajar": {
+   "n": 2,
+   "rata": 53.5
+  },
+  "anggaran_503020": {
+   "n": 2,
+   "rata": 51.5
+  },
+  "untung_jualan": {
+   "n": 1,
+   "rata": 44.6
+  },
+  "harga_waktu": {
+   "n": 1,
+   "rata": 17.5
+  },
+  "tren": {
+   "n": 1,
+   "rata": 17.5
+  }
+ },
+ "gaya": {
+  "tanya": {
+   "n": 4,
+   "rata": 53.2
+  },
+  "angka": {
+   "n": 3,
+   "rata": 26.9
+  },
+  "salah": {
+   "n": 3,
+   "rata": 26.5
+  },
+  "kontras": {
+   "n": 1,
+   "rata": 48.7
+  }
+ },
+ "suara": {
+  "vits-lama": {
+   "n": 3,
+   "rata": 38.3
+  },
+  "Puck": {
+   "n": 1,
+   "rata": 54.9
+  },
+  "Fenrir": {
+   "n": 3,
+   "rata": 50.3
+  },
+  "Orus": {
+   "n": 2,
+   "rata": 33.1
+  },
+  "chirp:Fenrir": {
+   "n": 2,
+   "rata": 17.5
+  }
+ },
+ "visual": {
+  "cerita": {
+   "n": 6,
+   "rata": 33.0
+  }
+ },
+ "kategori": {
+  "simulasi": {
+   "n": 8,
+   "rata": 37.2
+  },
+  "harga_wajar": {
+   "n": 2,
+   "rata": 53.5
+  },
+  "tren": {
+   "n": 1,
+   "rata": 17.5
+  }
+ }
 }

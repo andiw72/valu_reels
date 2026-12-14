@@ -1,27 +1,27 @@
-# Riset peer (reel dengan interaksi per 1.000 pengikut tertinggi)
+# Riset peer: reel outlier (interaksi dibanding median reel akunnya sendiri)
 
-- @finfolkmoney (2026-12-01, 5.72/1k): Anggota keluarga Rothschild dan Rockefeller pernah bersekolah di tempat yang sama di Swiss. Namanya Institut Le Rosey, sekolah berasrama yan
-- @finfolkmoney (2026-12-05, 4.75/1k): When ya?
-- @finfolkmoney (2026-12-04, 4.66/1k): Definisi kartu kredit orang have, nih.
-- @finfolkmoney (2026-12-02, 4.39/1k): BTS dijadwalkan tampil di Stadion Utama Gelora Bung Karno, Jakarta, pada 26, 27, dan 29 Desember 2026 dalam tur dunia ARIRANG. Tiket untuk k
-- @finfolkmoney (2026-11-30, 4.07/1k): Prototipe mobil terbang tanpa sayap menjalani uji terbang perdana di Changsha, Provinsi Hunan, China. Dalam rekaman uji coba, kendaraan ini 
-- @finfolkmoney (2026-11-28, 3.78/1k): Gerai jual beli emas baru bermunculan di sejumlah daerah. 
-- @finfolkmoney (2026-11-26, 3.66/1k): Siap-siap harga barang di akhir tahun bakal naik lagi!
-- @finfolkmoney (2026-11-27, 2.51/1k): Hallmar Ventures menawarkan kesempatan pendanaan bisnis hingga Rp10 miliar melalui Acceleration Program. 
-- @finansialku_com (2026-11-22, 2.28/1k): Ada yang mau nambahin? 
-- @zapfinance (2026-09-08, 1.17/1k): Cara biar financial planning berhasil? 
-- @finfolkmoney (2026-12-09, 1.17/1k): Ini cara Jepang mengubah umbi beracun jadi mi yang menembus pasar dunia.
-- @finfolkmoney (2026-12-08, 0.64/1k): Merasa ditolak di butik mewah justru bisa bikin sebagian pembeli makin tertarik. Reaksi ini lebih mungkin muncul ketika mereka sudah lama me
-- @zapfinance (2026-09-20, 0.46/1k): Sebelum menentukan war tiket yang mana, ini minZ spill cara ngitungnya buat #Zapfriends V.I.P yang mau nonton konser Bigbang. Semua kamu bis
-- @zapfinance (2026-11-27, 0.34/1k): Di balik setiap mimpi yang tumbuh, selalu ada guru yang pernah percaya. Di balik setiap langkah, ada pengajar yang tak lelah berbagi ilmu da
-- @zapfinance (2026-09-17, 0.25/1k): Mau mulai investasi tapi masih bingung? 👀
-- @zapfinance (2026-08-24, 0.25/1k): Investasi bukan soal cepat cuan, tapi soal strategi & konsistensi. ✨
-- @zapfinance (2026-12-07, 0.22/1k): Untuk kamu yang mau mulai mengelola keuangan dengan lebih baik, tapi nggak tahu harus belajar dari mana?
-- @zapfinance (2026-11-16, 0.19/1k): Masak apa ya kira-kira? Ada yang bisa tebak #Zapfriends??😉
-- @zapfinance (2026-11-03, 0.16/1k): Downgrading in this economy itu sangat TERHORMAT. 
-- @finansialku_com (2026-11-14, 0.11/1k): Ada kota kalian nggak nih?
-- @finansialku_com (2026-11-26, 0.03/1k): Biar nggak panik, Minku kasih saran ya 👇
-- @finansialku_com (2026-12-08, 0.01/1k): Lagi ngejar yang mana nih? 🧐
-- @finansialku_com (2026-11-18, 0.01/1k): Ketemu di versi terbaik = perpaduan epik ✨
-- @finansialku_com (2026-12-07, 0.0/1k): Tahun 2026 rasanya udah kayak roller coaster ya?  Nah, jangan sampai pas masuk 2027 nanti, kamu malah clueless dan cuma mengandalkan “lihat 
-- @finansialku_com (2026-12-05, 0.0/1k): 2026 udah penuh tantangan, jangan sampai 2027 kamu dimulai tanpa persiapan 💪
+- @cedapcedup (2026-11-30, 3706.5x median, 143032.37/1k): Gimana Kalau Kamu Dapat Rp.1000 Per Detik?
+- @usaharealistis (2026-11-02, 1653.5x median, 27804.14/1k): Raffi Ahmad diboikot. Tapi pertanyaan bisnisnya: RANS sebenernya hidup dari mana? Gue bongkar prospektusnya 👇
+- @pockethero.app (2026-12-06, 355.6x median, 14205.16/1k): Tips atur finansial pasangan anti ribet! #bebasfinansial #tipsfinansial
+- @harinesia.id (2026-12-12, 462.9x median, 6327.38/1k): Betis kram tengah malam? Jangan cuma meringkuk: luruskan kaki, pegang jari kaki, tarik ke arah tulang kering. Ototnya lepas lebih cepat.
+- @pockethero.app (2026-12-07, 82.8x median, 3309.2/1k): Tips finansial atur pernikahan tanpa ribet! #tipsfinansial #bebasfinansial
+- @harinesia.id (2026-12-13, 218.2x median, 2982.24/1k): Huruf L di tuas matic itu buat apa? L = Low: mobil dikunci di gigi paling rendah, tenaganya paling gede di kecepatan pelan, dan mesinnya bis
+- @harinesia.id (2026-12-08, 159.5x median, 2179.88/1k): Nasihat cacing bisa bikin kamu celaka karena nasihat itu cuma bener buat hidup si cacing, bukan buat hidupmu.
+- @usaharealistis (2026-11-02, 113.2x median, 1903.42/1k): Penasaran ngga kalau jualan es teh itu bisa untung brp?
+- @pockethero.app (2026-11-17, 46.1x median, 1839.78/1k): Kalian tim kos arau tinggal sama ortu? Video ini bisa bantu keputusan finansial kamu 👀 #bebasfinansial #tipsfinansial
+- @harinesia.id (2026-12-01, 120.2x median, 1642.72/1k): Kenapa nyamuk lebih suka gigit kamu daripada temanmu? Jawabannya bukan darah manis, tapi bau kulitmu.
+- @harinesia.id (2026-11-28, 75.4x median, 1030.89/1k): Vape atau rokok, mana yang lebih parah? Rokok, jauh. Yang paling ngerusak dari rokok itu bukan nikotinnya, tapi APInya. Tapi vape juga bukan
+- @argusterminal (2026-11-18, 79.3x median, 738.51/1k): Why is gold being dumped in the middle of a war? (November 2026)
+- @pockethero.app (2026-12-09, 11.8x median, 470.25/1k): tips atur duit sama doi anti ribet! #tipsfinansial #bebasfinansial
+- @pockethero.app (2026-11-21, 11.6x median, 463.59/1k): Catat semua investasi kamu di PocketHero! Update setiap hari sesuai harga market tanpa harus di utak atik🔥#bebasfinansial #tipsfinansial #ca
+- @argusterminal (2026-11-18, 46.2x median, 430.35/1k): Trump, Xi and Putin have never sat at one table. Tomorrow they do. 👇
+- @usaharealistis (2026-11-03, 25.0x median, 420.83/1k): Dari Dokter Gigi jadi konglomerat Indonesia, keren ngga sih?
+- @usaharealistis (2026-11-01, 18.7x median, 314.97/1k): Inilah kisah Prajogo Pangestu!
+- @argusterminal (2026-11-25, 25.7x median, 239.51/1k): Gold, stocks and Bitcoin are all falling. So where is the money going?
+- @harinesia.id (2026-11-28, 16.5x median, 225.4/1k): Kaki goyang sendiri pas duduk itu bukan grogi, apalagi pamali: badanmu lagi jaga aliran darah kaki, dan otakmu yang bosan lagi “manasin” dir
+- @cedapcedup (2026-12-03, 5.5x median, 212.03/1k): Penyusup di grup keluarga 
+- @argusterminal (2026-12-09, 21.9x median, 203.79/1k): Why did the Fed raise interest rates again, right after the USA lost jobs? (9 December 2026)
+- @harinesia.id (2026-12-03, 14.5x median, 198.12/1k): Tidur siang paling pas berapa menit? Tergantung kebutuhanmu: 10–20 menit buat segar cepat, 90 menit buat isi ulang penuh. Yang paling rawan 
+- @typemotion.id (2026-12-12, 69.4x median, 188.43/1k): Komen STICK, link-nya aku kirim lewat DM (follow dulu supaya sampai) 👇
+- @argusterminal (2026-11-20, 17.6x median, 163.84/1k): Gold is falling. So why are central banks buying it by the truckload? 🚚
+- @usaharealistis (2026-11-14, 8.6x median, 145.31/1k): Naik gunung Rp30 juta, nggak jalan sama sekali. Porternya dapat berapa?
