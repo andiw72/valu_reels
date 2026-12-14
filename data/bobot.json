@@ -2,7 +2,7 @@
  "topik": {
   "target_tabungan": {
    "n": 1,
-   "rata": 51.5
+   "rata": 51.6
   },
   "cicilan_flat": {
    "n": 1,
@@ -13,16 +13,16 @@
    "rata": 31.6
   },
   "harga_wajar": {
-   "n": 2,
-   "rata": 53.5
+   "n": 5,
+   "rata": 32.0
   },
   "anggaran_503020": {
    "n": 2,
-   "rata": 51.5
+   "rata": 51.3
   },
   "untung_jualan": {
    "n": 1,
-   "rata": 44.6
+   "rata": 44.5
   },
   "harga_waktu": {
    "n": 1,
@@ -31,16 +31,28 @@
   "tren": {
    "n": 1,
    "rata": 17.5
+  },
+  "rupiah_2027": {
+   "n": 1,
+   "rata": 17.5
+  },
+  "rapikan_2027": {
+   "n": 1,
+   "rata": 17.5
+  },
+  "simpanan_timpang": {
+   "n": 1,
+   "rata": 17.5
   }
  },
  "gaya": {
   "tanya": {
-   "n": 4,
-   "rata": 53.2
+   "n": 7,
+   "rata": 38.0
   },
   "angka": {
-   "n": 3,
-   "rata": 26.9
+   "n": 6,
+   "rata": 22.2
   },
   "salah": {
    "n": 3,
@@ -48,7 +60,7 @@
   },
   "kontras": {
    "n": 1,
-   "rata": 48.7
+   "rata": 48.5
   }
  },
  "suara": {
@@ -58,37 +70,45 @@
   },
   "Puck": {
    "n": 1,
-   "rata": 54.9
+   "rata": 55.6
   },
   "Fenrir": {
    "n": 3,
-   "rata": 50.3
+   "rata": 50.2
   },
   "Orus": {
-   "n": 2,
-   "rata": 33.1
+   "n": 3,
+   "rata": 27.8
   },
   "chirp:Fenrir": {
-   "n": 2,
+   "n": 6,
+   "rata": 17.5
+  },
+  "chirp:Umbriel": {
+   "n": 1,
    "rata": 17.5
   }
  },
  "visual": {
   "cerita": {
-   "n": 6,
-   "rata": 33.0
+   "n": 12,
+   "rata": 25.2
   }
  },
  "kategori": {
   "simulasi": {
-   "n": 8,
-   "rata": 37.2
+   "n": 10,
+   "rata": 33.2
   },
   "harga_wajar": {
-   "n": 2,
-   "rata": 53.5
+   "n": 5,
+   "rata": 32.0
   },
   "tren": {
+   "n": 1,
+   "rata": 17.5
+  },
+  "makro": {
    "n": 1,
    "rata": 17.5
   }
