@@ -302,3 +302,10 @@
   13 kalimat. Rata-rata pasar 5 tahun hanya disebut bila searah dengan harga wajar. `bedah_duo` (RATU+RAJA) belum diubah.
 - Pemilik 21:56 WIB: struktur corong (ala BUVA) jadi bawaan semua kategori sebelum revisi pemilik per kategori; tiap kategori akan
   dievaluasi pemilik setelah terbit. Bedah saham sudah memakai kerangka harga wajar (commit 5a15b6f); kategori lain lewat prompt naskah.
+
+## 14 Des 2026
+- Reel DEWA (2026-12-14-a) terbit 02:23 WIB: run `produksi` dari cron cadangan (jadwal 12:57 UTC, jalan 19:06 UTC karena antrean cron GitHub)
+  langsung posting (`IG_TOKEN` diberikan untuk event schedule), melewati jam tayang 07:00-21:30 dan antrean pemilik. Perbaikan: cron `produksi`
+  dihapus; `IG_TOKEN` hanya bila `posting=true` (detak memakai terbit-rilis untuk antrean).
+- Pemilik 13:41 WIB: reel Amran (q4, wapres_lhkpn) terdengar tanpa suara. File arsip berisi narasi ElevenLabs Liam (18 kalimat lolos ASR,
+  -14,9 LUFS, AAC 48 kHz stereo, format sama dengan q3 PTRO). Belum ketemu penyebab di sisi file; dicek di aplikasi Instagram.
