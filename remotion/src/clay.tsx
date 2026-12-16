@@ -269,7 +269,7 @@ const Adegan3D: React.FC<{a: CAdegan; tl: number; dur: number; w: number; h: num
 // arahkan kamera ke pusat diorama setiap frame
 const CamLook: React.FC<{p: V3}> = ({p}) => {
   const {camera} = useThree();
-  camera.position.set(p[0], p[1], p[2]); camera.lookAt(0, -1.1, 1.6); camera.updateProjectionMatrix();
+  camera.position.set(p[0], p[1], p[2]); camera.lookAt(0, -0.6, 1.2); camera.updateProjectionMatrix();
   return null;
 };
 
