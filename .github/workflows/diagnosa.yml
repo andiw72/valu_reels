@@ -17,6 +17,8 @@ jobs:
     env:
       IG_TOKEN: ${{ secrets.IG_TOKEN }}
       ARSIP_TOKEN: ${{ secrets.ARSIP_TOKEN }}
+      POSTHOG_KEY: ${{ secrets.POSTHOG_KEY || secrets.POSTHOG_API_KEY || secrets.POSTHOG_PROJECT_API_KEY || secrets.POSTHOG_TOKEN }}
+      POSTHOG_HOST: ${{ vars.POSTHOG_HOST || secrets.POSTHOG_HOST || 'https://us.i.posthog.com' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -24,6 +26,8 @@ jobs:
       - name: Diagnosa
         if: env.IG_TOKEN != ''
         run: python3 pipeline/diagnosa.py
+      - name: Kirim ke PostHog
+        run: python3 pipeline/posthog_kirim.py
       - name: Simpan
         run: |
           git config user.name valu-reels-bot; git config user.email actions@users.noreply.github.com
