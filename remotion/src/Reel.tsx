@@ -9,7 +9,7 @@ import {KartuVoxel, Panel, VSpec, VoxelAdegan} from './voxel';
 import {SSpec, SinemaLabel, SinemaLayer, Ticker} from './sinema';
 
 export type Scene = {tpl: string; dur: number; caps: Cap[]; data: any; warna?: string};
-export type Spec = {id: string; fps: number; scenes: Scene[]; audio: string; disclaimer?: string; glow?: string; latar?: string; voxel?: VSpec; sinema?: SSpec};
+export type Spec = {id: string; fps: number; tekan?: {at: number; tahan: number}[]; scenes: Scene[]; audio: string; disclaimer?: string; glow?: string; latar?: string; voxel?: VSpec; sinema?: SSpec};
 
 const WEIGHTS: [string, string][] = [['500', 'Medium'], ['600', 'SemiBold'], ['700', 'Bold'], ['800', 'ExtraBold'], ['900', 'Black']];
 
@@ -48,7 +48,7 @@ export const Reel: React.FC<{spec: Spec}> = ({spec}) => {
   const S = spec.scenes; let s = 0; const starts = S.map((x) => { const v = s; s += x.dur; return v; });
   const idx = Math.max(0, starts.findIndex((st, i) => tAbs >= st && tAbs < st + S[i].dur));
   // zoom penekanan (16 Des 2026): latar + adegan ikut zoom; subtitle tidak ikut supaya tetap di pita aman
-  const [tekan] = useState(() => titikTekan(S));
+  const [tekan] = useState(() => spec.tekan ?? titikTekan(S));  // spec.tekan dari pipeline/sfx.py (bunyi zoom ikut titik yang sama)
   const z = zoomKamera(tAbs, tekan);
   return (
     <AbsoluteFill style={{fontVariantNumeric: 'tabular-nums'}}>

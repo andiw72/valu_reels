@@ -327,3 +327,13 @@
 - Prompt naskah memberi 3 pola per reel: satu penghenti scroll (tanya/negasi/spesifik, mengikuti `gaya` yang dipilih belajar), satu penahan
   (cerita/emosi/pengakuan umum), satu bebas. Gemini memilih satu dan menulis id-nya di `pola_hook`; disimpan di `data/riwayat.jsonl`
   supaya performa per pola bisa dipelajari. Arahan adegan 1 (mis. hook bedah saham "pantasnya berapa?") tetap didahulukan.
+
+## 16 Des 2026 malam — SFX earshot bervariasi + bunyi zoom (permintaan pemilik)
+- Baru `pipeline/sfx.py`: bunyi transisi, zoom, dan muncul subtitle dibuat earshot (github.com/Leonxlnx/earshot, MIT; CPU, tanpa model,
+  tanpa API key, tanpa file audio berlisensi di repo). Tiap reel memilih kata permintaan dan seed sendiri (variasi antar video).
+  Puncak bunyi ditaruh tepat di momen (potongan adegan, kamera mencapai zoom). earshot gagal/tidak ada: bunyi sintetis lama.
+  Matikan dengan `SFX_EARSHOT=0`.
+- `sfx.titik_tekan` menghitung titik zoom di Python; `produksi.py` menaruhnya di `spec.tekan` sehingga zoom di gambar dan bunyi zoom
+  memakai titik yang sama (Remotion memakai heuristik sendiri hanya bila `spec.tekan` tidak ada).
+- `requirements.txt`: earshot dipin ke commit 7a7f7c5.
+- Catatan: skill real-sfx (Clipwing) butuh pustaka rekaman milik sendiri; belum dipakai di pipeline sampai ada pustaka berlisensi.

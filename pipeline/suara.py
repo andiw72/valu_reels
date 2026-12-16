@@ -422,15 +422,31 @@ def _sfx(kind, rng):
     return (np.sin(2 * np.pi * 660 * q * (1 + 0.2 * np.exp(-q * 30))) * np.exp(-q * 22) * np.minimum(1, q / 0.004) * 0.1).astype(np.float32)
 
 
-def mix(vo, timing, out, musik=None, vol_musik=0.14):
+def mix(vo, timing, out, musik=None, vol_musik=0.14, tekan=None, seed=11):
     N = len(vo); tot = N / SR
     rng = np.random.default_rng(11); fx = np.zeros(N, np.float32); t0 = 0.0
+    import sfx as _s
+    bk = _s.bank(seed, SR)  # earshot (16 Des 2026): bunyi bervariasi per reel; kosong = bunyi sintetis lama
+
+    def taruh(x, t, gain):
+        j = int(max(0, t) * SR)
+        if j < N:
+            fx[j:j + len(x)] += (x[:N - j] * gain).astype(np.float32)
     for i, sc in enumerate(timing):
         if i > 0:
-            w = _sfx("whoosh", rng); j = int(max(0, t0 - 0.55) * SR); fx[j:j + len(w)] += w[:N - j]
+            if "transisi" in bk:  # puncak whoosh tepat di potongan adegan
+                taruh(bk["transisi"], t0 - _s.puncak(bk["transisi"], SR), 0.2)
+            else:
+                taruh(_sfx("whoosh", rng), t0 - 0.55, 1.0)
         for c in sc["caps"][1:]:
-            p = _sfx("pop", rng); j = int(max(0, t0 + c["at"] - 0.22) * SR); fx[j:j + len(p)] += p[:N - j]
+            if "kata" in bk:
+                taruh(bk["kata"], t0 + c["at"] - 0.04 - _s.puncak(bk["kata"], SR), 0.06)
+            else:
+                taruh(_sfx("pop", rng), t0 + c["at"] - 0.22, 1.0)
         t0 += sc["dur"]
+    for z in tekan or []:  # zoom penekanan: puncak bunyi saat kamera mencapai zoom (0,14 dtk setelah titik)
+        if "zoom" in bk:
+            taruh(bk["zoom"], z["at"] + 0.1 - _s.puncak(bk["zoom"], SR), 0.18)
     m = np.zeros(N, np.float32)
     musik = musik or os.environ.get("MUSIK")
     if musik and os.path.exists(musik):

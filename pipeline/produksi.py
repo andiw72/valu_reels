@@ -226,7 +226,9 @@ def main():
     if not mus:  # musik latar buatan sendiri (bebas lisensi), variasi per reel
         import soundfile as sf
         mus = f"/tmp/{rid}-musik.wav"; sf.write(mus, musik.buat(len(vo) / suara.SR + 2, seed), musik.SR)
-    suara.mix(vo, timing, os.path.join(pub, f"{rid}.wav"), musik=mus)
+    import sfx
+    tekan = sfx.titik_tekan(timing)  # zoom penekanan: sama untuk gambar (spec.tekan) dan bunyi
+    suara.mix(vo, timing, os.path.join(pub, f"{rid}.wav"), musik=mus, tekan=tekan, seed=seed)
     print("[suara]", json.dumps([(x["wer"], x["dur"]) for x in log]), flush=True)
     sinema = None; foto_pexels = []
     if bahan.get("sinema"):  # gaya sinematik: gambar dibuat setelah suara jadi (kuota suara habis = tidak membuang kuota gambar)
@@ -249,7 +251,7 @@ def main():
 
     scenes = [{"tpl": ad["tpl"], "data": ad["data"], "warna": ad.get("warna", "hijau"), **tm} for ad, tm in zip(bahan["adegan"], timing)]
     spec = {"id": rid, "fps": 30, "audio": f"{rid}.wav", "disclaimer": bahan["disclaimer"], "scenes": scenes,
-            "glow": "#10B981" if scenes[0]["warna"] == "hijau" else "#F59E0B", "latar": bahan.get("latar")}
+            "glow": "#10B981" if scenes[0]["warna"] == "hijau" else "#F59E0B", "latar": bahan.get("latar"), "tekan": tekan}
     # animasi voxel = standar sejak 10 Des 2026 malam (keputusan pemilik), kecuali harga wajar emiten (gaya grafik profesional)
     if nama not in ("harga_wajar", "bedah_kilat") and os.environ.get("VOXEL", "0") == "1" and not bahan.get("sinema"):
         import voxel_aset
