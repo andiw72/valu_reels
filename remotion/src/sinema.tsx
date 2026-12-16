@@ -41,12 +41,12 @@ export const SinemaLayer: React.FC<{v: SSpec; starts: number[]; durs: number[]; 
 
 /** Penanda angka premis, tetap di kiri atas sepanjang reel. */
 export const Ticker: React.FC<{tk: SSpec['ticker']; t: number; fps: number}> = ({tk, t, fps}) => {
-  if (!tk) return null;
+  if (!tk || !tk.nilai) return null;  // penanda tanpa nilai tidak ditampilkan (16 Des 2026: label kosong membuat render crash)
   const k = springAt(t, 0.3, fps);
   return (
     <div style={{position: 'absolute', left: Z.x0, top: Z.y0 + 10, padding: '14px 22px', borderRadius: 18, background: 'rgba(10,10,12,0.62)',
       border: '1.5px solid rgba(255,255,255,0.16)', backdropFilter: 'blur(10px)', fontFamily: FONT, opacity: k, transform: `translateY(${(1 - k) * -20}px)`}}>
-      <div style={{fontSize: 24, fontWeight: 700, color: 'rgba(255,255,255,0.7)', letterSpacing: 1}}>{tk.label.toUpperCase()}</div>
+      <div style={{fontSize: 24, fontWeight: 700, color: 'rgba(255,255,255,0.7)', letterSpacing: 1}}>{(tk.label || '').toUpperCase()}</div>
       <div style={{fontSize: 58, fontWeight: 900, color: '#FFB547', letterSpacing: -1, lineHeight: 1.05}}>{tk.nilai}</div>
       {tk.sub && <div style={{fontSize: 22, fontWeight: 600, color: 'rgba(255,255,255,0.6)'}}>{tk.sub}</div>}
     </div>
