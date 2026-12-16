@@ -320,3 +320,10 @@
   selain itu kata kunci terakhir; tahan 0,9-1,6 dtk lalu zoom out 0,45 dtk kembali ke 1x. Jarak antar-zoom minimal 3,5 dtk, tidak di 0,6 dtk pertama.
   Latar dan adegan ikut zoom; subtitle tidak (tetap di pita aman). `Cap.zoom` opsional: true memaksa, false mematikan.
 - Uji: render 20 dtk reel 2026-12-16-b (gambar adegan diganti frame video lama), cek kontak sheet tiap 0,5 dtk.
+
+## 16 Des 2026 malam — pustaka pola hook (permintaan pemilik)
+- Baru `pipeline/hook.py`: 28 pola hook berbahasa Indonesia, diadaptasi dari rediumvex/viral-hooks-skill (MIT, 100 formula, 10 pemicu)
+  untuk akun tanpa wajah (tanpa klaim pengalaman pribadi, angka hanya dari FAKTA, tanpa janji hasil).
+- Prompt naskah memberi 3 pola per reel: satu penghenti scroll (tanya/negasi/spesifik, mengikuti `gaya` yang dipilih belajar), satu penahan
+  (cerita/emosi/pengakuan umum), satu bebas. Gemini memilih satu dan menulis id-nya di `pola_hook`; disimpan di `data/riwayat.jsonl`
+  supaya performa per pola bisa dipelajari. Arahan adegan 1 (mis. hook bedah saham "pantasnya berapa?") tetap didahulukan.

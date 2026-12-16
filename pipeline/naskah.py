@@ -7,6 +7,7 @@ import re
 
 import angka
 import gemini
+import hook
 
 
 def _diag():
@@ -72,6 +73,7 @@ FAKTA (satu-satunya sumber angka; tulis angka PERSIS seperti di sini, boleh vers
 {json.dumps(bahan['fakta'], ensure_ascii=False, indent=1)}
 
 GAYA HOOK: {GAYA_HOOK[gaya]} (Bila arahan adegan 1 menentukan kalimat pembuka atau premis, ikuti arahan itu, bukan gaya hook ini.)
+{hook.blok(gaya=gaya)}
 
 PEMBAWAAN SINEMATIK (standar pemilik 12 Des 2026: draf "nabung sejak lahir"): video menampilkan gambar realistis per adegan.
 Bertutur seperti narator film pendek yang hangat: ajak penonton membayangkan satu orang atau satu tempat ("Coba bayangkan...",
@@ -138,7 +140,7 @@ CAPTION: 2 sampai 4 baris pendek (boleh 1 sampai 2 emoji), baris terakhir pertan
 
 JUDUL COVER: 3 sampai 6 kata, bikin penasaran, satu kata kunci boleh **tebal**, angka hanya dari FAKTA.
 
-Jawab JSON saja: {{"adegan": [["kalimat 1", "kalimat 2"], ...], "caption": "...", "judul_cover": "..."}}"""
+Jawab JSON saja: {{"adegan": [["kalimat 1", "kalimat 2"], ...], "caption": "...", "judul_cover": "...", "pola_hook": "P.."}}"""
 
 
 def izin(bahan):
