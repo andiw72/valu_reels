@@ -57,16 +57,17 @@ Untuk SETIAP adegan buat satu deskripsi gambar dalam bahasa Inggris (1-2 kalimat
 membantu penonton MERASAKAN isi adegan itu (orang biasa, tempat, benda: pasar, warung, rumah, kantor, SPBU, sawah, pelabuhan,
 dompet, celengan, struk belanja, layar ponsel tanpa tulisan). Tanpa tulisan/angka di gambar, tanpa tokoh terkenal/nyata, tanpa logo merek.
 Adegan pembuka harus paling kuat secara visual. Gambar berurutan seperti cerita satu orang atau satu tempat bila cocok.
-Tambahkan 0-2 label pendek (maks 3 kata, bahasa Indonesia) untuk benda di gambar, dengan posisi x,y (0-1; y antara 0.2 dan 0.55).
-Label tanpa angka, kecuali teksnya persis sama dengan salah satu nilai di fakta.
 Untuk tiap adegan tulis juga "cari": 2-4 kata kunci bahasa Inggris untuk mencari foto stok yang mirip (cadangan bila gambar AI gagal),
 mis. "coal mine trucks", "traditional market vendor".
 Untuk tiap adegan pilih juga "set3d" (dunia 3D clay bila dipakai): salah satu dari meja (uang di meja, koin), celengan (menabung),
 grafik (naik-turun, investasi, harga), kota (banyak orang, ekonomi, belanja umum), pasar (harga barang, pedagang), rumah (KPR, keluarga,
 tempat tinggal); dan "waktu": pagi, sore, atau malam (sesuai suasana). Adegan berurutan sebaiknya tidak memakai set yang sama.
+Untuk tiap adegan tentukan juga "tokoh": 0-2 tokoh clay yang berperan sesuai cerita adegan itu (tokoh fiktif, bukan orang nyata), tiap
+tokoh {{"aksi": diam|lambai|tunjuk|senang|sedih|pikir, "baju": biru|merah|hijau|kuning|ungu|oranye|abu, "jilbab": true/false}}.
+Tokoh yang sama di adegan berbeda memakai baju yang sama. Adegan pembuka minimal 1 tokoh.
 Pilih satu penanda angka premis untuk pojok kiri atas: label pendek dan nilai yang PERSIS salah satu nilai di fakta (atau kosong).
 
-Jawab JSON: {{"ticker": {{"label": "...", "nilai": "...", "sub": "..."}}, "adegan": [{{"gambar": "...", "cari": "...", "set3d": "kota", "waktu": "sore", "label": [{{"t": "...", "x": 0.5, "y": 0.4}}]}}]}}"""
+Jawab JSON: {{"ticker": {{"label": "...", "nilai": "...", "sub": "..."}}, "adegan": [{{"gambar": "...", "cari": "...", "set3d": "kota", "waktu": "sore", "tokoh": [{{"aksi": "lambai", "baju": "biru", "jilbab": false}}]}}]}}"""
     _, teks = gemini.tanya(p, as_json=True, temperature=0.7)
     d = json.loads(teks)
     rows = d.get("adegan") or []
@@ -79,13 +80,21 @@ Jawab JSON: {{"ticker": {{"label": "...", "nilai": "...", "sub": "..."}}, "adega
         tk["sub"] = ""
     plan = []
     for i, (a, r) in enumerate(zip(ad, rows)):
-        lbl = [x for x in (_bersih_label(l, nf) for l in (r.get("label") or [])[:2]) if x]
+        lbl = []  # label teks pada benda dihapus (pemilik 16 Des 2026 23:13: terlihat seperti watermark)
+        tokoh = []
+        for tk in (r.get("tokoh") or [])[:2]:
+            if isinstance(tk, dict):
+                tokoh.append({"aksi": tk.get("aksi") if tk.get("aksi") in ("diam", "lambai", "tunjuk", "senang", "sedih", "pikir") else "diam",
+                              "baju": tk.get("baju") if tk.get("baju") in ("biru", "merah", "hijau", "kuning", "ungu", "oranye", "abu") else None,
+                              "jilbab": bool(tk.get("jilbab"))})
+        if i == 0 and not tokoh:
+            tokoh = [{"aksi": "lambai", "baju": "biru", "jilbab": False}]
         set3d = r.get("set3d") if r.get("set3d") in SET3D else SET3D[i % len(SET3D)]
         if plan and plan[-1].get("set3d") == set3d:  # adegan berurutan beda set
             set3d = SET3D[(SET3D.index(set3d) + 1) % len(SET3D)]
         plan.append({"prompt": SINEMA_GAYA + str(r.get("gambar", ""))[:500], "cari": str(r.get("cari", ""))[:60],
                      "gerak": GERAK[i % len(GERAK)], "set3d": set3d,
-                     "waktu": r.get("waktu") if r.get("waktu") in ("pagi", "sore", "malam") else "sore"})
+                     "waktu": r.get("waktu") if r.get("waktu") in ("pagi", "sore", "malam") else "sore", "tokoh": tokoh})
         if a["tpl"] in JADI_SINEMA:
             a["tpl"] = "sinema"; a["data"] = {"label": lbl}
     bahan["sinema"] = {"ticker": tk, "adegan": plan}

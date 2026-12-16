@@ -237,10 +237,17 @@ def main():
     print("[suara]", json.dumps([(x["wer"], x["dur"]) for x in log]), flush=True)
     sinema = None; foto_pexels = []
     clay = None
-    if bahan.get("sinema") and os.environ.get("CLAY", "0") == "1":  # dunia 3D clay dari kode (pemilik 16 Des 2026): tanpa gambar AI
+    for ad in bahan["adegan"]:  # label teks pada benda dihapus untuk semua gaya (pemilik 16 Des 2026 23:13: seperti watermark)
+        if ad.get("tpl") == "sinema" and isinstance(ad.get("data"), dict):
+            ad["data"]["label"] = []
+    if bahan.get("sinema") and os.environ.get("CLAY", "1") == "1":  # dunia 3D clay = standar (pemilik 16 Des 2026 23:13): tanpa gambar AI
         import sinema as _sn
         clay = {"adegan": [{"set": x.get("set3d") or _sn.SET3D[i % len(_sn.SET3D)], "gerak": x.get("gerak", "masuk"),
-                            "waktu": x.get("waktu", "sore"), "seed": seed % 97 + i} for i, x in enumerate(bahan["sinema"]["adegan"])],
+                            "waktu": x.get("waktu", "sore"), "seed": seed % 97 + i,
+                            # harga wajar/bedah kilat tetap tanpa tokoh (pemilik 10 Des 2026: profesional, grafik)
+                            "tokoh": [] if nama in ("harga_wajar", "bedah_kilat") else (x.get("tokoh") or
+                                      ([{"aksi": "lambai", "baju": "biru", "jilbab": False}] if i == 0 else []))}
+                           for i, x in enumerate(bahan["sinema"]["adegan"])],
                 "ticker": bahan["sinema"].get("ticker")}
     if bahan.get("sinema") and not clay:  # gaya sinematik: gambar dibuat setelah suara jadi (kuota suara habis = tidak membuang kuota gambar)
         import gambar

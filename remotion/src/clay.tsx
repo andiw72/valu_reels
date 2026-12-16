@@ -10,7 +10,8 @@ import * as THREE from 'three';
 import {XFADE} from './kit';
 
 export type CSet = 'meja' | 'celengan' | 'kota' | 'pasar' | 'grafik' | 'rumah';
-export type CAdegan = {set: CSet; luar?: boolean; gerak?: 'masuk' | 'keluar' | 'kiri' | 'kanan'; waktu?: 'pagi' | 'sore' | 'malam'; seed?: number};
+export type CTokoh = {aksi?: 'diam' | 'lambai' | 'tunjuk' | 'senang' | 'sedih' | 'pikir'; baju?: string; kulit?: string; rambut?: string; jilbab?: boolean};
+export type CAdegan = {set: CSet; luar?: boolean; tokoh?: CTokoh[]; gerak?: 'masuk' | 'keluar' | 'kiri' | 'kanan'; waktu?: 'pagi' | 'sore' | 'malam'; seed?: number};
 export type CSpec = {adegan: CAdegan[]; ticker?: {label: string; nilai: string; sub?: string}};
 
 // palet clay hangat (bukan warna merek orang lain)
@@ -162,6 +163,47 @@ const Dalam: React.FC<{malam: boolean}> = ({malam}) => (
   </group>
 );
 
+
+// ===== tokoh clay (pemilik 16 Des 2026 23:13: karakter 3D yang berperan sesuai cerita) =====
+const BAJU: Record<string, string> = {biru: '#4F7FB0', merah: '#C9503C', hijau: '#5E8F4E', kuning: '#E2A93B', ungu: '#8A6BB0', oranye: '#DE7F3E', abu: '#7C7F86'};
+const Orang: React.FC<{p: V3; tk: CTokoh; t: number; rot?: number; s?: number; i: number}> = ({p, tk, t, rot = 0, s = 1, i}) => {
+  const aksi = tk.aksi ?? 'diam'; const baju = BAJU[tk.baju ?? ''] ?? [BAJU.biru, BAJU.oranye, BAJU.hijau][i % 3];
+  const kulit = tk.kulit ?? ['#E0A97E', '#C98C62', '#B47A52'][i % 3]; const rambut = tk.rambut ?? '#2E2420';
+  const napas = Math.sin(t * 2.4 + i) * 0.015;
+  const lompat = aksi === 'senang' ? Math.max(0, Math.sin(t * 6 + i)) * 0.12 : 0;
+  const tunduk = aksi === 'sedih' ? 0.35 : aksi === 'pikir' ? -0.12 : 0;
+  // lengan kanan: lambai/tunjuk/pikir; kiri: diam (senang: dua tangan naik)
+  const kanan = aksi === 'lambai' ? -2.5 + Math.sin(t * 7) * 0.35 : aksi === 'tunjuk' ? -1.45 : aksi === 'senang' ? -2.6 : aksi === 'pikir' ? -2.2 : 0.15;
+  const kiri = aksi === 'senang' ? 2.6 : aksi === 'sedih' ? -0.05 : -0.15;
+  const kedip = (t + i * 1.3) % 3.2 < 0.12 ? 0.15 : 1;
+  return (
+    <group position={[p[0], p[1] + lompat, p[2]]} rotation={[0, rot, 0]} scale={s}>
+      <Cyl p={[-0.1, 0.22, 0]} r={0.075} h={0.44} c={P.gelap} /><Cyl p={[0.1, 0.22, 0]} r={0.075} h={0.44} c={P.gelap} />
+      <Ball p={[-0.1, 0.03, 0.05]} r={0.09} c={P.gelap} s={[1, 0.6, 1.4]} /><Ball p={[0.1, 0.03, 0.05]} r={0.09} c={P.gelap} s={[1, 0.6, 1.4]} />
+      <group position={[0, 0.72 + napas, 0]}>
+        <Ball r={0.27} c={baju} s={[1, 1.25, 0.85]} />
+        <group position={[0.27, 0.18, 0]} rotation={[0, 0, kanan]}><Cyl p={[0, -0.18, 0]} r={0.065} h={0.36} c={baju} /><Ball p={[0, -0.38, 0]} r={0.075} c={kulit} /></group>
+        <group position={[-0.27, 0.18, 0]} rotation={[0, 0, kiri]}><Cyl p={[0, -0.18, 0]} r={0.065} h={0.36} c={baju} /><Ball p={[0, -0.38, 0]} r={0.075} c={kulit} /></group>
+        <group position={[0, 0.52, 0]} rotation={[tunduk, aksi === 'pikir' ? 0.25 : 0, 0]}>
+          <Ball r={0.24} c={kulit} />
+          {tk.jilbab ? <Ball p={[0, 0.02, -0.08]} r={0.27} c={baju} s={[1.05, 1.1, 1]} /> : <Ball p={[0, 0.09, -0.04]} r={0.235} c={rambut} s={[1.03, 0.8, 1]} />}
+          <Ball p={[-0.08, 0.02, 0.215]} r={0.03} c={P.gelap} s={[1, kedip, 1]} /><Ball p={[0.08, 0.02, 0.215]} r={0.03} c={P.gelap} s={[1, kedip, 1]} />
+          <mesh position={[0, -0.09, 0.215]} rotation={[0, 0, aksi === 'sedih' ? Math.PI : 0]} material={clay('#7A3B2E')}>
+            <torusGeometry args={[0.05, 0.014, 8, 16, Math.PI]} />
+          </mesh>
+        </group>
+      </group>
+    </group>
+  );
+};
+// posisi tokoh per set (di depan/samping benda utama, menghadap kamera)
+const SPOT: Record<CSet, [V3, number][]> = {
+  meja: [[[-0.95, 0, -1.25], 0.12], [[1.05, 0, -1.3], -0.12]], celengan: [[[-1.45, 0, -1.0], 0.2], [[1.5, 0, -1.05], -0.2]],
+  grafik: [[[-0.6, 0, -1.4], 0.1], [[1.3, 0, -1.35], -0.15]], kota: [[[-0.9, 0, 1.5], 0.2], [[0.9, 0, 1.6], -0.2]],
+  pasar: [[[-0.4, 0, 0.9], 0.1], [[1.0, 0, 1.3], -0.3]], rumah: [[[-1.1, 0, 1.6], 0.25], [[0.2, 0, 1.9], -0.1]],
+};
+const SKALA_TOKOH: Record<CSet, number> = {meja: 1.0, celengan: 1.0, grafik: 1.0, kota: 1.0, pasar: 1.05, rumah: 1.05};
+
 // ===== set per adegan (t = detik lokal adegan) =====
 const Diorama: React.FC<{a: CAdegan; t: number}> = ({a, t}) => {
   const s = a.seed ?? 1;
@@ -260,7 +302,11 @@ const Adegan3D: React.FC<{a: CAdegan; tl: number; dur: number; w: number; h: num
           shadow-camera-left={-6} shadow-camera-right={6} shadow-camera-top={6} shadow-camera-bottom={-6} />
         {waktu === 'malam' && <pointLight position={[0, 2.2, 1.2]} intensity={6} distance={6} color="#FFC77A" />}
         {LUAR.has(a.set) ? <Luar seed={a.seed ?? 1} malam={waktu === 'malam'} /> : <Dalam malam={waktu === 'malam'} />}
-        <group scale={LUAR.has(a.set) ? 0.85 : 1.05}><Diorama a={a} t={tl} /></group>
+        <group scale={LUAR.has(a.set) ? 0.85 : 1.05}>
+          <Diorama a={a} t={tl} />
+          {(a.tokoh ?? []).slice(0, 2).map((tk, i) => { const [pp, rr] = SPOT[a.set][i];
+            return <Orang key={i} p={[pp[0], LUAR.has(a.set) ? 0 : -0.25, pp[2]]} rot={rr} tk={tk} t={tl} i={i} s={SKALA_TOKOH[a.set]} />; })}
+        </group>
       </ThreeCanvas>
     </AbsoluteFill>
   );

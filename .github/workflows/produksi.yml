@@ -47,7 +47,7 @@ jobs:
       OPENVERSE_CLIENT_SECRET: ${{ secrets.OPENVERSE_CLIENT_SECRET }}
       ELEVENLABS_API: ${{ secrets.ELEVENLABS_API }}
       ELEVENLABS_AKTIF: ${{ vars.ELEVENLABS_AKTIF || '1' }}
-      CLAY: ${{ vars.CLAY || '0' }}
+      CLAY: ${{ vars.CLAY || '1' }}
       CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
       CF_AI_TOKEN: ${{ secrets.CF_AI_TOKEN }}
       PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}

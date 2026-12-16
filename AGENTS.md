@@ -10,9 +10,8 @@ Claude dipakai manual untuk mengembangkan visual, audio, template, dan topik (ke
 - Rotasi berlaku mulai 14 Des 2026. Yang sudah tayang minggu itu gugur sampai Senin. Kategori tanpa pembuat dilewati; slot kosong
   diisi simulasi hitungan (`pengisi: true`). Pembuat kategori baru didaftarkan di `topik.KATEGORI_BARU`. Instrumen: crypto, emas, RDPU,
   komoditas, obligasi. Kongres AS, insider terpisah, cerita karakter, dan kategori pidato Presiden dikeluarkan 12 Des 2026.
-- Tanpa animasi karakter (pemilik 12 Des 2026: reel karakter < 500 views, diarsipkan): bawaan `VOXEL=0`, grafik data saja, tanpa tokoh.
-  Animasi voxel/tokoh hanya bila pemilik minta lagi (`VOXEL=1`).
-- STANDAR TAMPILAN SEMUA REEL (pemilik 12 Des 2026 20:09): gaya sinematik draf `uji-sinema-andai_nabung` (ide, tampilan, pembawaan,
+- Voxel/tokoh SVG lama tetap mati (`VOXEL=0`, pemilik 12 Des 2026). Tokoh yang dipakai sekarang hanya tokoh clay 3D (16 Des 2026).
+- (Dulu, diganti clay 16 Des 2026; masih dipakai bila `CLAY=0`) STANDAR TAMPILAN SEMUA REEL (pemilik 12 Des 2026 20:09): gaya sinematik draf `uji-sinema-andai_nabung` (ide, tampilan, pembawaan,
   suasana). `pipeline/sinema.py` mengubah tiap topik: gambar realistis per adegan (Cloudflare Workers AI, `pipeline/gambar.py`), gerak kamera
   pelan, warna hangat, label benda (gambar: Cloudflare flux-2-klein-4b, lalu flux-1-schnell, lalu Canva Craft (`pipeline/canva.py`, kredit AI akun Canva pemilik, izin lewat workflow `canva-izin`), lalu Pollinations (`POLLINATIONS_API`, flux tanpa watermark), lalu foto stok Pexels (`PEXELS_API_KEY`) atau Pixabay (`PIXABAY_API`),
   sumber "Foto: Pexels/Pixabay (fotografer)" otomatis di caption; lucid-origin hanya lewat `CF_GAMBAR_MODELS`), penanda angka kiri atas (nilai wajib persis dari fakta), adegan data di panel semi-transparan di atas gambar.
@@ -29,6 +28,9 @@ Claude dipakai manual untuk mengembangkan visual, audio, template, dan topik (ke
 - Desain (13 Des 2026, keputusan pemilik): token di `DESIGN.md` (format google-labs-code/design.md, Apache-2.0) dan `remotion/src/kit.tsx`
   (`C`, `R`, `PANEL`, `Z`). Panel data navy, sudut hanya 8/12/18/bulat, angka tabular-nums, huruf reels tetap Inter. Daftar "Cek sebelum render"
   di DESIGN.md diadaptasi dari impeccable (github.com/pbakaus/impeccable, Apache-2.0). Ubah token di kedua tempat sekaligus.
+- STANDAR VISUAL BARU (pemilik 16 Des 2026 23:13): dunia 3D clay dari kode (`remotion/src/clay.tsx`, bawaan `CLAY=1`) menggantikan gambar AI
+  sinema, dengan tokoh clay fiktif yang berperan sesuai cerita (aksi per adegan dari `sinema.py`; harga wajar/bedah kilat tanpa tokoh).
+  Label teks pada benda DIHAPUS untuk semua gaya (terlihat seperti watermark). Penanda angka kiri atas tetap.
 - Subtitle dan zoom (pemilik 16 Des 2026): subtitle satu baris, animasi pantul (rebound out) per kata saat diucapkan; zoom in ke satu kata/kalimat
   penting (angka inti/punchline) lalu zoom out kembali ke topik, maksimal satu per adegan (`kit.tsx` `Captions`, `titikTekan`, `zoomKamera`).
 - Link aplikasi valu.id hanya di bio IG/TikTok (diatur pemilik manual), tidak di video maupun caption (keputusan pemilik 11 Des 2026).

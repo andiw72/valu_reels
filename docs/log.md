@@ -364,3 +364,11 @@ Data `data/diagnosa.md` (16 Des 21:57 WIB) + `data/riwayat.jsonl`:
 - `sinema.py`: Gemini memilih `set3d` dan `waktu` per adegan. `produksi.py`: `CLAY=1` (variabel repo) memakai clay, tanpa gambar AI; render WebGL `--gl=swangle`.
   Bawaan masih `CLAY=0` sampai pemilik menyetujui contoh. Render lokal ±0,4 dtk/frame (reel 60 dtk ±12 menit).
 - Openverse: akses anonim dari runner ditolak (HTTP 401). Pakai secret `OPENVERSE_CLIENT_ID` + `OPENVERSE_CLIENT_SECRET`; tanpa itu SFX earshot.
+
+## 16 Des 2026 23:30 — clay jadi standar, tokoh clay, label dihapus, repost reel arsip (pemilik)
+- Pemilik setuju contoh clay: `CLAY=1` bawaan (produksi dan uji-reel). Tokoh clay fiktif (badan, kepala, rambut/jilbab, mata berkedip, mulut
+  senyum/sedih) dengan aksi diam, lambai, tunjuk, senang, sedih, pikir; Gemini memilih per adegan; maks 2 per adegan; harga wajar tanpa tokoh.
+- Label teks pada benda ("Lampu Kota", "Buku Catatan") dihapus untuk semua gaya.
+- Reel yang diarsip pemilik (sinema dengan label): andai_nabung, rapikan_2027, mulai_umur, inflasi, simpanan_timpang, rupiah_2027, wapres_lhkpn,
+  berita_aksi, berita_makro. Dibuat ulang lewat `detak.ANTREAN` r2-r10 (r1 = dana_darurat versi suara Orus). Antrean terbit maks 1/hari,
+  slot a rutin tetap jalan, total tetap maks 2/hari, jam tayang 07:00-21:30.

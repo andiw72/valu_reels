@@ -18,7 +18,7 @@ on:
         default: ""
       clay:
         description: "1 = dunia 3D clay dari kode (tanpa gambar AI), 0 = sinema gambar"
-        default: "0"
+        default: "1"
 permissions:
   contents: write
 concurrency:

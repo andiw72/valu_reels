@@ -29,15 +29,21 @@ EKSTRA = [("2026-12-11", 15, 10, "c", "harga_waktu"),
 # kapan pun kuota ada (malam pun boleh), lalu diterbitkan berurutan di jam tayang dengan jarak minimal 2,5 jam. Selama antrean belum
 # habis, slot rutin a/b tidak dipicu. Setelah semua terbit, jadwal rutin berjalan lagi.
 ANTREAN = [
-    ("q1", "harga_wajar", {"kode": "AADI"}),  # 13 Des 00:12: AADI dan PTRO menggantikan BACH dan SIMP
-    ("q2", "andai_nabung", {}),
-    ("q3", "harga_wajar", {"kode": "PTRO"}),
-    ("q4", "wapres_lhkpn", {}),
-    ("q5", "rapikan_2027", {}),
-    ("q6", "simpanan_timpang", {}),
-    ("q7", "rupiah_2027", {}),
-    ("q8", "berita_makro", {"berita_link": "https://www.cnbcindonesia.com/news/20261211164840-4-793403/sudah-terserap-98-anggaran-subsidi-bbm-bisa-bengkak-ke-rp800-t"}),
+    # 16 Des 2026 23:13 (pemilik): standar baru dunia 3D clay + tokoh clay, tanpa label teks. r1 = contoh dana darurat yang disetujui
+    # (diproduksi ulang dengan suara Orus). r2-r10 = reel sinema yang diarsip pemilik karena label teks seperti watermark, dibuat ulang.
+    # Antrean menerbitkan maks 1 reel/hari; slot rutin a (harga wajar dll.) tetap jalan, slot b ditahan selama antrean ada.
+    ("r1", "dana_darurat", {}),
+    ("r2", "andai_nabung", {}),
+    ("r3", "rapikan_2027", {}),  # sebelum pergantian tahun
+    ("r4", "mulai_umur", {}),
+    ("r5", "inflasi", {}),
+    ("r6", "simpanan_timpang", {}),
+    ("r7", "rupiah_2027", {}),
+    ("r8", "wapres_lhkpn", {}),
+    ("r9", "berita_aksi", {}),
+    ("r10", "berita_makro", {"berita_link": "https://www.cnbcindonesia.com/news/20261211164840-4-793403/sudah-terserap-98-anggaran-subsidi-bbm-bisa-bengkak-ke-rp800-t"}),
 ]
+ANTREAN_PER_HARI = 1
 # draf untuk direvisi pemilik (tidak diposting): workflow uji-reel suara Gemini, hasil di prerelease uji-*
 UJI = [("2026-12-13", 15, 30, {"topik": "berita_makro", "suara": "asli", "voxel": "0",
                                 "berita_link": "https://www.cnbcindonesia.com/news/20261211164840-4-793403/sudah-terserap-98-anggaran-subsidi-bbm-bisa-bengkak-ke-rp800-t"}),
@@ -191,7 +197,9 @@ def antrean(now):
     if berikut and st[berikut][0] == "draft" and boleh_tayang(now):
         akhir_t = terbit_terakhir()
         _, sibuk_t = _jalan("terbit-rilis.yml")
-        if not sibuk_t and (not akhir_t or now - akhir_t >= JARAK_MIN) and terbit_hari_ini(now) < MAKS_HARI:
+        q_hari = sum(1 for r in riw if r.get("terbit") and str(r.get("id", "")).rsplit("-", 1)[-1] in {x[0] for x in ANTREAN}
+                     and dt.datetime.fromisoformat(r["terbit"]).astimezone(WIB).date() == now.date())
+        if not sibuk_t and (not akhir_t or now - akhir_t >= JARAK_MIN) and terbit_hari_ini(now) < MAKS_HARI and q_hari < ANTREAN_PER_HARI:
             picu("terbit-rilis.yml", {"id": st[berikut][1]})
     return True
 
@@ -213,8 +221,8 @@ def main():
         except subprocess.CalledProcessError as e:
             print("antrean gagal", e.stderr[:200], flush=True); aktif = True
         for wf, t, inp in jatuh_tempo(now):
-            if aktif and wf in ("produksi.yml", "terbit-rilis.yml"):
-                continue  # antrean pemilik didahulukan; slot rutin menunggu
+            if aktif and (wf == "terbit-rilis.yml" or (wf == "produksi.yml" and inp.get("slot") != "a")):
+                continue  # antrean pemilik didahulukan; slot rutin b menunggu, slot a tetap jalan (16 Des 2026)
             # tugas produksi hanya dipicu dalam 6 jam setelah jatuh tempo (tidak mengejar jadwal lama)
             if now - t > dt.timedelta(hours=10 if wf == "produksi.yml" else 6):
                 continue
