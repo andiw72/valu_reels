@@ -337,3 +337,15 @@
   memakai titik yang sama (Remotion memakai heuristik sendiri hanya bila `spec.tekan` tidak ada).
 - `requirements.txt`: earshot dipin ke commit 7a7f7c5.
 - Catatan: skill real-sfx (Clipwing) butuh pustaka rekaman milik sendiri; belum dipakai di pipeline sampai ada pustaka berlisensi.
+
+## 16 Des 2026 malam — akar masalah views turun sejak 14 Des (permintaan pemilik)
+Data `data/diagnosa.md` (16 Des 21:57 WIB) + `data/riwayat.jsonl`:
+- Harga wajar tetap normal (1.453-2.447 views, BUVA 19.089). Yang TURUN semua non-harga-wajar sejak 14 Des (97-445 views, skip 3 dtk 58-75%, ditonton 9-28%).
+- Penyebab 1, banjir posting: 14 Des terbit 7 reel dalam sehari (antrean q2-q8, jarak 2,5 jam), 12 Des 8 reel dibuat dalam 3 jam. Reel saling memakan
+  distribusi awal ke non-pengikut. Perbaikan: `detak.MAKS_HARI = 2` untuk antrean dan slot rutin.
+- Penyebab 2, topik diulang: rapikan_2027, rupiah_2027, simpanan_timpang, wapres_lhkpn tayang lagi 2 hari setelah versi 12 Des. Penonton yang sama
+  melewatinya (skip 69-75%); Instagram juga membatasi konten yang mirip dengan yang sudah dibagikan. Perbaikan: `produksi.py` tidak memilih topik
+  yang terbit 10 hari terakhir (kecuali tidak ada calon lain).
+- Penyebab 3, hook jauh dari dompet penonton: "Tinggal 18 hari lagi ke 2027?", "Rupiah diproyeksi Rp19.500 akhir 2027?", "Hingga Oktober, subsidi BBM
+  terserap 98%." Ditangani pustaka pola hook (`pipeline/hook.py`) dan arahan diagnosa yang sudah aktif.
+- Suara berganti-ganti (Fenrir, Brian, Liam, Orus) 11-14 Des; sejak 14 Des kembali Orus. Bukan penyebab utama.

@@ -93,6 +93,17 @@ def jatuh_tempo(now):
 
 JENDELA = (7, 0), (21, 30)  # jam tayang yang boleh (WIB): reel yang terbit 23:00-05:00 kalah jauh (data 11-12 Des: ~210 views vs ~1.300)
 JARAK_MIN = dt.timedelta(hours=2, minutes=30)  # jarak minimal antar posting: dua reel berdekatan saling memakan jangkauan
+MAKS_HARI = 2  # maksimal posting per hari WIB (diagnosa 16 Des 2026: 14 Des terbit 7 reel, semua non-harga-wajar TURUN)
+
+
+def terbit_hari_ini(now):
+    """Jumlah reel yang terbit hari ini (WIB)."""
+    n = 0
+    for r in _riwayat():
+        t = r.get("terbit")
+        if t and dt.datetime.fromisoformat(t).astimezone(WIB).date() == now.date():
+            n += 1
+    return n
 
 
 def boleh_tayang(now):
@@ -180,7 +191,7 @@ def antrean(now):
     if berikut and st[berikut][0] == "draft" and boleh_tayang(now):
         akhir_t = terbit_terakhir()
         _, sibuk_t = _jalan("terbit-rilis.yml")
-        if not sibuk_t and (not akhir_t or now - akhir_t >= JARAK_MIN):
+        if not sibuk_t and (not akhir_t or now - akhir_t >= JARAK_MIN) and terbit_hari_ini(now) < MAKS_HARI:
             picu("terbit-rilis.yml", {"id": st[berikut][1]})
     return True
 
@@ -220,6 +231,8 @@ def main():
                 if posting:
                     akhir = terbit_terakhir()
                     if akhir and now - akhir < JARAK_MIN:
+                        continue
+                    if terbit_hari_ini(now) >= MAKS_HARI:
                         continue
                 if not sudah_jalan(wf, t, inp):
                     picu(wf, inp)

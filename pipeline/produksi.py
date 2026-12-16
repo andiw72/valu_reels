@@ -68,7 +68,12 @@ def pilih(tgl, slot, paksa=None):
                 jeda = json.load(open(os.path.join(ROOT, "data", "diagnosa.json"))).get("hindari_topik", {})
             except (OSError, ValueError):
                 pass
-            calon = [x for x in daftar if x not in gg["topik"] and jeda.get(x, "") < tgl.isoformat()]
+            # topik yang tayang 10 hari terakhir tidak diulang (diagnosa 16 Des 2026: rapikan_2027, rupiah_2027, simpanan_timpang,
+            # wapres_lhkpn tayang ulang 2 hari setelah versi pertama dan semuanya TURUN, skip 3 detik 69-75%)
+            batas10 = (tgl - dt.timedelta(days=10)).isoformat()
+            ulang = {r.get("topik_dasar") for r in riw if str(r.get("status", "")).startswith("terbit") and str(r.get("tanggal", "")) >= batas10}
+            calon = [x for x in daftar if x not in gg["topik"] and x not in ulang and jeda.get(x, "") < tgl.isoformat()] or \
+                [x for x in daftar if x not in gg["topik"] and jeda.get(x, "") < tgl.isoformat()]
             if mm and kat == "simulasi":
                 calon = [x for x in mm["topik"] if x in calon] or calon
             nama = belajar.pilih("topik", calon or daftar)
