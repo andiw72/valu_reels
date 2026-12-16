@@ -309,3 +309,14 @@
   dihapus; `IG_TOKEN` hanya bila `posting=true` (detak memakai terbit-rilis untuk antrean).
 - Pemilik 13:41 WIB: reel Amran (q4, wapres_lhkpn) terdengar tanpa suara. File arsip berisi narasi ElevenLabs Liam (18 kalimat lolos ASR,
   -14,9 LUFS, AAC 48 kHz stereo, format sama dengan q3 PTRO). Belum ketemu penyebab di sisi file; dicek di aplikasi Instagram.
+
+## 16 Des 2026 malam — subtitle pantul per kata + zoom penekanan (permintaan pemilik)
+- Referensi pemilik: TikTok @talkaboutngonten "Day1 bikin series editing video pake Claude" (subtitle satu baris, animasi rebound out per kata,
+  zoom in untuk penekanan, zoom out kembali ke topik). Prinsip saja, tanpa meniru tampilan khas mereka.
+- `kit.tsx` `Captions`: subtitle SATU BARIS (maks 3 kata / 16 huruf, huruf mengecil bila panjang, tidak pernah turun baris). Tiap kata muncul
+  saat diucapkan (waktu proporsional panjang ucapan, angka dieja) dengan pantulan `Easing.back(2.6)` (skala 0,35 ke 1 lewat lebih besar, naik 28 px, 0,2 dtk).
+  Frasa tebal pendek (<= 14 huruf) tetap satu kotak aksen.
+- `kit.tsx` `titikTekan` + `zoomKamera`, dipakai `Reel.tsx`: per adegan maksimal satu zoom in 1,16x (0,22 dtk) ke kata kunci berangka (inti/punchline),
+  selain itu kata kunci terakhir; tahan 0,9-1,6 dtk lalu zoom out 0,45 dtk kembali ke 1x. Jarak antar-zoom minimal 3,5 dtk, tidak di 0,6 dtk pertama.
+  Latar dan adegan ikut zoom; subtitle tidak (tetap di pita aman). `Cap.zoom` opsional: true memaksa, false mematikan.
+- Uji: render 20 dtk reel 2026-12-16-b (gambar adegan diganti frame video lama), cek kontak sheet tiap 0,5 dtk.

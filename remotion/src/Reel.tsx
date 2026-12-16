@@ -2,7 +2,7 @@
 import React, {useEffect, useState} from 'react';
 import {AbsoluteFill, Audio, Sequence, cancelRender, continueRender, delayRender, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {loadFont} from '@remotion/fonts';
-import {Background, C, Cap, Captions, FONT, SceneShell, VW, XFADE, Z, fit, warna} from './kit';
+import {Background, C, Cap, Captions, FONT, SceneShell, VW, XFADE, Z, fit, titikTekan, warna, zoomKamera} from './kit';
 import {TPL} from './tpl';
 import {Latar} from './tokoh';
 import {KartuVoxel, Panel, VSpec, VoxelAdegan} from './voxel';
@@ -47,8 +47,12 @@ export const Reel: React.FC<{spec: Spec}> = ({spec}) => {
   }, [handle]);
   const S = spec.scenes; let s = 0; const starts = S.map((x) => { const v = s; s += x.dur; return v; });
   const idx = Math.max(0, starts.findIndex((st, i) => tAbs >= st && tAbs < st + S[i].dur));
+  // zoom penekanan (16 Des 2026): latar + adegan ikut zoom; subtitle tidak ikut supaya tetap di pita aman
+  const [tekan] = useState(() => titikTekan(S));
+  const z = zoomKamera(tAbs, tekan);
   return (
     <AbsoluteFill style={{fontVariantNumeric: 'tabular-nums'}}>
+      <AbsoluteFill style={{transform: `scale(${z})`, transformOrigin: '50% 38%'}}>
       {spec.sinema ? <SinemaLayer v={spec.sinema} starts={starts} durs={S.map((x) => x.dur)} t={tAbs} /> : spec.voxel ? <VoxelLayer spec={spec} starts={starts} /> : spec.latar ? (() => {
         // latar adegan hangat: terang saat adegan cerita, diredupkan di adegan data supaya kartu terbaca (transisi halus 0,4 dtk)
         const r = (i: number) => (S[i].tpl === 'cerita' ? 0 : 0.66);
@@ -64,6 +68,7 @@ export const Reel: React.FC<{spec: Spec}> = ({spec}) => {
           </Sequence>
         );
       })}
+      </AbsoluteFill>
       {S.map((sc, i) => (
         <Sequence key={'c' + i} from={Math.round(starts[i] * fps)} durationInFrames={Math.round(sc.dur * fps)} name={`${i}-sub`}>
           <Captions caps={sc.caps} accent={warna(sc.warna)} />

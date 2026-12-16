@@ -21,7 +21,7 @@ export const VW = Z.x1 - Z.x0; // 840
 export const FONT = 'Inter, system-ui, sans-serif';
 export const MAXW = 780; // lebar maksimal angka/judul besar
 
-export type Cap = {at: number; dur: number; sp: number; show: string};
+export type Cap = {at: number; dur: number; sp: number; show: string; zoom?: boolean};
 
 export const useT = () => useCurrentFrame() / useVideoConfig().fps;
 export const prog = (t: number, a: number, b: number, ease = Easing.out(Easing.cubic)) =>
@@ -139,47 +139,120 @@ export const ucapLen = (w: string): number => {
   return t.replace(/\s+/g, ' ').trim().length + (sisa ? sisa.length + 1 : 0);
 };
 
-export const Captions: React.FC<{caps: Cap[]; accent: string}> = ({caps, accent}) => {
-  const t = useT();
-  const cap = caps.find((c) => t >= c.at && t < c.at + c.dur);
-  if (!cap) return null;
-  const words: {w: string; k: boolean}[] = [];
-  cap.show.split('**').forEach((part, i) => part.split(' ').filter(Boolean).forEach((w) => {
+// Kata tampilan dari satu Cap: **tebal** = kata kunci; tanda baca dan satuan menempel ke kata sebelumnya.
+type Kata = {w: string; k: boolean; at: number};
+const kataDari = (show: string) => {
+  const words: {w: string; k: boolean; p: number}[] = [];
+  show.split('**').forEach((part, i) => part.split(' ').filter(Boolean).forEach((w) => {
     if (/^[.,!?:;)]+$/.test(w) && words.length && part[0] !== ' ') words[words.length - 1].w += w;
-    // satuan menempel ke angka sebelumnya ("Rp147,5 juta", "10 tahun") supaya tidak terpisah ke potongan lain
+    // satuan menempel ke angka sebelumnya ("Rp147,5 juta", "10 tahun") supaya tidak terpisah
     else if (/^(juta|ribu|miliar|triliun|tahun|bulan|hari|persen|jt|rb)[.,!?]*$/i.test(w) && words.length && /\d/.test(words[words.length - 1].w))
       words[words.length - 1].w += ' ' + w;
-    else words.push({w, k: i % 2 === 1});
+    else words.push({w, k: i % 2 === 1, p: i});
   }));
-  // potong jadi kelompok maksimal 3 kata, putus setelah tanda baca; kata kunci panjang (angka) boleh sendiri
+  // frasa tebal pendek (<= 14 huruf, mis. "3% per tahun", "daya belinya") tetap satu kotak, tidak terpecah ke baris lain
+  const out: {w: string; k: boolean}[] = [];
+  words.forEach((o, i) => {
+    const prev = words[i - 1];
+    if (o.k && prev && prev.k && prev.p === o.p && out.length && (out[out.length - 1].w + ' ' + o.w).length <= 14) out[out.length - 1].w += ' ' + o.w;
+    else out.push({w: o.w, k: o.k});
+  });
+  return out;
+};
+
+/** Potong satu Cap jadi baris-baris SATU BARIS (maks 3 kata, maks 16 huruf), tiap kata punya waktu ucap sendiri
+ *  (proporsional panjang ucapan, angka dieja) supaya kata muncul tepat saat diucapkan. */
+export const barisCap = (cap: Cap): {kata: Kata[]; at: number; end: number}[] => {
+  const words = kataDari(cap.show);
   const chunks: {w: string; k: boolean}[][] = []; let cur: {w: string; k: boolean}[] = [];
   words.forEach((o) => {
-    // putus sebelum kata yang membuat potongan terlalu panjang (> 15 huruf), supaya tetap satu baris
-    if (cur.length && cur.map((x) => x.w).join(' ').length + 1 + o.w.length > 15) { chunks.push(cur); cur = []; }
+    if (cur.length && cur.map((x) => x.w).join(' ').length + 1 + o.w.length > 16) { chunks.push(cur); cur = []; }
     cur.push(o);
     if (cur.length >= 3 || /[.,!?:;]$/.test(o.w)) { chunks.push(cur); cur = []; }
   });
   if (cur.length) chunks.push(cur);
-  const lens = chunks.map((c) => c.reduce((a, x) => a + ucapLen(x.w) + 1, 0) + 2); const tot = lens.reduce((a, b) => a + b, 0);
-  let acc = 0; const at = lens.map((l) => { const v = cap.at + (acc / tot) * cap.sp; acc += l; return v; });
-  let idx = 0; at.forEach((v, i) => { if (t >= v - 0.02) idx = i; });
-  const ch = chunks[idx]; const k = interpolate(t, [at[idx], at[idx] + 0.08], [0.85, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
-  const txt = ch.map((x) => x.w).join(' ');
-  const bw = Z.capX1 - Z.x0; const size = Math.max(52, Math.min(84, Math.floor(bw / Math.max(1, txt.length * 0.56))));
-  const out = interpolate(t, [cap.at + cap.dur - 0.06, cap.at + cap.dur], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  const flat = chunks.flat(); const lens = flat.map((x) => ucapLen(x.w) + 1);
+  // jeda kecil di akhir tiap baris (napas), sama seperti versi sebelumnya
+  const ends = new Set<number>(); let n = 0; chunks.forEach((c) => { n += c.length; ends.add(n - 1); });
+  const bobot = lens.map((l, i) => l + (ends.has(i) ? 2 : 0)); const tot = bobot.reduce((a, b) => a + b, 0) || 1;
+  let acc = 0; const at = bobot.map((l) => { const v = cap.at + (acc / tot) * cap.sp; acc += l; return v; });
+  let j = 0;
+  const out = chunks.map((c) => { const kata = c.map((x) => ({...x, at: at[j++]})); return {kata, at: kata[0].at, end: 0}; });
+  out.forEach((r, i) => { r.end = i + 1 < out.length ? out[i + 1].at : cap.at + cap.dur; });
+  return out;
+};
+
+/** Subtitle SATU BARIS, animasi pantul keluar (rebound out) PER KATA (permintaan pemilik 16 Des 2026, referensi
+ *  @talkaboutngonten): kata muncul satu per satu saat diucapkan, membesar lewat ukuran akhir lalu memantul balik.
+ *  Pita aman x 120-850, y 1080-1340. Kata kunci (**tebal**) di kotak warna aksen. */
+export const Captions: React.FC<{caps: Cap[]; accent: string}> = ({caps, accent}) => {
+  const t = useT();
+  const cap = caps.find((c) => t >= c.at && t < c.at + c.dur);
+  if (!cap) return null;
+  const rows = barisCap(cap);
+  let idx = 0; rows.forEach((r, i) => { if (t >= r.at - 0.02) idx = i; });
+  const row = rows[idx];
+  const txt = row.kata.map((x) => x.w).join(' ');
+  const bw = Z.capX1 - Z.x0;
+  // satu baris: ukuran huruf mengecil bila teks panjang, tidak pernah turun baris
+  const size = Math.max(48, Math.min(84, Math.floor(bw / Math.max(1, (txt.length + row.kata.filter((x) => x.k).length * 1.2) * 0.58))));
+  const out = interpolate(t, [row.end - 0.06, row.end], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  const pantul = Easing.out(Easing.back(2.6));
   return (
-    <div style={{position: 'absolute', left: Z.x0, width: bw, top: Z.capY0, height: Z.capY1 - Z.capY0, display: 'flex', flexWrap: 'wrap',
-      justifyContent: 'center', alignContent: 'center', gap: '0 16px', fontFamily: FONT, fontSize: size, fontWeight: 900, lineHeight: 1.1,
-      opacity: out, transform: `scale(${k})`, transformOrigin: '50% 50%'}}>
-      {ch.map((o, i) => (
-        o.k
+    <div style={{position: 'absolute', left: Z.x0, width: bw, top: Z.capY0, height: Z.capY1 - Z.capY0, display: 'flex', flexWrap: 'nowrap',
+      whiteSpace: 'nowrap', justifyContent: 'center', alignItems: 'center', gap: '0 22px', fontFamily: FONT, fontSize: size, fontWeight: 900,
+      lineHeight: 1.1, opacity: out}}>
+      {row.kata.map((o, i) => {
+        const a = Math.max(row.at, o.at - 0.03);
+        const k = interpolate(t, [a, a + 0.2], [0.35, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: pantul});
+        const op = interpolate(t, [a, a + 0.05], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+        const dy = interpolate(t, [a, a + 0.2], [28, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: pantul});
+        const st: React.CSSProperties = {display: 'inline-block', opacity: op, transform: `translateY(${dy}px) scale(${k})`, transformOrigin: '50% 80%'};
+        return o.k
           // kata kunci: kotak berwarna di belakang teks (pola referensi viral 10 Des 2026)
-          ? <span key={i} style={{color: accent === C.merah ? '#FFFFFF' : '#0A0E14', background: accent, padding: '0 14px', borderRadius: 12, boxShadow: '0 6px 18px rgba(0,0,0,0.45)'}}>{o.w}</span>
-          : <span key={i} style={{color: C.text, textShadow: '0 0 2px #000, 0 3px 0 #000, 0 6px 18px rgba(0,0,0,0.8)',
-            WebkitTextStroke: '2px rgba(0,0,0,0.55)', paintOrder: 'stroke fill'}}>{o.w}</span>
-      ))}
+          ? <span key={i} style={{...st, color: accent === C.merah ? '#FFFFFF' : '#0A0E14', background: accent, padding: '0 14px', borderRadius: 12, boxShadow: '0 6px 18px rgba(0,0,0,0.45)'}}>{o.w}</span>
+          : <span key={i} style={{...st, color: C.text, textShadow: '0 0 2px #000, 0 3px 0 #000, 0 6px 18px rgba(0,0,0,0.8)',
+            WebkitTextStroke: '2px rgba(0,0,0,0.55)', paintOrder: 'stroke fill'}}>{o.w}</span>;
+      })}
     </div>
   );
+};
+
+/** Titik penekanan untuk zoom (permintaan pemilik 16 Des 2026): zoom in ke satu kata/kalimat penting, lalu zoom out
+ *  kembali ke topik. Per adegan paling banyak satu: kata kunci berangka (inti/punchline) diutamakan, selain itu kata kunci
+ *  terakhir di adegan (penutup kalimat). Cap.zoom=false mematikan, Cap.zoom=true memaksa. Jarak antar-zoom minimal 3,5 dtk.
+ *  Waktu global (detik dari awal reel). */
+export type Tekan = {at: number; tahan: number};
+export const titikTekan = (scenes: {caps: Cap[]; dur: number; tpl?: string}[]): Tekan[] => {
+  const hasil: Tekan[] = []; let st = 0;
+  scenes.forEach((sc) => {
+    const calon: {at: number; end: number; skor: number}[] = [];
+    sc.caps.forEach((c) => {
+      if (c.zoom === false) return;
+      barisCap(c).forEach((r) => r.kata.forEach((k) => {
+        if (!k.k && c.zoom !== true) return;
+        const skor = (c.zoom === true ? 10 : 0) + (/\d/.test(k.w) ? 3 : 0) + k.at / 100;
+        calon.push({at: st + k.at, end: st + r.end, skor});
+      }));
+    });
+    calon.sort((a, b) => b.skor - a.skor);
+    const p = calon[0];
+    if (p && p.at > 0.6 && p.at < st + sc.dur - 0.5 && (!hasil.length || p.at - hasil[hasil.length - 1].at >= 3.5))
+      hasil.push({at: p.at, tahan: Math.min(1.6, Math.max(0.9, p.end - p.at + 0.35))});
+    st += sc.dur;
+  });
+  return hasil;
+};
+
+/** Kamera zoom: masuk 0,22 dtk ke 1,16x (ease out), tahan, lalu keluar 0,45 dtk kembali 1x (ease in-out). */
+export const zoomKamera = (t: number, ts: Tekan[]) => {
+  let z = 1;
+  ts.forEach(({at, tahan}) => {
+    const masuk = interpolate(t, [at - 0.08, at + 0.14], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic)});
+    const keluar = interpolate(t, [at + tahan, at + tahan + 0.45], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.inOut(Easing.cubic)});
+    z = Math.max(z, 1 + 0.16 * Math.min(masuk, keluar));
+  });
+  return z;
 };
 
 export const XFADE = 0.25;

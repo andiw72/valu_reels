@@ -29,6 +29,8 @@ Claude dipakai manual untuk mengembangkan visual, audio, template, dan topik (ke
 - Desain (13 Des 2026, keputusan pemilik): token di `DESIGN.md` (format google-labs-code/design.md, Apache-2.0) dan `remotion/src/kit.tsx`
   (`C`, `R`, `PANEL`, `Z`). Panel data navy, sudut hanya 8/12/18/bulat, angka tabular-nums, huruf reels tetap Inter. Daftar "Cek sebelum render"
   di DESIGN.md diadaptasi dari impeccable (github.com/pbakaus/impeccable, Apache-2.0). Ubah token di kedua tempat sekaligus.
+- Subtitle dan zoom (pemilik 16 Des 2026): subtitle satu baris, animasi pantul (rebound out) per kata saat diucapkan; zoom in ke satu kata/kalimat
+  penting (angka inti/punchline) lalu zoom out kembali ke topik, maksimal satu per adegan (`kit.tsx` `Captions`, `titikTekan`, `zoomKamera`).
 - Link aplikasi valu.id hanya di bio IG/TikTok (diatur pemilik manual), tidak di video maupun caption (keputusan pemilik 11 Des 2026).
 - Autopilot: pengembangan kreatif boleh langsung dipakai di produksi; hasil tidak perlu dikirim ke chat (pemilik memantau di Instagram).
 - Angka di video hanya dari rumus (`pipeline/topik.py`), data model valu.id (Supabase IHSG, baca publik), atau data pasar publik yang diambil
