@@ -349,3 +349,10 @@ Data `data/diagnosa.md` (16 Des 21:57 WIB) + `data/riwayat.jsonl`:
 - Penyebab 3, hook jauh dari dompet penonton: "Tinggal 18 hari lagi ke 2027?", "Rupiah diproyeksi Rp19.500 akhir 2027?", "Hingga Oktober, subsidi BBM
   terserap 98%." Ditangani pustaka pola hook (`pipeline/hook.py`) dan arahan diagnosa yang sudah aktif.
 - Suara berganti-ganti (Fenrir, Brian, Liam, Orus) 11-14 Des; sejak 14 Des kembali Orus. Bukan penyebab utama.
+
+## 16 Des 2026 22:40 — Openverse untuk SFX, PostHog untuk analisa views (pemilik)
+- `pipeline/sfx.py`: sumber utama efek suara = rekaman asli Openverse (API publik tanpa key), lisensi CC0/PDM/CC BY saja
+  (tanpa share-alike, NC, ND). Rekaman acak per reel; CC BY otomatis dikreditkan di caption ("Efek suara (Openverse): ...").
+  Gagal/kosong: earshot. Matikan: `SFX_OPENVERSE=0`.
+- `pipeline/posthog_kirim.py` (step di workflow `diagnosa`): tiap cuplikan insight jadi event PostHog `reel_snapshot`
+  (views, reach, skip, porsi ditonton, simpan/bagikan per reach, kategori, pola_hook, jam, hari).

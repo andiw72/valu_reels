@@ -1,5 +1,9 @@
 """Efek suara per reel dan titik zoom penekanan (permintaan pemilik 16 Des 2026).
 
+- Sumber utama: rekaman asli dari Openverse (openverse.org, pemilik 16 Des 2026 22:33; API publik tanpa key). Hanya lisensi
+  CC0, Public Domain Mark, dan CC BY (bebas komersial, tanpa share-alike/NC/ND). CC BY wajib atribusi: dicatat di KREDIT
+  lalu produksi.py menaruhnya di caption. Tiap reel memilih rekaman acak (seed) dari puluhan hasil, jadi bunyinya bervariasi.
+
 - Bunyi dibuat dengan earshot (github.com/Leonxlnx/earshot, MIT): CPU saja, tanpa model, tanpa API key, tanpa file audio
   berlisensi di repo (desain dihitung saat diminta). Tiap reel memakai seed dan kata permintaan yang berbeda, jadi bunyinya bervariasi.
   earshot tidak terpasang atau gagal: kembali ke bunyi sintetis lama di suara.py.
@@ -24,19 +28,76 @@ PERAN = {
 }
 
 
+# kata cari Openverse per peran (kategori sound_effect, pendek)
+CARI = {"transisi": ["whoosh", "swoosh", "swish transition", "air whoosh"],
+        "zoom": ["whoosh short", "swish fast", "swoosh quick"],
+        "kata": ["pop", "click soft", "tap"]}
+LISENSI = "cc0,pdm,by"
+KREDIT = []  # atribusi CC BY untuk caption reel ini: "judul oleh pencipta (CC BY 4.0)"
+OV = os.environ.get("OPENVERSE_API", "https://api.openverse.org/v1")
+
+
+def _openverse(peran, r, sr, folder):
+    """Satu rekaman Openverse untuk peran ini, dinormalkan; None bila gagal."""
+    import json
+    import urllib.parse
+    import urllib.request
+    import soundfile as sf
+    q = CARI[peran][int(r.integers(len(CARI[peran])))]
+    url = f"{OV}/audio/?" + urllib.parse.urlencode({"q": q, "license": LISENSI, "category": "sound_effect", "length": "short",
+                                                    "page_size": 40, "mature": "false"})
+    req = urllib.request.Request(url, headers={"User-Agent": "valu-reels/1.0 (github.com/andiw72/valu_reels)"})
+    hasil = json.load(urllib.request.urlopen(req, timeout=20)).get("results", [])
+    maks = {"kata": 800, "zoom": 1600, "transisi": 2500}[peran]
+    calon = [x for x in hasil if x.get("url") and (x.get("duration") or 99999) <= maks * 2 and
+             str(x.get("license", "")).lower() in ("cc0", "pdm", "by")]
+    r.shuffle(calon)
+    for x in calon[:6]:
+        try:
+            raw = os.path.join(folder, f"ov-{peran}-{x['id']}")
+            req = urllib.request.Request(x["url"], headers={"User-Agent": "valu-reels/1.0"})
+            open(raw, "wb").write(urllib.request.urlopen(req, timeout=20).read())
+            wav = raw + ".wav"
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", raw, "-ac", "1", "-ar", str(sr),
+                            "-af", "silenceremove=start_periods=1:start_threshold=-45dB", wav], check=True, timeout=60)
+            a = sf.read(wav, dtype="float32")[0]
+            a = a[: int(maks / 1000 * sr)]
+            if len(a) < int(0.04 * sr) or np.abs(a).max() < 1e-3:
+                continue
+            f = min(len(a), int(0.03 * sr)); a[-f:] *= np.linspace(1, 0, f)  # ekor tanpa klik
+            lis = str(x.get("license", "")).lower()
+            if lis == "by":
+                KREDIT.append(f"{x.get('title') or 'tanpa judul'} oleh {x.get('creator') or 'anonim'} (CC BY {x.get('license_version') or '4.0'})")
+            print(f"[sfx] {peran}: openverse {x.get('source')} {lis} '{(x.get('title') or '')[:40]}' {len(a)/sr:.2f}s", flush=True)
+            return (a / (np.abs(a).max() + 1e-9)).astype(np.float32)
+        except Exception as e:  # noqa: BLE001
+            print(f"[sfx] openverse {peran} lewat: {str(e)[:120]}", flush=True)
+    return None
+
+
 def _earshot():
     return shutil.which("earshot")
 
 
 def bank(seed, sr, folder="/tmp/sfx"):
     """{peran: np.float32 mono} pada sample rate sr; {} bila earshot tidak tersedia."""
-    exe = _earshot()
-    if not exe or os.environ.get("SFX_EARSHOT", "1") == "0":
-        return {}
     import soundfile as sf
     os.makedirs(folder, exist_ok=True)
-    r = np.random.default_rng(seed); hasil = {}
+    r = np.random.default_rng(seed); hasil = {}; KREDIT.clear()
+    if os.environ.get("SFX_OPENVERSE", "1") != "0":  # rekaman asli dulu
+        for peran in PERAN:
+            try:
+                a = _openverse(peran, r, sr, folder)
+            except Exception as e:  # noqa: BLE001  (API tidak terjangkau: semua peran ke earshot)
+                print(f"[sfx] openverse gagal: {str(e)[:150]}", flush=True); break
+            if a is not None:
+                hasil[peran] = a
+    exe = _earshot()
+    if not exe or os.environ.get("SFX_EARSHOT", "1") == "0":
+        return hasil
     for peran, daftar in PERAN.items():
+        if peran in hasil:
+            continue
         want = daftar[int(r.integers(len(daftar)))]
         out = os.path.join(folder, f"{peran}-{seed}.wav")
         try:

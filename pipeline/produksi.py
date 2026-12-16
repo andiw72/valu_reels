@@ -312,6 +312,9 @@ def main():
             if any(m.startswith(situs + ":") for m in foto_pexels):
                 sumber_f.append(situs.capitalize() + (f" ({nama_f})" if nama_f else ""))
         nk["caption"] = _sisip(nk["caption"], f"Foto: {', '.join(sumber_f)}.")
+    import sfx as _sfx
+    if _sfx.KREDIT:  # efek suara Openverse berlisensi CC BY: atribusi wajib di caption
+        nk["caption"] = _sisip(nk["caption"], "Efek suara (Openverse): " + "; ".join(dict.fromkeys(_sfx.KREDIT)) + ".")
     if bahan.get("sumber"):  # topik berita: kredit sumber di caption (tidak disebut di video)
         nk["caption"] = nk["caption"].strip() + f"\n\nSumber: {bahan['sumber']}."
     open(os.path.join(od, "caption.txt"), "w").write(nk["caption"].strip() + "\n")
