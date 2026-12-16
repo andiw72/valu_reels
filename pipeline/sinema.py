@@ -18,6 +18,7 @@ SINEMA_GAYA = ("Cinematic photograph, vertical 9:16, Indonesian setting, warm go
                "35mm film grain, realistic, no text, no letters, no numbers, no logos, no watermark, no real famous people. ")
 JADI_SINEMA = {"hook", "cerita", "mitos"}
 GERAK = ["masuk", "kanan", "keluar", "kiri"]
+SET3D = ["meja", "kota", "grafik", "celengan", "pasar", "rumah"]  # dunia 3D clay (remotion/src/clay.tsx)
 
 
 def _nilai_fakta(fakta):
@@ -60,9 +61,12 @@ Tambahkan 0-2 label pendek (maks 3 kata, bahasa Indonesia) untuk benda di gambar
 Label tanpa angka, kecuali teksnya persis sama dengan salah satu nilai di fakta.
 Untuk tiap adegan tulis juga "cari": 2-4 kata kunci bahasa Inggris untuk mencari foto stok yang mirip (cadangan bila gambar AI gagal),
 mis. "coal mine trucks", "traditional market vendor".
+Untuk tiap adegan pilih juga "set3d" (dunia 3D clay bila dipakai): salah satu dari meja (uang di meja, koin), celengan (menabung),
+grafik (naik-turun, investasi, harga), kota (banyak orang, ekonomi, belanja umum), pasar (harga barang, pedagang), rumah (KPR, keluarga,
+tempat tinggal); dan "waktu": pagi, sore, atau malam (sesuai suasana). Adegan berurutan sebaiknya tidak memakai set yang sama.
 Pilih satu penanda angka premis untuk pojok kiri atas: label pendek dan nilai yang PERSIS salah satu nilai di fakta (atau kosong).
 
-Jawab JSON: {{"ticker": {{"label": "...", "nilai": "...", "sub": "..."}}, "adegan": [{{"gambar": "...", "cari": "...", "label": [{{"t": "...", "x": 0.5, "y": 0.4}}]}}]}}"""
+Jawab JSON: {{"ticker": {{"label": "...", "nilai": "...", "sub": "..."}}, "adegan": [{{"gambar": "...", "cari": "...", "set3d": "kota", "waktu": "sore", "label": [{{"t": "...", "x": 0.5, "y": 0.4}}]}}]}}"""
     _, teks = gemini.tanya(p, as_json=True, temperature=0.7)
     d = json.loads(teks)
     rows = d.get("adegan") or []
@@ -76,8 +80,12 @@ Jawab JSON: {{"ticker": {{"label": "...", "nilai": "...", "sub": "..."}}, "adega
     plan = []
     for i, (a, r) in enumerate(zip(ad, rows)):
         lbl = [x for x in (_bersih_label(l, nf) for l in (r.get("label") or [])[:2]) if x]
+        set3d = r.get("set3d") if r.get("set3d") in SET3D else SET3D[i % len(SET3D)]
+        if plan and plan[-1].get("set3d") == set3d:  # adegan berurutan beda set
+            set3d = SET3D[(SET3D.index(set3d) + 1) % len(SET3D)]
         plan.append({"prompt": SINEMA_GAYA + str(r.get("gambar", ""))[:500], "cari": str(r.get("cari", ""))[:60],
-                     "gerak": GERAK[i % len(GERAK)]})
+                     "gerak": GERAK[i % len(GERAK)], "set3d": set3d,
+                     "waktu": r.get("waktu") if r.get("waktu") in ("pagi", "sore", "malam") else "sore"})
         if a["tpl"] in JADI_SINEMA:
             a["tpl"] = "sinema"; a["data"] = {"label": lbl}
     bahan["sinema"] = {"ticker": tk, "adegan": plan}

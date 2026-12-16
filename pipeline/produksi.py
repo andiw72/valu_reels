@@ -176,8 +176,8 @@ def render(spec, rid, out_mp4):
            "--log=error", "--crf=18", "--audio-codec=aac", "--audio-bitrate=192k"]
     if os.environ.get("CHROME"):
         cmd += [f"--browser-executable={os.environ['CHROME']}"]
-    if os.environ.get("GL"):
-        cmd += [f"--gl={os.environ['GL']}"]
+    if os.environ.get("GL") or spec.get("clay"):  # clay = WebGL: swangle (CPU) di runner tanpa GPU
+        cmd += [f"--gl={os.environ.get('GL', 'swangle')}"]
     subprocess.run(cmd, cwd=rem, check=True)
 
 
@@ -236,7 +236,13 @@ def main():
     suara.mix(vo, timing, os.path.join(pub, f"{rid}.wav"), musik=mus, tekan=tekan, seed=seed)
     print("[suara]", json.dumps([(x["wer"], x["dur"]) for x in log]), flush=True)
     sinema = None; foto_pexels = []
-    if bahan.get("sinema"):  # gaya sinematik: gambar dibuat setelah suara jadi (kuota suara habis = tidak membuang kuota gambar)
+    clay = None
+    if bahan.get("sinema") and os.environ.get("CLAY", "0") == "1":  # dunia 3D clay dari kode (pemilik 16 Des 2026): tanpa gambar AI
+        import sinema as _sn
+        clay = {"adegan": [{"set": x.get("set3d") or _sn.SET3D[i % len(_sn.SET3D)], "gerak": x.get("gerak", "masuk"),
+                            "waktu": x.get("waktu", "sore"), "seed": seed % 97 + i} for i, x in enumerate(bahan["sinema"]["adegan"])],
+                "ticker": bahan["sinema"].get("ticker")}
+    if bahan.get("sinema") and not clay:  # gaya sinematik: gambar dibuat setelah suara jadi (kuota suara habis = tidak membuang kuota gambar)
         import gambar
         sd = os.path.join(pub, "sinema", rid); os.makedirs(sd, exist_ok=True); ad_s = []
         for i, x in enumerate(bahan["sinema"]["adegan"]):
@@ -267,6 +273,8 @@ def main():
         print("[voxel]", json.dumps([[a["bg"]] + [t["pose"] for t in a["tokoh"]] for a in vs["adegan"]], ensure_ascii=False), flush=True)
     if sinema:
         spec["sinema"] = sinema; spec.pop("latar", None)
+    if clay:
+        spec["clay"] = clay; spec.pop("latar", None); spec.pop("sinema", None)
     od = os.path.join(ROOT, a.keluar, rid); shutil.rmtree(od, ignore_errors=True); os.makedirs(od)
     mp4 = os.path.join(od, "video.mp4")
     render(spec, rid, mp4)

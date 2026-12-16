@@ -356,3 +356,11 @@ Data `data/diagnosa.md` (16 Des 21:57 WIB) + `data/riwayat.jsonl`:
   Gagal/kosong: earshot. Matikan: `SFX_OPENVERSE=0`.
 - `pipeline/posthog_kirim.py` (step di workflow `diagnosa`): tiap cuplikan insight jadi event PostHog `reel_snapshot`
   (views, reach, skip, porsi ditonton, simpan/bagikan per reach, kategori, pola_hook, jam, hari).
+
+## 16 Des 2026 23:10 — dunia 3D clay dari kode, tahap 1 (pemilik pilih "dunia 3D clay dari kode")
+- Baru `remotion/src/clay.tsx` (three.js lewat @remotion/three): 6 set diorama clay dari primitif (meja, celengan, grafik, kota, pasar, rumah),
+  bahan clay matte dengan tekstur bekas jari (canvas, tanpa aset), matahari hangat + bayangan lembut, langit pagi/sore/malam, kabut tipis,
+  lingkungan luar (bukit, pohon, rumah jauh, awan) atau dalam ruangan (dinding, jendela, rak). Koin jatuh menumpuk, batang grafik tumbuh, mobil lewat.
+- `sinema.py`: Gemini memilih `set3d` dan `waktu` per adegan. `produksi.py`: `CLAY=1` (variabel repo) memakai clay, tanpa gambar AI; render WebGL `--gl=swangle`.
+  Bawaan masih `CLAY=0` sampai pemilik menyetujui contoh. Render lokal ±0,4 dtk/frame (reel 60 dtk ±12 menit).
+- Openverse: akses anonim dari runner ditolak (HTTP 401). Pakai secret `OPENVERSE_CLIENT_ID` + `OPENVERSE_CLIENT_SECRET`; tanpa itu SFX earshot.

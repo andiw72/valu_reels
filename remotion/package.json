@@ -1,13 +1,22 @@
 {
   "name": "valu-reels",
   "private": true,
-  "scripts": {"render": "remotion render src/index.ts Reel"},
+  "scripts": {
+    "render": "remotion render src/index.ts Reel"
+  },
   "dependencies": {
+    "@react-three/fiber": "9.8.2",
     "@remotion/cli": "4.0.548",
     "@remotion/fonts": "4.0.548",
+    "@remotion/three": "4.0.548",
+    "@types/three": "0.187.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "remotion": "4.0.548"
+    "remotion": "4.0.548",
+    "three": "0.187.0"
   },
-  "devDependencies": {"@types/react": "19.3.3", "typescript": "7.0.2"}
+  "devDependencies": {
+    "@types/react": "19.3.3",
+    "typescript": "7.0.2"
+  }
 }

@@ -37,6 +37,25 @@ KREDIT = []  # atribusi CC BY untuk caption reel ini: "judul oleh pencipta (CC B
 OV = os.environ.get("OPENVERSE_API", "https://api.openverse.org/v1")
 
 
+_TOKEN = {}
+
+
+def _ov_token():
+    """Token OAuth Openverse dari OPENVERSE_CLIENT_ID/OPENVERSE_CLIENT_SECRET (gratis: daftar di api.openverse.org/v1/#tag/auth,
+    lalu verifikasi email). Akses anonim ditolak dari runner GitHub (HTTP 401, 16 Des 2026)."""
+    import json
+    import urllib.parse
+    import urllib.request
+    cid, sec = os.environ.get("OPENVERSE_CLIENT_ID", ""), os.environ.get("OPENVERSE_CLIENT_SECRET", "")
+    if not cid or not sec:
+        return None
+    if "t" not in _TOKEN:
+        body = urllib.parse.urlencode({"client_id": cid, "client_secret": sec, "grant_type": "client_credentials"}).encode()
+        req = urllib.request.Request(f"{OV}/auth_tokens/token/", data=body, headers={"User-Agent": "valu-reels/1.0"})
+        _TOKEN["t"] = json.load(urllib.request.urlopen(req, timeout=20))["access_token"]
+    return _TOKEN["t"]
+
+
 def _openverse(peran, r, sr, folder):
     """Satu rekaman Openverse untuk peran ini, dinormalkan; None bila gagal."""
     import json
@@ -46,7 +65,11 @@ def _openverse(peran, r, sr, folder):
     q = CARI[peran][int(r.integers(len(CARI[peran])))]
     url = f"{OV}/audio/?" + urllib.parse.urlencode({"q": q, "license": LISENSI, "category": "sound_effect", "length": "short",
                                                     "page_size": 40, "mature": "false"})
-    req = urllib.request.Request(url, headers={"User-Agent": "valu-reels/1.0 (github.com/andiw72/valu_reels)"})
+    hd = {"User-Agent": "valu-reels/1.0 (github.com/andiw72/valu_reels)"}
+    tok = _ov_token()
+    if tok:
+        hd["Authorization"] = f"Bearer {tok}"
+    req = urllib.request.Request(url, headers=hd)
     hasil = json.load(urllib.request.urlopen(req, timeout=20)).get("results", [])
     maks = {"kata": 800, "zoom": 1600, "transisi": 2500}[peran]
     calon = [x for x in hasil if x.get("url") and (x.get("duration") or 99999) <= maks * 2 and

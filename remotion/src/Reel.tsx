@@ -7,9 +7,10 @@ import {TPL} from './tpl';
 import {Latar} from './tokoh';
 import {KartuVoxel, Panel, VSpec, VoxelAdegan} from './voxel';
 import {SSpec, SinemaLabel, SinemaLayer, Ticker} from './sinema';
+import {CSpec, ClayLayer} from './clay';
 
 export type Scene = {tpl: string; dur: number; caps: Cap[]; data: any; warna?: string};
-export type Spec = {id: string; fps: number; tekan?: {at: number; tahan: number}[]; scenes: Scene[]; audio: string; disclaimer?: string; glow?: string; latar?: string; voxel?: VSpec; sinema?: SSpec};
+export type Spec = {id: string; fps: number; tekan?: {at: number; tahan: number}[]; scenes: Scene[]; audio: string; disclaimer?: string; glow?: string; latar?: string; voxel?: VSpec; sinema?: SSpec; clay?: CSpec};
 
 const WEIGHTS: [string, string][] = [['500', 'Medium'], ['600', 'SemiBold'], ['700', 'Bold'], ['800', 'ExtraBold'], ['900', 'Black']];
 
@@ -53,7 +54,7 @@ export const Reel: React.FC<{spec: Spec}> = ({spec}) => {
   return (
     <AbsoluteFill style={{fontVariantNumeric: 'tabular-nums'}}>
       <AbsoluteFill style={{transform: `scale(${z})`, transformOrigin: '50% 38%'}}>
-      {spec.sinema ? <SinemaLayer v={spec.sinema} starts={starts} durs={S.map((x) => x.dur)} t={tAbs} /> : spec.voxel ? <VoxelLayer spec={spec} starts={starts} /> : spec.latar ? (() => {
+      {spec.clay ? <ClayLayer v={spec.clay} starts={starts} durs={S.map((x) => x.dur)} t={tAbs} /> : spec.sinema ? <SinemaLayer v={spec.sinema} starts={starts} durs={S.map((x) => x.dur)} t={tAbs} /> : spec.voxel ? <VoxelLayer spec={spec} starts={starts} /> : spec.latar ? (() => {
         // latar adegan hangat: terang saat adegan cerita, diredupkan di adegan data supaya kartu terbaca (transisi halus 0,4 dtk)
         const r = (i: number) => (S[i].tpl === 'cerita' ? 0 : 0.66);
         const tIn = tAbs - starts[idx]; const prev = idx > 0 ? r(idx - 1) : r(idx);
@@ -64,7 +65,7 @@ export const Reel: React.FC<{spec: Spec}> = ({spec}) => {
         const last = i === S.length - 1;
         return (
           <Sequence key={i} from={Math.round(starts[i] * fps)} durationInFrames={Math.round(sc.dur * fps) + (last ? 0 : Math.round(XFADE * fps))} name={`${i}-${sc.tpl}`}>
-            <SceneShell dur={sc.dur} last={last} first={i === 0}><Body sc={sc} first={i === 0} voxel={!!spec.voxel || !!spec.sinema} /></SceneShell>
+            <SceneShell dur={sc.dur} last={last} first={i === 0}><Body sc={sc} first={i === 0} voxel={!!spec.voxel || !!spec.sinema || !!spec.clay} /></SceneShell>
           </Sequence>
         );
       })}
@@ -74,7 +75,7 @@ export const Reel: React.FC<{spec: Spec}> = ({spec}) => {
           <Captions caps={sc.caps} accent={warna(sc.warna)} />
         </Sequence>
       ))}
-      {spec.sinema?.ticker && S[idx].tpl === 'sinema' && <Ticker tk={spec.sinema.ticker} t={tAbs - (idx > 0 && S[idx - 1].tpl !== 'sinema' ? starts[idx] : 0)} fps={fps} />}
+      {(spec.clay?.ticker ?? spec.sinema?.ticker) && S[idx].tpl === 'sinema' && <Ticker tk={spec.clay?.ticker ?? spec.sinema?.ticker} t={tAbs - (idx > 0 && S[idx - 1].tpl !== 'sinema' ? starts[idx] : 0)} fps={fps} />}
       {/* disclaimer kecil di video dihapus (pemilik 12 Des 2026): cukup di caption */}
       <Audio src={staticFile(spec.audio)} />
     </AbsoluteFill>
