@@ -40,7 +40,7 @@ jobs:
           for sc in spec["scenes"]:  # label teks pada benda dihapus (pemilik 16 Des 2026)
               if sc.get("tpl") == "sinema" and isinstance(sc.get("data"), dict):
                   sc["data"]["label"] = []
-          produksi.render(spec, "ulang", "baru.mp4")
+          produksi.render(spec, "ulang", os.path.abspath("baru.mp4"))  # render jalan di folder remotion
           h = qa.periksa("baru.mp4"); print("[qa]", json.dumps(h))
           if h.get("salah"):
               raise SystemExit("QA gagal: " + "; ".join(h["salah"]))
