@@ -179,11 +179,11 @@ def periksa(bahan, hasil):
     larang = LARANG_UMUM + (LARANG_SAHAM if bahan["topik"] in ("harga_wajar", "bedah_kilat") else [])
     larang = [w for w in larang if w not in bahan.get("izin_kata", [])]  # mis. "dijamin" untuk topik penjaminan LPS (selingan kasta_instrumen)
     # bedah saham: jumlah kalimat per adegan tepat (struktur kartu). Lainnya (17 Des 2026): boleh n atau n+1 per adegan asal total
-    # tidak lebih dari jumlah rencana + 1, karena batas kata pendek per segmen membuat Gemini memecah ide (uji berita_makro gagal 4x).
+    # tidak lebih dari jumlah rencana + 2, karena batas kata pendek per segmen membuat Gemini memecah ide (uji berita_makro gagal 4x).
     ketat = bahan["topik"] in ("harga_wajar", "bedah_kilat")
     rencana_n = sum(a["n"] for a in bahan["adegan"])
-    if not ketat and isinstance(ad, list) and all(isinstance(ks, list) for ks in ad) and sum(len(ks) for ks in ad) > rencana_n + 1:
-        salah.append(f"total kalimat maksimal {rencana_n + 1}")
+    if not ketat and isinstance(ad, list) and all(isinstance(ks, list) for ks in ad) and sum(len(ks) for ks in ad) > rencana_n + 2:
+        salah.append(f"total kalimat maksimal {rencana_n + 2}")
     for i, (a, ks) in enumerate(zip(bahan["adegan"], ad)):
         if not isinstance(ks, list) or (len(ks) != a["n"] if ketat else not (1 <= len(ks) <= a["n"] + 1)):
             salah.append(f"adegan {i + 1} harus tepat {a['n']} kalimat")

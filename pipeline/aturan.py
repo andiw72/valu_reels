@@ -78,7 +78,7 @@ ATURAN = {
     "instrumen_pendapatan": {"kalimat": 11, "jawab": 10,
                              "arah": "Buka dengan dari mana hasilnya sebenarnya datang (yang jarang disadari), lalu satu angka hasil. Ajakan komentar satu kata."},
     "instrumen_lain": {"kalimat": 11, "jawab": 10, "arah": "Satu kejutan, satu mekanisme, satu angka."},
-    "makro_dampak": {"kalimat": 9, "jawab": 10,
+    "makro_dampak": {"kalimat": 10, "jawab": 10,
                      "arah": ("Berita diterjemahkan ke dompet penonton di kalimat 1-2 (harga, cicilan, gaji). Jangan membacakan berita; "
                               "dampak dulu, sebab kemudian. Ajakan komentar: setuju/tidak satu kata.")},
     "aksi_korporasi": {"kalimat": 10, "jawab": 10,
