@@ -786,6 +786,10 @@ KATEGORI_BARU = {**{n: "instrumen" for n in instrumen.PEMBUAT}, **berita.KAT}
 # topik "daging" (pemilik 17 Des 2026: konten terlalu normatif; ganti dengan mekanisme keuangan advance dijelaskan simpel)
 import daging  # noqa: E402
 TOPIK.update(daging.PEMBUAT)
+# selingan kasta (pemilik 17 Des 2026 17:01): simulasi gabung-naik-tingkat, 1-2 kali per minggu lewat kuota rotasi `selingan`
+import selingan  # noqa: E402
+TOPIK.update(selingan.PEMBUAT)
+KATEGORI_BARU.update(selingan.KAT)
 # topik pemula yang tidak lagi diputar otomatis (masih bisa dipaksa lewat antrean/jadwal)
 PEMULA = {"dana_darurat", "checklist", "anggaran_503020", "target_tabungan", "jajan_harian", "gaji_habis", "langganan", "mitos_fakta",
           "mulai_umur", "inflasi", "harga_waktu", "untung_jualan", "gaji_pertama"}
@@ -946,7 +950,7 @@ def buat(nama, seed, visual="cerita", **kw):
     b = (TOPIK.get(nama) or SINEMA.get(nama) or BERITA[nama])(rng, **kw)
     if visual == "cerita" and not b.get("tanpa_tokoh") and os.environ.get("VOXEL", "0") != "0":  # VOXEL=0: grafik saja, tanpa tokoh  # tanpa_tokoh: berita tentang orang nyata, tidak ada tokoh fiktif
         b = jadikan_cerita(b, rng)
-    if not b.get("sinema"):  # adegan sinema sudah disusun lengkap (jumlah adegan = jumlah gambar)
+    if not b.get("sinema") and not b.get("tier"):  # adegan sinema/kasta sudah disusun lengkap (jumlah adegan = jumlah gambar)
         b = perpanjang(b)
     if visual == "cerita" and b["adegan"][0]["tpl"] == "cerita":  # adegan "intinya" juga dibawakan tokoh (porsi animasi lebih banyak)
         tk = b["adegan"][0]["data"]["tokoh"]

@@ -389,3 +389,10 @@ Data `data/diagnosa.md` (16 Des 21:57 WIB) + `data/riwayat.jsonl`:
   28 hari: 32% untung; 786 bot win rate >= 70%: 31% untung), Pantera Research Lab 2026 H1 (146 dari 1,75 juta dompet untung 6 bulan
   beruntun), Chague dkk. (97% day trader Brasil > 300 hari rugi), Barber dkk. 2014 (< 1% day trader Taiwan konsisten untung), Bareskrim/LPSK
   (NET89 janji 1%/hari, Ponzi, restitusi sekitar Rp1,5 triliun untuk 7.871 korban). Nama akun X tidak disebut. Antrean d7 (setelah r1).
+
+## 17 Des 2026 malam: selingan kasta
+- Referensi pemilik (reel merge kentang/helikopter/kucing, 18,9 rb sampai 1,2 jt like): benda kecil jatuh, dua yang sama melebur naik tingkat, penghitung.
+- Baru: `remotion/src/tier.tsx` (fisika Verlet 2D, labu neon, koin clay berkode kasta, tangga kasta kiri, penghitung koin, kamera dorong saat kasta puncak lahir),
+  `pipeline/selingan.py` (kasta_emiten, kasta_instrumen), kategori rotasi `selingan` 2/minggu.
+- Fakta: Peraturan BEI I-X 2026 (kriteria harga/likuiditas PPK dihapus 28 Sep 2026, 92 keluar, 42 tetap), syarat semesta IDX80 Mei 2026, LPS 3T, PP 91/2021, OJK kripto 10 Jan 2025.
+- Pelajaran referensi animasi: bahan tidak polos (noise, kotor, variasi kekasaran), cahaya memantul, kamera setinggi mata; cerita bertokoh dengan papan angka besar per babak dan cliffhanger.

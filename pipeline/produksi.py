@@ -176,7 +176,7 @@ def render(spec, rid, out_mp4):
            "--log=error", "--crf=18", "--audio-codec=aac", "--audio-bitrate=192k"]
     if os.environ.get("CHROME"):
         cmd += [f"--browser-executable={os.environ['CHROME']}"]
-    if os.environ.get("GL") or spec.get("clay"):  # clay = WebGL: swangle (CPU) di runner tanpa GPU
+    if os.environ.get("GL") or spec.get("clay") or spec.get("tier"):  # clay = WebGL: swangle (CPU) di runner tanpa GPU
         cmd += [f"--gl={os.environ.get('GL', 'swangle')}"]
     subprocess.run(cmd, cwd=rem, check=True)
 
@@ -215,7 +215,7 @@ def main():
         bahan["fakta"]["momen"] = mm["nama"]
     print(f"[{rid}] topik {bahan['topik']} | gaya {gaya} | suara {sv}", flush=True)
 
-    if os.environ.get("SINEMA", "1") == "1":  # standar sinematik semua reel (pemilik 12 Des 2026 20:09), pipeline/sinema.py
+    if os.environ.get("SINEMA", "1") == "1" and not bahan.get("tier"):  # standar sinematik semua reel (pemilik 12 Des 2026 20:09), pipeline/sinema.py
         import sinema as sinemamod
         bahan = sinemamod.rencana(bahan)
         print("[sinema] rencana", json.dumps({"ticker": bahan["sinema"].get("ticker"), "tpl": [x["tpl"] for x in bahan["adegan"]]}, ensure_ascii=False), flush=True)
@@ -240,7 +240,7 @@ def main():
     for ad in bahan["adegan"]:  # label teks pada benda dihapus untuk semua gaya (pemilik 16 Des 2026 23:13: seperti watermark)
         if ad.get("tpl") == "sinema" and isinstance(ad.get("data"), dict):
             ad["data"]["label"] = []
-    if bahan.get("sinema") and os.environ.get("CLAY", "1") == "1":  # dunia 3D clay = standar (pemilik 16 Des 2026 23:13): tanpa gambar AI
+    if bahan.get("sinema") and os.environ.get("CLAY", "1") == "1" and not bahan.get("tier"):  # dunia 3D clay = standar (pemilik 16 Des 2026 23:13): tanpa gambar AI
         import sinema as _sn
         clay = {"adegan": [{"set": x.get("set3d") or _sn.SET3D[i % len(_sn.SET3D)], "gerak": x.get("gerak", "masuk"),
                             "waktu": x.get("waktu", "sore"), "seed": seed % 97 + i,
@@ -282,6 +282,8 @@ def main():
         spec["sinema"] = sinema; spec.pop("latar", None)
     if clay:
         spec["clay"] = clay; spec.pop("latar", None); spec.pop("sinema", None)
+    if bahan.get("tier"):  # selingan kasta: satu simulasi utuh (remotion/src/tier.tsx), seed ikut reel
+        spec["tier"] = {**bahan["tier"], "seed": seed % 997 + 1}; spec.pop("latar", None)
     od = os.path.join(ROOT, a.keluar, rid); shutil.rmtree(od, ignore_errors=True); os.makedirs(od)
     mp4 = os.path.join(od, "video.mp4")
     render(spec, rid, mp4)
@@ -290,7 +292,7 @@ def main():
     seri = {"harga_wajar": "harga wajar", "bedah_kilat": "bedah kilat", "tren": "lagi rame", "checklist": "checklist", "mitos_fakta": "mitos vs fakta",
             "harga_waktu": "harga waktu", "gaji_habis": "relate", "untung_jualan": "bongkar usaha", "andai_nabung": "gimana kalau",
             "berita_makro": "makro", "berita_tokoh": "tokoh", "berita_prabowo": "pidato", "berita_insider": "insider",
-            "berita_kongres": "saham AS"}.get(nama, "instrumen" if nama.startswith("inst_") else "hitung-hitungan")
+            "berita_kongres": "saham AS", "kasta_emiten": "kasta", "kasta_instrumen": "kasta"}.get(nama, "instrumen" if nama.startswith("inst_") else "hitung-hitungan")
     try:  # cover tipografi seragam untuk grid profil
         import base64
         cp = os.path.join("/tmp", f"{rid}-cover.json"); fj = os.path.join("/tmp", f"{rid}-frame.jpg")
