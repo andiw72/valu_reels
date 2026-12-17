@@ -408,3 +408,11 @@ Data `data/diagnosa.md` (16 Des 21:57 WIB) + `data/riwayat.jsonl`:
   tren, daging matematika/aturan/data pasar, kenyataan pahit, simulasi utang, pemula), aturan naskah masuk prompt; belajar tiap diagnosa.
 - Belajar pertama (19 reel): pemula 10 -> 9 kalimat (reel ramai 43 vs 60 dtk); makro ditonton 11% pada 68 dtk, aksi 22% pada 73 dtk.
 - r1 versi render ulang terbit 18 Des 07:15 WIB (versi lama diarsipkan pemilik).
+
+## 17 Des 2026 23:30: pembawaan per subjenis
+- Pemilik minta asesmen per kategori: 3D clay atau tidak, suara atau tidak, tokoh atau tidak, slide atau reel, berbasis data; pasang langsung bila yakin.
+- Data: akun sendiri 26 reel (bedah saham terbaik; makro bersuara padat skip 74%); Virlo IG Okt-Nov 2026 (animasi 1,17x, tanpa suara 1,06x,
+  voiceover 0,98x); Scrptly 998 reel (ucapan padat = jangkauan kecil); Emplifi (ucapan 3 dtk pertama +24,7% bertahan 10 dtk, musik saja +11,9% ulang);
+  Socialinsider/Buffer/Fanpage Karma 2026 (Reels jangkauan, carousel simpan; keuangan Reels 32 vs carousel 29).
+- Dipasang: `aturan.PEMBAWAAN` 17 subjenis, mode tanpa suara (`suara.mix(vokal=False)`), batas kata per segmen di prompt, makro 9 kalimat, aksi 10,
+  eksplorasi 20% + belajar pembawaan, belajar idempoten (basis + n). Uji Actions: kasta_instrumen (musik), pinjol_setahun (penuh+tokoh), berita_makro (ringan).

@@ -37,6 +37,11 @@ Claude dipakai manual untuk mengembangkan visual, audio, template, dan topik (ke
   `aturan.py belajar` tiap run: per subjenis membandingkan durasi reel ramai vs sepi dan rasio ditonton, menggeser maks kalimat +/-1 (batas 8-16),
   hasil `data/aturan_belajar.json` + laporan `data/aturan.md`. Claude BOLEH langsung mengubah aturan/segmen dari hasil riset atau data yang
   meningkatkan views tanpa minta persetujuan (tetap: tanpa angka karangan, tanpa nasihat beli/jual, catat di docs/log.md).
+- PEMBAWAAN PER SUBJENIS (pemilik 17 Des 2026 23:10, berbasis data; `aturan.PEMBAWAAN`): format (semua Reels; carousel belum, data
+  keuangan: Reels unggul jangkauan), visual (clay/kasta), tokoh clay (ya: instrumen, makro, tren, daging, simulasi, pemula; tidak: bedah saham,
+  aksi korporasi, tokoh publik, data pasar, kasta), suara (penuh: bedah saham, daging matematika/aturan, kenyataan pahit, simulasi utang;
+  ringan: instrumen, makro, aksi, tokoh, tren, data pasar, pemula; musik/tanpa suara: kasta), kata per kalimat, pembuka, penutup.
+  Bukti D1-D6 di aturan.py. Eksplorasi 20% (tukar suara atau tokoh) dicatat `pembawaan.jelajah`; belajar() memilih varian yang >= 1,3x views (min 3 reel per varian).
 - Naskah wajib 4 langkah retensi: stakes, pertanyaan besar, belokan, re-hook tiap ~22 detik (`naskah.cek_rehook`).
 - Bahasa manusia (13 Des 2026, keputusan pemilik; humanizer github.com/blader/humanizer, MIT, diadaptasi): prompt naskah melarang pola
   khas tulisan AI; `naskah.cek_manusiawi` menolak kata klise AI (> 1 per naskah) dan 3 kalimat berturut-turut berawalan sama (percobaan
