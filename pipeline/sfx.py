@@ -47,6 +47,13 @@ def _ov_token():
     import urllib.parse
     import urllib.request
     cid, sec = os.environ.get("OPENVERSE_CLIENT_ID", ""), os.environ.get("OPENVERSE_CLIENT_SECRET", "")
+    if (not cid or not sec) and os.environ.get("ARSIP_TOKEN"):  # hasil workflow openverse-daftar (Supabase koleksi pribadi, id openverse)
+        try:
+            import tiktok
+            d = tiktok._rpc("baca_dok", {"p_token": os.environ["ARSIP_TOKEN"], "p_koleksi": "pribadi", "p_id": "openverse"}) or {}
+            cid, sec = d.get("client_id", ""), d.get("client_secret", "")
+        except Exception as e:  # noqa: BLE001
+            print("[sfx] kredensial Openverse tidak terbaca:", type(e).__name__, flush=True)
     if not cid or not sec:
         return None
     if "t" not in _TOKEN:
