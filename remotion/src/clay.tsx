@@ -293,7 +293,7 @@ const Adegan3D: React.FC<{a: CAdegan; tl: number; dur: number; w: number; h: num
     <AbsoluteFill style={{background: `linear-gradient(180deg, ${l1} 0%, ${l2} 70%)`}}>
       <ThreeCanvas width={w} height={h} shadows camera={{fov: 30, position: cam, near: 0.1, far: 100}}
         gl={{antialias: true, toneMapping: THREE.ACESFilmicToneMapping, outputColorSpace: THREE.SRGBColorSpace, preserveDrawingBuffer: true}}
-        onCreated={({camera}) => camera.lookAt(0, 0.5, 0)}>
+        onCreated={({camera}) => camera.lookAt(0, 0.5, 0)}>{/* sama dengan CamLook: still dan video harus sama */}
         <CamLook p={cam} />
         <fog attach="fog" args={[l2, 18, 48]} />
         <hemisphereLight args={[l1, '#8a6a4a', waktu === 'malam' ? 0.45 : 0.85]} />
@@ -315,7 +315,7 @@ const Adegan3D: React.FC<{a: CAdegan; tl: number; dur: number; w: number; h: num
 // arahkan kamera ke pusat diorama setiap frame
 const CamLook: React.FC<{p: V3}> = ({p}) => {
   const {camera} = useThree();
-  camera.position.set(p[0], p[1], p[2]); camera.lookAt(0, -0.6, 1.2); camera.updateProjectionMatrix();
+  camera.position.set(p[0], p[1], p[2]); camera.lookAt(0, 0.5, 0); camera.updateProjectionMatrix();
   return null;
 };
 
