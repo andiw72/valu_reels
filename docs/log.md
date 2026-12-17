@@ -396,3 +396,8 @@ Data `data/diagnosa.md` (16 Des 21:57 WIB) + `data/riwayat.jsonl`:
   `pipeline/selingan.py` (kasta_emiten, kasta_instrumen), kategori rotasi `selingan` 2/minggu.
 - Fakta: Peraturan BEI I-X 2026 (kriteria harga/likuiditas PPK dihapus 28 Sep 2026, 92 keluar, 42 tetap), syarat semesta IDX80 Mei 2026, LPS 3T, PP 91/2021, OJK kripto 10 Jan 2025.
 - Pelajaran referensi animasi: bahan tidak polos (noise, kotor, variasi kekasaran), cahaya memantul, kamera setinggi mata; cerita bertokoh dengan papan angka besar per babak dan cliffhanger.
+
+## 17 Des 2026 18:00: durasi per kategori
+- Pemilik setuju ikut data. Selain bedah saham, perpanjang (+1 kalimat per adegan + adegan "intinya") dimatikan; maksimal 12 kalimat (~45 dtk).
+- Riset: Head of Content 2026 (median keuangan pribadi 39 dtk), Socialinsider 2026 (45-60 dtk median views tertinggi), Buffer 2026 (di bawah 90 dtk durasi hampir tidak berpengaruh ke jangkauan).
+- render-ulang: path keluaran absolut. Openverse: workflow `openverse-daftar` (email diisi pemilik saat run), kredensial di Supabase pribadi.

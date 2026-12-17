@@ -944,14 +944,37 @@ def perpanjang(b):
     return b
 
 
+# Durasi per kategori (pemilik 17 Des 2026: "ikuti data, riset kategori yang relevan"):
+# - data akun sendiri (PostHog, 9-16 Des 2026): reel non-harga-wajar 29-45 dtk dapat 1.200-1.470 views, ditonton 37-42%; setelah
+#   perpanjang (11 Des) 50-78 dtk turun ke 93-435 views, ditonton 10-28%. Harga wajar ~60 dtk tetap kuat (1.400-2.400, BUVA 14 rb).
+# - Head of Content (423 reel terlaris 2026, 4 Des 2026): median niche keuangan pribadi 39 dtk; Socialinsider (6 juta reel merek,
+#   Jan-Jun 2026): median views tertinggi 45-60 dtk; CreatorHouse (2026): titik jenuh penonton di detik ~18 untuk reel 30 dtk.
+# Maka: bedah saham tetap ~60 dtk (perpanjang); kategori lain maksimal 12 kalimat (~3,7 dtk/kalimat = ~45 dtk).
+PANJANG = {"harga_wajar", "bedah_kilat"}
+MAKS_KALIMAT = 12
+
+
+def pangkas(b, maks):
+    """Kurangi jumlah kalimat adegan terpanjang dulu (minimal 1 per adegan) sampai total <= maks."""
+    ad = b["adegan"]
+    while sum(a["n"] for a in ad) > maks:
+        a = max(ad, key=lambda x: x["n"])
+        if a["n"] <= 1:
+            break
+        a["n"] -= 1
+    return b
+
+
 def buat(nama, seed, visual="cerita", **kw):
     """visual: 'cerita' (tokoh di latar hangat) atau 'angka' (pembuka angka besar, latar gelap). Dipilih bobot belajar."""
     rng = random.Random(seed)
     b = (TOPIK.get(nama) or SINEMA.get(nama) or BERITA[nama])(rng, **kw)
     if visual == "cerita" and not b.get("tanpa_tokoh") and os.environ.get("VOXEL", "0") != "0":  # VOXEL=0: grafik saja, tanpa tokoh  # tanpa_tokoh: berita tentang orang nyata, tidak ada tokoh fiktif
         b = jadikan_cerita(b, rng)
-    if not b.get("sinema") and not b.get("tier"):  # adegan sinema/kasta sudah disusun lengkap (jumlah adegan = jumlah gambar)
+    if not b.get("sinema") and not b.get("tier") and nama in PANJANG:  # adegan sinema/kasta sudah disusun lengkap (jumlah adegan = jumlah gambar)
         b = perpanjang(b)
+    if nama not in PANJANG:
+        b = pangkas(b, MAKS_KALIMAT)
     if visual == "cerita" and b["adegan"][0]["tpl"] == "cerita":  # adegan "intinya" juga dibawakan tokoh (porsi animasi lebih banyak)
         tk = b["adegan"][0]["data"]["tokoh"]
         for a in b["adegan"]:

@@ -29,6 +29,9 @@ Claude dipakai manual untuk mengembangkan visual, audio, template, dan topik (ke
   (`pipeline/selingan.py`: `kasta_emiten` 8 kasta PPK sampai IDX30, `kasta_instrumen` 8 kasta tabungan sampai derivatif). Visual
   `remotion/src/tier.tsx`: koin clay jatuh ke labu, dua koin sekasta melebur naik kasta, kasta ke-i lahir saat adegan ke-i mulai
   (fisika 2D deterministik). Tanpa sinema/clay/perpanjang; tiap kasta membawa satu fakta regulasi bersumber (dicek 17 Des 2026).
+- DURASI (pemilik 17 Des 2026 17:59, "ikuti data"): bedah saham (harga_wajar, bedah_kilat) tetap ~60 dtk (`topik.perpanjang`);
+  kategori lain maksimal 12 kalimat, ~35-45 dtk (`topik.pangkas`, `MAKS_KALIMAT`). Dasar: data akun 29-45 dtk jauh lebih baik dari 50-78 dtk;
+  median reel keuangan pribadi terlaris 2026 39 dtk.
 - Naskah wajib 4 langkah retensi: stakes, pertanyaan besar, belokan, re-hook tiap ~22 detik (`naskah.cek_rehook`).
 - Bahasa manusia (13 Des 2026, keputusan pemilik; humanizer github.com/blader/humanizer, MIT, diadaptasi): prompt naskah melarang pola
   khas tulisan AI; `naskah.cek_manusiawi` menolak kata klise AI (> 1 per naskah) dan 3 kalimat berturut-turut berawalan sama (percobaan
