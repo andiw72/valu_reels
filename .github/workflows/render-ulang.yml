@@ -1,0 +1,49 @@
+name: render-ulang
+# Render ulang video sebuah reel dari audio + spec di GitHub Release-nya dengan kode Remotion terbaru, lalu ganti video.mp4 di rilis itu.
+# Tanpa TTS dan tanpa Gemini (kuota aman). Dipakai untuk perbaikan visual setelah reel diproduksi tapi belum terbit (16-17 Des 2026).
+on:
+  workflow_dispatch:
+    inputs:
+      id:
+        description: "ID reel, contoh 2026-12-17-r1"
+        required: true
+permissions:
+  contents: write
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip, cache-dependency-path: pipeline/requirements.txt }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22", cache: npm, cache-dependency-path: remotion/package-lock.json }
+      - name: Pasang alat
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          pip install -q -r pipeline/requirements.txt
+          cd remotion && npm ci --no-audit --no-fund && npx remotion browser ensure
+      - name: Render ulang
+        run: |
+          ID="${{ inputs.id }}"
+          mkdir -p src && gh release download "reel-$ID" -D src -p meta.json -p video.mp4 -R "$GITHUB_REPOSITORY"
+          python3 - <<'PY'
+          import json, os, subprocess, sys
+          sys.path.insert(0, 'pipeline')
+          import produksi, qa
+          spec = json.load(open('src/meta.json'))['spec']
+          subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", "src/video.mp4", "-vn", "-ac", "2", "-ar", "48000",
+                          os.path.join("remotion", "public", spec["audio"])], check=True)
+          for sc in spec["scenes"]:  # label teks pada benda dihapus (pemilik 16 Des 2026)
+              if sc.get("tpl") == "sinema" and isinstance(sc.get("data"), dict):
+                  sc["data"]["label"] = []
+          produksi.render(spec, "ulang", "baru.mp4")
+          h = qa.periksa("baru.mp4"); print("[qa]", json.dumps(h))
+          if h.get("salah"):
+              raise SystemExit("QA gagal: " + "; ".join(h["salah"]))
+          PY
+          mv baru.mp4 video.mp4
+          gh release upload "reel-$ID" video.mp4 --clobber -R "$GITHUB_REPOSITORY"
