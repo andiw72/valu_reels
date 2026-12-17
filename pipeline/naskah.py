@@ -177,8 +177,14 @@ def periksa(bahan, hasil):
         return [f"jumlah adegan harus {len(bahan['adegan'])}"]
     z = izin(bahan)
     larang = LARANG_UMUM + (LARANG_SAHAM if bahan["topik"] in ("harga_wajar", "bedah_kilat") else [])
+    # bedah saham: jumlah kalimat per adegan tepat (struktur kartu). Lainnya (17 Des 2026): boleh n atau n+1 per adegan asal total
+    # tidak lebih dari jumlah rencana + 1, karena batas kata pendek per segmen membuat Gemini memecah ide (uji berita_makro gagal 4x).
+    ketat = bahan["topik"] in ("harga_wajar", "bedah_kilat")
+    rencana_n = sum(a["n"] for a in bahan["adegan"])
+    if not ketat and isinstance(ad, list) and all(isinstance(ks, list) for ks in ad) and sum(len(ks) for ks in ad) > rencana_n + 1:
+        salah.append(f"total kalimat maksimal {rencana_n + 1}")
     for i, (a, ks) in enumerate(zip(bahan["adegan"], ad)):
-        if not isinstance(ks, list) or len(ks) != a["n"]:
+        if not isinstance(ks, list) or (len(ks) != a["n"] if ketat else not (1 <= len(ks) <= a["n"] + 1)):
             salah.append(f"adegan {i + 1} harus tepat {a['n']} kalimat")
             continue
         for k in ks:
