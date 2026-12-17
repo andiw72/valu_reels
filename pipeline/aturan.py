@@ -118,7 +118,7 @@ BATAS = (8, 16)
 PEMBAWAAN = {
     "bedah_tunggal":        dict(format="reel", visual="clay", tokoh=False, suara="penuh",  kata=12, pembuka="pertanyaan harga pantas", penutup="tanya pendapat + outro", dasar="D1"),
     "bedah_kilat":          dict(format="reel", visual="clay", tokoh=False, suara="penuh",  kata=10, pembuka="tiga kode sekaligus", penutup="tebak emiten berikutnya", dasar="D1"),
-    "kasta":                dict(format="reel", visual="kasta", tokoh=False, suara="musik", kata=8, pembuka="tantangan tebak puncak", penutup="loop: kalimat akhir menyambung ke awal", dasar="D2 D3 D4, referensi merge viral tanpa narasi"),
+    "kasta":                dict(format="reel", visual="kasta", tokoh=False, suara="musik", kata=10, pembuka="tantangan tebak puncak", penutup="loop: kalimat akhir menyambung ke awal", dasar="D2 D3 D4, referensi merge viral tanpa narasi"),
     "instrumen_volatil":    dict(format="reel", visual="clay", tokoh=True,  suara="ringan", kata=9, pembuka="pergerakan paling ekstrem", penutup="tebak arah satu kata", dasar="D2 D3"),
     "instrumen_lindung":    dict(format="reel", visual="clay", tokoh=True,  suara="ringan", kata=9, pembuka="anggapan umum yang keliru", penutup="satu kata", dasar="D2 D3"),
     "instrumen_pendapatan": dict(format="reel", visual="clay", tokoh=True,  suara="ringan", kata=9, pembuka="dari mana hasilnya", penutup="satu kata", dasar="D2 D3"),
@@ -137,8 +137,8 @@ PEMBAWAAN = {
 SUARA_ARAH = {
     "penuh": "Narasi penuh; kalimat pertama terucap di detik pertama.",
     "ringan": "Narasi ringan: satu baris pendek per ketukan, tiap kalimat membawa info baru, jangan menarasikan yang sudah terlihat di layar.",
-    "musik": ("TANPA SUARA: kalimat dibaca penonton sebagai teks di layar dengan musik. Tiap kalimat maksimal 8 kata, satu fakta, "
-              "bisa dipahami tanpa didengar; kalimat terakhir menyambung ke kalimat pertama (loop)."),
+    "musik": ("TANPA SUARA: kalimat dibaca penonton sebagai teks di layar dengan musik. Tiap kalimat maksimal 10 kata dan 60 huruf, satu fakta "
+              "(fakta panjang: ambil intinya saja), bisa dipahami tanpa didengar; kalimat terakhir menyambung ke kalimat pertama (loop)."),
 }
 
 

@@ -80,10 +80,10 @@ def kasta_instrumen(rng):
                   "kripto": "diawasi OJK sejak 10 Januari 2025, sebelumnya Bappebti",
                   "derivatif": "derivatif pasar modal diawasi OJK, derivatif pasar uang dan valas diawasi BI, sejak 10 Januari 2025"},
         "adegan": [
-            _ad(0, ("Hook: instrumen keuangan punya 8 kasta, dan makin tinggi kastanya makin sedikit yang melindungi uangmu. Kalimat 2: kasta "
-                    "dasar tabungan, dijamin LPS sampai Rp2 miliar per nasabah per bank, saldo semua rekening di satu bank dijumlahkan."), 2),
-            _ad(1, ("Deposito. Fakta jarang diketahui: kalau bunga yang diterima di atas tingkat bunga penjaminan LPS, seluruh simpanan, pokok "
-                    "dan bunga, tidak dijamin. Cashback dihitung sebagai bunga."), 2),
+            _ad(0, ("Hook: 8 kasta instrumen, makin tinggi makin sedikit pelindungnya. Kalimat 2: tabungan dijamin LPS sampai Rp2 miliar "
+                    "per bank (semua rekening di satu bank dijumlah)."), 2),
+            _ad(1, ("Deposito. Kalimat 1: bunga di atas tingkat penjaminan LPS membuat seluruh simpanan tidak dijamin. "
+                    "Kalimat 2: cashback ikut dihitung sebagai bunga."), 2),
             _ad(2, "SBN ritel: pokok dan imbalannya dijamin negara lewat undang-undang, bukan lewat LPS. Kuponnya kena PPh final 10%."),
             _ad(3, "Reksa dana pasar uang: di sini perlindungan LPS hilang, karena LPS hanya menjamin simpanan di bank. Re-hook: dan ini baru kasta 4.", 2),
             _ad(4, "Obligasi korporasi: tidak ada penjamin negara maupun LPS, yang menjamin hanya kemampuan bayar perusahaan penerbit. Satu kalimat."),
