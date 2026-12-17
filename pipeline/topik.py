@@ -783,6 +783,12 @@ BERITA.update(instrumen.PEMBUAT)
 import berita  # noqa: E402
 BERITA.update(berita.PEMBUAT)
 KATEGORI_BARU = {**{n: "instrumen" for n in instrumen.PEMBUAT}, **berita.KAT}
+# topik "daging" (pemilik 17 Des 2026: konten terlalu normatif; ganti dengan mekanisme keuangan advance dijelaskan simpel)
+import daging  # noqa: E402
+TOPIK.update(daging.PEMBUAT)
+# topik pemula yang tidak lagi diputar otomatis (masih bisa dipaksa lewat antrean/jadwal)
+PEMULA = {"dana_darurat", "checklist", "anggaran_503020", "target_tabungan", "jajan_harian", "gaji_habis", "langganan", "mitos_fakta",
+          "mulai_umur", "inflasi", "harga_waktu", "untung_jualan", "gaji_pertama"}
 
 
 TOKOH = [  # persona cerita (fiktif); kerja dipilih sesuai topik

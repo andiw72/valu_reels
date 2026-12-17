@@ -59,7 +59,7 @@ def pembuat():
     import topik
     ada = {"harga_wajar": ["harga_wajar"], "tren": ["tren"],
            "simulasi": [t for t in topik.TOPIK if t not in ("harga_wajar", "tren", "bedah_kilat") and t not in getattr(topik, "KATEGORI_BARU", {})
-                        and not t.startswith("berita_") and t not in BERITA_KATEGORI]}
+                        and not t.startswith("berita_") and t not in BERITA_KATEGORI and t not in getattr(topik, "PEMULA", set())]}
     for nama, kat in getattr(topik, "KATEGORI_BARU", {}).items():  # pembuat kategori baru mendaftar di sini (tahap 2)
         ada.setdefault(kat, []).append(nama)
     return ada

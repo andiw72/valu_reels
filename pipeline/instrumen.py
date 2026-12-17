@@ -147,10 +147,12 @@ def inst_emas(rng):
                                       "sub": "dari titik tertinggi"}, "n": 2, "warna": "merah",
              "arah": (f"Kalimat 1: tapi di tengah jalan sempat turun sampai {_p(abs(dalam), 1)} dari puncaknya. "
                       "Kalimat 2: emas juga bisa turun, bukan cuma naik.")},
-            {"tpl": "daftar", "data": {"judul": "sebelum beli emas", "items": [
-                {"t": "Cek selisih harga beli dan jual"}, {"t": "Hitung biaya simpan dan cetak"}, {"t": "Cocok untuk jangka panjang"}]},
-             "n": 3, "warna": "emas", "arah": "Tiga kalimat pendek tanpa angka baru dan tanpa merek, satu per poin."},
-            _cta("Kamu nabung emas fisik atau digital?", "fisik"),
+            {"tpl": "daftar", "data": {"judul": "yang menggerakkan harga emas", "items": [
+                {"t": "Kurs rupiah ke dolar"}, {"t": "Bunga riil Amerika"}, {"t": "Selisih harga beli-jual"}]},
+             "n": 3, "warna": "emas", "arah": ("Mekanisme, bukan nasihat (pemilik 17 Des 2026): harga emas dunia dalam dolar, jadi rupiah melemah ikut "
+                                                "menaikkan harga emas di sini; emas tidak berbunga, jadi saat bunga riil naik emas cenderung tertekan; "
+                                                "selisih harga beli-jual adalah biaya yang langsung kamu tanggung. Tanpa angka baru dan tanpa merek.")},
+            _cta("Kamu tahu emasmu naik karena emasnya atau karena rupiahnya?", "rupiahnya"),
         ],
         "disclaimer": "Harga emas dunia, belum termasuk selisih jual-beli toko. Edukasi, bukan rekomendasi.",
         "hashtag": ["#emas", "#investasiemas"] + HASHTAG,
@@ -207,10 +209,12 @@ def inst_rdpu(rng):
                                       "sub": f"inflasi {_p(i / 100, 1)}"}, "n": 2, "warna": "emas",
              "arah": (f"Kalimat 1: inflasi tahun {di.year} sekitar {_p(i / 100, 1)}. Kalimat 2: jadi pertumbuhan daya belinya kira-kira "
                       f"{_p(riil / 100, 2)}.")},
-            {"tpl": "daftar", "data": {"judul": "RDPU cocok untuk", "items": [
-                {"t": "Dana darurat"}, {"t": "Tujuan di bawah 1 tahun"}, {"t": "Parkir uang sementara"}]},
-             "n": 3, "warna": "biru", "arah": "Tiga kalimat pendek tanpa angka baru dan tanpa merek, satu per poin."},
-            _cta("Dana daruratmu disimpan di mana?", "RDPU"),
+            {"tpl": "daftar", "data": {"judul": "dari mana hasil RDPU", "items": [
+                {"t": "Deposito dan surat utang pendek"}, {"t": "Ikut bunga acuan BI"}, {"t": "Bebas pajak di tangan investor"}]},
+             "n": 3, "warna": "biru", "arah": ("Mekanisme, bukan nasihat (pemilik 17 Des 2026): RDPU menaruh dana di deposito dan surat utang di bawah "
+                                                "setahun, jadi hasilnya ikut naik-turun bunga acuan; keuntungan reksa dana bukan objek pajak bagi investor "
+                                                "karena pajaknya sudah di level portofolio. Tanpa angka baru dan tanpa merek.")},
+            _cta("Kamu kira hasil RDPU kena pajak lagi?", "kena"),
         ],
         "disclaimer": "Ilustrasi dari suku bunga pasar, imbal RDPU aktual berbeda. Bukan rekomendasi.",
         "hashtag": ["#reksadana", "#pasaruang", "#danadarurat"] + HASHTAG,

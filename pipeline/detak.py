@@ -29,19 +29,21 @@ EKSTRA = [("2026-12-11", 15, 10, "c", "harga_waktu"),
 # kapan pun kuota ada (malam pun boleh), lalu diterbitkan berurutan di jam tayang dengan jarak minimal 2,5 jam. Selama antrean belum
 # habis, slot rutin a/b tidak dipicu. Setelah semua terbit, jadwal rutin berjalan lagi.
 ANTREAN = [
-    # 16 Des 2026 23:13 (pemilik): standar baru dunia 3D clay + tokoh clay, tanpa label teks. r1 = contoh dana darurat yang disetujui
-    # (diproduksi ulang dengan suara Orus). r2-r10 = reel sinema yang diarsip pemilik karena label teks seperti watermark, dibuat ulang.
-    # Antrean menerbitkan maks 1 reel/hari; slot rutin a (harga wajar dll.) tetap jalan, slot b ditahan selama antrean ada.
+    # 16 Des 2026 23:13 (pemilik): standar clay + tokoh clay, tanpa label teks. r1 dana_darurat (terbit 17 Des).
+    # 17 Des 2026 16:44 (pemilik): konten terlalu normatif. Draf repost topik pemula r2-r5 (andai_nabung, rapikan_2027, mulai_umur, inflasi)
+    # DIBATALKAN, diganti topik "daging" (pipeline/daging.py) berselang-seling dengan repost berita r6-r10 (diproduksi dengan prompt baru).
     ("r1", "dana_darurat", {}),
-    ("r2", "andai_nabung", {}),
-    ("r3", "rapikan_2027", {}),  # sebelum pergantian tahun
-    ("r4", "mulai_umur", {}),
-    ("r5", "inflasi", {}),
+    ("d5", "desember_ihsg", {}),  # sebelum Desember berakhir
     ("r6", "simpanan_timpang", {}),
+    ("d1", "pinjol_setahun", {}),
     ("r7", "rupiah_2027", {}),
+    ("d3", "pajak_dividen", {}),  # sebelum batas investasi dividen 31 Maret
     ("r8", "wapres_lhkpn", {}),
+    ("d2", "volatility_drag", {}),
     ("r9", "berita_aksi", {}),
+    ("d4", "biaya_kecil", {}),
     ("r10", "berita_makro", {"berita_link": "https://www.cnbcindonesia.com/news/20261211164840-4-793403/sudah-terserap-98-anggaran-subsidi-bbm-bisa-bengkak-ke-rp800-t"}),
+    ("d6", "jebakan_dividen", {}),
 ]
 ANTREAN_PER_HARI = 1
 # draf untuk direvisi pemilik (tidak diposting): workflow uji-reel suara Gemini, hasil di prerelease uji-*

@@ -40,6 +40,11 @@ POLA_AI = ["tidak hanya", "bukan sekadar", "bukan hanya soal", "di era", "krusia
            "pada akhirnya", "menariknya", "tak dapat dipungkiri", "tidak dapat dipungkiri", "menyelami", "lanskap",
            "sebuah perjalanan", "kunci sukses", "para ahli", "banyak pakar", "di dunia yang", "semakin kompleks",
            "hal ini menunjukkan", "sangatlah", "luar biasa penting", "game changer", "revolusioner"]
+# Nasihat normatif pemula yang ditolak (pemilik 17 Des 2026); boleh bila istilah itu memang ada di judul/fakta topik.
+NORMATIF = ["diversifikasi", "dana darurat", "telur di satu keranjang", "satu keranjang", "jangka panjang", "profil risiko", "fomo",
+            "dengan bijak", "lebih bijak", "kelola keuangan", "atur keuangan", "mulai sekarang", "mulai dari sekarang", "konsisten",
+            "aset aman", "aset dingin", "sesuaikan dengan", "pahami risikonya", "literasi keuangan", "jangan lupa menabung",
+            "sisihkan", "investasi sejak dini", "disiplin"]
 # Istilah terkunci: humanizer tidak boleh mengubah makna istilah teknis (temuan sampel: "rata-rata pasar" untuk wajar band).
 # pemilik 13 Des 2026 20:18: wajar band DISEBUT "rata-rata pasar menilai 5 tahun ke belakang" (aturan lama "bukan rata-rata pasar" dicabut)
 ISTILAH_SALAH = []
@@ -96,6 +101,15 @@ STRUKTUR CORONG (bawaan SEMUA kategori sejak 13 Des 2026, belajar dari reel BUVA
 - Tiap adegan: satu angka utama dan satu perumpamaan sehari-hari. Fakta pendukung hanya yang menjelaskan kesimpulan inti; sisanya lewati.
 - Bila ada dua angka yang terkesan bertentangan, utamakan angka inti dan jelaskan yang lain sebagai pembanding singkat, atau lewati.
 - Penutup menjawab pertanyaan hook dengan jelas dalam satu kalimat, baru ajakan komentar. Bahasa ringan, langsung ke inti.
+
+DAGING, BUKAN NORMATIF (pemilik 17 Des 2026: konten terlalu sering berakhir di nasihat umum yang semua orang sudah tahu):
+- Penonton sasaran: orang yang sudah paham dasar. Jangan ajari hal pemula (sisihkan tabungan, punya dana darurat, diversifikasi,
+  jangan taruh telur di satu keranjang, investasi jangka panjang, kenali profil risiko, jangan FOMO, kelola keuangan dengan bijak).
+- Tiap naskah wajib punya SATU fakta yang berlawanan dengan intuisi atau jarang diketahui (mekanisme, aturan, angka mengejutkan) yang
+  diambil dari FAKTA, lalu dijelaskan sebab-akibatnya dengan bahasa simpel ("kenapa X, padahal Y").
+- Penutup = implikasi atau temuan yang membuat penonton berpikir ulang (sudut pandang analis), BUKAN nasihat atau tips umum.
+- Istilah lanjutan (yield, CAGR, bunga riil, volatility drag, window dressing, burden sharing, crowding out, dll.) boleh dipakai bila
+  langsung diterjemahkan dengan satu perumpamaan sehari-hari.
 
 RENCANA ADEGAN (ikuti jumlah kalimat per adegan dengan tepat):
 {json.dumps(rencana, ensure_ascii=False, indent=1)}
@@ -185,6 +199,7 @@ def periksa(bahan, hasil):
         salah.append(f"kalimat pertama lebih dari {K1} kata")
     salah += cek_rehook(ad)
     salah += cek_manusiawi(ad)
+    salah += cek_normatif(ad, bahan)
     jc = (hasil.get("judul_cover") or "").replace("**", "")
     if not jc or len(jc) > 48 or angka.angka_sah(jc, z):
         salah.append("judul_cover kosong, terlalu panjang (> 48 huruf), atau angkanya tidak ada di FAKTA")
@@ -220,6 +235,14 @@ def cek_manusiawi(ad):
         if any(w in k for w in LABEL_BERITA):
             salah.append(f"istilah: jangan label kabar baik/buruk, ceritakan dampaknya ke perusahaan: {k!r}")
     return salah
+
+
+def cek_normatif(ad, bahan):
+    """Tolak nasihat normatif pemula (pemilik 17 Des 2026). Istilah yang memang bagian topik (ada di judul/fakta) dikecualikan."""
+    konteks = (bahan.get("judul", "") + " " + json.dumps(bahan.get("fakta", {}), ensure_ascii=False)).lower()
+    ks = [k.replace("**", "").lower() for a in ad if isinstance(a, list) for k in a]
+    kena = sorted({w for w in NORMATIF if w not in konteks for k in ks if re.search(r"(?<![\w])" + re.escape(w) + r"(?![\w])", k)})
+    return [f"normatif: hapus nasihat umum pemula {kena}; ganti dengan fakta/mekanisme dari FAKTA dan implikasinya"] if kena else []
 
 
 def cek_rehook(ad):

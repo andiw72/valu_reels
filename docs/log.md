@@ -372,3 +372,14 @@ Data `data/diagnosa.md` (16 Des 21:57 WIB) + `data/riwayat.jsonl`:
 - Reel yang diarsip pemilik (sinema dengan label): andai_nabung, rapikan_2027, mulai_umur, inflasi, simpanan_timpang, rupiah_2027, wapres_lhkpn,
   berita_aksi, berita_makro. Dibuat ulang lewat `detak.ANTREAN` r2-r10 (r1 = dana_darurat versi suara Orus). Antrean terbit maks 1/hari,
   slot a rutin tetap jalan, total tetap maks 2/hari, jam tayang 07:00-21:30.
+
+## 17 Des 2026 16:44 — konten terlalu normatif (pemilik)
+- Keluhan: beda kategori tapi ujungnya diversifikasi, dana darurat, aset aman; info normatif, kurang fakta baru. Target: keuangan advance, penjelasan simpel.
+- `naskah.py`: blok DAGING di prompt + `cek_normatif` (tolak nasihat pemula kecuali bagian topik).
+- Baru `pipeline/daging.py`: 9 topik mekanisme (rumus, aturan resmi bersumber, data Yahoo ^JKSE). Fakta regulasi dicek 17 Des 2026:
+  batas manfaat ekonomi pinjaman daring konsumtif 0,3%/hari (tenor <= 6 bln) dan 0,2%/hari (> 6 bln), total biaya+denda maks 100%
+  (SEOJK 19/SEOJK.06/2025; angka 0,1% dari SEOJK 19/2023 sudah dicabut); dividen OP dalam negeri 10% final, dikecualikan bila
+  diinvestasikan di Indonesia paling lambat akhir Maret tahun berikutnya dan ditahan 3 tahun pajak (UU PPh jo. HPP, PMK 18/2021);
+  PPh final bunga deposito 20%, kecuali saldo <= Rp7,5 juta (PMK 212/2018).
+- `topik.PEMULA` keluar dari rotasi otomatis. `instrumen.py`: daftar emas dan RDPU diganti mekanisme (kurs, bunga riil, pajak reksa dana).
+- Antrean: draf r2-r5 (andai_nabung, rapikan_2027, mulai_umur, inflasi) dibatalkan; diganti d1-d6 topik daging, selang-seling dengan r6-r10.

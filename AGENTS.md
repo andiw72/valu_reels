@@ -20,6 +20,11 @@ Claude dipakai manual untuk mengembangkan visual, audio, template, dan topik (ke
   menuju satu angka/kesimpulan inti, satu angka + satu perumpamaan per adegan, penutup menjawab hook. Bedah saham: `kartu.bedah_saham`
   (hook, cara 1, cara 2, garis harga wajar, kenapa, 1 berita, penutup, ajakan, outro; sekitar 60 detik). Alur evaluasi: tiap kategori terbit
   dulu dengan struktur corong, lalu pemilik mengevaluasi dan merevisi per kategori; revisi pemilik dicatat di sini dan di `docs/log.md`.
+- DAGING, BUKAN NORMATIF (pemilik 17 Des 2026 16:44): sasaran penonton yang sudah paham dasar; tiap naskah wajib membawa satu fakta
+  berlawanan intuisi/jarang diketahui dari FAKTA + mekanismenya, penutup = implikasi, bukan nasihat. `naskah.cek_normatif` menolak nasihat
+  pemula (diversifikasi, dana darurat, jangka panjang, profil risiko, bijak, dst.) kecuali istilah itu memang topiknya. Topik pemula
+  (`topik.PEMULA`) keluar dari rotasi; slot simulasi diisi `pipeline/daging.py` (volatility drag, rata-rata semu, biaya, jebakan dividen,
+  pajak dividen 0%, bunga pinjaman daring, bunga riil deposito, urutan return, Desember IHSG). Fakta regulasi di daging.py dicek 17 Des 2026.
 - Naskah wajib 4 langkah retensi: stakes, pertanyaan besar, belokan, re-hook tiap ~22 detik (`naskah.cek_rehook`).
 - Bahasa manusia (13 Des 2026, keputusan pemilik; humanizer github.com/blader/humanizer, MIT, diadaptasi): prompt naskah melarang pola
   khas tulisan AI; `naskah.cek_manusiawi` menolak kata klise AI (> 1 per naskah) dan 3 kalimat berturut-turut berawalan sama (percobaan
