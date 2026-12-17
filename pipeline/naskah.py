@@ -147,6 +147,7 @@ ISTILAH TERKUNCI (jangan diganti padanan yang mengubah makna): "harga wajar" (hi
 Boleh disederhanakan hanya bila maknanya tetap sama.
 {('VARIASI: video ini harus terasa beda dari video bedah saham sebelumnya. JANGAN mengulang kalimat, perumpamaan, atau pola pembuka '
   'dan penutup berikut (maksud penyampaian tetap sama, susunan kata dan contoh harus baru):' + chr(10) + chr(10).join('- ' + x for x in bahan['hindari_kalimat'][-60:])) if bahan.get('hindari_kalimat') else ''}
+{bahan.get('aturan_segmen', '')}
 {('CATATAN DARI DATA PERFORMA SEBELUMNYA:' + chr(10) + playbook) if playbook else ''}
 
 CAPTION: 2 sampai 4 baris pendek (boleh 1 sampai 2 emoji), baris terakhir pertanyaan ajakan komentar, lalu hashtag:

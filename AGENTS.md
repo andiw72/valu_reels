@@ -32,6 +32,11 @@ Claude dipakai manual untuk mengembangkan visual, audio, template, dan topik (ke
 - DURASI (pemilik 17 Des 2026 17:59, "ikuti data"): bedah saham (harga_wajar, bedah_kilat) tetap ~60 dtk (`topik.perpanjang`);
   kategori lain maksimal 12 kalimat, ~35-45 dtk (`topik.pangkas`, `MAKS_KALIMAT`). Dasar: data akun 29-45 dtk jauh lebih baik dari 50-78 dtk;
   median reel keuangan pribadi terlaris 2026 39 dtk.
+- ATURAN PER SEGMEN + AUTOPILOT ATURAN (pemilik 17 Des 2026 18:50): aturan naskah per kategori -> subjenis di `pipeline/aturan.py`
+  (`segmen`, `ATURAN`: maks kalimat, detik jawaban, pola pembuka, ajakan komentar satu kata). Workflow `diagnosa` menjalankan
+  `aturan.py belajar` tiap run: per subjenis membandingkan durasi reel ramai vs sepi dan rasio ditonton, menggeser maks kalimat +/-1 (batas 8-16),
+  hasil `data/aturan_belajar.json` + laporan `data/aturan.md`. Claude BOLEH langsung mengubah aturan/segmen dari hasil riset atau data yang
+  meningkatkan views tanpa minta persetujuan (tetap: tanpa angka karangan, tanpa nasihat beli/jual, catat di docs/log.md).
 - Naskah wajib 4 langkah retensi: stakes, pertanyaan besar, belokan, re-hook tiap ~22 detik (`naskah.cek_rehook`).
 - Bahasa manusia (13 Des 2026, keputusan pemilik; humanizer github.com/blader/humanizer, MIT, diadaptasi): prompt naskah melarang pola
   khas tulisan AI; `naskah.cek_manusiawi` menolak kata klise AI (> 1 per naskah) dan 3 kalimat berturut-turut berawalan sama (percobaan

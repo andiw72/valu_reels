@@ -973,8 +973,10 @@ def buat(nama, seed, visual="cerita", **kw):
         b = jadikan_cerita(b, rng)
     if not b.get("sinema") and not b.get("tier") and nama in PANJANG:  # adegan sinema/kasta sudah disusun lengkap (jumlah adegan = jumlah gambar)
         b = perpanjang(b)
+    import aturan  # aturan per segmen (kategori -> subjenis), belajar sendiri dari data (pipeline/aturan.py)
     if nama not in PANJANG:
-        b = pangkas(b, MAKS_KALIMAT)
+        b = pangkas(b, aturan.kalimat_maks(nama) or MAKS_KALIMAT)
+    b["aturan_segmen"] = aturan.blok(nama)
     if visual == "cerita" and b["adegan"][0]["tpl"] == "cerita":  # adegan "intinya" juga dibawakan tokoh (porsi animasi lebih banyak)
         tk = b["adegan"][0]["data"]["tokoh"]
         for a in b["adegan"]:

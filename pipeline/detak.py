@@ -57,7 +57,8 @@ UJI = [("2026-12-13", 15, 30, {"topik": "berita_makro", "suara": "asli", "voxel"
 PRIORITAS = {"2026-12-12": ["c", "e", "k", "l"]}  # slot rutin menunggu reel prioritas hari itu
 # terbitkan reel yang sudah diproduksi tanpa posting: (tanggal, jam, menit, id reel)
 # 2026-12-12-e (Wapres) TIDAK diterbitkan: suaranya Chirp, pemilik 12 Des 17:56 hanya mau suara Gemini.
-TERBIT = []  # 2026-12-12-l (SIMP suara Chirp) TIDAK diterbitkan: pemilik 20:09 hanya mau suara Orus
+TERBIT = [("2026-12-18", 7, 15, "2026-12-17-r1")]  # r1 versi render ulang (kamera clay diperbaiki); versi lama DhB5qGFzJTw sudah diarsipkan pemilik 17 Des 2026.
+# 2026-12-12-l (SIMP suara Chirp) TIDAK diterbitkan: pemilik 20:09 hanya mau suara Orus
 
 
 def gh(*a):

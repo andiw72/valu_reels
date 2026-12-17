@@ -401,3 +401,10 @@ Data `data/diagnosa.md` (16 Des 21:57 WIB) + `data/riwayat.jsonl`:
 - Pemilik setuju ikut data. Selain bedah saham, perpanjang (+1 kalimat per adegan + adegan "intinya") dimatikan; maksimal 12 kalimat (~45 dtk).
 - Riset: Head of Content 2026 (median keuangan pribadi 39 dtk), Socialinsider 2026 (45-60 dtk median views tertinggi), Buffer 2026 (di bawah 90 dtk durasi hampir tidak berpengaruh ke jangkauan).
 - render-ulang: path keluaran absolut. Openverse: workflow `openverse-daftar` (email diisi pemilik saat run), kredensial di Supabase pribadi.
+
+## 17 Des 2026 19:00: aturan per segmen yang belajar sendiri
+- Pemilik: aturan lebih bersegmen per kategori dan jenis, autopilot belajar dari data, ubah aturan tanpa persetujuan.
+- `pipeline/aturan.py`: 16 subjenis (bedah tunggal/kilat, kasta, instrumen volatil/lindung/pendapatan, makro dampak, aksi korporasi, tokoh,
+  tren, daging matematika/aturan/data pasar, kenyataan pahit, simulasi utang, pemula), aturan naskah masuk prompt; belajar tiap diagnosa.
+- Belajar pertama (19 reel): pemula 10 -> 9 kalimat (reel ramai 43 vs 60 dtk); makro ditonton 11% pada 68 dtk, aksi 22% pada 73 dtk.
+- r1 versi render ulang terbit 18 Des 07:15 WIB (versi lama diarsipkan pemilik).

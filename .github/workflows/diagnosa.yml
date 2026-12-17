@@ -28,6 +28,8 @@ jobs:
         run: python3 pipeline/diagnosa.py
       - name: Kirim ke PostHog
         run: python3 pipeline/posthog_kirim.py
+      - name: Aturan segmen belajar dari data
+        run: python3 pipeline/aturan.py belajar
       - name: Simpan
         run: |
           git config user.name valu-reels-bot; git config user.email actions@users.noreply.github.com
