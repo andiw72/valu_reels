@@ -41,7 +41,7 @@ function simulasi(starts: number[], total: number, fps: number, K: number, seed:
   for (let f = 0; f < N; f++) {
     const t = f / fps; const al = boleh(t);
     // kucuran koin kasta 0 dari atas leher, makin deras menjelang akhir
-    const laju = 1.6 + 4.2 * Math.min(1, t / Math.max(1, total));
+    const laju = 2.6 + 4.2 * Math.min(1, t / Math.max(1, total));
     acc += laju / fps;
     while (acc >= 1) {
       acc -= 1;

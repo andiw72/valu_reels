@@ -45,8 +45,9 @@ def kasta_emiten(rng):
                   "evaluasi": "Januari, April, Juli, Oktober; berlaku Februari, Mei, Agustus, November", "batas_bobot": "15%"},
         "adegan": [
             _ad(0, ("Hook: saham di bursa punya kasta, dan ada 8 tingkat dari paling bawah sampai paling atas. Kalimat 2: kasta paling bawah "
-                    "Papan Pemantauan Khusus, dan sejak 28 September 2026 saham murah atau sepi tidak lagi otomatis masuk sini; yang tersisa "
-                    "hanya masalah fundamental seperti ekuitas negatif atau pailit."), 2),
+                    "Papan Pemantauan Khusus. Kalimat 2 wajib: sejak 28 September 2026 harga murah atau sepi transaksi tidak lagi jadi alasan masuk "
+                    "sini, 92 efek keluar dan 42 tetap karena masalah fundamental (ekuitas negatif, opini disclaimer, PKPU atau pailit). "
+                    "Jangan bilang semua isinya pailit."), 2),
             _ad(1, "Papan Akselerasi: tempat emiten aset kecil atau menengah yang belum memenuhi syarat papan di atasnya. Satu kalimat."),
             _ad(2, ("Papan Pengembangan. Fakta jarang diketahui: IHSG hanya menghitung saham Papan Utama dan Papan Pengembangan, jadi saham "
                     "di kasta bawah tidak ikut menggerakkan IHSG.")),
@@ -54,8 +55,8 @@ def kasta_emiten(rng):
             _ad(4, ("Semesta 150: bursa menyaring 150 saham dengan nilai transaksi tertinggi 12 bulan. Sejak Mei 2026 syaratnya ketat: "
                     "free float minimal 10%, maksimal 1 hari tanpa transaksi dalam 6 bulan, dan bukan saham yang dikuasai segelintir pemilik."), 2),
             _ad(5, "IDX80: 80 dari 150 itu. Satu kalimat."),
-            _ad(6, ("LQ45: 45 dari 80. Mekanisme: daftarnya dievaluasi Januari, April, Juli, Oktober; saham yang masuk ikut dibeli reksa dana "
-                    "indeks dan ETF, yang keluar ikut dilepas.")),
+            _ad(6, ("LQ45: 45 dari 80. Mekanisme: daftarnya dievaluasi Januari, April, Juli, Oktober; reksa dana indeks dan ETF yang mengikuti "
+                    "indeks ini menyesuaikan isinya saat daftar berubah. Jangan pakai kata otomatis atau diborong.")),
             _ad(7, ("IDX30, kasta puncak: 30 dari 45, bobot satu saham dibatasi 15%. Penutup implikasi, bukan nasihat: kasta ditentukan "
                     "likuiditas dan saham beredar, bukan murah atau mahalnya. Lalu tanya penonton: sahammu ada di kasta berapa, tulis di komen."), 2),
         ],
