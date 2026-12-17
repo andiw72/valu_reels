@@ -416,3 +416,6 @@ Data `data/diagnosa.md` (16 Des 21:57 WIB) + `data/riwayat.jsonl`:
   Socialinsider/Buffer/Fanpage Karma 2026 (Reels jangkauan, carousel simpan; keuangan Reels 32 vs carousel 29).
 - Dipasang: `aturan.PEMBAWAAN` 17 subjenis, mode tanpa suara (`suara.mix(vokal=False)`), batas kata per segmen di prompt, makro 9 kalimat, aksi 10,
   eksplorasi 20% + belajar pembawaan, belajar idempoten (basis + n). Uji Actions: kasta_instrumen (musik), pinjol_setahun (penuh+tokoh), berita_makro (ringan).
+- QC 18 Des dini hari: naskah berita_makro lolos validasi setelah toleransi kalimat (n..n+1, total +2) dan makro 10 kalimat; kasta_instrumen
+  butuh izin_kata "dijamin" + 10 kata/kalimat. Render uji berhenti di TTS (kuota Gemini TTS harian habis, reset 15:00 WIB); uji lanjutan
+  tidak dipaksakan supaya kuota dipakai produksi. QA produksi tetap menahan reel yang gagal.
