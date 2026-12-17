@@ -977,6 +977,12 @@ def buat(nama, seed, visual="cerita", **kw):
     if nama not in PANJANG:
         b = pangkas(b, aturan.kalimat_maks(nama) or MAKS_KALIMAT)
     b["aturan_segmen"] = aturan.blok(nama)
+    at = aturan.jelajah(aturan.aturan(nama), seed)
+    b["kata_maks"] = at["kata"]; b["kata1"] = min(8, at["kata"])
+    b["pembawaan"] = {k: at[k] for k in ("subjenis", "format", "visual", "tokoh", "suara")}
+    if at.get("jelajah"):
+        b["pembawaan"]["jelajah"] = True
+        b["aturan_segmen"] = b["aturan_segmen"].replace(aturan.SUARA_ARAH[aturan.aturan(nama)["suara"]], aturan.SUARA_ARAH[at["suara"]])
     if visual == "cerita" and b["adegan"][0]["tpl"] == "cerita":  # adegan "intinya" juga dibawakan tokoh (porsi animasi lebih banyak)
         tk = b["adegan"][0]["data"]["tokoh"]
         for a in b["adegan"]:

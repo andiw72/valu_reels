@@ -88,7 +88,7 @@ def main(od):
     if str(meta.get("suara", "")).startswith("chirp") and os.environ.get("IZINKAN_CHIRP", "0") != "1":
         print(f"{meta.get('id')}: suara Chirp, tidak diterbitkan (pemilik 12 Des 2026 20:09: hanya suara Orus)")
         sys.exit(0)
-    rec = {k: meta.get(k) for k in ("id", "tanggal", "slot", "topik", "topik_dasar", "kode", "gaya", "suara", "visual", "durasi")}
+    rec = {k: meta.get(k) for k in ("id", "tanggal", "slot", "topik", "topik_dasar", "kode", "gaya", "suara", "visual", "durasi", "pembawaan", "pola_hook")}
     rec.update({k: meta[k] for k in ("kategori", "skor_rotasi", "pengisi", "instrumen", "kode_list", "dari_permintaan", "berita_link") if meta.get(k) is not None})  # rotasi mingguan
     if meta.get("topik_dasar") in ("harga_wajar", "bedah_kilat") and meta.get("naskah"):  # bahan variasi naskah bedah berikutnya (13 Des 2026)
         rec["naskah"] = [k for a in meta["naskah"] for k in a][:40]

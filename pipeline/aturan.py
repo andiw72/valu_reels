@@ -78,10 +78,10 @@ ATURAN = {
     "instrumen_pendapatan": {"kalimat": 11, "jawab": 10,
                              "arah": "Buka dengan dari mana hasilnya sebenarnya datang (yang jarang disadari), lalu satu angka hasil. Ajakan komentar satu kata."},
     "instrumen_lain": {"kalimat": 11, "jawab": 10, "arah": "Satu kejutan, satu mekanisme, satu angka."},
-    "makro_dampak": {"kalimat": 11, "jawab": 10,
+    "makro_dampak": {"kalimat": 9, "jawab": 10,
                      "arah": ("Berita diterjemahkan ke dompet penonton di kalimat 1-2 (harga, cicilan, gaji). Jangan membacakan berita; "
                               "dampak dulu, sebab kemudian. Ajakan komentar: setuju/tidak satu kata.")},
-    "aksi_korporasi": {"kalimat": 11, "jawab": 10,
+    "aksi_korporasi": {"kalimat": 10, "jawab": 10,
                        "arah": "Aksi korporasi diterjemahkan ke 'apa artinya untuk pemegang saham kecil' sebelum detik 10. Netral, tanpa ajakan beli/jual."},
     "tokoh_publik": {"kalimat": 10, "jawab": 8, "arah": "Satu angka paling mengejutkan dari FAKTA di kalimat pertama, lalu konteksnya. Netral."},
     "tren_harian": {"kalimat": 9, "jawab": 6, "arah": "Satu ketukan: tren hari ini, satu fakta uang di baliknya, selesai. Pendek."},
@@ -101,6 +101,47 @@ ATURAN = {
 BATAS = (8, 16)
 
 
+# ------------------------------------------------------------------ pembawaan per subjenis (17 Des 2026 23:10, pemilik: per kategori
+# mendalam: pakai 3D clay atau tidak, suara atau tidak, karakter atau tidak, slide foto atau reel; berdasarkan data).
+# Bukti yang dipakai (dicek 17 Des 2026):
+#  D1 akun sendiri (26 reel): bedah saham (panel data + suara, tanpa tokoh) median ~1.600 views, terbaik 19.628 views dan 271 simpan;
+#     makro bersuara padat 55-77 dtk: skip 74-75%, ditonton 9-13%; aksi korporasi 73 dtk ditonton 22%.
+#  D2 Virlo (Reels IG Okt-Nov 2026): avatar/animasi 1,17x video serupa, tanpa wajah tanpa suara 1,06x, tanpa wajah bersuara 0,98x.
+#  D3 Scrptly (998 reel 15-60 dtk, Sep 2026): makin padat ucapan per detik makin kecil jangkauan (0,65 hampir diam vs 0,42 bicara terus).
+#  D4 Emplifi (10.110 reel, Mar 2026): ucapan di 3 detik pertama +24,7% bertahan 10 dtk; musik saja +11,9% diputar ulang (loop).
+#  D5 Format: Reels unggul jangkauan, carousel unggul simpan (Socialinsider 21 juta post, Buffer, Fanpage Karma 2026);
+#     akun keuangan Q3 2026: Reels 32 vs carousel 29 interaksi median (Emplifi). Maka semua segmen tetap Reels; carousel belum dipakai.
+#  D6 SSRN (300 reel edukasi, Okt 2026): di dalam satu akun, tipe hook/durasi tidak konsisten menentukan; lonjakan jarang (9,7%),
+#     jadi tiap segmen diuji terus dan belajar() menggeser aturan dari data akun sendiri.
+# suara: penuh = narasi biasa; ringan = kalimat pendek, satu baris per ketukan (D3); musik = tanpa suara, teks di layar + musik + SFX (D2, D4 loop).
+# visual: clay = diorama 3D clay; kasta = simulasi gabung-naik-tingkat. tokoh = tokoh clay fiktif berperan (D2).
+PEMBAWAAN = {
+    "bedah_tunggal":        dict(format="reel", visual="clay", tokoh=False, suara="penuh",  kata=12, pembuka="pertanyaan harga pantas", penutup="tanya pendapat + outro", dasar="D1"),
+    "bedah_kilat":          dict(format="reel", visual="clay", tokoh=False, suara="penuh",  kata=10, pembuka="tiga kode sekaligus", penutup="tebak emiten berikutnya", dasar="D1"),
+    "kasta":                dict(format="reel", visual="kasta", tokoh=False, suara="musik", kata=8, pembuka="tantangan tebak puncak", penutup="loop: kalimat akhir menyambung ke awal", dasar="D2 D3 D4, referensi merge viral tanpa narasi"),
+    "instrumen_volatil":    dict(format="reel", visual="clay", tokoh=True,  suara="ringan", kata=9, pembuka="pergerakan paling ekstrem", penutup="tebak arah satu kata", dasar="D2 D3"),
+    "instrumen_lindung":    dict(format="reel", visual="clay", tokoh=True,  suara="ringan", kata=9, pembuka="anggapan umum yang keliru", penutup="satu kata", dasar="D2 D3"),
+    "instrumen_pendapatan": dict(format="reel", visual="clay", tokoh=True,  suara="ringan", kata=9, pembuka="dari mana hasilnya", penutup="satu kata", dasar="D2 D3"),
+    "instrumen_lain":       dict(format="reel", visual="clay", tokoh=True,  suara="ringan", kata=9, pembuka="kejutan", penutup="satu kata", dasar="D2 D3"),
+    "makro_dampak":         dict(format="reel", visual="clay", tokoh=True,  suara="ringan", kata=9, pembuka="dampak ke dompet di detik 1", penutup="setuju/tidak", dasar="D1 (skip 74%) D2 D3 D4"),
+    "aksi_korporasi":       dict(format="reel", visual="clay", tokoh=False, suara="ringan", kata=9, pembuka="arti untuk pemegang saham kecil", penutup="pendapat satu kata", dasar="D1 D3; panel emiten, tanpa tokoh"),
+    "tokoh_publik":         dict(format="reel", visual="clay", tokoh=False, suara="ringan", kata=9, pembuka="angka paling mengejutkan", penutup="pendapat satu kata", dasar="D3; tanpa tokoh fiktif agar tidak dikira orang aslinya"),
+    "tren_harian":          dict(format="reel", visual="clay", tokoh=True,  suara="ringan", kata=8, pembuka="tren hari ini", penutup="satu kata", dasar="D2 D3"),
+    "daging_matematika":    dict(format="reel", visual="clay", tokoh=True,  suara="penuh",  kata=11, pembuka="hasil yang terasa salah", penutup="tebak angka", dasar="D2 D4: penjelasan butuh kata"),
+    "daging_aturan":        dict(format="reel", visual="clay", tokoh=True,  suara="penuh",  kata=11, pembuka="aturan yang jarang diketahui", penutup="baru tahu?", dasar="D2 D4"),
+    "daging_data_pasar":    dict(format="reel", visual="clay", tokoh=False, suara="ringan", kata=9, pembuka="pola sebagai pertanyaan", penutup="tebak tahun ini", dasar="D3: grafik yang bicara"),
+    "kenyataan_pahit":      dict(format="reel", visual="clay", tokoh=True,  suara="penuh",  kata=11, pembuka="janji yang beredar", penutup="pernah ditawari?", dasar="D2 D4"),
+    "simulasi_utang":       dict(format="reel", visual="clay", tokoh=True,  suara="penuh",  kata=11, pembuka="total bayar mengejutkan", penutup="tebak angka", dasar="D2 D4"),
+    "pemula":               dict(format="reel", visual="clay", tokoh=True,  suara="ringan", kata=9, pembuka="satu kejutan", penutup="satu kata", dasar="D1 D3"),
+}
+SUARA_ARAH = {
+    "penuh": "Narasi penuh; kalimat pertama terucap di detik pertama.",
+    "ringan": "Narasi ringan: satu baris pendek per ketukan, tiap kalimat membawa info baru, jangan menarasikan yang sudah terlihat di layar.",
+    "musik": ("TANPA SUARA: kalimat dibaca penonton sebagai teks di layar dengan musik. Tiap kalimat maksimal 8 kata, satu fakta, "
+              "bisa dipahami tanpa didengar; kalimat terakhir menyambung ke kalimat pertama (loop)."),
+}
+
+
 def _belajar():
     try:
         return json.load(open(BELAJAR))
@@ -115,7 +156,28 @@ def aturan(nama):
         a["kalimat"] = b["kalimat"]
     if b.get("catatan"):
         a["catatan"] = b["catatan"]
+    a.update(PEMBAWAAN.get(s, PEMBAWAAN["pemula"]))
+    for f in ("suara", "tokoh"):  # hasil belajar boleh menimpa pembawaan bila datanya cukup
+        if f in b:
+            a[f] = b[f]
     a["kategori"], a["subjenis"] = k, s
+    return a
+
+
+def jelajah(a, seed):
+    """Eksplorasi 20%: tukar suara penuh<->ringan atau nyalakan/matikan tokoh, supaya belajar() punya pembanding.
+    Bedah saham dan kasta tidak dijelajah (bentuk tetap)."""
+    import random
+    if a["subjenis"] in ("bedah_tunggal", "bedah_kilat", "kasta", "tokoh_publik"):
+        return a
+    r = random.Random(seed * 31 + 7)
+    if r.random() < 0.2:
+        a = dict(a)
+        if r.random() < 0.5 and a["suara"] in ("penuh", "ringan"):
+            a["suara"] = "ringan" if a["suara"] == "penuh" else "penuh"
+        else:
+            a["tokoh"] = not a["tokoh"]
+        a["jelajah"] = True
     return a
 
 
@@ -126,7 +188,8 @@ def kalimat_maks(nama):
 def blok(nama):
     """Teks untuk prompt naskah."""
     a = aturan(nama)
-    t = (f"ATURAN SEGMEN ({a['kategori']} / {a['subjenis']}): {a['arah']} Jawaban atau kejutan utama harus terucap sebelum detik "
+    t = (f"ATURAN SEGMEN ({a['kategori']} / {a['subjenis']}): {a['arah']} Pembuka: {a['pembuka']}. Penutup: {a['penutup']}. "
+         f"{SUARA_ARAH[a['suara']]} Jawaban atau kejutan utama harus terucap sebelum detik "
          f"{a['jawab']} (sekitar {max(1, round(a['jawab'] / 3.7))} kalimat pertama).")
     if a.get("catatan"):
         t += " Dari data segmen ini: " + a["catatan"]
@@ -149,18 +212,20 @@ def _baris():
                 snap[r["id"]] = r
     except OSError:
         pass
-    topik = {}
+    topik, pemb = {}, {}
     for x in open(os.path.join(DATA, "riwayat.jsonl")):
         if x.strip():
             r = json.loads(x)
             if r.get("media_id"):
-                topik[r["id"]] = r.get("topik_dasar") or r.get("topik")
+                topik[r["id"]] = r.get("topik_dasar") or r.get("topik"); pemb[r["id"]] = r.get("pembawaan")
     out = []
     for rid, r in snap.items():
         t = topik.get(rid) or r.get("topik")
         if not t or not r.get("durasi"):
             continue
+        pb = pemb.get(rid) or {}
         out.append({"id": rid, "topik": t, "subjenis": segmen(t)[1], "durasi": r["durasi"], "views": r.get("views") or 0,
+                    "suara": pb.get("suara"), "tokoh": pb.get("tokoh"),
                     "tonton": (r.get("avg_watch_ms") or 0) / 1000 / r["durasi"], "skip": r.get("skip_rate"), "umur": r.get("umur", 0)})
     return out
 
@@ -174,8 +239,12 @@ def belajar():
         L.append("")
     for s in sorted({r["subjenis"] for r in rows}):
         g = sorted([r for r in rows if r["subjenis"] == s], key=lambda r: -r["views"])
-        a = ATURAN.get(s, ATURAN["pemula"]); k0 = (lama.get(s, {}).get("kalimat") or a.get("kalimat"))
-        ent = {"n": len(g), "views_median": statistics.median(r["views"] for r in g),
+        a = ATURAN.get(s, ATURAN["pemula"]); L0 = lama.get(s, {})
+        # basis = bawaan di ATURAN; bila bawaan diubah (riset baru), hasil belajar lama direset ke bawaan baru
+        k0 = L0.get("kalimat") if L0.get("basis") == a.get("kalimat") else a.get("kalimat")
+        if L0.get("n") == len(g) and L0.get("basis") == a.get("kalimat"):  # tidak ada reel baru: jangan geser lagi (idempoten)
+            baru[s] = L0; L.append(f"- {s}: tidak ada data baru (n {len(g)}), maks kalimat {L0.get('kalimat')}"); continue
+        ent = {"basis": a.get("kalimat"), "n": len(g), "views_median": statistics.median(r["views"] for r in g),
                "tonton_median": round(statistics.median(r["tonton"] for r in g), 3), "durasi_median": round(statistics.median(r["durasi"] for r in g), 1)}
         catatan = []
         if k0 and len(g) >= 4:
@@ -193,6 +262,17 @@ def belajar():
             catatan.append(f"terbaik {best['topik']} {best['views']} views pada {best['durasi']:.0f} dtk")
         elif k0:
             ent["kalimat"] = k0
+        # pembawaan: bandingkan suara (penuh/ringan) dan tokoh (ya/tidak) bila tiap varian punya >= 3 reel
+        for f in ("suara", "tokoh"):
+            v = {}
+            for r in g:
+                if r.get(f) is not None:
+                    v.setdefault(r[f], []).append(r["views"])
+            v = {x: y for x, y in v.items() if len(y) >= 3}
+            if len(v) >= 2:
+                m = sorted(((statistics.median(y), x) for x, y in v.items()), reverse=True)
+                if m[0][0] >= 1.3 * m[1][0]:
+                    ent[f] = m[0][1]; catatan.append(f"{f} {m[0][1]} lebih ramai ({m[0][0]:.0f} vs {m[1][0]:.0f} views)")
         if catatan:
             ent["catatan"] = "; ".join(catatan) + "."
         baru[s] = ent

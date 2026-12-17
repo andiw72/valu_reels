@@ -21,7 +21,8 @@ def _diag():
         return 8, 12
 
 
-K1, KN = _diag()
+_K1, _KN = _diag()
+K1, KN = _K1, _KN
 
 GAYA_HOOK = {
     "angka": "Kalimat pertama langsung menyebut angka paling mengejutkan dari fakta.",
@@ -61,6 +62,7 @@ LARANG_SAHAM = ["beli", "jual", "murah", "mahal", "rekomendasi", "undervalued", 
 
 
 def prompt(bahan, gaya, playbook=""):
+    K1, KN = min(_K1, bahan.get("kata1", _K1)), min(_KN, bahan.get("kata_maks", _KN))  # batas per segmen (aturan.py) tidak melebihi diagnosa
     rencana = [{"adegan": i + 1, "template": a["tpl"], "jumlah_kalimat": a["n"], "arahan": a["arah"]} for i, a in enumerate(bahan["adegan"])]
     return f"""Kamu penulis naskah Reels Instagram keuangan pribadi berbahasa Indonesia untuk akun edukasi tanpa wajah.
 Gaya: santai, energik, seperti teman yang jago keuangan bercerita. Pakai "kamu". Kalimat pendek, mudah diucapkan, enak didengar.

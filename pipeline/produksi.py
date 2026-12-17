@@ -233,7 +233,8 @@ def main():
         mus = f"/tmp/{rid}-musik.wav"; sf.write(mus, musik.buat(len(vo) / suara.SR + 2, seed), musik.SR)
     import sfx
     tekan = sfx.titik_tekan(timing)  # zoom penekanan: sama untuk gambar (spec.tekan) dan bunyi
-    suara.mix(vo, timing, os.path.join(pub, f"{rid}.wav"), musik=mus, tekan=tekan, seed=seed)
+    suara.mix(vo, timing, os.path.join(pub, f"{rid}.wav"), musik=mus, tekan=tekan, seed=seed,
+              vokal=(bahan.get("pembawaan") or {}).get("suara") != "musik")  # aturan segmen: tanpa suara
     print("[suara]", json.dumps([(x["wer"], x["dur"]) for x in log]), flush=True)
     sinema = None; foto_pexels = []
     clay = None
@@ -245,7 +246,8 @@ def main():
         clay = {"adegan": [{"set": x.get("set3d") or _sn.SET3D[i % len(_sn.SET3D)], "gerak": x.get("gerak", "masuk"),
                             "waktu": x.get("waktu", "sore"), "seed": seed % 97 + i,
                             # harga wajar/bedah kilat tetap tanpa tokoh (pemilik 10 Des 2026: profesional, grafik)
-                            "tokoh": [] if nama in ("harga_wajar", "bedah_kilat") else (x.get("tokoh") or
+                            # tokoh hanya bila aturan segmen memakai tokoh (aturan.PEMBAWAAN; bedah saham tanpa tokoh, pemilik 10 Des 2026)
+                            "tokoh": [] if not (bahan.get("pembawaan") or {}).get("tokoh", nama not in ("harga_wajar", "bedah_kilat")) else (x.get("tokoh") or
                                       ([{"aksi": "lambai", "baju": "biru", "jilbab": False}] if i == 0 else []))}
                            for i, x in enumerate(bahan["sinema"]["adegan"])],
                 "ticker": bahan["sinema"].get("ticker")}
@@ -336,7 +338,7 @@ def main():
         nk["caption"] = nk["caption"].strip() + f"\n\nSumber: {bahan['sumber']}."
     open(os.path.join(od, "caption.txt"), "w").write(nk["caption"].strip() + "\n")
     meta = {"id": rid, "tanggal": tgl.isoformat(), "slot": slot, "topik": bahan["topik"], "topik_dasar": nama, "kode": bahan.get("kode"), "kode_list": bahan.get("kode_list"), **PILIHAN,
-            "gaya": gaya, "suara": suara.suara_dipakai(sv), "visual": kw.get("visual"), "durasi": hasil_qa["durasi"], "naskah": nk["adegan"], "model_naskah": nk.get("model"), "pola_hook": nk.get("pola_hook"),
+            "gaya": gaya, "suara": suara.suara_dipakai(sv), "visual": kw.get("visual"), "durasi": hasil_qa["durasi"], "naskah": nk["adegan"], "model_naskah": nk.get("model"), "pola_hook": nk.get("pola_hook"), "pembawaan": bahan.get("pembawaan"),
             "suara_log": log, "qa": hasil_qa, "caption": nk["caption"], "judul_cover": nk.get("judul_cover"), "spec": spec}
     json.dump(meta, open(os.path.join(od, "meta.json"), "w"), ensure_ascii=False, indent=1)
     # Keputusan pemilik 9 Des 2026: posting tidak perlu terlalu ketat. Yang memblokir hanya cacat berat

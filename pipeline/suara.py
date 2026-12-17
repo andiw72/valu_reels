@@ -422,7 +422,8 @@ def _sfx(kind, rng):
     return (np.sin(2 * np.pi * 660 * q * (1 + 0.2 * np.exp(-q * 30))) * np.exp(-q * 22) * np.minimum(1, q / 0.004) * 0.1).astype(np.float32)
 
 
-def mix(vo, timing, out, musik=None, vol_musik=0.14, tekan=None, seed=11):
+def mix(vo, timing, out, musik=None, vol_musik=0.14, tekan=None, seed=11, vokal=True):
+    """vokal=False: reel tanpa suara (aturan segmen `musik`): narasi tetap jadi patokan waktu teks, tapi yang terdengar musik + SFX."""
     N = len(vo); tot = N / SR
     rng = np.random.default_rng(11); fx = np.zeros(N, np.float32); t0 = 0.0
     import sfx as _s
@@ -459,6 +460,9 @@ def mix(vo, timing, out, musik=None, vol_musik=0.14, tekan=None, seed=11):
         v = float(lvl[i:i + 64].max()); e = ga * e + (1 - ga) * v if v > e else gr * e + (1 - gr) * v; env[i:i + 64] = e
     duck = 1 - 0.75 * np.clip(env / 0.05, 0, 1)
     fade = np.minimum(1, np.arange(N) / (0.25 * SR)) * np.clip((N - np.arange(N)) / (1.2 * SR), 0, 1)
-    y = vo / (np.abs(vo).max() + 1e-9) * 0.9 + m * vol_musik * duck * fade + fx * 0.6
+    if not vokal:  # musik penuh tanpa ducking, SFX sedikit lebih terdengar
+        y = m * 0.8 * fade + fx * 0.8
+    else:
+        y = vo / (np.abs(vo).max() + 1e-9) * 0.9 + m * vol_musik * duck * fade + fx * 0.6
     sf.write("/tmp/mix.wav", (y / max(1, np.abs(y).max())).astype(np.float32), SR)
     _ff(["-i", "/tmp/mix.wav", "-af", "adeclick=window=55:overlap=75,loudnorm=I=-14:TP=-1.5:LRA=9", "-ar", str(SR), out])
