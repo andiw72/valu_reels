@@ -96,6 +96,7 @@ def kasta_instrumen(rng):
         "sumber": "LPS (FAQ, Peraturan LPS 1/2023), PP 91/2021, UU 24/2002, UU 19/2008, siaran pers OJK-BI-Bappebti 10 Jan 2025",
         "hashtag": ["#lps", "#deposito", "#sbn"] + HASHTAG,
         "disclaimer": "Bukan nasihat keuangan.", "tanpa_tokoh": True,
+        "izin_kata": ["dijamin"],  # topiknya memang penjaminan (LPS, negara); larangan umum "dijamin" untuk janji untung
     }
 
 
