@@ -383,3 +383,9 @@ Data `data/diagnosa.md` (16 Des 21:57 WIB) + `data/riwayat.jsonl`:
   PPh final bunga deposito 20%, kecuali saldo <= Rp7,5 juta (PMK 212/2018).
 - `topik.PEMULA` keluar dari rotasi otomatis. `instrumen.py`: daftar emas dan RDPU diganti mekanisme (kurs, bunga riil, pajak reksa dana).
 - Antrean: draf r2-r5 (andai_nabung, rapikan_2027, mulai_umur, inflasi) dibatalkan; diganti d1-d6 topik daging, selang-seling dengan r6-r10.
+- 17 Des 2026 16:55: topik `trading_ai` (pemilik: kenyataan trading pakai AI yang "tinggal ditinggal"). Empat contoh viral di X
+  memakai template sama; sebagian mengaku sendiri hasilnya simulasi/paper trading, satu memakai leverage 10x stop 0,28%. Fakta pembanding:
+  polbots.com (BTC 5/15 menit Polymarket 1-7 Nov 2026: 70% dari 23.104 dompet rugi; biaya taker US$1,19 juta), Polymtradebot (2.500 bot
+  28 hari: 32% untung; 786 bot win rate >= 70%: 31% untung), Pantera Research Lab 2026 H1 (146 dari 1,75 juta dompet untung 6 bulan
+  beruntun), Chague dkk. (97% day trader Brasil > 300 hari rugi), Barber dkk. 2014 (< 1% day trader Taiwan konsisten untung), Bareskrim/LPSK
+  (NET89 janji 1%/hari, Ponzi, restitusi sekitar Rp1,5 triliun untuk 7.871 korban). Nama akun X tidak disebut. Antrean d7 (setelah r1).

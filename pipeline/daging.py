@@ -300,6 +300,63 @@ def desember_ihsg(rng):
     }
 
 
+# ------------------------------------------------------------------ 10. trading pakai AI: kenyataan (pemilik 17 Des 2026 16:55)
+def trading_ai(rng):
+    """Viral di X (16 Des 2026): template sama, "bot AI/Grok/GPT untung ribuan dolar sehari di Polymarket/Hyperliquid, tinggal ditinggal".
+    Dua dari empat contoh yang dikirim pemilik mengaku sendiri hasilnya simulasi/paper trading; satu memakai leverage 10x dengan stop 0,28%.
+    Fakta pembanding diambil dari studi data on-chain dan riset akademik (dicek 17 Des 2026). Akun penulis tidak disebut."""
+    lev, stop = 10, 0.28
+    return {
+        "topik": "trading_ai", "judul": "Bot AI untung tiap hari? Ini datanya",
+        "fakta": {
+            "klaim_viral": "postingan viral di X: bot AI untung ribuan dolar per hari di pasar kripto 5 menit, tinggal ditinggal",
+            "pengakuan_di_postingan": "sebagian postingan itu menulis sendiri hasilnya simulasi atau paper trading, bukan uang sungguhan",
+            "pasar_btc_5_dan_15_menit_1_7_nov_2026": "70% dari 23.104 dompet rugi",
+            "biaya_taker_seminggu": "US$1,19 juta",
+            "rugi_dompet_yang_kebanyakan_taker": "US$952 ribu, US$808 ribu di antaranya biaya",
+            "bot_dilacak_28_hari": "2.500 bot, 32% untung setelah biaya",
+            "bot_win_rate_70_persen_ke_atas": "786 bot, hanya 31% yang untung",
+            "dompet_untung_6_bulan_beruntun": "146 dari 1,75 juta dompet",
+            "day_trader_brasil_lebih_dari_300_hari": "97% rugi",
+            "day_trader_taiwan_konsisten_untung": "kurang dari 1%",
+            "leverage_contoh_di_postingan": f"{lev}x", "stop_contoh": f"{_p(stop, 2)}",
+            "rugi_modal_per_stop": f"{_p(lev * stop, 1)} dari modal",
+            "net89_janji": "1% per hari", "net89_temuan": "dana tidak diperdagangkan, diputar untuk membayar anggota lain (skema Ponzi)",
+            "net89_restitusi": "7.871 korban, sekitar Rp1,5 triliun",
+        },
+        "adegan": [
+            {"tpl": "hook", "data": {"kicker": "bot AI trading, tinggal ditinggal", "big": "70%", "sub": "dompet di pasar itu justru rugi"},
+             "n": 2, "warna": "merah", "arah": ("Kalimat 1: lagi viral, bot AI katanya untung ribuan dolar sehari, tinggal ditinggal. "
+                                                "Kalimat 2: data pasar yang sama bilang sebaliknya, sebut 70% dompet rugi.")},
+            {"tpl": "angka", "data": {"label": "pasar BTC 5 & 15 menit, 1-7 Nov 2026", "nilai": 70, "teks": "70% rugi", "fmt": "num",
+                                      "sub": "dari 23.104 dompet"},
+             "n": 3, "warna": "merah", "arah": ("Fakta pertama: di pasar kripto 5 dan 15 menit yang dipamerkan postingan itu, 70% dari 23.104 dompet rugi "
+                                                 "dalam seminggu. Yang memakan: biaya taker US$1,19 juta; dompet yang kebanyakan taker rugi US$952 ribu, "
+                                                 "US$808 ribu di antaranya biaya.")},
+            {"tpl": "banding", "data": {"judul": "bot yang dilacak 28 hari", "rows": [
+                {"label": "Semua bot", "nilai": 32, "teks": "32% untung", "warna": "emas"},
+                {"label": "Win rate 70%+", "nilai": 31, "teks": "31% untung", "warna": "merah", "sorot": True}]},
+             "n": 3, "warna": "emas", "arah": ("Belokan: win rate tinggi bukan berarti untung. Dari 2.500 bot, cuma 32% untung setelah biaya; dari 786 bot "
+                                                "dengan win rate 70% ke atas, cuma 31% yang untung. Menang sering tapi kecil, kalah jarang tapi besar.")},
+            {"tpl": "daftar", "data": {"judul": "tanda klaim yang perlu dicurigai", "items": [
+                {"t": "Hasil simulasi, bukan uang asli"}, {"t": f"Leverage {lev}x: stop kecil, rugi besar"}, {"t": "Janji untung tetap per hari"}]},
+             "n": 3, "warna": "merah", "arah": (f"Kenyataan pahit apa adanya: sebagian postingan itu mengaku sendiri hasilnya simulasi; leverage {lev}x "
+                                                 f"membuat stop {_p(stop, 2)} memakan {_p(lev * stop, 1)} modal tiap kena; NET89 dulu janji 1% per hari, ternyata "
+                                                 "dana tidak diperdagangkan dan diputar ala Ponzi, restitusi sekitar Rp1,5 triliun untuk 7.871 korban.")},
+            {"tpl": "angka", "data": {"label": "dompet untung 6 bulan beruntun", "nilai": 146, "teks": "146", "fmt": "num",
+                                      "sub": "dari 1,75 juta dompet"},
+             "n": 3, "warna": "emas", "arah": ("Penutup: yang konsisten untung itu langka, 146 dari 1,75 juta dompet; di bursa pun, 97% day trader Brasil "
+                                                "yang bertahan 300 hari rugi dan kurang dari 1% day trader Taiwan konsisten untung. Yang untung pasti: penjual "
+                                                "kursus, bot, dan biaya transaksi. Fakta, bukan nasihat; tanpa menyebut nama akun.")},
+            _cta("Pernah lihat pamer profit bot AI di timeline?", "sering"),
+        ],
+        "sumber": ("polbots.com (seluruh transaksi BTC 5/15 menit Polymarket, 1-7 Nov 2026); Polymtradebot (2.500 bot, 28 hari, Okt 2026); "
+                   "Pantera Research Lab 2026 H1; Chague, De-Losso, Giovannetti 'Day trading for a living?'; Barber, Lee, Liu, Odean (2014); "
+                   "Bareskrim Polri dan LPSK (NET89, Des 2026)"),
+        "hashtag": ["#tradingbot", "#ai", "#kripto", "#investasibodong"] + HASHTAG,
+    }
+
+
 def _bungkus(f):
     def g(rng):
         b = f(rng)
@@ -312,5 +369,5 @@ def _bungkus(f):
 
 _DASAR = {"volatility_drag": volatility_drag, "rata_rata_semu": rata_rata_semu, "biaya_kecil": biaya_kecil, "jebakan_dividen": jebakan_dividen,
            "pajak_dividen": pajak_dividen, "pinjol_setahun": pinjol_setahun, "deposito_riil": deposito_riil, "urutan_return": urutan_return,
-           "desember_ihsg": desember_ihsg}
+           "desember_ihsg": desember_ihsg, "trading_ai": trading_ai}
 PEMBUAT = {k: _bungkus(v) for k, v in _DASAR.items()}

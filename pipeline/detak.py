@@ -33,6 +33,7 @@ ANTREAN = [
     # 17 Des 2026 16:44 (pemilik): konten terlalu normatif. Draf repost topik pemula r2-r5 (andai_nabung, rapikan_2027, mulai_umur, inflasi)
     # DIBATALKAN, diganti topik "daging" (pipeline/daging.py) berselang-seling dengan repost berita r6-r10 (diproduksi dengan prompt baru).
     ("r1", "dana_darurat", {}),
+    ("d7", "trading_ai", {}),  # permintaan pemilik 17 Des 2026 16:55: kenyataan trading pakai AI
     ("d5", "desember_ihsg", {}),  # sebelum Desember berakhir
     ("r6", "simpanan_timpang", {}),
     ("d1", "pinjol_setahun", {}),
