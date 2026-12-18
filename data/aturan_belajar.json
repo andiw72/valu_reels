@@ -22,6 +22,14 @@
   "durasi_median": 56.9,
   "kalimat": 11
  },
+ "kenyataan_pahit": {
+  "basis": 13,
+  "n": 1,
+  "views_median": 81,
+  "tonton_median": 0.202,
+  "durasi_median": 45.6,
+  "kalimat": 13
+ },
  "makro_dampak": {
   "basis": 10,
   "n": 3,
