@@ -16,7 +16,7 @@ const Ponsel: React.FC<{v: G2; t: number}> = ({v, t}) => {
     <AbsoluteFill style={{background: 'radial-gradient(ellipse 85% 60% at 50% 35%, #12402F 0%, #062218 60%, #03140E 100%)'}}>
       {/* satu sorot terang di belakang ponsel */}
       <div style={{position: 'absolute', left: 140, top: 260, width: 800, height: 700, borderRadius: 9999, background: aksen, opacity: 0.18, filter: 'blur(120px)'}} />
-      <div style={{position: 'absolute', left: 88, right: 88, top: 100 + masuk, height: 1500, borderRadius: 96, background: '#0A1712',
+      <div style={{position: 'absolute', left: 88, right: 88, top: 70 + masuk, height: 1500, borderRadius: 96, background: '#0A1712',
         border: '10px solid #1D2B25', boxShadow: '0 40px 120px rgba(0,0,0,0.55), inset 0 0 0 2px rgba(255,255,255,0.06)'}}>
         <div style={{position: 'absolute', top: 22, left: '50%', marginLeft: -90, width: 180, height: 44, borderRadius: 30, background: '#000'}} />
         <div style={{position: 'absolute', top: 30, left: 60, color: '#E9F5EF', fontFamily: FONT, fontSize: 30, fontWeight: 800}}>07:00</div>
@@ -64,3 +64,36 @@ const Terminal: React.FC<{v: G2; t: number}> = ({v, t}) => {
 };
 
 export const Gaya2D: React.FC<{v: G2; t: number}> = ({v, t}) => (v.jenis === 'terminal' ? <Terminal v={v} t={t} /> : <Ponsel v={v} t={t} />);
+
+// Adegan cerita di gaya 2D (tanpa tokoh/dunia 3D): tiap kalimat muncul sebagai kartu notifikasi (ponsel) atau baris log (terminal).
+// Isinya frasa tebal dari kalimat narasi itu sendiri (sudah lolos cek angka), jadi tidak ada teks baru yang dikarang.
+const inti = (s: string) => {
+  const b = [...s.matchAll(/\*\*(.+?)\*\*/g)].map((m) => m[1]);
+  if (b.length) return b.join(' · ');
+  const w = s.replace(/\*\*/g, '').split(/\s+/); return w.slice(0, 5).join(' ') + (w.length > 5 ? '…' : '');
+};
+export const Notif: React.FC<{caps: {at: number; show?: string; text?: string}[]; t: number; jenis: 'ponsel' | 'terminal'; accent: string}> = ({caps, t, jenis, accent}) => {
+  const list = caps.slice(0, 3);
+  return (
+    <AbsoluteFill>
+      {list.map((c, i) => {
+        const k = interpolate(t, [c.at - 0.05, c.at + 0.3], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.back(1.6))});
+        if (k <= 0) return null;
+        const teks = inti(String(c.show ?? c.text ?? ''));
+        const y = 300 + i * 190;
+        return jenis === 'terminal' ? (
+          <div key={i} style={{position: 'absolute', left: 120, right: 120, top: y, opacity: k, transform: `translateX(${(1 - k) * -40}px)`,
+            fontFamily: 'ui-monospace, Menlo, Consolas, monospace', fontSize: 46, fontWeight: 700, color: i === list.length - 1 ? accent : '#C9F6FF',
+            textShadow: `0 0 18px ${accent}66`}}>{'> '}{teks}</div>
+        ) : (
+          <div key={i} style={{position: 'absolute', left: 130, right: 130, top: y, opacity: k, transform: `translateY(${(1 - k) * -30}px) scale(${0.92 + 0.08 * k})`,
+            borderRadius: 34, background: 'rgba(40,58,50,0.92)', border: '2px solid rgba(255,255,255,0.08)', padding: '24px 28px', display: 'flex', gap: 22,
+            alignItems: 'center', boxShadow: '0 18px 40px rgba(0,0,0,0.35)'}}>
+            <div style={{width: 72, height: 72, borderRadius: 20, background: accent, flexShrink: 0}} />
+            <div style={{fontFamily: FONT, color: '#F2FBF6', fontSize: 40, fontWeight: 800, lineHeight: 1.15}}>{teks}</div>
+          </div>
+        );
+      })}
+    </AbsoluteFill>
+  );
+};

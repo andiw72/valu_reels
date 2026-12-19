@@ -9,16 +9,17 @@ import {KartuVoxel, Panel, VSpec, VoxelAdegan} from './voxel';
 import {SSpec, SinemaLabel, SinemaLayer, Ticker} from './sinema';
 import {CSpec, ClayLayer} from './clay';
 import {TSpec, TierLayer} from './tier';
-import {G2, Gaya2D} from './gaya2d';
+import {G2, Gaya2D, Notif} from './gaya2d';
 
 export type Scene = {tpl: string; dur: number; caps: Cap[]; data: any; warna?: string};
 export type Spec = {id: string; fps: number; tekan?: {at: number; tahan: number}[]; scenes: Scene[]; audio: string; disclaimer?: string; glow?: string; latar?: string; voxel?: VSpec; sinema?: SSpec; clay?: CSpec; tier?: TSpec; gaya2d?: G2};
 
 const WEIGHTS: [string, string][] = [['500', 'Medium'], ['600', 'SemiBold'], ['700', 'Bold'], ['800', 'ExtraBold'], ['900', 'Black']];
 
-const Body: React.FC<{sc: Scene; first: boolean; voxel?: boolean}> = ({sc, first, voxel}) => {
+const Body: React.FC<{sc: Scene; first: boolean; voxel?: boolean; g2?: G2}> = ({sc, first, voxel, g2}) => {
   const f = useCurrentFrame(); const {fps} = useVideoConfig(); const T = TPL[sc.tpl];
   if (sc.tpl === 'tier') return null;  // selingan kasta: semua gambar di TierLayer
+  if (g2 && (sc.tpl === 'cerita' || sc.tpl === 'sinema')) return <Notif caps={sc.caps as any} t={f / fps} jenis={g2.jenis} accent={warna(sc.warna)} />;
   if (sc.tpl === 'sinema') return <SinemaLabel d={sc.data} t={f / fps} fps={fps} caps={sc.caps} />;
   if (!T) throw new Error('template tidak dikenal: ' + sc.tpl);
   const t = f / fps;
@@ -68,7 +69,7 @@ export const Reel: React.FC<{spec: Spec}> = ({spec}) => {
         const last = i === S.length - 1;
         return (
           <Sequence key={i} from={Math.round(starts[i] * fps)} durationInFrames={Math.round(sc.dur * fps) + (last ? 0 : Math.round(XFADE * fps))} name={`${i}-${sc.tpl}`}>
-            <SceneShell dur={sc.dur} last={last} first={i === 0}><Body sc={sc} first={i === 0} voxel={!!spec.voxel || !!spec.sinema || !!spec.clay} /></SceneShell>
+            <SceneShell dur={sc.dur} last={last} first={i === 0}><Body sc={sc} first={i === 0} voxel={!!spec.voxel || !!spec.sinema || !!spec.clay} g2={spec.gaya2d} /></SceneShell>
           </Sequence>
         );
       })}
