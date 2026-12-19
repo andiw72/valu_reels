@@ -18,6 +18,14 @@ SINEMA_GAYA = ("Cinematic photograph, vertical 9:16, Indonesian setting, warm go
                "35mm film grain, realistic, no text, no letters, no numbers, no logos, no watermark, no real famous people. ")
 JADI_SINEMA = {"hook", "cerita", "mitos"}
 GERAK = ["masuk", "kanan", "keluar", "kiri"]
+
+
+def _gerak(pilih, i, plan):
+    """Arah kamera dari Gemini (dengan alasan isi adegan, referensi 'arahkan sebelum frame pertama' 20 Des 2026); tidak sama berurutan."""
+    g = pilih if pilih in GERAK else GERAK[i % len(GERAK)]
+    if plan and plan[-1].get("gerak") == g:
+        g = GERAK[(GERAK.index(g) + 1) % len(GERAK)]
+    return g
 SET3D = ["meja", "kota", "grafik", "celengan", "pasar", "rumah"]  # dunia 3D clay (remotion/src/clay.tsx)
 
 
@@ -65,9 +73,12 @@ tempat tinggal); dan "waktu": pagi, sore, atau malam (sesuai suasana). Adegan be
 Untuk tiap adegan tentukan juga "tokoh": 0-2 tokoh clay yang berperan sesuai cerita adegan itu (tokoh fiktif, bukan orang nyata), tiap
 tokoh {{"aksi": diam|lambai|tunjuk|senang|sedih|pikir, "baju": biru|merah|hijau|kuning|ungu|oranye|abu, "jilbab": true/false}}.
 Tokoh yang sama di adegan berbeda memakai baju yang sama. Adegan pembuka minimal 1 tokoh.
+Arahkan kamera tiap adegan ("kamera"), dengan alasan dari isi adegan, bukan acak: masuk (mendekat: angka/kejutan yang perlu fokus),
+keluar (menjauh: menunjukkan skala atau dampak luas), kiri/kanan (geser: perbandingan atau lanjut ke hal berikutnya). Dua adegan
+berurutan tidak memakai gerak yang sama.
 Pilih satu penanda angka premis untuk pojok kiri atas: label pendek dan nilai yang PERSIS salah satu nilai di fakta (atau kosong).
 
-Jawab JSON: {{"ticker": {{"label": "...", "nilai": "...", "sub": "..."}}, "adegan": [{{"gambar": "...", "cari": "...", "set3d": "kota", "waktu": "sore", "tokoh": [{{"aksi": "lambai", "baju": "biru", "jilbab": false}}]}}]}}"""
+Jawab JSON: {{"ticker": {{"label": "...", "nilai": "...", "sub": "..."}}, "adegan": [{{"gambar": "...", "cari": "...", "set3d": "kota", "waktu": "sore", "kamera": "masuk", "tokoh": [{{"aksi": "lambai", "baju": "biru", "jilbab": false}}]}}]}}"""
     _, teks = gemini.tanya(p, as_json=True, temperature=0.7)
     d = json.loads(teks)
     rows = d.get("adegan") or []
@@ -93,7 +104,7 @@ Jawab JSON: {{"ticker": {{"label": "...", "nilai": "...", "sub": "..."}}, "adega
         if plan and plan[-1].get("set3d") == set3d:  # adegan berurutan beda set
             set3d = SET3D[(SET3D.index(set3d) + 1) % len(SET3D)]
         plan.append({"prompt": SINEMA_GAYA + str(r.get("gambar", ""))[:500], "cari": str(r.get("cari", ""))[:60],
-                     "gerak": GERAK[i % len(GERAK)], "set3d": set3d,
+                     "gerak": _gerak(r.get("kamera"), i, plan), "set3d": set3d,
                      "waktu": r.get("waktu") if r.get("waktu") in ("pagi", "sore", "malam") else "sore", "tokoh": tokoh})
         if a["tpl"] in JADI_SINEMA:
             a["tpl"] = "sinema"; a["data"] = {"label": lbl}

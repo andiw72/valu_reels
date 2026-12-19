@@ -460,6 +460,15 @@ def mix(vo, timing, out, musik=None, vol_musik=0.14, tekan=None, seed=11, vokal=
         v = float(lvl[i:i + 64].max()); e = ga * e + (1 - ga) * v if v > e else gr * e + (1 - gr) * v; env[i:i + 64] = e
     duck = 1 - 0.75 * np.clip(env / 0.05, 0, 1)
     fade = np.minimum(1, np.arange(N) / (0.25 * SR)) * np.clip((N - np.arange(N)) / (1.2 * SR), 0, 1)
+    # Satu momen hening (arahan suara, referensi 20 Des 2026: "tiap gerak besar dapat bunyi, satu momen dapat hening"): musik dan SFX
+    # turun ke nol ~0,5 dtk tepat sebelum titik tekan yang paling dekat 55% durasi, lalu bunyi zoom lebih keras di titik itu.
+    if tekan:
+        hz = min(tekan, key=lambda z: abs(z["at"] - 0.55 * tot))["at"]
+        tt = np.arange(N) / SR
+        hen = np.clip(np.maximum((hz - 0.45 - tt) / 0.1, (tt - hz - 0.05) / 0.3), 0, 1).astype(np.float32)
+        m = m * hen; fx = fx * hen
+        if "zoom" in bk:
+            taruh(bk["zoom"], hz + 0.1 - _s.puncak(bk["zoom"], SR), 0.32)
     if not vokal:  # musik penuh tanpa ducking, SFX sedikit lebih terdengar
         y = m * 0.8 * fade + fx * 0.8
     else:

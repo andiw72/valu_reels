@@ -5,14 +5,18 @@
 import React, {useMemo} from 'react';
 import {AbsoluteFill, Img, staticFile, useVideoConfig} from 'remotion';
 import {ThreeCanvas} from '@remotion/three';
-import {useThree} from '@react-three/fiber';
+import {useThree, useFrame} from '@react-three/fiber';
 import * as THREE from 'three';
 import {XFADE} from './kit';
 
 export type CSet = 'meja' | 'celengan' | 'kota' | 'pasar' | 'grafik' | 'rumah';
 export type CTokoh = {aksi?: 'diam' | 'lambai' | 'tunjuk' | 'senang' | 'sedih' | 'pikir'; baju?: string; kulit?: string; rambut?: string; jilbab?: boolean};
 export type CAdegan = {set: CSet; luar?: boolean; tokoh?: CTokoh[]; gerak?: 'masuk' | 'keluar' | 'kiri' | 'kanan'; waktu?: 'pagi' | 'sore' | 'malam'; seed?: number};
-export type CSpec = {adegan: CAdegan[]; ticker?: {label: string; nilai: string; sub?: string}};
+// gaya 3D (pemilik 20 Des 2026: tidak semua animasi harus clay; referensi "10 gaya animasi Claude"): clay, kertas (potongan kertas/toon),
+// blueprint (garis biru teknis), lowpoly (bidang bersudut), neon (gelap bercahaya). Dunia, tokoh, dan kamera sama; bahan dan cahaya beda.
+export type CGaya = 'clay' | 'kertas' | 'blueprint' | 'lowpoly' | 'neon';  // neon diuji 20 Des 2026: dinding ikut menyala, tidak dipakai
+export type CSpec = {adegan: CAdegan[]; ticker?: {label: string; nilai: string; sub?: string}; gaya?: CGaya};
+let GAYA: CGaya = 'clay';
 
 // palet clay hangat (bukan warna merek orang lain)
 const P = {krem: '#F1E3C8', pasir: '#E2C79A', tanah: '#C98B5A', bata: '#B9573E', hijau: '#7BA05B', hijauTua: '#4E7A45', biru: '#5C8FB8',
@@ -36,12 +40,49 @@ const bump = (() => {
   };
 })();
 
-const mats = new Map<string, THREE.MeshStandardMaterial>();
+const mats = new Map<string, THREE.Material>();
+const toonGrad = (() => { let g: THREE.DataTexture | null = null; return () => {
+  if (g) return g; const d = new Uint8Array([90, 90, 90, 255, 170, 170, 170, 255, 255, 255, 255, 255]);
+  g = new THREE.DataTexture(d, 3, 1, THREE.RGBAFormat); g.minFilter = g.magFilter = THREE.NearestFilter; g.needsUpdate = true; return g; }; })();
 const clay = (warna: string) => {
-  let m = mats.get(warna);
-  if (!m) { m = new THREE.MeshStandardMaterial({color: warna, roughness: 0.92, metalness: 0, bumpMap: bump(), bumpScale: 0.018}); mats.set(warna, m); }
+  const key = GAYA + warna; let m = mats.get(key);
+  if (!m) {
+    if (GAYA === 'kertas') m = new THREE.MeshToonMaterial({color: new THREE.Color(warna).lerp(new THREE.Color('#FFFFFF'), 0.22), gradientMap: toonGrad()});
+    else if (GAYA === 'blueprint') m = new THREE.MeshBasicMaterial({color: '#1D5596', transparent: true, opacity: 0.35});
+    else if (GAYA === 'lowpoly') m = new THREE.MeshStandardMaterial({color: new THREE.Color(warna).offsetHSL(0, 0.08, 0.04), roughness: 0.7, metalness: 0, flatShading: true});
+    else if (GAYA === 'neon') m = new THREE.MeshStandardMaterial({color: '#07081A', emissive: warna, emissiveIntensity: 0.3, roughness: 0.35, metalness: 0.3});
+    else m = new THREE.MeshStandardMaterial({color: warna, roughness: 0.92, metalness: 0, bumpMap: bump(), bumpScale: 0.018});
+    mats.set(key, m);
+  }
   return m;
 };
+// tepi garis langsung di bentuk dasar (useFrame tidak dipanggil saat render still Remotion)
+const TEPI: Record<string, THREE.LineBasicMaterial | undefined> = {
+  kertas: new THREE.LineBasicMaterial({color: '#3B2A1E'}),
+  blueprint: new THREE.LineBasicMaterial({color: '#E3F0FF', transparent: true, opacity: 0.9}),
+};
+const tepiCache = new Map<string, THREE.EdgesGeometry>();
+const tepi = (g: THREE.BufferGeometry) => { let e = tepiCache.get(g.uuid); if (!e) { e = new THREE.EdgesGeometry(g, 14); tepiCache.set(g.uuid, e); } return e; };
+// (lama, tidak terpanggil di still) garis tepi per gaya: kertas (tinta coklat tipis), blueprint (putih kebiruan), neon (warna benda menyala). Satu EdgesGeometry per geometri.
+const tepiGeo = new Map<string, THREE.EdgesGeometry>();
+const Garis: React.FC = () => {
+  const {scene} = useThree();
+  useFrame(() => {
+  if (GAYA === 'kertas' || GAYA === 'blueprint' || GAYA === 'neon') {
+    scene.traverse((o: any) => {
+      if (!o.isMesh || o.userData.garis || !o.geometry) return;
+      let eg = tepiGeo.get(o.geometry.uuid);
+      if (!eg) { eg = new THREE.EdgesGeometry(o.geometry, 14); tepiGeo.set(o.geometry.uuid, eg); }
+      const warna = GAYA === 'kertas' ? '#3B2A1E' : GAYA === 'blueprint' ? '#E3F0FF' : ('#' + (o.material?.emissive?.getHexString?.() ?? 'ffffff'));
+      const ls = new THREE.LineSegments(eg, new THREE.LineBasicMaterial({color: warna, transparent: GAYA !== 'kertas', opacity: GAYA === 'kertas' ? 1 : 0.9}));
+      ls.raycast = () => null; o.add(ls); o.userData.garis = true;
+    });
+  }
+  }, -1);
+  return null;
+};
+// langit per gaya (menimpa LANGIT waktu untuk gaya non-clay)
+const LANGIT_GAYA: Record<string, [string, string]> = {kertas: ['#F4E9D8', '#E9D6BA'], blueprint: ['#123E78', '#0C2C58'], neon: ['#0A0A1C', '#1A1035']};
 
 type V3 = [number, number, number];
 // bentuk dasar: kotak membulat (khas clay), silinder, bola
@@ -53,16 +94,25 @@ const RBox: React.FC<{p?: V3; s: V3; c: string; r?: number; rot?: V3}> = ({p = [
     shape.lineTo(x + ww + rr, y + hh); shape.quadraticCurveTo(x + ww + rr, y + hh + rr, x + ww, y + hh + rr);
     shape.lineTo(x, y + hh + rr); shape.quadraticCurveTo(x - rr, y + hh + rr, x - rr, y + hh); shape.lineTo(x - rr, y);
     shape.quadraticCurveTo(x - rr, y - rr, x, y - rr);
-    const g = new THREE.ExtrudeGeometry(shape, {depth: d - 2 * rr, bevelEnabled: true, bevelThickness: rr, bevelSize: rr * 0.98, bevelSegments: 4, curveSegments: 6});
+    const g = new THREE.ExtrudeGeometry(shape, {depth: d - 2 * rr, bevelEnabled: true, bevelThickness: rr, bevelSize: rr * 0.98, bevelSegments: GAYA === 'lowpoly' ? 1 : 4, curveSegments: GAYA === 'lowpoly' ? 1 : 6});
     g.translate(0, 0, -(d - 2 * rr) / 2); g.computeVertexNormals(); return g;
-  }, [s[0], s[1], s[2], r]);
-  return <mesh geometry={geo} material={clay(c)} position={p} rotation={rot} castShadow receiveShadow />;
+  }, [s[0], s[1], s[2], r, GAYA]);
+  return (
+    <mesh geometry={geo} material={clay(c)} position={p} rotation={rot} castShadow receiveShadow>
+      {TEPI[GAYA] && <lineSegments geometry={tepi(geo)} material={TEPI[GAYA]!} />}
+    </mesh>
+  );
 };
-const Cyl: React.FC<{p?: V3; r: number; h: number; c: string; rot?: V3; seg?: number; rt?: number}> = ({p = [0, 0, 0], r, h, c, rot, seg = 28, rt}) => (
-  <mesh position={p} rotation={rot} material={clay(c)} castShadow receiveShadow><cylinderGeometry args={[rt ?? r, r, h, seg]} /></mesh>
-);
+const Cyl: React.FC<{p?: V3; r: number; h: number; c: string; rot?: V3; seg?: number; rt?: number}> = ({p = [0, 0, 0], r, h, c, rot, seg = 28, rt}) => {
+  const geo = useMemo(() => new THREE.CylinderGeometry(rt ?? r, r, h, GAYA === 'lowpoly' ? Math.min(seg, 7) : seg), [r, h, seg, rt, GAYA]);
+  return (
+    <mesh position={p} rotation={rot} geometry={geo} material={clay(c)} castShadow receiveShadow>
+      {TEPI[GAYA] && <lineSegments geometry={tepi(geo)} material={TEPI[GAYA]!} />}
+    </mesh>
+  );
+};
 const Ball: React.FC<{p?: V3; r: number; c: string; s?: V3}> = ({p = [0, 0, 0], r, c, s}) => (
-  <mesh position={p} scale={s} material={clay(c)} castShadow receiveShadow><sphereGeometry args={[r, 28, 20]} /></mesh>
+  <mesh position={p} scale={s} material={clay(c)} castShadow receiveShadow><sphereGeometry args={GAYA === 'lowpoly' ? [r, 7, 5] : [r, 28, 20]} /></mesh>
 );
 
 // ===== benda =====
@@ -288,7 +338,7 @@ const Adegan3D: React.FC<{a: CAdegan; tl: number; dur: number; w: number; h: num
   const tinggi = 4.6 - 0.6 * e;
   const dekat = LUAR.has(a.set) ? 1 : 0.82;
   const cam: V3 = [Math.sin(sudut) * jarak * dekat, tinggi * dekat, Math.cos(sudut) * jarak * dekat];
-  const [l1, l2] = LANGIT[waktu];
+  const [l1, l2] = LANGIT_GAYA[GAYA] ?? LANGIT[waktu];
   return (
     <AbsoluteFill style={{background: `linear-gradient(180deg, ${l1} 0%, ${l2} 70%)`}}>
       <ThreeCanvas width={w} height={h} shadows camera={{fov: 30, position: cam, near: 0.1, far: 100}}
@@ -296,8 +346,9 @@ const Adegan3D: React.FC<{a: CAdegan; tl: number; dur: number; w: number; h: num
         onCreated={({camera}) => camera.lookAt(0, 0.5, 0)}>{/* sama dengan CamLook: still dan video harus sama */}
         <CamLook p={cam} />
         <fog attach="fog" args={[l2, 18, 48]} />
-        <hemisphereLight args={[l1, '#8a6a4a', waktu === 'malam' ? 0.45 : 0.85]} />
-        <directionalLight position={[4.5, 7, 3.5]} intensity={waktu === 'malam' ? 0.7 : 2.8} color={waktu === 'malam' ? '#9FB3FF' : '#FFE2B8'} castShadow
+        <hemisphereLight args={[l1, '#8a6a4a', GAYA === 'neon' ? 0.08 : waktu === 'malam' ? 0.45 : 0.85]} />
+        {GAYA === 'neon' && <pointLight position={[0, 3, 2]} intensity={10} distance={12} color="#B48CFF" />}
+        <directionalLight position={[4.5, 7, 3.5]} intensity={GAYA === 'neon' ? 0.3 : waktu === 'malam' ? 0.7 : 2.8} color={waktu === 'malam' ? '#9FB3FF' : '#FFE2B8'} castShadow
           shadow-mapSize-width={2048} shadow-mapSize-height={2048} shadow-radius={6} shadow-bias={-0.0004}
           shadow-camera-left={-6} shadow-camera-right={6} shadow-camera-top={6} shadow-camera-bottom={-6} />
         {waktu === 'malam' && <pointLight position={[0, 2.2, 1.2]} intensity={6} distance={6} color="#FFC77A" />}
@@ -322,6 +373,7 @@ const CamLook: React.FC<{p: V3}> = ({p}) => {
 /** Lapisan latar clay: satu diorama per adegan, potong silang, lalu vignette dan grain tipis (sama seperti sinema). */
 export const ClayLayer: React.FC<{v: CSpec; starts: number[]; durs: number[]; t: number}> = ({v, starts, durs, t}) => {
   const {width, height} = useVideoConfig();
+  GAYA = v.gaya ?? 'clay';
   return (
     <AbsoluteFill>
       {starts.map((st, i) => {
