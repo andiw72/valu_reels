@@ -10,3 +10,7 @@ Reel dinilai: 22, median views akun 724.
 - makro_dampak: tidak ada data baru (n 3), maks kalimat 10
 - pemula: tidak ada data baru (n 8), maks kalimat 9
 - tren_harian: tidak ada data baru (n 1), maks kalimat 9
+
+# Efek suara: belajar dari data
+Reel dengan catatan SFX: 0.
+- belum cukup data (minimal 3 reel per kata cari).
