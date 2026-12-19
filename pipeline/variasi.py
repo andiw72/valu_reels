@@ -112,7 +112,7 @@ def pilih(seed, riwayat, tetap=None):
     rng = random.Random(seed * 7 + 3)
     v = {k: _pilih(rng, k, opsi, _akhir(riwayat, k)) for k, opsi in DIMENSI.items()}
     v.update(tetap or {})
-    v["fov"] = round(rng.uniform(26, 34), 1)
+    v["fov"] = round(rng.uniform(28, 33), 1)  # < 28 memotong tokoh/benda di tepi (uji 20 Des 2026)
     v["tinggi"] = round(rng.uniform(0.9, 1.15), 2)
     return v
 

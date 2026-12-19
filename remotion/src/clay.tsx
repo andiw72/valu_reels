@@ -52,7 +52,7 @@ const clay = (warna: string) => {
   const key = GAYA + warna; let m = mats.get(key);
   if (!m) {
     if (GAYA === 'kertas') m = new THREE.MeshToonMaterial({color: new THREE.Color(warna).lerp(new THREE.Color('#FFFFFF'), 0.22), gradientMap: toonGrad()});
-    else if (GAYA === 'blueprint') m = new THREE.MeshBasicMaterial({color: '#1D5596', transparent: true, opacity: 0.35});
+    else if (GAYA === 'blueprint') m = new THREE.MeshBasicMaterial({color: '#2F74C4', transparent: true, opacity: 0.5});
     else if (GAYA === 'lowpoly') m = new THREE.MeshStandardMaterial({color: new THREE.Color(warna).offsetHSL(0, 0.08, 0.04), roughness: 0.7, metalness: 0, flatShading: true});
     else if (GAYA === 'neon') m = new THREE.MeshStandardMaterial({color: '#07081A', emissive: warna, emissiveIntensity: 0.3, roughness: 0.35, metalness: 0.3});
     else m = new THREE.MeshStandardMaterial({color: warna, roughness: 0.92, metalness: 0, bumpMap: bump(), bumpScale: 0.018});
@@ -97,9 +97,14 @@ const Cyl: React.FC<{p?: V3; r: number; h: number; c: string; rot?: V3; seg?: nu
     </mesh>
   );
 };
-const Ball: React.FC<{p?: V3; r: number; c: string; s?: V3}> = ({p = [0, 0, 0], r, c, s}) => (
-  <mesh position={p} scale={s} material={clay(c)} castShadow receiveShadow><sphereGeometry args={GAYA === 'lowpoly' ? [r, 7, 5] : [r, 28, 20]} /></mesh>
-);
+const Ball: React.FC<{p?: V3; r: number; c: string; s?: V3}> = ({p = [0, 0, 0], r, c, s}) => {
+  const geo = useMemo(() => GAYA === 'lowpoly' ? new THREE.SphereGeometry(r, 7, 5) : GAYA === 'blueprint' ? new THREE.SphereGeometry(r, 10, 6) : new THREE.SphereGeometry(r, 28, 20), [r, GAYA]);
+  return (
+    <mesh position={p} scale={s} geometry={geo} material={clay(c)} castShadow receiveShadow>
+      {GAYA === 'blueprint' && <lineSegments geometry={tepi(geo)} material={TEPI.blueprint!} />}
+    </mesh>
+  );
+};
 
 // ===== benda =====
 const Koin: React.FC<{p: V3; n: number; t: number; mulai?: number}> = ({p, n, t, mulai = 0}) => (
