@@ -28,6 +28,8 @@ GAYA = ("Indonesian male voice-over (Jakarta accent) for a short personal-financ
         "sharing a surprising fact. Conversational, natural rhythm, fast pace with no long pauses, smile in the voice. "
         "Pronounce every number clearly.")
 SUARA_BAWAAN = "Puck"
+TEMPO = 1.08        # laju bicara pasca-TTS; produksi mengisi dari variasi per reel (1,04 / 1,08 / 1,12)
+GAYA_EKSTRA = ""    # nada per reel (variasi.GAYA_SUARA), ditambahkan ke instruksi gaya TTS
 
 
 # ------------------------------------------------------------------ Gemini TTS
@@ -249,7 +251,7 @@ def poles(y, sr):
     _ff(["-i", "/tmp/v_in.wav", "-ar", str(SR), "-ac", "1", "-af",
          "silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.03,areverse,"
          "silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.08,areverse,"
-         "atempo=1.08,adeclick=window=55:overlap=75,highpass=f=70,lowpass=f=15500,equalizer=f=160:t=q:w=0.9:g=1.5,equalizer=f=400:t=q:w=1.3:g=-1.5,equalizer=f=3500:t=q:w=1:g=1.5,"
+         f"atempo={TEMPO},adeclick=window=55:overlap=75,highpass=f=70,lowpass=f=15500,equalizer=f=160:t=q:w=0.9:g=1.5,equalizer=f=400:t=q:w=1.3:g=-1.5,equalizer=f=3500:t=q:w=1:g=1.5,"
          "acompressor=threshold=-20dB:ratio=2.5:attack=6:release=120:makeup=2", "/tmp/v_out.wav"])
     z = sf.read("/tmp/v_out.wav", dtype="float32")[0]
     n = int(0.006 * SR)
@@ -352,7 +354,7 @@ def adegan_hemat(ks, suara, log):
             print("chirp adegan gagal:", str(e)[:200], flush=True); return None
     for k in range(0 if MESIN["aktif"] == "chirp" else 3):
         try:
-            y, sr, mdl = tts("\n".join(says), suara, GAYA_ADEGAN)
+            y, sr, mdl = tts("\n".join(says), suara, GAYA_ADEGAN + (" " + GAYA_EKSTRA if GAYA_EKSTRA else ""))
             break
         except RuntimeError as e:
             msg = str(e); print("tts adegan gagal:", msg[-300:] if "429" in msg else msg[:200], flush=True)

@@ -15,8 +15,12 @@ export type CAdegan = {set: CSet; luar?: boolean; tokoh?: CTokoh[]; gerak?: 'mas
 // gaya 3D (pemilik 20 Des 2026: tidak semua animasi harus clay; referensi "10 gaya animasi Claude"): clay, kertas (potongan kertas/toon),
 // blueprint (garis biru teknis), lowpoly (bidang bersudut), neon (gelap bercahaya). Dunia, tokoh, dan kamera sama; bahan dan cahaya beda.
 export type CGaya = 'clay' | 'kertas' | 'blueprint' | 'lowpoly' | 'neon';  // neon diuji 20 Des 2026: dinding ikut menyala, tidak dipakai
-export type CSpec = {adegan: CAdegan[]; ticker?: {label: string; nilai: string; sub?: string}; gaya?: CGaya};
+// ragam per reel (variasi.py, 20 Des 2026): fov dan tinggi kamera digeser; potong=1: ganti sudut kamera di tengah adegan
+// (sering ganti sudut 5,81x vs sudut tetap 1,46x views, Blossom Nov 2026).
+export type CRagam = {fov?: number | null; tinggi?: number | null; potong?: number | null};
+export type CSpec = {adegan: CAdegan[]; ticker?: {label: string; nilai: string; sub?: string}; gaya?: CGaya; ragam?: CRagam};
 let GAYA: CGaya = 'clay';
+let RAGAM: CRagam = {};
 
 // palet clay hangat (bukan warna merek orang lain)
 const P = {krem: '#F1E3C8', pasir: '#E2C79A', tanah: '#C98B5A', bata: '#B9573E', hijau: '#7BA05B', hijauTua: '#4E7A45', biru: '#5C8FB8',
@@ -314,16 +318,17 @@ const Adegan3D: React.FC<{a: CAdegan; tl: number; dur: number; w: number; h: num
   const p = Math.min(1, Math.max(0, tl / Math.max(1, dur + XFADE)));
   const e = p * p * (3 - 2 * p);
   const g = a.gerak ?? 'masuk';
+  const potong = !!RAGAM.potong && dur > 3 && tl > dur * 0.5;  // sudut kedua: lebih dekat, dari sisi berlawanan
   // kamera: tinggi 3/4 ke bawah (khas diorama), bergerak pelan
-  const jarak = g === 'masuk' ? 13.5 - 2.2 * e : g === 'keluar' ? 11.3 + 2.2 * e : 12.4;
-  const sudut = (g === 'kiri' ? 0.35 - 0.7 * e : g === 'kanan' ? -0.35 + 0.7 * e : 0.18 - 0.1 * e);
-  const tinggi = 4.6 - 0.6 * e;
+  const jarak = (g === 'masuk' ? 13.5 - 2.2 * e : g === 'keluar' ? 11.3 + 2.2 * e : 12.4) * (potong ? 0.84 : 1);
+  const sudut = (g === 'kiri' ? 0.35 - 0.7 * e : g === 'kanan' ? -0.35 + 0.7 * e : 0.18 - 0.1 * e) * (potong ? -1.6 : 1);
+  const tinggi = (4.6 - 0.6 * e) * (RAGAM.tinggi ?? 1) * (potong ? 0.8 : 1);
   const dekat = LUAR.has(a.set) ? 1 : 0.82;
   const cam: V3 = [Math.sin(sudut) * jarak * dekat, tinggi * dekat, Math.cos(sudut) * jarak * dekat];
   const [l1, l2] = LANGIT_GAYA[GAYA] ?? LANGIT[waktu];
   return (
     <AbsoluteFill style={{background: `linear-gradient(180deg, ${l1} 0%, ${l2} 70%)`}}>
-      <ThreeCanvas width={w} height={h} shadows camera={{fov: 30, position: cam, near: 0.1, far: 100}}
+      <ThreeCanvas width={w} height={h} shadows camera={{fov: RAGAM.fov ?? 30, position: cam, near: 0.1, far: 100}}
         gl={{antialias: true, toneMapping: THREE.ACESFilmicToneMapping, outputColorSpace: THREE.SRGBColorSpace, preserveDrawingBuffer: true}}
         onCreated={({camera}) => camera.lookAt(0, 0.5, 0)}>{/* sama dengan CamLook: still dan video harus sama */}
         <CamLook p={cam} />
@@ -355,7 +360,7 @@ const CamLook: React.FC<{p: V3}> = ({p}) => {
 /** Lapisan latar clay: satu diorama per adegan, potong silang, lalu vignette dan grain tipis (sama seperti sinema). */
 export const ClayLayer: React.FC<{v: CSpec; starts: number[]; durs: number[]; t: number}> = ({v, starts, durs, t}) => {
   const {width, height} = useVideoConfig();
-  GAYA = v.gaya ?? 'clay';
+  GAYA = v.gaya ?? 'clay'; RAGAM = v.ragam ?? {};
   return (
     <AbsoluteFill>
       {starts.map((st, i) => {

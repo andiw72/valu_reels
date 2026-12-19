@@ -228,11 +228,15 @@ def main():
     print("[naskah]", json.dumps(nk["adegan"], ensure_ascii=False), flush=True)
 
     pub = os.path.join(ROOT, "remotion", "public"); os.makedirs(pub, exist_ok=True)
+    vr = bahan.get("variasi") or {}
+    suara.TEMPO = vr.get("tempo", 1.08)  # variasi laju bicara (bicara lebih cepat berkaitan dengan lebih banyak share, Xiao dkk. 2024)
+    import variasi as _vr
+    suara.GAYA_EKSTRA = _vr.GAYA_SUARA.get(vr.get("nada"), "")
     vo, timing, log = suara.susun(nk["adegan"], sv)
     mus = os.environ.get("MUSIK")
     if not mus:  # musik latar buatan sendiri (bebas lisensi), variasi per reel
         import soundfile as sf
-        mus = f"/tmp/{rid}-musik.wav"; sf.write(mus, musik.buat(len(vo) / suara.SR + 2, seed), musik.SR)
+        mus = f"/tmp/{rid}-musik.wav"; sf.write(mus, musik.buat(len(vo) / suara.SR + 2, seed, (bahan.get("variasi") or {}).get("musik")), musik.SR)
     import sfx
     tekan = sfx.titik_tekan(timing)  # zoom penekanan: sama untuk gambar (spec.tekan) dan bunyi
     suara.mix(vo, timing, os.path.join(pub, f"{rid}.wav"), musik=mus, tekan=tekan, seed=seed,
@@ -253,7 +257,8 @@ def main():
                                       ([{"aksi": "lambai", "baju": "biru", "jilbab": False}] if i == 0 else []))}
                            for i, x in enumerate(bahan["sinema"]["adegan"])],
                 "ticker": bahan["sinema"].get("ticker"),
-                "gaya": pemb.get("visual") if pemb.get("visual") in ("kertas", "blueprint", "lowpoly") else "clay"}
+                "gaya": pemb.get("visual") if pemb.get("visual") in ("kertas", "blueprint", "lowpoly") else "clay",
+                "ragam": {k: (bahan.get("variasi") or {}).get(k) for k in ("fov", "tinggi", "potong")}}
     if bahan.get("sinema") and not clay:  # gaya sinematik: gambar dibuat setelah suara jadi (kuota suara habis = tidak membuang kuota gambar)
         import gambar
         sd = os.path.join(pub, "sinema", rid); os.makedirs(sd, exist_ok=True); ad_s = []
@@ -288,7 +293,9 @@ def main():
     if clay:
         spec["clay"] = clay; spec.pop("latar", None); spec.pop("sinema", None)
     if pemb.get("visual") in aturan.VISUAL_2D:  # gaya non-3D (20 Des 2026): ponsel/terminal, isi tetap template data
-        spec["gaya2d"] = {"jenis": pemb["visual"], "judul": aturan.JUDUL_2D.get(pemb.get("subjenis"))}; spec.pop("latar", None)
+        vr = bahan.get("variasi") or {}
+        spec["gaya2d"] = {"jenis": pemb["visual"], "judul": aturan.JUDUL_2D.get(pemb.get("subjenis")), "warna": vr.get("aksen"),
+                          "tata": vr.get("tata", 0), "pola": vr.get("pola", 0), "kartu": vr.get("kartu", 0)}; spec.pop("latar", None)
     if bahan.get("tier"):  # selingan kasta: satu simulasi utuh (remotion/src/tier.tsx), seed ikut reel
         spec["tier"] = {**bahan["tier"], "seed": seed % 997 + 1}; spec.pop("latar", None)
     od = os.path.join(ROOT, a.keluar, rid); shutil.rmtree(od, ignore_errors=True); os.makedirs(od)
@@ -343,7 +350,7 @@ def main():
         nk["caption"] = nk["caption"].strip() + f"\n\nSumber: {bahan['sumber']}."
     open(os.path.join(od, "caption.txt"), "w").write(nk["caption"].strip() + "\n")
     meta = {"id": rid, "tanggal": tgl.isoformat(), "slot": slot, "topik": bahan["topik"], "topik_dasar": nama, "kode": bahan.get("kode"), "kode_list": bahan.get("kode_list"), **PILIHAN,
-            "gaya": gaya, "suara": suara.suara_dipakai(sv), "visual": kw.get("visual"), "durasi": hasil_qa["durasi"], "naskah": nk["adegan"], "model_naskah": nk.get("model"), "pola_hook": nk.get("pola_hook"), "pembawaan": bahan.get("pembawaan"), "sfx": list(_sfx.PILIH),  # pilihan SFX untuk belajar (20 Des 2026)
+            "gaya": gaya, "suara": suara.suara_dipakai(sv), "visual": kw.get("visual"), "durasi": hasil_qa["durasi"], "naskah": nk["adegan"], "model_naskah": nk.get("model"), "pola_hook": nk.get("pola_hook"), "pembawaan": bahan.get("pembawaan"), "variasi": bahan.get("variasi"), "sfx": list(_sfx.PILIH),  # pilihan SFX untuk belajar (20 Des 2026)
             "suara_log": log, "qa": hasil_qa, "caption": nk["caption"], "judul_cover": nk.get("judul_cover"), "spec": spec}
     json.dump(meta, open(os.path.join(od, "meta.json"), "w"), ensure_ascii=False, indent=1)
     # Keputusan pemilik 9 Des 2026: posting tidak perlu terlalu ketat. Yang memblokir hanya cacat berat

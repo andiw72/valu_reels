@@ -222,12 +222,12 @@ def _baris():
                 snap[r["id"]] = r
     except OSError:
         pass
-    topik, pemb, sfx = {}, {}, {}
+    topik, pemb, sfx, vari = {}, {}, {}, {}
     for x in open(os.path.join(DATA, "riwayat.jsonl")):
         if x.strip():
             r = json.loads(x)
             if r.get("media_id"):
-                topik[r["id"]] = r.get("topik_dasar") or r.get("topik"); pemb[r["id"]] = r.get("pembawaan"); sfx[r["id"]] = r.get("sfx")
+                topik[r["id"]] = r.get("topik_dasar") or r.get("topik"); pemb[r["id"]] = r.get("pembawaan"); vari[r["id"]] = r.get("variasi"); sfx[r["id"]] = r.get("sfx")
     out = []
     for rid, r in snap.items():
         t = topik.get(rid) or r.get("topik")
@@ -235,7 +235,7 @@ def _baris():
             continue
         pb = pemb.get(rid) or {}
         out.append({"id": rid, "topik": t, "subjenis": segmen(t)[1], "durasi": r["durasi"], "views": r.get("views") or 0,
-                    "suara": pb.get("suara"), "tokoh": pb.get("tokoh"), "visual": pb.get("visual"), "sfx": sfx.get(rid) or [],
+                    "suara": pb.get("suara"), "tokoh": pb.get("tokoh"), "visual": pb.get("visual"), "variasi": vari.get(rid), "sfx": sfx.get(rid) or [],
                     "tonton": (r.get("avg_watch_ms") or 0) / 1000 / r["durasi"], "skip": r.get("skip_rate"), "umur": r.get("umur", 0)})
     return out
 
@@ -291,6 +291,9 @@ def belajar():
     for s, v in lama.items():  # segmen tanpa data baru tetap dipakai
         baru.setdefault(s, v)
     json.dump(baru, open(BELAJAR, "w"), ensure_ascii=False, indent=1)
+    import variasi  # variasi per reel (audio, visual, pembawaan): nilai terbaik per dimensi bila data cukup
+    vb = variasi.belajar([r for r in rows if r.get("variasi")])
+    L += ["", "## Variasi per dimensi"] + ([f"- {k}: terbaik {v.get('terbaik', '-')} (n {v['n']})" for k, v in vb.items()] or ["- belum cukup data (minimal 3 reel per nilai)."])
     L += [""] + belajar_sfx(rows)
     open(os.path.join(DATA, "aturan.md"), "w").write("\n".join(L) + "\n")
     print("\n".join(L))

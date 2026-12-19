@@ -49,6 +49,11 @@ Claude dipakai manual untuk mengembangkan visual, audio, template, dan topik (ke
   sisanya gelap), kamera (awal, akhir, alasan: `sinema` memilih masuk/keluar/kiri/kanan dari isi adegan), suara (tiap gerak besar berbunyi,
   satu momen hening sebelum titik tekan ~55% durasi, `suara.mix`). Cek: tonton sekali tanpa suara, sekali hanya didengar.
   Permintaan singkat pemilik selalu dijabarkan Claude dulu jadi brief rinci (kategori, gaya, gerak, cahaya, kamera, suara, naskah, QC) sebelum dikerjakan.
+- VARIASI PER REEL, BUKAN TEMPLATE (pemilik 20 Des 2026 01:40): `pipeline/variasi.py` memilih per reel struktur (daftar, cerita POV, tanya-jawab,
+  mitos-fakta, sebelum-sesudah), pembuka (angka, tanya, klaim, janji), penutup (rekap, loop, tanya), nada (lugas, penasaran, hangat, serius;
+  juga instruksi gaya TTS), laju bicara (1,04/1,08/1,12), suasana musik (tenang, tegang, ceria, minimal), aksen warna, tata/pola/kartu 2D,
+  fov/tinggi kamera, potong sudut di tengah adegan 3D. Nilai reel terakhir tidak diulang; bila >= 3 reel per nilai, nilai terbaik (>= 1,2x)
+  dipakai 60% (`data/variasi_belajar.json`, dari `aturan.belajar`). Bedah saham: struktur tetap, hanya pembuka/nada/penutup. Dasar riset di docstring variasi.py.
 - Naskah wajib 4 langkah retensi: stakes, pertanyaan besar, belokan, re-hook tiap ~22 detik (`naskah.cek_rehook`).
 - Bahasa manusia (13 Des 2026, keputusan pemilik; humanizer github.com/blader/humanizer, MIT, diadaptasi): prompt naskah melarang pola
   khas tulisan AI; `naskah.cek_manusiawi` menolak kata klise AI (> 1 per naskah) dan 3 kalimat berturut-turut berawalan sama (percobaan

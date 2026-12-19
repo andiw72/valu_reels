@@ -38,9 +38,16 @@ def _lpf(x, a):
     return y
 
 
-def buat(detik, seed=0):
+# suasana per reel (variasi 20 Des 2026): tempo, lapisan, dan kekuatan arpeggio/drum berbeda; tidak ada BPM optimal yang terbukti
+# (riset 20 Des 2026), jadi tujuannya keragaman antar reel, bukan satu tempo terbaik.
+SUASANA = {"tenang": dict(bpm=[84, 88, 92], arp=0.6, drum=0.5), "tegang": dict(bpm=[108, 112, 116], arp=1.2, drum=1.2),
+           "ceria": dict(bpm=[100, 104, 108], arp=1.0, drum=1.0), "minimal": dict(bpm=[90, 96], arp=0.35, drum=0.0)}
+
+
+def buat(detik, seed=0, suasana=None):
     rng = np.random.default_rng(seed)
-    bpm = float(rng.choice([92, 96, 100, 104])); beat = 60 / bpm; bar = 4 * beat
+    sa = SUASANA.get(suasana) or dict(bpm=[92, 96, 100, 104], arp=1.0, drum=1.0)
+    bpm = float(rng.choice(sa["bpm"])); beat = 60 / bpm; bar = 4 * beat
     dasar = int(rng.choice([57, 58, 60, 62]))  # A3..D4
     prog = PROG[int(rng.integers(len(PROG)))]
     N = int(detik * SR) + SR; out = np.zeros(N, np.float32); t = np.arange(int(bar * SR)) / SR
@@ -53,13 +60,13 @@ def buat(detik, seed=0):
         seg = pad + bas
         for k in range(8):  # arpeggio 1/8
             m = ak[k % 3] + (12 if k >= 4 else 0); n = int(beat / 2 * SR); tt = np.arange(n) / SR
-            pl = np.sin(2 * np.pi * _f(m) * tt) * np.exp(-tt * 9) * 0.035 + np.sin(2 * np.pi * _f(m) * 2 * tt) * np.exp(-tt * 14) * 0.01
+            pl = sa["arp"] * (np.sin(2 * np.pi * _f(m) * tt) * np.exp(-tt * 9) * 0.035) + sa["arp"] * np.sin(2 * np.pi * _f(m) * 2 * tt) * np.exp(-tt * 14) * 0.01
             j = int(k * beat / 2 * SR); seg[j:j + n] += pl[:len(seg) - j].astype(np.float32)
         for k in range(4):  # kick tiap ketuk, hi-hat di sela
             n = int(0.25 * SR); tt = np.arange(n) / SR
-            kick = np.sin(2 * np.pi * (50 + 60 * np.exp(-tt * 30)) * tt) * np.exp(-tt * 12) * 0.09
+            kick = np.sin(2 * np.pi * (50 + 60 * np.exp(-tt * 30)) * tt) * np.exp(-tt * 12) * 0.09 * sa["drum"]
             j = int(k * beat * SR); seg[j:j + n] += kick[:len(seg) - j].astype(np.float32)
-            n2 = int(0.05 * SR); hh = rng.standard_normal(n2) * np.exp(-np.arange(n2) / SR * 80) * 0.012
+            n2 = int(0.05 * SR); hh = rng.standard_normal(n2) * np.exp(-np.arange(n2) / SR * 80) * 0.012 * sa["drum"]
             hh = np.diff(hh, prepend=0)
             j2 = int((k + 0.5) * beat * SR); seg[j2:j2 + n2] += hh[:len(seg) - j2].astype(np.float32)
         if i0 >= N:

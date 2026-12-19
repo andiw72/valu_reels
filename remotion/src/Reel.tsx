@@ -19,7 +19,7 @@ const WEIGHTS: [string, string][] = [['500', 'Medium'], ['600', 'SemiBold'], ['7
 const Body: React.FC<{sc: Scene; first: boolean; voxel?: boolean; g2?: G2}> = ({sc, first, voxel, g2}) => {
   const f = useCurrentFrame(); const {fps} = useVideoConfig(); const T = TPL[sc.tpl];
   if (sc.tpl === 'tier') return null;  // selingan kasta: semua gambar di TierLayer
-  if (g2 && (sc.tpl === 'cerita' || sc.tpl === 'sinema')) return <Notif caps={sc.caps as any} t={f / fps} jenis={g2.jenis} accent={warna(sc.warna)} />;
+  if (g2 && (sc.tpl === 'cerita' || sc.tpl === 'sinema')) return <Notif caps={sc.caps as any} t={f / fps} jenis={g2.jenis} accent={g2.warna ?? warna(sc.warna)} kartu={g2.kartu} />;
   if (sc.tpl === 'sinema') return <SinemaLabel d={sc.data} t={f / fps} fps={fps} caps={sc.caps} />;
   if (!T) throw new Error('template tidak dikenal: ' + sc.tpl);
   const t = f / fps;

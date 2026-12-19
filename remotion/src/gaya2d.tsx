@@ -7,16 +7,27 @@ import React from 'react';
 import {AbsoluteFill, interpolate, Easing} from 'remotion';
 import {FONT} from './kit';
 
-export type G2 = {jenis: 'ponsel' | 'terminal'; judul?: string; warna?: string};
+export type G2 = {jenis: 'ponsel' | 'terminal'; judul?: string; warna?: string | null; tata?: number; pola?: number; kartu?: number};
+
+// pola latar per reel (variasi.py): 0 polos, 1 titik, 2 garis diagonal
+const Pola: React.FC<{p?: number; c: string}> = ({p, c}) => p === 1 ? (
+  <AbsoluteFill style={{backgroundImage: `radial-gradient(${c}2A 2px, transparent 2.5px)`, backgroundSize: '44px 44px'}} />
+) : p === 2 ? (
+  <AbsoluteFill style={{backgroundImage: `repeating-linear-gradient(135deg, ${c}14 0px, ${c}14 2px, transparent 2px, transparent 36px)`}} />
+) : null;
 
 const Ponsel: React.FC<{v: G2; t: number}> = ({v, t}) => {
   const masuk = interpolate(t, [0, 0.6], [80, 0], {extrapolateRight: 'clamp', easing: Easing.out(Easing.back(1.4))});
   const aksen = v.warna ?? '#22C38E';
+  // tata: 0 tegak, 1 miring sedikit, 2 besar terpotong
+  const tata = v.tata ?? 0; const rot = tata === 1 ? -2.5 : 0; const sk = tata === 2 ? 1.07 : 1;
   return (
     <AbsoluteFill style={{background: 'radial-gradient(ellipse 85% 60% at 50% 35%, #12402F 0%, #062218 60%, #03140E 100%)'}}>
+      <Pola p={v.pola} c={aksen} />
       {/* satu sorot terang di belakang ponsel */}
       <div style={{position: 'absolute', left: 140, top: 260, width: 800, height: 700, borderRadius: 9999, background: aksen, opacity: 0.18, filter: 'blur(120px)'}} />
       <div style={{position: 'absolute', left: 88, right: 88, top: 70 + masuk, height: 1500, borderRadius: 96, background: '#0A1712',
+        transform: `rotate(${rot}deg) scale(${sk})`, transformOrigin: '50% 20%',
         border: '10px solid #1D2B25', boxShadow: '0 40px 120px rgba(0,0,0,0.55), inset 0 0 0 2px rgba(255,255,255,0.06)'}}>
         <div style={{position: 'absolute', top: 22, left: '50%', marginLeft: -90, width: 180, height: 44, borderRadius: 30, background: '#000'}} />
         <div style={{position: 'absolute', top: 30, left: 60, color: '#E9F5EF', fontFamily: FONT, fontSize: 30, fontWeight: 800}}>07:00</div>
@@ -41,6 +52,7 @@ const Terminal: React.FC<{v: G2; t: number}> = ({v, t}) => {
   const geser = (t * 40) % 80;
   return (
     <AbsoluteFill style={{background: '#04060C', overflow: 'hidden'}}>
+      <Pola p={v.pola} c={aksen} />
       {/* kisi lantai perspektif */}
       <div style={{position: 'absolute', left: -540, right: -540, top: 980, height: 1200, transform: 'perspective(700px) rotateX(62deg)', transformOrigin: '50% 0%',
         backgroundImage: `linear-gradient(${aksen}33 2px, transparent 2px), linear-gradient(90deg, ${aksen}33 2px, transparent 2px)`,
@@ -72,7 +84,7 @@ const inti = (s: string) => {
   if (b.length) return b.join(' · ');
   const w = s.replace(/\*\*/g, '').split(/\s+/); return w.slice(0, 5).join(' ') + (w.length > 5 ? '…' : '');
 };
-export const Notif: React.FC<{caps: {at: number; show?: string; text?: string}[]; t: number; jenis: 'ponsel' | 'terminal'; accent: string}> = ({caps, t, jenis, accent}) => {
+export const Notif: React.FC<{caps: {at: number; show?: string; text?: string}[]; t: number; jenis: 'ponsel' | 'terminal'; accent: string; kartu?: number}> = ({caps, t, jenis, accent, kartu}) => {
   const list = caps.slice(0, 3);
   return (
     <AbsoluteFill>
@@ -81,6 +93,14 @@ export const Notif: React.FC<{caps: {at: number; show?: string; text?: string}[]
         if (k <= 0) return null;
         const teks = inti(String(c.show ?? c.text ?? ''));
         const y = 300 + i * 190;
+        if (jenis === 'ponsel' && kartu === 1) {  // gelembung chat bergantian kiri-kanan
+          const kanan = i % 2 === 1;
+          return (
+            <div key={i} style={{position: 'absolute', top: y, [kanan ? 'right' : 'left']: 130, maxWidth: 680, opacity: k,
+              transform: `scale(${0.85 + 0.15 * k})`, transformOrigin: kanan ? '100% 50%' : '0% 50%', borderRadius: kanan ? '34px 34px 8px 34px' : '34px 34px 34px 8px',
+              background: kanan ? accent : 'rgba(40,58,50,0.95)', color: kanan ? '#04140D' : '#F2FBF6', padding: '22px 30px', fontFamily: FONT, fontSize: 40, fontWeight: 800}}>{teks}</div>
+          );
+        }
         return jenis === 'terminal' ? (
           <div key={i} style={{position: 'absolute', left: 120, right: 120, top: y, opacity: k, transform: `translateX(${(1 - k) * -40}px)`,
             fontFamily: 'ui-monospace, Menlo, Consolas, monospace', fontSize: 46, fontWeight: 700, color: i === list.length - 1 ? accent : '#C9F6FF',

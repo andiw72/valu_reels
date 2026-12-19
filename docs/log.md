@@ -435,3 +435,12 @@ Data `data/diagnosa.md` (16 Des 21:57 WIB) + `data/riwayat.jsonl`:
   (pra-visual Blender jadi video realistis; Seedance = generator video AI berbayar, belum dipakai), jadwal dividen bergaya aplikasi bank
   (zahrul_zahni, 16,1 rb like, 94 dtk), terminal trading neon (luxalgo, 27,4 rb like), arahan animasi (varunmahaan_, 13,5 rb like, 17,8 rb komentar).
 - Dipasang: gaya 3D kertas/blueprint/lowpoly, gaya 2D ponsel/terminal, pilihan visual per subjenis + belajar visual, kamera beralasan, momen hening.
+
+## 20 Des 2026 02:00: variasi per reel di semua aspek
+- Pemilik: jangan template; audio, visual, pembawaan variatif; keputusan dari riset data banyak; pipeline kerja ekstra.
+- Riset (Parallel deep research): Postdom Okt 2026 (1.272 video: teks pembuka 1,79x, daftar 2,12x views + 1,39x simpan, cerita 1,5x, rekap 1,52x + 1,21x simpan,
+  open loop 1,46x, 10-25 potongan/menit 1,53x), Refluenced 2025-26 (5.528 Reels), Blossom Nov 2026 (loop mulus 4,22x vs 2,24x; sering ganti sudut 5,81x vs 1,46x),
+  Xiao dkk. Internet Research 2024 (2.511 video: potongan U terbalik, bicara cepat lebih banyak share), Emplifi 2026, TikTok Creative Center (keragaman +13%),
+  Socialinsider 9,79 juta Reels Jan-Jun 2026 (45-60 dtk rata-rata views tertinggi).
+- Dipasang: variasi.py (11 dimensi), konsumen di naskah (prompt), suara (laju + nada TTS), musik (4 suasana), clay (fov/tinggi/potong), gaya2d (aksen, pola, tata, gelembung chat),
+  belajar per dimensi.

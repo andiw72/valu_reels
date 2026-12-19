@@ -980,7 +980,17 @@ def buat(nama, seed, visual="cerita", **kw):
     at = aturan.jelajah(aturan.aturan(nama), seed)
     b["kata_maks"] = at["kata"]; b["kata1"] = min(8, at["kata"])
     import random as _r
-    vis = at["visual"][_r.Random(seed * 13 + 5).randrange(len(at["visual"]))] if isinstance(at["visual"], list) else at["visual"]
+    import variasi
+    try:
+        import belajar as _bl
+        _riw = _bl.riwayat()
+    except Exception:  # noqa: BLE001
+        _riw = []
+    # gaya per reel: tidak mengulang gaya reel terakhir subjenis yang sama (pemilik 20 Des 2026 01:40: variatif, bukan template)
+    vis = variasi.visual(at["visual"], seed, _riw, at["subjenis"])
+    _tetap = {"penutup": "loop", "struktur": "tanya_jawab"} if at["subjenis"] == "kasta" else None  # kasta: urutan kasta tetap, ujung loop
+    b["variasi"] = variasi.pilih(seed, _riw, _tetap)
+    b["aturan_segmen"] += " " + variasi.arah(b["variasi"], bedah=nama in PANJANG)
     if os.environ.get("VISUAL") and "kasta" not in at["visual"]:  # uji: paksa gaya (workflow uji-reel input visual)
         vis = os.environ["VISUAL"]
     at = dict(at, visual=vis, tokoh=at["tokoh"] and vis not in aturan.VISUAL_2D)
