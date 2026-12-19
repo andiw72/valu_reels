@@ -5,7 +5,7 @@
 import React, {useMemo} from 'react';
 import {AbsoluteFill, Img, staticFile, useVideoConfig} from 'remotion';
 import {ThreeCanvas} from '@remotion/three';
-import {useThree, useFrame} from '@react-three/fiber';
+import {useThree} from '@react-three/fiber';  // useFrame dilarang di Remotion (animasi wajib dari useCurrentFrame)
 import * as THREE from 'three';
 import {XFADE} from './kit';
 
@@ -63,24 +63,6 @@ const TEPI: Record<string, THREE.LineBasicMaterial | undefined> = {
 };
 const tepiCache = new Map<string, THREE.EdgesGeometry>();
 const tepi = (g: THREE.BufferGeometry) => { let e = tepiCache.get(g.uuid); if (!e) { e = new THREE.EdgesGeometry(g, 14); tepiCache.set(g.uuid, e); } return e; };
-// (lama, tidak terpanggil di still) garis tepi per gaya: kertas (tinta coklat tipis), blueprint (putih kebiruan), neon (warna benda menyala). Satu EdgesGeometry per geometri.
-const tepiGeo = new Map<string, THREE.EdgesGeometry>();
-const Garis: React.FC = () => {
-  const {scene} = useThree();
-  useFrame(() => {
-  if (GAYA === 'kertas' || GAYA === 'blueprint' || GAYA === 'neon') {
-    scene.traverse((o: any) => {
-      if (!o.isMesh || o.userData.garis || !o.geometry) return;
-      let eg = tepiGeo.get(o.geometry.uuid);
-      if (!eg) { eg = new THREE.EdgesGeometry(o.geometry, 14); tepiGeo.set(o.geometry.uuid, eg); }
-      const warna = GAYA === 'kertas' ? '#3B2A1E' : GAYA === 'blueprint' ? '#E3F0FF' : ('#' + (o.material?.emissive?.getHexString?.() ?? 'ffffff'));
-      const ls = new THREE.LineSegments(eg, new THREE.LineBasicMaterial({color: warna, transparent: GAYA !== 'kertas', opacity: GAYA === 'kertas' ? 1 : 0.9}));
-      ls.raycast = () => null; o.add(ls); o.userData.garis = true;
-    });
-  }
-  }, -1);
-  return null;
-};
 // langit per gaya (menimpa LANGIT waktu untuk gaya non-clay)
 const LANGIT_GAYA: Record<string, [string, string]> = {kertas: ['#F4E9D8', '#E9D6BA'], blueprint: ['#123E78', '#0C2C58'], neon: ['#0A0A1C', '#1A1035']};
 
