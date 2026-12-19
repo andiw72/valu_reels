@@ -100,6 +100,15 @@ Claude dipakai manual untuk mengembangkan visual, audio, template, dan topik (ke
   disusun ulang dengan ElevenLabs (`ELEVENLABS_API`, pemilik 13 Des 2026 17:02; paket gratis tanpa lisensi komersial dan wajib atribusi, caption
   "Suara: ElevenLabs."); bila mati, reel menunggu kuota (reset 15:00 WIB). Chirp Umbriel hanya bila `IZINKAN_CHIRP=1`. VITS Wikidepia tidak dipakai.
 
+## Autopilot penuh (pemilik 20 Des 2026 02:17)
+- Claude boleh tanpa persetujuan: posting kapan saja dalam jam tayang, menambah/memecah kategori dan subjenis, mengubah jadwal dan kuota
+  rotasi, menambah dimensi variasi, mengubah ambang QC gaya, dan memasang skill terbaik, berdasarkan riset/data/self-learning. Tidak ada
+  bentuk yang dikunci: jelajahi di luar template. Belajar terus (scheduled task harian "valu_reels riset harian" + workflow diagnosa).
+- Boleh menganalisis postingan akun lain, mengambil idenya, memperbaiki kekurangannya, lalu menyampaikan ulang dengan gaya valu.id yang
+  berbeda dan lebih baik (bukan salinan kalimat, visual khas, atau identitas mereka; sebut sumber data bila angka dari mereka dipakai).
+- Tetap keras: angka hanya dari FAKTA/data bersumber, tanpa ajakan beli/jual, tanpa promosi selain pengecualian di atas, QA teknis
+  (flicker, klik, loudness, spek, suara jelas) tetap memblokir.
+
 ## Skill (pemilik 20 Des 2026)
 - Tiap perintah pemilik: pakai skill paling relevan lebih dulu (`.claude/skills/`, skill Claude yang terdaftar). Ragu skill mana:
   skill `find-skills` / `npx skills find <kata>` (github.com/vercel-labs/skills, MIT), periksa isi dan sumbernya sebelum memasang.

@@ -293,9 +293,13 @@ def tulis(bahan, gaya, playbook="", coba=4):
                                      and not re.search(r"bukan rekomendasi|data kartu emiten|hitungan (model )?sederhana", x, re.I))
             h["caption"] = re.sub(r"\n{3,}", "\n\n", h["caption"]).strip()
         catatan = periksa(bahan, h)
-        if i == coba - 1 and catatan and all(c.startswith(("re-hook", "manusiawi")) for c in catatan):
-            print("naskah diterima dengan peringatan re-hook/manusiawi:", catatan[:3], flush=True)
-            catatan = []  # percobaan terakhir: re-hook dan manusiawi hanya peringatan, reel tetap jalan
+        # QC gaya tidak mengikat (pemilik 20 Des 2026 02:17: "sesuaikan parameter quality check biar gak itu-itu mulu"): sejak percobaan
+        # kedua dari akhir, cek gaya (re-hook, manusiawi, panjang kalimat, total kalimat) jadi peringatan. Cek fakta/angka, kata terlarang,
+        # emoji, jumlah adegan, dan normatif tetap keras.
+        GAYA_QC = ("re-hook", "manusiawi", "kalimat terlalu panjang", "total kalimat")
+        if i >= coba - 2 and catatan and all(c.startswith(GAYA_QC) for c in catatan):
+            print("naskah diterima dengan peringatan gaya:", catatan[:3], flush=True)
+            catatan = []
         if not catatan:
             h["model"] = model
             return h
