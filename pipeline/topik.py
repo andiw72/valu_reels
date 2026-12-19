@@ -979,6 +979,9 @@ def buat(nama, seed, visual="cerita", **kw):
     b["aturan_segmen"] = aturan.blok(nama)
     at = aturan.jelajah(aturan.aturan(nama), seed)
     b["kata_maks"] = at["kata"]; b["kata1"] = min(8, at["kata"])
+    import random as _r
+    vis = at["visual"][_r.Random(seed * 13 + 5).randrange(len(at["visual"]))] if isinstance(at["visual"], list) else at["visual"]
+    at = dict(at, visual=vis, tokoh=at["tokoh"] and vis not in aturan.VISUAL_2D)
     b["pembawaan"] = {k: at[k] for k in ("subjenis", "format", "visual", "tokoh", "suara")}
     if at.get("jelajah"):
         b["pembawaan"]["jelajah"] = True

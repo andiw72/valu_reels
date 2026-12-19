@@ -9,9 +9,10 @@ import {KartuVoxel, Panel, VSpec, VoxelAdegan} from './voxel';
 import {SSpec, SinemaLabel, SinemaLayer, Ticker} from './sinema';
 import {CSpec, ClayLayer} from './clay';
 import {TSpec, TierLayer} from './tier';
+import {G2, Gaya2D} from './gaya2d';
 
 export type Scene = {tpl: string; dur: number; caps: Cap[]; data: any; warna?: string};
-export type Spec = {id: string; fps: number; tekan?: {at: number; tahan: number}[]; scenes: Scene[]; audio: string; disclaimer?: string; glow?: string; latar?: string; voxel?: VSpec; sinema?: SSpec; clay?: CSpec; tier?: TSpec};
+export type Spec = {id: string; fps: number; tekan?: {at: number; tahan: number}[]; scenes: Scene[]; audio: string; disclaimer?: string; glow?: string; latar?: string; voxel?: VSpec; sinema?: SSpec; clay?: CSpec; tier?: TSpec; gaya2d?: G2};
 
 const WEIGHTS: [string, string][] = [['500', 'Medium'], ['600', 'SemiBold'], ['700', 'Bold'], ['800', 'ExtraBold'], ['900', 'Black']];
 
@@ -56,7 +57,7 @@ export const Reel: React.FC<{spec: Spec}> = ({spec}) => {
   return (
     <AbsoluteFill style={{fontVariantNumeric: 'tabular-nums'}}>
       <AbsoluteFill style={{transform: `scale(${z})`, transformOrigin: '50% 38%'}}>
-      {spec.tier ? <TierLayer v={spec.tier} starts={starts} durs={S.map((x) => x.dur)} t={tAbs} /> : spec.clay ? <ClayLayer v={spec.clay} starts={starts} durs={S.map((x) => x.dur)} t={tAbs} /> : spec.sinema ? <SinemaLayer v={spec.sinema} starts={starts} durs={S.map((x) => x.dur)} t={tAbs} /> : spec.voxel ? <VoxelLayer spec={spec} starts={starts} /> : spec.latar ? (() => {
+      {spec.gaya2d ? <Gaya2D v={spec.gaya2d} t={tAbs} /> : spec.tier ? <TierLayer v={spec.tier} starts={starts} durs={S.map((x) => x.dur)} t={tAbs} /> : spec.clay ? <ClayLayer v={spec.clay} starts={starts} durs={S.map((x) => x.dur)} t={tAbs} /> : spec.sinema ? <SinemaLayer v={spec.sinema} starts={starts} durs={S.map((x) => x.dur)} t={tAbs} /> : spec.voxel ? <VoxelLayer spec={spec} starts={starts} /> : spec.latar ? (() => {
         // latar adegan hangat: terang saat adegan cerita, diredupkan di adegan data supaya kartu terbaca (transisi halus 0,4 dtk)
         const r = (i: number) => (S[i].tpl === 'cerita' ? 0 : 0.66);
         const tIn = tAbs - starts[idx]; const prev = idx > 0 ? r(idx - 1) : r(idx);

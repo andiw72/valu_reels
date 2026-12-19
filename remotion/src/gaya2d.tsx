@@ -1,0 +1,66 @@
+// Gaya non-3D (pemilik 20 Des 2026: "tidak semua kategori harus animasi 3D"; referensi reel jadwal dividen bergaya aplikasi bank,
+// 16 rb like, dan reel terminal trading neon, 27 rb like). Hanya latar dan bingkai: isi tetap template data (angka, banding, daftar, ...)
+// supaya semua angka tetap dari FAKTA. Tanpa merek bank/aplikasi, tanpa nominal hiasan.
+//  - ponsel: layar ponsel mode gelap hijau tua, bilah status + judul layar generik, kartu isi di dalam layar, ponsel memudar ke bawah.
+//  - terminal: layar terminal gelap, kisi neon perspektif, garis pindai, bilah atas monospace; satu sorot terang di tengah.
+import React from 'react';
+import {AbsoluteFill, interpolate, Easing} from 'remotion';
+import {FONT} from './kit';
+
+export type G2 = {jenis: 'ponsel' | 'terminal'; judul?: string; warna?: string};
+
+const Ponsel: React.FC<{v: G2; t: number}> = ({v, t}) => {
+  const masuk = interpolate(t, [0, 0.6], [80, 0], {extrapolateRight: 'clamp', easing: Easing.out(Easing.back(1.4))});
+  const aksen = v.warna ?? '#22C38E';
+  return (
+    <AbsoluteFill style={{background: 'radial-gradient(ellipse 85% 60% at 50% 35%, #12402F 0%, #062218 60%, #03140E 100%)'}}>
+      {/* satu sorot terang di belakang ponsel */}
+      <div style={{position: 'absolute', left: 140, top: 260, width: 800, height: 700, borderRadius: 9999, background: aksen, opacity: 0.18, filter: 'blur(120px)'}} />
+      <div style={{position: 'absolute', left: 88, right: 88, top: 100 + masuk, height: 1500, borderRadius: 96, background: '#0A1712',
+        border: '10px solid #1D2B25', boxShadow: '0 40px 120px rgba(0,0,0,0.55), inset 0 0 0 2px rgba(255,255,255,0.06)'}}>
+        <div style={{position: 'absolute', top: 22, left: '50%', marginLeft: -90, width: 180, height: 44, borderRadius: 30, background: '#000'}} />
+        <div style={{position: 'absolute', top: 30, left: 60, color: '#E9F5EF', fontFamily: FONT, fontSize: 30, fontWeight: 800}}>07:00</div>
+        <div style={{position: 'absolute', top: 30, right: 60, display: 'flex', gap: 10, alignItems: 'center'}}>
+          {[18, 24, 30].map((h, i) => <div key={i} style={{width: 8, height: h, borderRadius: 3, background: '#E9F5EF', opacity: 0.85}} />)}
+          <div style={{width: 46, height: 24, borderRadius: 7, border: '3px solid #E9F5EF', marginLeft: 6}} />
+        </div>
+        {v.judul && (
+          <div style={{position: 'absolute', top: 84, left: 0, right: 0, textAlign: 'center', color: '#9FB8AC', fontFamily: FONT, fontSize: 28, fontWeight: 700,
+            letterSpacing: 1}}>{v.judul}</div>
+        )}
+        <div style={{position: 'absolute', top: 128, left: 40, right: 40, height: 2, background: 'rgba(255,255,255,0.08)'}} />
+      </div>
+      {/* ponsel memudar ke latar sebelum pita subtitle */}
+      <div style={{position: 'absolute', left: 0, right: 0, top: 1040, height: 880, background: 'linear-gradient(180deg, rgba(3,20,14,0) 0%, #03140E 38%)'}} />
+    </AbsoluteFill>
+  );
+};
+
+const Terminal: React.FC<{v: G2; t: number}> = ({v, t}) => {
+  const aksen = v.warna ?? '#29E3FF';
+  const geser = (t * 40) % 80;
+  return (
+    <AbsoluteFill style={{background: '#04060C', overflow: 'hidden'}}>
+      {/* kisi lantai perspektif */}
+      <div style={{position: 'absolute', left: -540, right: -540, top: 980, height: 1200, transform: 'perspective(700px) rotateX(62deg)', transformOrigin: '50% 0%',
+        backgroundImage: `linear-gradient(${aksen}33 2px, transparent 2px), linear-gradient(90deg, ${aksen}33 2px, transparent 2px)`,
+        backgroundSize: '80px 80px', backgroundPosition: `0 ${geser}px`}} />
+      {/* kisi dinding samar */}
+      <AbsoluteFill style={{backgroundImage: 'linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px)',
+        backgroundSize: '54px 54px'}} />
+      {/* satu sorot terang */}
+      <div style={{position: 'absolute', left: 190, top: 330, width: 700, height: 620, borderRadius: 9999, background: aksen, opacity: 0.16, filter: 'blur(130px)'}} />
+      {/* bilah atas monospace */}
+      <div style={{position: 'absolute', top: 160, left: 90, right: 90, height: 64, borderRadius: 12, border: `2px solid ${aksen}55`, background: 'rgba(8,14,26,0.85)',
+        display: 'flex', alignItems: 'center', gap: 18, padding: '0 24px', fontFamily: 'ui-monospace, Menlo, Consolas, monospace', fontSize: 26, color: '#C9F6FF'}}>
+        <div style={{width: 14, height: 14, borderRadius: 9999, background: '#FF4D6D', boxShadow: '0 0 12px #FF4D6D', opacity: Math.floor(t * 2) % 2 ? 1 : 0.35}} />
+        <span style={{letterSpacing: 2}}>{(v.judul ?? 'ANALISIS').toUpperCase()}</span>
+      </div>
+      {/* garis pindai */}
+      <AbsoluteFill style={{background: 'repeating-linear-gradient(180deg, rgba(255,255,255,0.025) 0px, rgba(255,255,255,0.025) 2px, transparent 2px, transparent 5px)'}} />
+      <AbsoluteFill style={{background: 'radial-gradient(ellipse 80% 70% at 50% 40%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.6) 100%)'}} />
+    </AbsoluteFill>
+  );
+};
+
+export const Gaya2D: React.FC<{v: G2; t: number}> = ({v, t}) => (v.jenis === 'terminal' ? <Terminal v={v} t={t} /> : <Ponsel v={v} t={t} />);

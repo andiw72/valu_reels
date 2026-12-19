@@ -21,6 +21,7 @@ import naskah  # noqa: E402
 import qa  # noqa: E402
 import musik  # noqa: E402
 import suara  # noqa: E402
+import aturan
 import topik  # noqa: E402
 import tren as trenmod  # noqa: E402
 import rotasi  # noqa: E402
@@ -215,7 +216,8 @@ def main():
         bahan["fakta"]["momen"] = mm["nama"]
     print(f"[{rid}] topik {bahan['topik']} | gaya {gaya} | suara {sv}", flush=True)
 
-    if os.environ.get("SINEMA", "1") == "1" and not bahan.get("tier"):  # standar sinematik semua reel (pemilik 12 Des 2026 20:09), pipeline/sinema.py
+    pemb = bahan.get("pembawaan") or {}
+    if os.environ.get("SINEMA", "1") == "1" and not bahan.get("tier") and pemb.get("visual") not in aturan.VISUAL_2D:  # standar sinematik semua reel (pemilik 12 Des 2026 20:09), pipeline/sinema.py
         import sinema as sinemamod
         bahan = sinemamod.rencana(bahan)
         print("[sinema] rencana", json.dumps({"ticker": bahan["sinema"].get("ticker"), "tpl": [x["tpl"] for x in bahan["adegan"]]}, ensure_ascii=False), flush=True)
@@ -250,7 +252,8 @@ def main():
                             "tokoh": [] if not (bahan.get("pembawaan") or {}).get("tokoh", nama not in ("harga_wajar", "bedah_kilat")) else (x.get("tokoh") or
                                       ([{"aksi": "lambai", "baju": "biru", "jilbab": False}] if i == 0 else []))}
                            for i, x in enumerate(bahan["sinema"]["adegan"])],
-                "ticker": bahan["sinema"].get("ticker")}
+                "ticker": bahan["sinema"].get("ticker"),
+                "gaya": pemb.get("visual") if pemb.get("visual") in ("kertas", "blueprint", "lowpoly") else "clay"}
     if bahan.get("sinema") and not clay:  # gaya sinematik: gambar dibuat setelah suara jadi (kuota suara habis = tidak membuang kuota gambar)
         import gambar
         sd = os.path.join(pub, "sinema", rid); os.makedirs(sd, exist_ok=True); ad_s = []
@@ -284,6 +287,8 @@ def main():
         spec["sinema"] = sinema; spec.pop("latar", None)
     if clay:
         spec["clay"] = clay; spec.pop("latar", None); spec.pop("sinema", None)
+    if pemb.get("visual") in aturan.VISUAL_2D:  # gaya non-3D (20 Des 2026): ponsel/terminal, isi tetap template data
+        spec["gaya2d"] = {"jenis": pemb["visual"], "judul": aturan.JUDUL_2D.get(pemb.get("subjenis"))}; spec.pop("latar", None)
     if bahan.get("tier"):  # selingan kasta: satu simulasi utuh (remotion/src/tier.tsx), seed ikut reel
         spec["tier"] = {**bahan["tier"], "seed": seed % 997 + 1}; spec.pop("latar", None)
     od = os.path.join(ROOT, a.keluar, rid); shutil.rmtree(od, ignore_errors=True); os.makedirs(od)

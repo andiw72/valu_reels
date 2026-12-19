@@ -429,3 +429,9 @@ Data `data/diagnosa.md` (16 Des 21:57 WIB) + `data/riwayat.jsonl`:
 - Pilihan SFX tiap reel dicatat (`meta.sfx`, `riwayat.sfx`: peran, sumber, kata cari). `aturan.py belajar` (workflow diagnosa) menilai
   views relatif terhadap median subjenis per kata cari (min 3 reel) -> bobot di `data/sfx_belajar.json`; `sfx.py` memilih kata cari 80%
   berbobot, 20% acak (eksplorasi). Bila earshot >= 1,3x lebih ramai daripada Openverse (min 4 reel per sumber), Openverse dimatikan otomatis.
+
+## 20 Des 2026 01:00: gaya visual beragam + arahan sutradara
+- Referensi pemilik: 10 gaya animasi Claude (matt_penny, 659 like/335 komentar), 9 gaya (tonistelk, 2,1 rb like/3,8 rb komentar), Blender+Claude+Seedance
+  (pra-visual Blender jadi video realistis; Seedance = generator video AI berbayar, belum dipakai), jadwal dividen bergaya aplikasi bank
+  (zahrul_zahni, 16,1 rb like, 94 dtk), terminal trading neon (luxalgo, 27,4 rb like), arahan animasi (varunmahaan_, 13,5 rb like, 17,8 rb komentar).
+- Dipasang: gaya 3D kertas/blueprint/lowpoly, gaya 2D ponsel/terminal, pilihan visual per subjenis + belajar visual, kamera beralasan, momen hening.

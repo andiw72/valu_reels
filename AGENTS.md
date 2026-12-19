@@ -42,6 +42,12 @@ Claude dipakai manual untuk mengembangkan visual, audio, template, dan topik (ke
   aksi korporasi, tokoh publik, data pasar, kasta), suara (penuh: bedah saham, daging matematika/aturan, kenyataan pahit, simulasi utang;
   ringan: instrumen, makro, aksi, tokoh, tren, data pasar, pemula; musik/tanpa suara: kasta), kata per kalimat, pembuka, penutup.
   Bukti D1-D6 di aturan.py. Eksplorasi 20% (tukar suara atau tokoh) dicatat `pembawaan.jelajah`; belajar() memilih varian yang >= 1,3x views (min 3 reel per varian).
+- GAYA VISUAL BERAGAM (pemilik 20 Des 2026 00:36: tidak semua kategori pakai animasi, tidak semua animasi clay): `pembawaan.visual`
+  dipilih per reel dari daftar per subjenis (`aturan.PEMBAWAAN`): 3D clay/kertas/blueprint/lowpoly (`clay.tsx` CSpec.gaya), 2D ponsel/terminal
+  (`gaya2d.tsx`, isi tetap template data, tanpa sinema/tokoh), kasta. belajar() mengunci visual yang >= 1,3x views. Neon diuji, tidak dipakai.
+- ARAHAN SUTRADARA (referensi 20 Des 2026, "arahkan sebelum frame pertama"): gerak (ease, antisipasi, mengendap), cahaya (satu sorot terang,
+  sisanya gelap), kamera (awal, akhir, alasan: `sinema` memilih masuk/keluar/kiri/kanan dari isi adegan), suara (tiap gerak besar berbunyi,
+  satu momen hening sebelum titik tekan ~55% durasi, `suara.mix`). Cek: tonton sekali tanpa suara, sekali hanya didengar.
 - Naskah wajib 4 langkah retensi: stakes, pertanyaan besar, belokan, re-hook tiap ~22 detik (`naskah.cek_rehook`).
 - Bahasa manusia (13 Des 2026, keputusan pemilik; humanizer github.com/blader/humanizer, MIT, diadaptasi): prompt naskah melarang pola
   khas tulisan AI; `naskah.cek_manusiawi` menolak kata klise AI (> 1 per naskah) dan 3 kalimat berturut-turut berawalan sama (percobaan

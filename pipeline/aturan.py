@@ -116,24 +116,32 @@ BATAS = (8, 16)
 # suara: penuh = narasi biasa; ringan = kalimat pendek, satu baris per ketukan (D3); musik = tanpa suara, teks di layar + musik + SFX (D2, D4 loop).
 # visual: clay = diorama 3D clay; kasta = simulasi gabung-naik-tingkat. tokoh = tokoh clay fiktif berperan (D2).
 PEMBAWAAN = {
-    "bedah_tunggal":        dict(format="reel", visual="clay", tokoh=False, suara="penuh",  kata=12, pembuka="pertanyaan harga pantas", penutup="tanya pendapat + outro", dasar="D1"),
-    "bedah_kilat":          dict(format="reel", visual="clay", tokoh=False, suara="penuh",  kata=10, pembuka="tiga kode sekaligus", penutup="tebak emiten berikutnya", dasar="D1"),
-    "kasta":                dict(format="reel", visual="kasta", tokoh=False, suara="musik", kata=10, pembuka="tantangan tebak puncak", penutup="loop: kalimat akhir menyambung ke awal", dasar="D2 D3 D4, referensi merge viral tanpa narasi"),
-    "instrumen_volatil":    dict(format="reel", visual="clay", tokoh=True,  suara="ringan", kata=9, pembuka="pergerakan paling ekstrem", penutup="tebak arah satu kata", dasar="D2 D3"),
-    "instrumen_lindung":    dict(format="reel", visual="clay", tokoh=True,  suara="ringan", kata=9, pembuka="anggapan umum yang keliru", penutup="satu kata", dasar="D2 D3"),
-    "instrumen_pendapatan": dict(format="reel", visual="clay", tokoh=True,  suara="ringan", kata=9, pembuka="dari mana hasilnya", penutup="satu kata", dasar="D2 D3"),
-    "instrumen_lain":       dict(format="reel", visual="clay", tokoh=True,  suara="ringan", kata=9, pembuka="kejutan", penutup="satu kata", dasar="D2 D3"),
-    "makro_dampak":         dict(format="reel", visual="clay", tokoh=True,  suara="ringan", kata=9, pembuka="dampak ke dompet di detik 1", penutup="setuju/tidak", dasar="D1 (skip 74%) D2 D3 D4"),
-    "aksi_korporasi":       dict(format="reel", visual="clay", tokoh=False, suara="ringan", kata=9, pembuka="arti untuk pemegang saham kecil", penutup="pendapat satu kata", dasar="D1 D3; panel emiten, tanpa tokoh"),
-    "tokoh_publik":         dict(format="reel", visual="clay", tokoh=False, suara="ringan", kata=9, pembuka="angka paling mengejutkan", penutup="pendapat satu kata", dasar="D3; tanpa tokoh fiktif agar tidak dikira orang aslinya"),
-    "tren_harian":          dict(format="reel", visual="clay", tokoh=True,  suara="ringan", kata=8, pembuka="tren hari ini", penutup="satu kata", dasar="D2 D3"),
-    "daging_matematika":    dict(format="reel", visual="clay", tokoh=True,  suara="penuh",  kata=11, pembuka="hasil yang terasa salah", penutup="tebak angka", dasar="D2 D4: penjelasan butuh kata"),
-    "daging_aturan":        dict(format="reel", visual="clay", tokoh=True,  suara="penuh",  kata=11, pembuka="aturan yang jarang diketahui", penutup="baru tahu?", dasar="D2 D4"),
-    "daging_data_pasar":    dict(format="reel", visual="clay", tokoh=False, suara="ringan", kata=9, pembuka="pola sebagai pertanyaan", penutup="tebak tahun ini", dasar="D3: grafik yang bicara"),
-    "kenyataan_pahit":      dict(format="reel", visual="clay", tokoh=True,  suara="penuh",  kata=11, pembuka="janji yang beredar", penutup="pernah ditawari?", dasar="D2 D4"),
-    "simulasi_utang":       dict(format="reel", visual="clay", tokoh=True,  suara="penuh",  kata=11, pembuka="total bayar mengejutkan", penutup="tebak angka", dasar="D2 D4"),
-    "pemula":               dict(format="reel", visual="clay", tokoh=True,  suara="ringan", kata=9, pembuka="satu kejutan", penutup="satu kata", dasar="D1 D3"),
+    "bedah_tunggal":        dict(format="reel", visual=['clay'], tokoh=False, suara="penuh",  kata=12, pembuka="pertanyaan harga pantas", penutup="tanya pendapat + outro", dasar="D1"),
+    "bedah_kilat":          dict(format="reel", visual=['terminal'], tokoh=False, suara="penuh",  kata=10, pembuka="tiga kode sekaligus", penutup="tebak emiten berikutnya", dasar="D1"),
+    "kasta":                dict(format="reel", visual=['kasta'], tokoh=False, suara="musik", kata=10, pembuka="tantangan tebak puncak", penutup="loop: kalimat akhir menyambung ke awal", dasar="D2 D3 D4, referensi merge viral tanpa narasi"),
+    "instrumen_volatil":    dict(format="reel", visual=['terminal', 'blueprint'], tokoh=True,  suara="ringan", kata=9, pembuka="pergerakan paling ekstrem", penutup="tebak arah satu kata", dasar="D2 D3"),
+    "instrumen_lindung":    dict(format="reel", visual=['kertas', 'clay'], tokoh=True,  suara="ringan", kata=9, pembuka="anggapan umum yang keliru", penutup="satu kata", dasar="D2 D3"),
+    "instrumen_pendapatan": dict(format="reel", visual=['ponsel', 'kertas'], tokoh=True,  suara="ringan", kata=9, pembuka="dari mana hasilnya", penutup="satu kata", dasar="D2 D3"),
+    "instrumen_lain":       dict(format="reel", visual=['clay', 'lowpoly'], tokoh=True,  suara="ringan", kata=9, pembuka="kejutan", penutup="satu kata", dasar="D2 D3"),
+    "makro_dampak":         dict(format="reel", visual=['ponsel', 'kertas'], tokoh=True,  suara="ringan", kata=9, pembuka="dampak ke dompet di detik 1", penutup="setuju/tidak", dasar="D1 (skip 74%) D2 D3 D4"),
+    "aksi_korporasi":       dict(format="reel", visual=['terminal'], tokoh=False, suara="ringan", kata=9, pembuka="arti untuk pemegang saham kecil", penutup="pendapat satu kata", dasar="D1 D3; panel emiten, tanpa tokoh"),
+    "tokoh_publik":         dict(format="reel", visual=['kertas', 'blueprint'], tokoh=False, suara="ringan", kata=9, pembuka="angka paling mengejutkan", penutup="pendapat satu kata", dasar="D3; tanpa tokoh fiktif agar tidak dikira orang aslinya"),
+    "tren_harian":          dict(format="reel", visual=['lowpoly', 'kertas', 'clay'], tokoh=True,  suara="ringan", kata=8, pembuka="tren hari ini", penutup="satu kata", dasar="D2 D3"),
+    "daging_matematika":    dict(format="reel", visual=['blueprint', 'clay'], tokoh=True,  suara="penuh",  kata=11, pembuka="hasil yang terasa salah", penutup="tebak angka", dasar="D2 D4: penjelasan butuh kata"),
+    "daging_aturan":        dict(format="reel", visual=['ponsel', 'kertas'], tokoh=True,  suara="penuh",  kata=11, pembuka="aturan yang jarang diketahui", penutup="baru tahu?", dasar="D2 D4"),
+    "daging_data_pasar":    dict(format="reel", visual=['terminal'], tokoh=False, suara="ringan", kata=9, pembuka="pola sebagai pertanyaan", penutup="tebak tahun ini", dasar="D3: grafik yang bicara"),
+    "kenyataan_pahit":      dict(format="reel", visual=['terminal', 'clay'], tokoh=True,  suara="penuh",  kata=11, pembuka="janji yang beredar", penutup="pernah ditawari?", dasar="D2 D4"),
+    "simulasi_utang":       dict(format="reel", visual=['ponsel', 'clay'], tokoh=True,  suara="penuh",  kata=11, pembuka="total bayar mengejutkan", penutup="tebak angka", dasar="D2 D4"),
+    "pemula":               dict(format="reel", visual=['kertas', 'lowpoly', 'clay'], tokoh=True,  suara="ringan", kata=9, pembuka="satu kejutan", penutup="satu kata", dasar="D1 D3"),
 }
+# visual: daftar pilihan (dipilih per reel dari seed, belajar() bisa mengunci yang paling ramai). 3D: clay, kertas, blueprint, lowpoly
+# (remotion/src/clay.tsx); 2D tanpa animasi 3D: ponsel (layar aplikasi), terminal (layar pantau pasar) (remotion/src/gaya2d.tsx); kasta.
+# Dasar 20 Des 2026: referensi pemilik (10 gaya animasi Claude; reel jadwal dividen bergaya aplikasi 16 rb like; terminal trading 27 rb like);
+# variasi gaya per kategori menghindari kesan seragam; tokoh hanya dipakai di gaya 3D.
+VISUAL_2D = {"ponsel", "terminal"}
+JUDUL_2D = {"bedah_kilat": "Pindai emiten", "instrumen_volatil": "Pantau harga", "instrumen_pendapatan": "Portofolio", "makro_dampak": "Notifikasi",
+            "aksi_korporasi": "Aksi korporasi", "daging_aturan": "Mutasi rekening", "daging_data_pasar": "Riwayat IHSG", "kenyataan_pahit": "Bot trading",
+            "simulasi_utang": "Tagihan"}
 SUARA_ARAH = {
     "penuh": "Narasi penuh; kalimat pertama terucap di detik pertama.",
     "ringan": "Narasi ringan: satu baris pendek per ketukan, tiap kalimat membawa info baru, jangan menarasikan yang sudah terlihat di layar.",
@@ -160,6 +168,8 @@ def aturan(nama):
     for f in ("suara", "tokoh"):  # hasil belajar boleh menimpa pembawaan bila datanya cukup
         if f in b:
             a[f] = b[f]
+    if b.get("visual"):
+        a["visual"] = [b["visual"]]
     a["kategori"], a["subjenis"] = k, s
     return a
 
@@ -225,7 +235,7 @@ def _baris():
             continue
         pb = pemb.get(rid) or {}
         out.append({"id": rid, "topik": t, "subjenis": segmen(t)[1], "durasi": r["durasi"], "views": r.get("views") or 0,
-                    "suara": pb.get("suara"), "tokoh": pb.get("tokoh"), "sfx": sfx.get(rid) or [],
+                    "suara": pb.get("suara"), "tokoh": pb.get("tokoh"), "visual": pb.get("visual"), "sfx": sfx.get(rid) or [],
                     "tonton": (r.get("avg_watch_ms") or 0) / 1000 / r["durasi"], "skip": r.get("skip_rate"), "umur": r.get("umur", 0)})
     return out
 
@@ -263,7 +273,7 @@ def belajar():
         elif k0:
             ent["kalimat"] = k0
         # pembawaan: bandingkan suara (penuh/ringan) dan tokoh (ya/tidak) bila tiap varian punya >= 3 reel
-        for f in ("suara", "tokoh"):
+        for f in ("suara", "tokoh", "visual"):
             v = {}
             for r in g:
                 if r.get(f) is not None:
