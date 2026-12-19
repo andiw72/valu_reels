@@ -107,9 +107,11 @@ def visual(pilihan, seed, riwayat, subjenis):
     return _pilih(random.Random(seed * 13 + 5), "visual:" + str(subjenis), pilihan, _akhir(riwayat, "visual", subjenis))
 
 
-def pilih(seed, riwayat, tetap=None):
-    """Satu nilai per dimensi. `tetap`: dimensi yang dikunci aturan segmen (mis. kasta selalu penutup loop)."""
-    rng = random.Random(seed * 7 + 3)
+def pilih(seed, riwayat, tetap=None, garam=""):
+    """Satu nilai per dimensi. `tetap`: dimensi yang dikunci aturan segmen (mis. kasta selalu penutup loop).
+    `garam` (nama topik) membuat dua reel dengan seed sama tetap berbeda (uji 20 Des 2026: dua uji sehari mendapat variasi identik)."""
+    import zlib
+    rng = random.Random(seed * 7 + 3 + zlib.crc32(str(garam).encode()))
     v = {k: _pilih(rng, k, opsi, _akhir(riwayat, k)) for k, opsi in DIMENSI.items()}
     v.update(tetap or {})
     v["fov"] = round(rng.uniform(28, 33), 1)  # < 28 memotong tokoh/benda di tepi (uji 20 Des 2026)

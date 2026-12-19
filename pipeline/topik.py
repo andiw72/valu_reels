@@ -989,7 +989,7 @@ def buat(nama, seed, visual="cerita", **kw):
     # gaya per reel: tidak mengulang gaya reel terakhir subjenis yang sama (pemilik 20 Des 2026 01:40: variatif, bukan template)
     vis = variasi.visual(at["visual"], seed, _riw, at["subjenis"])
     _tetap = {"penutup": "loop", "struktur": "tanya_jawab"} if at["subjenis"] == "kasta" else None  # kasta: urutan kasta tetap, ujung loop
-    b["variasi"] = variasi.pilih(seed, _riw, _tetap)
+    b["variasi"] = variasi.pilih(seed, _riw, _tetap, garam=nama)
     b["aturan_segmen"] += " " + variasi.arah(b["variasi"], bedah=nama in PANJANG)
     if os.environ.get("VISUAL") and "kasta" not in at["visual"]:  # uji: paksa gaya (workflow uji-reel input visual)
         vis = os.environ["VISUAL"]
