@@ -264,7 +264,7 @@ def main():
                 src = ok[i % len(ok)]["img"]; shutil.copy(os.path.join(sd, src), os.path.join(sd, f"a{i}.jpg"))
                 m = f"ulang:{src}"; print("gambar gagal, pakai ulang", src, str(e)[:120], flush=True)
             print(f"[sinema] gambar {i} {m}", flush=True)
-            if str(m).startswith(("pexels:", "pixabay:")):
+            if str(m).startswith(("pexels:", "pixabay:", "openverse:")):
                 foto_pexels.append(m)
             ad_s.append({"img": f"a{i}.jpg", "gerak": x.get("gerak", "masuk"), **({"ulang": True} if str(m).startswith("ulang:") else {})})
         sinema = {"dir": f"sinema/{rid}", "adegan": ad_s, "ticker": bahan["sinema"].get("ticker")}
@@ -326,7 +326,7 @@ def main():
         nk["caption"] = _sisip(nk["caption"], "Suara: ElevenLabs.")
     if foto_pexels:  # syarat API Pexels/Pixabay: tampilkan sumber foto
         sumber_f = []
-        for situs in ("pexels", "pixabay"):
+        for situs in ("pexels", "pixabay", "openverse"):
             nama_f = ", ".join(dict.fromkeys(m.split(":", 2)[2] for m in foto_pexels if m.startswith(situs + ":") and m.split(":", 2)[2]))
             if any(m.startswith(situs + ":") for m in foto_pexels):
                 sumber_f.append(situs.capitalize() + (f" ({nama_f})" if nama_f else ""))
@@ -338,7 +338,7 @@ def main():
         nk["caption"] = nk["caption"].strip() + f"\n\nSumber: {bahan['sumber']}."
     open(os.path.join(od, "caption.txt"), "w").write(nk["caption"].strip() + "\n")
     meta = {"id": rid, "tanggal": tgl.isoformat(), "slot": slot, "topik": bahan["topik"], "topik_dasar": nama, "kode": bahan.get("kode"), "kode_list": bahan.get("kode_list"), **PILIHAN,
-            "gaya": gaya, "suara": suara.suara_dipakai(sv), "visual": kw.get("visual"), "durasi": hasil_qa["durasi"], "naskah": nk["adegan"], "model_naskah": nk.get("model"), "pola_hook": nk.get("pola_hook"), "pembawaan": bahan.get("pembawaan"),
+            "gaya": gaya, "suara": suara.suara_dipakai(sv), "visual": kw.get("visual"), "durasi": hasil_qa["durasi"], "naskah": nk["adegan"], "model_naskah": nk.get("model"), "pola_hook": nk.get("pola_hook"), "pembawaan": bahan.get("pembawaan"), "sfx": list(_sfx.PILIH),  # pilihan SFX untuk belajar (20 Des 2026)
             "suara_log": log, "qa": hasil_qa, "caption": nk["caption"], "judul_cover": nk.get("judul_cover"), "spec": spec}
     json.dump(meta, open(os.path.join(od, "meta.json"), "w"), ensure_ascii=False, indent=1)
     # Keputusan pemilik 9 Des 2026: posting tidak perlu terlalu ketat. Yang memblokir hanya cacat berat

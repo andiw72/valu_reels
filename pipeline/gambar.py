@@ -203,15 +203,47 @@ def _pixabay(cari, path):
     raise RuntimeError(f"pixabay: tidak ada foto bersih untuk {cari!r}")
 
 
+def _openverse(cari, path):
+    """Foto Openverse (pemilik 20 Des 2026): hanya CC0, Public Domain Mark, CC BY (bebas komersial, tanpa SA/NC/ND), potret,
+    besar. Hasil 'openverse:<id>:<pencipta (CC BY x)>' untuk kredit caption. Token dari sfx._ov_token (kredensial pribadi)."""
+    if not cari:
+        raise RuntimeError("openverse: tidak ada kata kunci")
+    import hashlib
+    import sfx
+    hd = {"User-Agent": "valu-reels/1.0 (github.com/andiw72/valu_reels)"}
+    tok = sfx._ov_token()
+    if tok:
+        hd["Authorization"] = f"Bearer {tok}"
+    q = urllib.parse.urlencode({"q": cari[:100], "license": "cc0,pdm,by", "aspect_ratio": "tall", "size": "large",
+                                "mature": "false", "page_size": 20})
+    with urllib.request.urlopen(urllib.request.Request(f"{sfx.OV}/images/?{q}", headers=hd), timeout=60) as f:
+        foto = [x for x in json.load(f).get("results", []) if x.get("url") and ("openverse", x["id"]) not in _PEXELS_DIPAKAI
+                and str(x.get("license", "")).lower() in ("cc0", "pdm", "by")]
+    mulai = int(hashlib.md5(path.encode()).hexdigest(), 16) % max(1, min(5, len(foto)))
+    for x in (foto[mulai:] + foto[:mulai])[:4]:
+        _PEXELS_DIPAKAI.add(("openverse", x["id"]))
+        try:
+            with urllib.request.urlopen(urllib.request.Request(x["url"], headers=hd), timeout=120) as f:
+                _potong(f.read(), path)
+        except Exception as e:  # noqa: BLE001  (sumber asli Flickr/Wikimedia kadang menolak)
+            print("openverse foto lewat:", str(e)[:100], flush=True); continue
+        if not ada_teks(path):
+            lis = str(x.get("license", "")).lower()
+            nama = (x.get("creator") or "anonim") + (f" (CC BY {x.get('license_version') or '4.0'})" if lis == "by" else "")
+            return f"openverse:{x['id']}:{nama.replace(':', ' ')}"
+    raise RuntimeError(f"openverse: tidak ada foto bersih untuk {cari!r}")
+
+
 def _stok(cari, path):
     galat = []
-    for fn, ada in ((_pexels, bool(os.environ.get("PEXELS_API_KEY"))), (_pixabay, bool(_pixabay_key()))):
+    for fn, ada in ((_pexels, bool(os.environ.get("PEXELS_API_KEY"))), (_pixabay, bool(_pixabay_key())),
+                    (_openverse, os.environ.get("FOTO_OPENVERSE", "1") != "0")):
         if ada:
             try:
                 return fn(cari, path)
             except (RuntimeError, urllib.error.URLError, KeyError, ValueError) as e:
                 galat.append(str(e)[:160]); print(galat[-1], flush=True)
-    raise RuntimeError("foto stok gagal: " + " | ".join(galat) if galat else "foto stok: tidak ada kunci Pexels/Pixabay")
+    raise RuntimeError("foto stok gagal: " + " | ".join(galat) if galat else "foto stok: tidak ada kunci Pexels/Pixabay/Openverse")
 
 
 def _pexels(cari, path):

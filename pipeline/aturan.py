@@ -212,12 +212,12 @@ def _baris():
                 snap[r["id"]] = r
     except OSError:
         pass
-    topik, pemb = {}, {}
+    topik, pemb, sfx = {}, {}, {}
     for x in open(os.path.join(DATA, "riwayat.jsonl")):
         if x.strip():
             r = json.loads(x)
             if r.get("media_id"):
-                topik[r["id"]] = r.get("topik_dasar") or r.get("topik"); pemb[r["id"]] = r.get("pembawaan")
+                topik[r["id"]] = r.get("topik_dasar") or r.get("topik"); pemb[r["id"]] = r.get("pembawaan"); sfx[r["id"]] = r.get("sfx")
     out = []
     for rid, r in snap.items():
         t = topik.get(rid) or r.get("topik")
@@ -225,7 +225,7 @@ def _baris():
             continue
         pb = pemb.get(rid) or {}
         out.append({"id": rid, "topik": t, "subjenis": segmen(t)[1], "durasi": r["durasi"], "views": r.get("views") or 0,
-                    "suara": pb.get("suara"), "tokoh": pb.get("tokoh"),
+                    "suara": pb.get("suara"), "tokoh": pb.get("tokoh"), "sfx": sfx.get(rid) or [],
                     "tonton": (r.get("avg_watch_ms") or 0) / 1000 / r["durasi"], "skip": r.get("skip_rate"), "umur": r.get("umur", 0)})
     return out
 
@@ -281,8 +281,43 @@ def belajar():
     for s, v in lama.items():  # segmen tanpa data baru tetap dipakai
         baru.setdefault(s, v)
     json.dump(baru, open(BELAJAR, "w"), ensure_ascii=False, indent=1)
+    L += [""] + belajar_sfx(rows)
     open(os.path.join(DATA, "aturan.md"), "w").write("\n".join(L) + "\n")
     print("\n".join(L))
+
+
+def belajar_sfx(rows):
+    """Keputusan SFX dari data (pemilik 20 Des 2026: hasil analitik jadi keputusan tanpa persetujuan).
+    Views tiap reel dibagi median subjenisnya (supaya kategori ramai tidak mendominasi). Per peran x kata cari Openverse
+    dengan >= 3 reel: bobot = median rasio itu (batas 0,3-3). Sumber openverse vs earshot dibandingkan; bila earshot
+    >= 1,3x lebih ramai dengan >= 4 reel per sumber, data/sfx_belajar.json menulis "openverse": false (sfx.py memakai earshot)."""
+    med = {}
+    for r in rows:
+        med.setdefault(r["subjenis"], []).append(r["views"])
+    med = {k: max(1.0, statistics.median(v)) for k, v in med.items()}
+    per_q, per_s = {}, {}
+    for r in rows:
+        rel = r["views"] / med[r["subjenis"]]
+        for p in r.get("sfx") or []:
+            per_s.setdefault(p.get("sumber"), []).append(rel)
+            if p.get("sumber") == "openverse":
+                per_q.setdefault(p["peran"], {}).setdefault(p["q"], []).append(rel)
+    out = {"bobot": {}, "n": sum(1 for r in rows if r.get("sfx"))}
+    L = ["# Efek suara: belajar dari data", f"Reel dengan catatan SFX: {out['n']}."]
+    for peran, d in per_q.items():
+        for q, v in d.items():
+            if len(v) >= 3:
+                out["bobot"].setdefault(peran, {})[q] = round(min(3.0, max(0.3, statistics.median(v))), 2)
+                L.append(f"- {peran} '{q}': n {len(v)}, views relatif {statistics.median(v):.2f}")
+    s_ok = {k: v for k, v in per_s.items() if k and len(v) >= 4}
+    if "openverse" in s_ok and "earshot" in s_ok:
+        mo, me = statistics.median(s_ok["openverse"]), statistics.median(s_ok["earshot"])
+        out["openverse"] = not (me >= 1.3 * mo)
+        L.append(f"- sumber: openverse {mo:.2f} vs earshot {me:.2f} views relatif -> {'openverse' if out['openverse'] else 'earshot'}")
+    if len(L) == 2:
+        L.append("- belum cukup data (minimal 3 reel per kata cari).")
+    json.dump(out, open(os.path.join(DATA, "sfx_belajar.json"), "w"), ensure_ascii=False, indent=1)
+    return L
 
 
 if __name__ == "__main__":

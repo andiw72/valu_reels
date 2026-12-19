@@ -34,6 +34,26 @@ CARI = {"transisi": ["whoosh", "swoosh", "swish transition", "air whoosh"],
         "kata": ["pop", "click soft", "tap"]}
 LISENSI = "cc0,pdm,by"
 KREDIT = []  # atribusi CC BY untuk caption reel ini: "judul oleh pencipta (CC BY 4.0)"
+PILIH = []   # pilihan reel ini [{peran, sumber, q}] -> meta/riwayat "sfx" -> aturan.belajar menilai views per pilihan
+BELAJAR = os.path.join(os.path.dirname(__file__), "..", "data", "sfx_belajar.json")
+
+
+def _bobot():
+    """Bobot kata cari per peran hasil aturan.belajar (data/sfx_belajar.json); kosong = rata."""
+    import json
+    try:
+        return json.load(open(BELAJAR)).get("bobot", {})
+    except (OSError, ValueError):
+        return {}
+
+
+def _pilih_q(peran, r):
+    """Kata cari Openverse: 80% berbobot views (hasil belajar), 20% acak supaya varian baru tetap diuji."""
+    daftar = CARI[peran]; b = _bobot().get(peran, {})
+    if not b or r.random() < 0.2:
+        return daftar[int(r.integers(len(daftar)))]
+    w = np.array([max(0.05, float(b.get(q, 1.0))) for q in daftar]); w = w / w.sum()
+    return daftar[int(r.choice(len(daftar), p=w))]
 OV = os.environ.get("OPENVERSE_API", "https://api.openverse.org/v1")
 
 
@@ -69,7 +89,7 @@ def _openverse(peran, r, sr, folder):
     import urllib.parse
     import urllib.request
     import soundfile as sf
-    q = CARI[peran][int(r.integers(len(CARI[peran])))]
+    q = _pilih_q(peran, r)
     url = f"{OV}/audio/?" + urllib.parse.urlencode({"q": q, "license": LISENSI, "category": "sound_effect", "length": "short",
                                                     "page_size": 40, "mature": "false"})
     hd = {"User-Agent": "valu-reels/1.0 (github.com/andiw72/valu_reels)"}
@@ -98,6 +118,7 @@ def _openverse(peran, r, sr, folder):
             lis = str(x.get("license", "")).lower()
             if lis == "by":
                 KREDIT.append(f"{x.get('title') or 'tanpa judul'} oleh {x.get('creator') or 'anonim'} (CC BY {x.get('license_version') or '4.0'})")
+            PILIH.append({"peran": peran, "sumber": "openverse", "q": q})
             print(f"[sfx] {peran}: openverse {x.get('source')} {lis} '{(x.get('title') or '')[:40]}' {len(a)/sr:.2f}s", flush=True)
             return (a / (np.abs(a).max() + 1e-9)).astype(np.float32)
         except Exception as e:  # noqa: BLE001
@@ -113,8 +134,13 @@ def bank(seed, sr, folder="/tmp/sfx"):
     """{peran: np.float32 mono} pada sample rate sr; {} bila earshot tidak tersedia."""
     import soundfile as sf
     os.makedirs(folder, exist_ok=True)
-    r = np.random.default_rng(seed); hasil = {}; KREDIT.clear()
-    if os.environ.get("SFX_OPENVERSE", "1") != "0":  # rekaman asli dulu
+    r = np.random.default_rng(seed); hasil = {}; KREDIT.clear(); PILIH.clear()
+    import json
+    try:
+        ov_data = json.load(open(BELAJAR)).get("openverse", True)  # keputusan data: earshot lebih ramai = matikan Openverse
+    except (OSError, ValueError):
+        ov_data = True
+    if os.environ.get("SFX_OPENVERSE", "1") != "0" and ov_data:  # rekaman asli dulu
         for peran in PERAN:
             try:
                 a = _openverse(peran, r, sr, folder)
@@ -141,6 +167,7 @@ def bank(seed, sr, folder="/tmp/sfx"):
                 import librosa
                 x = librosa.resample(x, orig_sr=s0, target_sr=sr).astype(np.float32)
             hasil[peran] = (x / (np.abs(x).max() + 1e-9)).astype(np.float32)
+            PILIH.append({"peran": peran, "sumber": "earshot", "q": want})
         except Exception as e:  # satu peran gagal: peran itu memakai bunyi lama
             print(f"[sfx] {peran} gagal: {str(e)[:160]}", flush=True)
     return hasil

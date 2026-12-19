@@ -419,3 +419,13 @@ Data `data/diagnosa.md` (16 Des 21:57 WIB) + `data/riwayat.jsonl`:
 - QC 18 Des dini hari: naskah berita_makro lolos validasi setelah toleransi kalimat (n..n+1, total +2) dan makro 10 kalimat; kasta_instrumen
   butuh izin_kata "dijamin" + 10 kata/kalimat. Render uji berhenti di TTS (kuota Gemini TTS harian habis, reset 15:00 WIB); uji lanjutan
   tidak dipaksakan supaya kuota dipakai produksi. QA produksi tetap menahan reel yang gagal.
+
+## 20 Des 2026 — Openverse tersambung; SFX dan foto belajar dari data (pemilik: "hasil data analytic jadi decision tanpa persetujuan")
+- Kredensial Openverse didaftarkan lewat workflow `openverse-daftar` di repo privat andiw72/valu.id (email pemilik tidak tampil di log
+  repo publik ini), tersimpan di Supabase IHSG koleksi pribadi id `openverse`; uji cari audio berhasil. `pipeline/sfx.py` sudah membacanya,
+  jadi SFX rekaman asli Openverse aktif mulai reel berikutnya (sebelumnya selalu jatuh ke earshot karena belum ada kredensial).
+- `pipeline/gambar.py`: Openverse menjadi sumber foto stok ketiga setelah Pexels dan Pixabay (CC0/PDM/CC BY, potret, besar; foto berteks
+  ditolak). Kredit "Foto: Openverse (pencipta, CC BY)" otomatis di caption. Matikan: `FOTO_OPENVERSE=0`.
+- Pilihan SFX tiap reel dicatat (`meta.sfx`, `riwayat.sfx`: peran, sumber, kata cari). `aturan.py belajar` (workflow diagnosa) menilai
+  views relatif terhadap median subjenis per kata cari (min 3 reel) -> bobot di `data/sfx_belajar.json`; `sfx.py` memilih kata cari 80%
+  berbobot, 20% acak (eksplorasi). Bila earshot >= 1,3x lebih ramai daripada Openverse (min 4 reel per sumber), Openverse dimatikan otomatis.
