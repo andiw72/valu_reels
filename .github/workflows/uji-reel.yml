@@ -19,6 +19,9 @@ on:
       clay:
         description: "1 = dunia 3D clay dari kode (tanpa gambar AI), 0 = sinema gambar"
         default: "1"
+      visual:
+        description: "paksa gaya visual (clay, kertas, blueprint, lowpoly, ponsel, terminal); kosong = aturan segmen"
+        default: ""
 permissions:
   contents: write
 concurrency:
@@ -47,6 +50,7 @@ jobs:
       SUARA_UJI: ${{ inputs.suara == 'uji' && '1' || '0' }}
       VOXEL: ${{ inputs.voxel }}
       CLAY: ${{ inputs.clay }}
+      VISUAL: ${{ inputs.visual }}
       TTS_MESIN: ${{ inputs.suara == 'chirp' && 'chirp' || 'gemini' }}
       GCP_TTS_KEY: ${{ secrets.GCP_TTS_KEY }}
       GCP_SA_JSON: ${{ secrets.GCP_SA_JSON }}
