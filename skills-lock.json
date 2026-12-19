@@ -1,0 +1,124 @@
+{
+  "skills": {
+    "context-budget": {
+      "commit": "794513ac4b188d2bca645a9e44e258c89c8ba92e",
+      "computedHash": "0887a797080daf6785d2c6e072a6848979bc2c1c959b7f2d56c04b2e219510c8",
+      "skillPath": "skills/context-budget/SKILL.md",
+      "source": "affaan-m/ECC",
+      "sourceType": "github"
+    },
+    "cost-aware-llm-pipeline": {
+      "commit": "794513ac4b188d2bca645a9e44e258c89c8ba92e",
+      "computedHash": "1cb7a3eedadde685d935199a53f380a0ad6c9bff6c2b26cfd4bc0a1f1e89cfcc",
+      "skillPath": "skills/cost-aware-llm-pipeline/SKILL.md",
+      "source": "affaan-m/ECC",
+      "sourceType": "github"
+    },
+    "error-handling": {
+      "commit": "794513ac4b188d2bca645a9e44e258c89c8ba92e",
+      "computedHash": "cdb6b94c8881575d91e49c9969f3dfc853c1739b6220923da27265f3a1e0e929",
+      "skillPath": "skills/error-handling/SKILL.md",
+      "source": "affaan-m/ECC",
+      "sourceType": "github"
+    },
+    "find-skills": {
+      "commit": "97dc068369c333513f644050f39315cb745d73d4",
+      "computedHash": "eef1286b68248a1e06278bc21833a44f61d0bc9bea17a3191cc2a254b15313c7",
+      "skillPath": "skills/find-skills/SKILL.md",
+      "source": "vercel-labs/skills",
+      "sourceType": "github"
+    },
+    "github-ops": {
+      "commit": "794513ac4b188d2bca645a9e44e258c89c8ba92e",
+      "computedHash": "a56848f0b4ef06634b132dd807c0b4f0cce3af495743e8540365e39b9b88597d",
+      "skillPath": "skills/github-ops/SKILL.md",
+      "source": "affaan-m/ECC",
+      "sourceType": "github"
+    },
+    "iterative-retrieval": {
+      "commit": "794513ac4b188d2bca645a9e44e258c89c8ba92e",
+      "computedHash": "44ad3e51457af154995397722935c58882b871768b056f22d7eeefa11b5fdcfc",
+      "skillPath": "skills/iterative-retrieval/SKILL.md",
+      "source": "affaan-m/ECC",
+      "sourceType": "github"
+    },
+    "market-research": {
+      "commit": "794513ac4b188d2bca645a9e44e258c89c8ba92e",
+      "computedHash": "a4aaf0165e60548c2a6d845efc39fc2b2373bb16e8cf47feb4b5405a0e4e6722",
+      "skillPath": "skills/market-research/SKILL.md",
+      "source": "affaan-m/ECC",
+      "sourceType": "github"
+    },
+    "production-audit": {
+      "commit": "794513ac4b188d2bca645a9e44e258c89c8ba92e",
+      "computedHash": "3c6c32f825a6ac78bafda43d6341b6a34016561ffcce7f00ca690fb4d1312125",
+      "skillPath": "skills/production-audit/SKILL.md",
+      "source": "affaan-m/ECC",
+      "sourceType": "github"
+    },
+    "prompt-caching-strategy": {
+      "commit": "794513ac4b188d2bca645a9e44e258c89c8ba92e",
+      "computedHash": "28cc6ff80da509f47d7a285ede38353239cdaa5ff1e6a6c194f38c3a794f48f3",
+      "skillPath": "skills/prompt-caching-strategy/SKILL.md",
+      "source": "affaan-m/ECC",
+      "sourceType": "github"
+    },
+    "python-patterns": {
+      "commit": "794513ac4b188d2bca645a9e44e258c89c8ba92e",
+      "computedHash": "2771a46d843b25e27277c1acf10d1748fc75850ad3c2549dea3597db9354b0e6",
+      "skillPath": "skills/python-patterns/SKILL.md",
+      "source": "affaan-m/ECC",
+      "sourceType": "github"
+    },
+    "python-testing": {
+      "commit": "794513ac4b188d2bca645a9e44e258c89c8ba92e",
+      "computedHash": "8a8be888ec64744560903855e07cc667e323e52a4d1fd415809218e6fff5a241",
+      "skillPath": "skills/python-testing/SKILL.md",
+      "source": "affaan-m/ECC",
+      "sourceType": "github"
+    },
+    "regex-vs-llm-structured-text": {
+      "commit": "794513ac4b188d2bca645a9e44e258c89c8ba92e",
+      "computedHash": "836c29887edb97f842fbeeccdaf1b85bb73e300bd29a2a76cd4150d27cd498a0",
+      "skillPath": "skills/regex-vs-llm-structured-text/SKILL.md",
+      "source": "affaan-m/ECC",
+      "sourceType": "github"
+    },
+    "remotion-video-creation": {
+      "commit": "794513ac4b188d2bca645a9e44e258c89c8ba92e",
+      "computedHash": "a8b55456e0cf95c0edf3c97a5e9d4ea2e5899603dd1bbcb7623db6344b107c66",
+      "skillPath": "skills/remotion-video-creation/SKILL.md",
+      "source": "affaan-m/ECC",
+      "sourceType": "github"
+    },
+    "search-first": {
+      "commit": "794513ac4b188d2bca645a9e44e258c89c8ba92e",
+      "computedHash": "ffc706177d09405d0ece0c9644bcdf9f2f9990b89236801ec1edb1cd55a5a217",
+      "skillPath": "skills/search-first/SKILL.md",
+      "source": "affaan-m/ECC",
+      "sourceType": "github"
+    },
+    "security-review": {
+      "commit": "794513ac4b188d2bca645a9e44e258c89c8ba92e",
+      "computedHash": "5a283b1b0370ec45a9d4e68be4cbc5a94a60130cdb036e66527350a4e4189fca",
+      "skillPath": "skills/security-review/SKILL.md",
+      "source": "affaan-m/ECC",
+      "sourceType": "github"
+    },
+    "strategic-compact": {
+      "commit": "794513ac4b188d2bca645a9e44e258c89c8ba92e",
+      "computedHash": "950b2cc0b53ee680b762af6af1a02e056d4f08e9ae8efe24b78d32532c9b1b9b",
+      "skillPath": "skills/strategic-compact/SKILL.md",
+      "source": "affaan-m/ECC",
+      "sourceType": "github"
+    },
+    "verification-loop": {
+      "commit": "794513ac4b188d2bca645a9e44e258c89c8ba92e",
+      "computedHash": "65198a623b6154f0d836dabb2c96483d8a3f45b4fe324e14f683b1db1fd5f882",
+      "skillPath": "skills/verification-loop/SKILL.md",
+      "source": "affaan-m/ECC",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

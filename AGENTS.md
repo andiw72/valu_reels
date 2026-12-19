@@ -88,6 +88,18 @@ Claude dipakai manual untuk mengembangkan visual, audio, template, dan topik (ke
   disusun ulang dengan ElevenLabs (`ELEVENLABS_API`, pemilik 13 Des 2026 17:02; paket gratis tanpa lisensi komersial dan wajib atribusi, caption
   "Suara: ElevenLabs."); bila mati, reel menunggu kuota (reset 15:00 WIB). Chirp Umbriel hanya bila `IZINKAN_CHIRP=1`. VITS Wikidepia tidak dipakai.
 
+## Skill (pemilik 20 Des 2026)
+- Tiap perintah pemilik: pakai skill paling relevan lebih dulu (`.claude/skills/`, skill Claude yang terdaftar). Ragu skill mana:
+  skill `find-skills` / `npx skills find <kata>` (github.com/vercel-labs/skills, MIT), periksa isi dan sumbernya sebelum memasang.
+- Pasang/pulihkan lewat `npx skills add <repo> --skill <nama> -a claude-code -y`; daftar dan versi di `skills-lock.json` (`npx skills install`).
+- Skill ECC (github.com/affaan-m/ECC, MIT, lisensi `.claude/skills/LICENSE-ECC`): hanya SKILL.md yang dipasang, tanpa hooks, agents, atau
+  skrip instalasi ECC. Optimasi kinerja: `verification-loop`,
+  `production-audit`; biaya LLM: `cost-aware-llm-pipeline`, `prompt-caching-strategy`, `context-budget`, `strategic-compact`; kode: `python-patterns`,
+  `python-testing`, `error-handling`, `e2e-testing`, `security-review`, `github-ops`; video: `remotion-video-creation`; teks: `regex-vs-llm-structured-text`; riset: `search-first`,
+  `market-research`, `iterative-retrieval`. Larangan keras di atas tetap berlaku walau sebuah skill menyarankan lain.
+- Hasil riset dan analitik data boleh langsung jadi keputusan dan dipasang tanpa persetujuan pemilik (pemilik 20 Des 2026), tetap dalam
+  larangan keras, dicatat di `docs/log.md`.
+
 ## Peta
 | Bagian | Isi |
 |---|---|
