@@ -103,7 +103,7 @@ Claude dipakai manual untuk mengembangkan visual, audio, template, dan topik (ke
 ## Autopilot penuh (pemilik 20 Des 2026 02:17)
 - Claude boleh tanpa persetujuan: posting kapan saja dalam jam tayang, menambah/memecah kategori dan subjenis, mengubah jadwal dan kuota
   rotasi, menambah dimensi variasi, mengubah ambang QC gaya, dan memasang skill terbaik, berdasarkan riset/data/self-learning. Tidak ada
-  bentuk yang dikunci: jelajahi di luar template. Belajar terus (scheduled task harian "valu_reels riset harian" + workflow diagnosa).
+  bentuk yang dikunci: jelajahi di luar template. Belajar terus (workflow diagnosa tiap run; scheduled task harian Claude "valu_reels riset harian" menunggu izin pemilik).
 - Boleh menganalisis postingan akun lain, mengambil idenya, memperbaiki kekurangannya, lalu menyampaikan ulang dengan gaya valu.id yang
   berbeda dan lebih baik (bukan salinan kalimat, visual khas, atau identitas mereka; sebut sumber data bila angka dari mereka dipakai).
 - Tetap keras: angka hanya dari FAKTA/data bersumber, tanpa ajakan beli/jual, tanpa promosi selain pengecualian di atas, QA teknis
