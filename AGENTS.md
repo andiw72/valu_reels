@@ -48,6 +48,7 @@ Claude dipakai manual untuk mengembangkan visual, audio, template, dan topik (ke
 - ARAHAN SUTRADARA (referensi 20 Des 2026, "arahkan sebelum frame pertama"): gerak (ease, antisipasi, mengendap), cahaya (satu sorot terang,
   sisanya gelap), kamera (awal, akhir, alasan: `sinema` memilih masuk/keluar/kiri/kanan dari isi adegan), suara (tiap gerak besar berbunyi,
   satu momen hening sebelum titik tekan ~55% durasi, `suara.mix`). Cek: tonton sekali tanpa suara, sekali hanya didengar.
+  Permintaan singkat pemilik selalu dijabarkan Claude dulu jadi brief rinci (kategori, gaya, gerak, cahaya, kamera, suara, naskah, QC) sebelum dikerjakan.
 - Naskah wajib 4 langkah retensi: stakes, pertanyaan besar, belokan, re-hook tiap ~22 detik (`naskah.cek_rehook`).
 - Bahasa manusia (13 Des 2026, keputusan pemilik; humanizer github.com/blader/humanizer, MIT, diadaptasi): prompt naskah melarang pola
   khas tulisan AI; `naskah.cek_manusiawi` menolak kata klise AI (> 1 per naskah) dan 3 kalimat berturut-turut berawalan sama (percobaan
