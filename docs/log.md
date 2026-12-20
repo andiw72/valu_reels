@@ -449,3 +449,10 @@ Data `data/diagnosa.md` (16 Des 21:57 WIB) + `data/riwayat.jsonl`:
 - r1 (dana_darurat render ulang) belum terbit ulang: terbit-rilis TERBIT tertahan aturan "antrean didahulukan". TERBIT sekarang dikecualikan; r1 dijadwal 20 Des 17:15 WIB.
 - 9 draf antrean (d1, r7, d3, r8, d2, r9, d4, r10, d6) diproduksi 18-19 Des sebelum pembawaan/variasi baru: draf dibuang dari riwayat supaya diproduksi ulang dengan aturan baru.
 - pinjol_setahun: arah hook menegaskan 0,3% untuk tenor sampai 6 bulan (naskah uji sempat menyebut 0,2%).
+
+## 20 Des 2026 pagi — optimasi produksi (skill ECC benchmark + latency-critical-systems)
+- Ukur 3 run produksi sukses 19 Des: langkah Produksi 16,5-19,9 mnt. Celah terbesar satu run: render Remotion + QA ~10 mnt,
+  sebelum rotasi ~5 mnt (belum jelas, kemungkinan pemilihan tren/topik), naskah Gemini 2,7 mnt (model pertama lambat, lalu ditolak 2x).
+- Render: `--concurrency` bawaan sekarang = jumlah inti runner (`os.cpu_count()`, runner publik 4), dulu tetap 2. `CONC` tetap bisa menimpa.
+- Pengukuran permanen: `produksi.tahap()` mencetak `[waktu] <tahap> <detik>` (pilih, bahan, rencana, naskah, suara, siap_render, render, qa)
+  dan menyimpannya di `meta.waktu` + `riwayat.waktu`, supaya tahap paling lambat terlihat per reel dan optimasi berikutnya berbasis data.

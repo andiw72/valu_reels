@@ -149,7 +149,7 @@ def render_voxel(spec, rid, out_mp4, props):
         ext += [f"--browser-executable={os.environ['CHROME']}"]
     ext += [f"--gl={os.environ.get('GL', 'swangle')}"]
     subprocess.run(["npx", "remotion", "render", "src/index.ts", "Reel", seq, "--sequence", "--image-format=jpeg", "--jpeg-quality=95",
-                    f"--props={props}", "--concurrency=" + os.environ.get("CONC", "2"), "--log=error"] + ext, cwd=rem, check=True)
+                    f"--props={props}", "--concurrency=" + os.environ.get("CONC", str(max(2, os.cpu_count() or 2))), "--log=error"] + ext, cwd=rem, check=True)
     fs = sorted(os.listdir(seq))
 
     def rusak(f):
@@ -178,7 +178,7 @@ def render(spec, rid, out_mp4):
     json.dump({"spec": spec}, open(props, "w"), ensure_ascii=False)
     if spec.get("voxel"):
         return render_voxel(spec, rid, out_mp4, props)
-    cmd = ["npx", "remotion", "render", "src/index.ts", "Reel", out_mp4, f"--props={props}", "--concurrency=" + os.environ.get("CONC", "2"),
+    cmd = ["npx", "remotion", "render", "src/index.ts", "Reel", out_mp4, f"--props={props}", "--concurrency=" + os.environ.get("CONC", str(max(2, os.cpu_count() or 2))),
            "--log=error", "--crf=18", "--audio-codec=aac", "--audio-bitrate=192k"]
     if os.environ.get("CHROME"):
         cmd += [f"--browser-executable={os.environ['CHROME']}"]
@@ -187,7 +187,21 @@ def render(spec, rid, out_mp4):
     subprocess.run(cmd, cwd=rem, check=True)
 
 
+WAKTU = {}  # detik per tahap (skill benchmark, 20 Des 2026): dicatat di meta.waktu agar diagnosa melihat tahap paling lambat
+_T = [None]
+
+
+def tahap(nama):
+    import time
+    now = time.monotonic()
+    if _T[0] is not None:
+        WAKTU[nama] = round(now - _T[0], 1)
+        print(f"[waktu] {nama} {WAKTU[nama]} dtk", flush=True)
+    _T[0] = now
+
+
 def main():
+    tahap("mulai")
     ap = argparse.ArgumentParser()
     ap.add_argument("--slot", default=None); ap.add_argument("--topik"); ap.add_argument("--tanggal"); ap.add_argument("--keluar", default="out")
     a = ap.parse_args()
@@ -196,6 +210,7 @@ def main():
     slot = a.slot or ("a" if now.hour < 15 else "b")
     rid = f"{tgl.isoformat()}-{slot}"
     nama, gaya, sv, kw, mm = pilih(tgl, slot, a.topik)
+    tahap("pilih")
     seed = int(tgl.strftime("%Y%m%d")) * 10 + (1 if slot == "a" else 2)
     if nama == "tren" and "data" not in kw:
         kw = {"data": trenmod.pilih_tren(), "visual": kw.get("visual", "cerita")}
@@ -212,6 +227,7 @@ def main():
         nama = belajar.pilih("topik", [x for x in rotasi.pembuat()["simulasi"] if x not in gg["topik"]] or rotasi.pembuat()["simulasi"])
         PILIHAN.update(kategori="simulasi", pengisi=True); kw = {"visual": "cerita"}
         bahan = topik.buat(nama, seed, **kw)
+    tahap("bahan")
     angka.bulatkan_bahan(bahan)  # angka tampilan dan narasi dibulatkan (pemilik 12 Des 2026)
     for k in ("instrumen", "berita_link"):
         if bahan.get(k):
@@ -226,7 +242,9 @@ def main():
         import sinema as sinemamod
         bahan = sinemamod.rencana(bahan)
         print("[sinema] rencana", json.dumps({"ticker": bahan["sinema"].get("ticker"), "tpl": [x["tpl"] for x in bahan["adegan"]]}, ensure_ascii=False), flush=True)
+    tahap("rencana")
     nk = naskah.tulis(bahan, gaya, belajar.playbook())
+    tahap("naskah")
     if nama in ("harga_wajar", "bedah_kilat"):  # penutup 3-5 dtk ke aplikasi/web (pemilik 12 Des 2026 21:08); kalimat tetap, bukan Gemini
         nk["adegan"].append(["Mau cek harga wajar saham lain **sendiri**? Buka **valu.id**, link ada di komentar."])
         bahan["adegan"].append({"tpl": "outro_app", "data": {}, "n": 1, "warna": "hijau", "arah": ""})
@@ -247,6 +265,7 @@ def main():
     suara.mix(vo, timing, os.path.join(pub, f"{rid}.wav"), musik=mus, tekan=tekan, seed=seed,
               vokal=(bahan.get("pembawaan") or {}).get("suara") != "musik")  # aturan segmen: tanpa suara
     print("[suara]", json.dumps([(x["wer"], x["dur"]) for x in log]), flush=True)
+    tahap("suara")
     sinema = None; foto_pexels = []
     clay = None
     for ad in bahan["adegan"]:  # label teks pada benda dihapus untuk semua gaya (pemilik 16 Des 2026 23:13: seperti watermark)
@@ -307,8 +326,11 @@ def main():
         spec["tier"] = {**bahan["tier"], "seed": seed % 997 + 1}; spec.pop("latar", None)
     od = os.path.join(ROOT, a.keluar, rid); shutil.rmtree(od, ignore_errors=True); os.makedirs(od)
     mp4 = os.path.join(od, "video.mp4")
+    tahap("siap_render")
     render(spec, rid, mp4)
+    tahap("render")
     hasil_qa = qa.periksa(mp4)
+    tahap("qa")
     print("[qa]", json.dumps(hasil_qa), flush=True)
     seri = {"harga_wajar": "harga wajar", "bedah_kilat": "bedah kilat", "tren": "lagi rame", "checklist": "checklist", "mitos_fakta": "mitos vs fakta",
             "harga_waktu": "harga waktu", "gaji_habis": "relate", "untung_jualan": "bongkar usaha", "andai_nabung": "gimana kalau",
@@ -357,7 +379,7 @@ def main():
         nk["caption"] = nk["caption"].strip() + f"\n\nSumber: {bahan['sumber']}."
     open(os.path.join(od, "caption.txt"), "w").write(nk["caption"].strip() + "\n")
     meta = {"id": rid, "tanggal": tgl.isoformat(), "slot": slot, "topik": bahan["topik"], "topik_dasar": nama, "kode": bahan.get("kode"), "kode_list": bahan.get("kode_list"), **PILIHAN,
-            "gaya": gaya, "suara": suara.suara_dipakai(sv), "visual": kw.get("visual"), "durasi": hasil_qa["durasi"], "naskah": nk["adegan"], "model_naskah": nk.get("model"), "pola_hook": nk.get("pola_hook"), "pembawaan": bahan.get("pembawaan"), "variasi": bahan.get("variasi"), "seri": bahan.get("seri"), "sfx": list(_sfx.PILIH),  # pilihan SFX untuk belajar (20 Des 2026)
+            "gaya": gaya, "suara": suara.suara_dipakai(sv), "visual": kw.get("visual"), "durasi": hasil_qa["durasi"], "naskah": nk["adegan"], "model_naskah": nk.get("model"), "pola_hook": nk.get("pola_hook"), "pembawaan": bahan.get("pembawaan"), "variasi": bahan.get("variasi"), "seri": bahan.get("seri"), "sfx": list(_sfx.PILIH), "waktu": dict(WAKTU),  # pilihan SFX dan waktu tahap (20 Des 2026)
             "suara_log": log, "qa": hasil_qa, "caption": nk["caption"], "judul_cover": nk.get("judul_cover"), "spec": spec}
     json.dump(meta, open(os.path.join(od, "meta.json"), "w"), ensure_ascii=False, indent=1)
     # Keputusan pemilik 9 Des 2026: posting tidak perlu terlalu ketat. Yang memblokir hanya cacat berat
