@@ -501,3 +501,9 @@ Data `data/diagnosa.md` (16 Des 21:57 WIB) + `data/riwayat.jsonl`:
   topik tanpa pembuat jatuh ke visual lain. aturan.belajar tidak lagi mengunci visual (pemenang bobot 2x). Bunyi plafon dan bocor.
   `data/inovasi.md` (daftar + antrean ide), riset harian wajib satu inovasi per run bergilir jenis.
 - 20 Des 22:39: porsi emiten dikurangi (pemilik): harga wajar 4->3 (slot bebas dihapus, Sen/Rab/Jum tetap), aksi 2->1; simulasi/daging 1->2, aturan_main 1->2. Dasar median views per kategori di komentar rotasi.KUOTA.
+- 20 Des 23:12, pemilik minta audit ideal (bukan berbasis risiko) atas reel yang sudah tayang + ambil keputusan: `pipeline/audit.py`.
+  Per reel (>= 12 jam): Gemini multimodal (naskah + metadata + lembar 9 frame) menilai hook, pembawaan audio-visual, materi, tampilan (cacat),
+  kalimat, alur (1-5, temuan, kalimat bermasalah, aturan umum); heuristik kalimat tanpa LLM; audit variasi lintas 14 reel (dominan > 45%,
+  3x berturut-turut); audit QC (Spearman metrik QC dan skor vs kelipatan views). Keputusan otomatis `data/audit_keputusan.json`: pelajaran
+  (aturan yang muncul di >= 2 reel) masuk prompt naskah; nilai variasi dominan dan gaya visual bercacat berat >= 2x dijeda (variasi._larang);
+  prioritas perbaikan + temuan per reel di `data/audit.md` untuk riset harian. Rutin 3 reel per run diagnosa; manual workflow `audit`.

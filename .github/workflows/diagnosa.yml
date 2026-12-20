@@ -13,10 +13,12 @@ concurrency:
 jobs:
   diagnosa:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 25
     env:
       IG_TOKEN: ${{ secrets.IG_TOKEN }}
       ARSIP_TOKEN: ${{ secrets.ARSIP_TOKEN }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GH_TOKEN: ${{ github.token }}
       POSTHOG_KEY: ${{ secrets.POSTHOG_KEY || secrets.POSTHOG_API_KEY || secrets.POSTHOG_PROJECT_API_KEY || secrets.POSTHOG_TOKEN }}
       POSTHOG_HOST: ${{ vars.POSTHOG_HOST || secrets.POSTHOG_HOST || 'https://us.i.posthog.com' }}
     steps:
@@ -30,6 +32,12 @@ jobs:
         run: python3 pipeline/posthog_kirim.py
       - name: Aturan segmen belajar dari data
         run: python3 pipeline/aturan.py belajar
+      - name: Audit ideal reel tayang + keputusan (pipeline/audit.py)
+        if: env.GEMINI_API_KEY != ''
+        continue-on-error: true
+        run: |
+          command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null)
+          python3 pipeline/audit.py --maks 3
       - name: Simpan
         run: |
           git config user.name valu-reels-bot; git config user.email actions@users.noreply.github.com

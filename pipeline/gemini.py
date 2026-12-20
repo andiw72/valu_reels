@@ -27,10 +27,13 @@ def _panggil(model, body, key):
     return "".join(p.get("text", "") for p in parts if not p.get("thought"))
 
 
-def tanya(prompt, as_json=False, models=None, temperature=0.2):
-    """Kembalikan (model_yang_menjawab, teks). RuntimeError bila semua model gagal."""
+def tanya(prompt, as_json=False, models=None, temperature=0.2, gambar=None):
+    """Kembalikan (model_yang_menjawab, teks). RuntimeError bila semua model gagal.
+    `gambar`: daftar bytes JPEG yang ikut dikirim (audit tampilan, 20 Des 2026)."""
+    import base64
     key = os.environ["GEMINI_API_KEY"]
-    body = {"contents": [{"role": "user", "parts": [{"text": prompt}]}],
+    parts = [{"text": prompt}] + [{"inline_data": {"mime_type": "image/jpeg", "data": base64.b64encode(g).decode()}} for g in (gambar or [])]
+    body = {"contents": [{"role": "user", "parts": parts}],
             "generationConfig": {"temperature": temperature}}
     if as_json:
         body["generationConfig"]["responseMimeType"] = "application/json"

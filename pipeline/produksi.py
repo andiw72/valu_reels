@@ -269,7 +269,8 @@ def main():
         bahan = sinemamod.rencana(bahan)
         print("[sinema] rencana", json.dumps({"ticker": bahan["sinema"].get("ticker"), "tpl": [x["tpl"] for x in bahan["adegan"]]}, ensure_ascii=False), flush=True)
     tahap("rencana")
-    nk = naskah.tulis(bahan, gaya, belajar.playbook())
+    import audit  # pelajaran audit ideal reel tayang (20 Des 2026)
+    nk = naskah.tulis(bahan, gaya, "\n".join(x for x in (belajar.playbook(), audit.pelajaran()) if x))
     tahap("naskah")
     if nama in ("harga_wajar", "bedah_kilat"):  # penutup 3-5 dtk ke aplikasi/web (pemilik 12 Des 2026 21:08); kalimat tetap, bukan Gemini
         nk["adegan"].append(["Mau cek harga wajar saham lain **sendiri**? Buka **valu.id**, link ada di komentar."])

@@ -110,8 +110,19 @@ def _belajar():
         return {}
 
 
+def _larang(kunci):
+    """Keputusan audit (pipeline/audit.py): nilai yang sedang dijeda karena terlalu sering dipakai atau cacat berulang."""
+    try:
+        k = json.load(open(os.path.join(os.path.dirname(__file__), "..", "data", "audit_keputusan.json")))
+    except (OSError, ValueError):
+        return set()
+    base = kunci.split(":")[0]
+    return set(k.get("larang", {}).get(base, []))
+
+
 def _pilih(rng, kunci, pilihan, hindari):
     p = [x for x in pilihan if x != hindari] or list(pilihan)
+    p = [x for x in p if x not in _larang(kunci)] or p
     best = (_belajar().get(kunci) or {}).get("terbaik")
     if best in p and rng.random() < 0.6:  # manfaatkan yang terbukti, tetap jelajah 40%
         return best
