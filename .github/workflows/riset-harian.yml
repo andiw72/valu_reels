@@ -1,0 +1,49 @@
+name: riset-harian
+# Claude Code (langganan Pro pemilik, secret CLAUDE_CODE_OAUTH_TOKEN dari `claude setup-token`) meriset dan memperbaiki pipeline tiap hari.
+# Dipicu detak 02:36 WIB. Tanpa secret: dilewati. Rahasia produksi TIDAK diberikan ke job ini; uji render lewat workflow uji-reel.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: riset-harian
+  cancel-in-progress: false
+jobs:
+  riset:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    env:
+      ADA_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN != '' }}
+      GH_TOKEN: ${{ github.token }}
+      TZ: Asia/Jakarta
+    steps:
+      - name: Cek token
+        if: env.ADA_TOKEN != 'true'
+        run: echo "CLAUDE_CODE_OAUTH_TOKEN belum dipasang, lewati."
+      - uses: actions/checkout@v4
+        if: env.ADA_TOKEN == 'true'
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        if: env.ADA_TOKEN == 'true'
+        with: { python-version: "3.12" }
+      - uses: actions/setup-node@v4
+        if: env.ADA_TOKEN == 'true'
+        with: { node-version: "20" }
+      - name: Pasang dependensi
+        if: env.ADA_TOKEN == 'true'
+        run: |
+          pip install -q -r requirements.txt || true
+          cd remotion && npm ci --no-audit --no-fund || npm install --no-audit --no-fund
+          git config --global user.name "valu-riset"
+          git config --global user.email "valu-riset@users.noreply.github.com"
+      - uses: anthropics/claude-code-action@v1
+        if: env.ADA_TOKEN == 'true'
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ github.token }}
+          prompt: "Baca docs/riset-harian.md dan jalankan seluruh langkahnya untuk hari ini."
+          claude_args: |
+            --max-turns 150
+            --allowedTools "Bash,Read,Edit,Write,Glob,Grep,WebSearch,WebFetch,TodoWrite"
