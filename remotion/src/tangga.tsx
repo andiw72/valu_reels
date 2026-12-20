@@ -145,7 +145,7 @@ export const TanggaLayer: React.FC<{v: TgSpec; starts: number[]; durs: number[];
         {/* bola pembanding */}
         {b.kembar && (() => {
           const kb = b.kembar; const p = interpolate(tl, [(b.mulai ?? 0.5) + 0.2, (b.mulai ?? 0.5) + 1.4], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.bounce});
-          const vv = kb.dari + (kb.ke - kb.dari) * p; const col = kb.warna ?? HIJAU; const o = prog(tl, 0, 0.4);
+          const vv = kb.dari + (kb.ke - kb.dari) * p; const col = kb.warna ?? '#B98CFF'; /* ungu: beda dari aksen bola utama */ const o = prog(tl, 0, 0.4);
           return <>
             <div style={{position: 'absolute', left: XK - 44, top: y(vv) - 88, width: 88, height: 88, borderRadius: '50%', opacity: o,
               background: `radial-gradient(circle at 35% 30%, #fff, ${col} 45%, ${col}AA)`, boxShadow: `0 0 40px ${col}`}} />
@@ -159,7 +159,7 @@ export const TanggaLayer: React.FC<{v: TgSpec; starts: number[]; durs: number[];
         {b.lencana && (() => {
           const m = b.lencana.mulai ?? ((b.mulai ?? 0.5) + (b.lama ?? 1.3) * 0.6); const k = prog(tl, m, m + 0.35, Easing.out(Easing.back(3)));
           const col = b.lencana.warna ?? MERAH;
-          return <div style={{position: 'absolute', ...(b.kembar ? {left: XB - 130} : {right: 100, textAlign: 'right' as const}), top: y(val) - (b.kembar ? -10 : 190), color: col, fontSize: b.kembar ? 96 : 150, fontWeight: 900,
+          return <div style={{position: 'absolute', ...(b.kembar ? {left: XB - 130} : {right: 100, textAlign: 'right' as const}), top: y(val) - (b.kembar ? -10 : 290), color: col, fontSize: b.kembar ? 96 : 150, fontWeight: 900,
             letterSpacing: -3, transform: `scale(${k})`, transformOrigin: b.kembar ? 'left center' : 'right center', textShadow: `0 0 50px ${col}88`}}>{b.lencana.teks}</div>;
         })()}
       </AbsoluteFill>

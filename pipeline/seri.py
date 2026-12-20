@@ -39,8 +39,8 @@ def tandai(nama, b):
         b["adegan"][0]["arah"] = (f"Buka dengan menyebut ini bagian {i + 1}, lanjutan dari soal {JUDUL[rantai[i - 1]]}, "
                                   "dalam setengah kalimat, lalu langsung ke hook. ") + b["adegan"][0]["arah"]
     if i + 1 < len(rantai):
-        b["adegan"][-1]["arah"] += (f" Setelah ajakan komentar, tambahkan setengah kalimat: bagian {i + 2} membahas "
-                                    f"{JUDUL[rantai[i + 1]]}, tanpa angka baru.")
+        b["adegan"][-1]["arah"] += (f" Kalimat terakhir WAJIB berbentuk teaser: 'Bagian {i + 2}: {JUDUL[rantai[i + 1]]}.' "
+                                    "(jangan diganti ajakan komentar).")
     return b
 
 
