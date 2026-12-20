@@ -1,11 +1,15 @@
 {
  "pelajaran": [
   "Gunakan hook yang memicu konflik atau anomali data yang ekstrem di 3 detik pertama untuk menghentikan jempol penonton.",
-  "Gunakan kalimat pembuka yang langsung menantang asumsi atau memberikan celah rasa penasaran yang tajam pada 3 detik pertama."
+  "Gunakan kalimat pembuka yang langsung menantang asumsi atau memberikan celah rasa penasaran yang tajam pada 3 detik pertama.",
+  "Hindari menutup breakdown valuasi dengan wejangan normatif; tutup dengan rangkuman angka atau katalis spesifik emiten."
  ],
  "backlog_visual_audio": [
   "Pastikan posisi teks subtitle berada di area aman (safe zone) dan tidak terpotong di bagian bawah frame.",
-  "Selaraskan jenis musik latar dengan tingkat serius topik investasi agar tidak terkesan terlalu santai."
+  "Selaraskan jenis musik latar dengan tingkat serius topik investasi agar tidak terkesan terlalu santai.",
+  "Gunakan frame penutup untuk merangkum perbandingan angka akhir (harga kini vs harga wajar), bukan kartu kosong bertuliskan 'Simpan ini'.",
+  "Pastikan seluruh teks metadata kartu diperiksa agar tidak meloloskan tanggal template/placeholder di masa depan.",
+  "Pastikan ukuran font pada angka-angka penting di grafik lebih besar agar nyaman dibaca tanpa harus menjeda video."
  ],
  "larang": {
   "pembuka": [
@@ -27,29 +31,29 @@
  "prioritas": [
   "tampilan",
   "pembawaan",
-  "kalimat"
+  "hook"
  ],
  "skor_rata": {
-  "hook": 3.5,
-  "pembawaan": 3.45,
+  "hook": 3.45,
+  "pembawaan": 3.5,
   "materi": 3.65,
-  "tampilan": 2.75,
-  "kalimat": 3.35,
+  "tampilan": 2.8,
+  "kalimat": 3.45,
   "alur": 3.75
  },
  "korelasi_views": {
-  "lufs": -0.21,
+  "lufs": -0.29,
   "asr": null,
-  "durasi": 0.21,
-  "avg_watch": 0.79,
-  "hook": 0.13,
-  "pembawaan": 0.28,
-  "materi": 0.09,
-  "tampilan": 0.25,
-  "kalimat": -0.04,
-  "alur": 0.23
+  "durasi": 0.18,
+  "avg_watch": 0.58,
+  "hook": 0.01,
+  "pembawaan": 0.14,
+  "materi": -0.03,
+  "tampilan": 0.1,
+  "kalimat": -0.14,
+  "alur": 0.1
  },
- "n_korelasi": 18,
+ "n_korelasi": 19,
  "variasi": [
   "pembuka: 'klaim' dipakai 4/8 reel terakhir",
   "pembuka: 'klaim' 3 reel berturut-turut",

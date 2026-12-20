@@ -1,15 +1,18 @@
 # Audit ideal reel (pipeline/audit.py)
 
-Reel teraudit: 21. Skor rata-rata 20 terakhir (1-5): hook 3.5, pembawaan 3.45, materi 3.65, tampilan 2.75, kalimat 3.35, alur 3.75
-Prioritas perbaikan: tampilan, pembawaan, kalimat
+Reel teraudit: 24. Skor rata-rata 20 terakhir (1-5): hook 3.45, pembawaan 3.5, materi 3.65, tampilan 2.8, kalimat 3.45, alur 3.75
+Prioritas perbaikan: tampilan, pembawaan, hook
 
 ## Keputusan yang dipasang otomatis
-- Pelajaran naskah (masuk prompt): Gunakan hook yang memicu konflik atau anomali data yang ekstrem di 3 detik pertama untuk menghentikan jempol penonton.; Gunakan kalimat pembuka yang langsung menantang asumsi atau memberikan celah rasa penasaran yang tajam pada 3 detik pertama.
+- Pelajaran naskah (masuk prompt): Gunakan hook yang memicu konflik atau anomali data yang ekstrem di 3 detik pertama untuk menghentikan jempol penonton.; Gunakan kalimat pembuka yang langsung menantang asumsi atau memberikan celah rasa penasaran yang tajam pada 3 detik pertama.; Hindari menutup breakdown valuasi dengan wejangan normatif; tutup dengan rangkuman angka atau katalis spesifik emiten.
 - Dijeda dari pilihan: {"pembuka": ["klaim"], "penutup": ["loop"], "nada": ["hangat"], "belokan": ["pelaku_tak_terduga"], "caption": ["satu_cerita"]}
 
 ## Backlog visual/audio (dikerjakan riset harian)
 - Pastikan posisi teks subtitle berada di area aman (safe zone) dan tidak terpotong di bagian bawah frame.
 - Selaraskan jenis musik latar dengan tingkat serius topik investasi agar tidak terkesan terlalu santai.
+- Gunakan frame penutup untuk merangkum perbandingan angka akhir (harga kini vs harga wajar), bukan kartu kosong bertuliskan 'Simpan ini'.
+- Pastikan seluruh teks metadata kartu diperiksa agar tidak meloloskan tanggal template/placeholder di masa depan.
+- Pastikan ukuran font pada angka-angka penting di grafik lebih besar agar nyaman dibaca tanpa harus menjeda video.
 
 ## Variasi
 - pembuka: 'klaim' dipakai 4/8 reel terakhir
@@ -22,18 +25,47 @@ Prioritas perbaikan: tampilan, pembawaan, kalimat
 - kategori: 'simulasi' dipakai 10/14 reel terakhir
 - kategori: 'simulasi' 3 reel berturut-turut
 
-## QC dan skor vs views (Spearman, n=18)
-- lufs: -0.21
-- durasi: 0.21
-- avg_watch: 0.79
-- hook: 0.13
-- pembawaan: 0.28
-- materi: 0.09
-- tampilan: 0.25
-- kalimat: -0.04
-- alur: 0.23
+## QC dan skor vs views (Spearman, n=19)
+- lufs: -0.29
+- durasi: 0.18
+- avg_watch: 0.58
+- hook: 0.01
+- pembawaan: 0.14
+- materi: -0.03
+- tampilan: 0.1
+- kalimat: -0.14
+- alur: 0.1
 
 ## Temuan per reel (terbaru dulu)
+### 2026-12-12-k harga_wajar [None] hook:4 pembawaan:5 materi:5 tampilan:4 kalimat:5 alur:5
+- hook: Pertanyaan awal 'Saham BACH sekarang Rp204, masuk akal?' cukup baik, tapi bisa dibuat lebih menantang untuk memaksa penonton berhenti menggulir.
+- tampilan: Beberapa frame di bagian tengah memiliki teks atau elemen visual yang agak kecil dan padat angka, membuatnya agak melelahkan dibaca sekilas.
+- kalimat: Kayaknya hargai warung bakso, tapi hasilnya kok beda?
+### 2026-12-12-h harga_wajar [None] hook:3 pembawaan:4 materi:3 tampilan:4 kalimat:3 alur:4
+- hook: Pola hook terlalu klise dan templatis ('Kamu pantau saham SIMP Rp540?'), tanpa misteri atau anomali yang memaksa jempol berhenti.
+- hook: Taruhan 'jangan sampai uangmu terjebak rugi' terasa generik dan tidak spesifik pada dinamika saham SIMP.
+- materi: Bagian akhir terjebak nasihat normatif ('Banyak orang asal tebak...') yang membosankan bagi audiens yang sudah paham dasar investasi.
+- materi: Terdapat anomali data pada grafik kartu di frame 7 dan 8 yang menampilkan tanggal masa depan ('DATA 2026-12-11').
+- tampilan: Teks metadata di bagian atas kartu ('SIMP, DATA 2026-12-11') berukuran terlalu kecil sehingga sulit terbaca di layar HP.
+- kalimat: Lompatan logika dari 'Modal bersihnya Rp1.425 cetak laba 7%' menjadi 'Rp527' terlalu mendadak tanpa jembatan kalimat yang menjelaskan bagaimana angka itu terbentuk.
+- kalimat: Kalimat 'Banyak orang asal tebak tanpa perhitungan' bernada menggurui dan tidak memberi wawasan baru.
+- alur: Setelah menemukan diskon valuasi 27% (klimaks), alur beralih ke wejangan moral investor pemula alih-alih membahas konteks/katalis emiten.
+- kalimat: Modal bersihnya Rp1.425 cetak laba 7%.
+- kalimat: Dari modal, harga pantasnya sekitar Rp527.
+- kalimat: Banyak orang asal tebak tanpa perhitungan.
+### 2026-12-12-g harga_wajar [None] hook:3 pembawaan:3 materi:3 tampilan:3 kalimat:3 alur:3
+- hook: Hook pertanyaan retoris 'Kamu tahu harga saham BACH Rp204?' terlalu klise dan pasif, tidak menyajikan kontras atau anomali yang memaksa jempol berhenti.
+- pembawaan: Visual frame 8 dan 9 statis hanya menahan kartu 'Simpan ini' berdurasi lama, menurunkan energi video di bagian akhir.
+- materi: Pengali '5 kali' pada Cara 2 muncul tanpa dasar alasan pembanding (apakah rata-rata historis atau industri), sehingga terasa arbitrer.
+- materi: Bagian penutup tergelincir menjadi nasihat normatif umum ('jangan ikut tren, amati fundamental') alih-alih memberikan wawasan bisnis emiten.
+- tampilan: Terdapat teks anomali tanggal di frame 7 ('DATA 2026-12-11') yang mengurangi kredibilitas data.
+- tampilan: Frame kartu kesimpulan (frame 8-9) hanya bertuliskan 'INTINYA Simpan ini' tanpa menampilkan ringkasan angka valuasi yang baru dihitung.
+- kalimat: Frasa 'biar uangmu tidak ambyar' terdengar klise dan tidak mencerminkan audiens yang paham dasar investasi.
+- kalimat: Kalimat 'Dihargai 5 kali, hasilnya sekitar Rp211' membingungkan karena tidak memperjelas istilah rasio kelipatan yang digunakan.
+- alur: Alur mengalami antiklimaks di adegan ke-5, dari analisis valuasi konkret mendadak lompat ke ceramah psikologi pasar yang terputus dari hitungan.
+- kalimat: Penting dipahami biar uangmu tidak ambyar.
+- kalimat: Dihargai 5 kali, hasilnya sekitar Rp211.
+- kalimat: Banyak orang bertindak cuma ikut tren.
 ### 2026-12-20-a kasta_emiten [kasta] hook:4 pembawaan:4 materi:5 tampilan:5 kalimat:4 alur:5
 - hook: Kalimat pertama 'Ini bagian 8 kasta saham di bursa' kurang memberikan taruhan atau rasa penasaran yang kuat bagi audiens.
 - pembawaan: Musik ceria yang digunakan kurang pas untuk topik hierarki atau kasta saham yang bernuansa serius.
@@ -160,49 +192,4 @@ Prioritas perbaikan: tampilan, pembawaan, kalimat
 - kalimat: Uang jajan dialihkan menutupi ongkos bensin.
 - kalimat: Banyak orang panik tanpa menghitung ulang pengeluaran.
 - kalimat: Bagaimana dampak harga minyak bagi kamu, tulis di komen!
-- CACAT TAMPILAN BERAT
-### 2026-12-14-q7 rupiah_2027 [None] hook:4 pembawaan:3 materi:3 tampilan:2 kalimat:3 alur:4
-- pembawaan: Data pembawaan kosong, menandakan tidak ada arahan suara atau musik yang jelas pada metadata.
-- materi: Saran keuangan pada bagian akhir ('hentikan langganan', 'sisihkan uang') terlalu generik dan bersifat normatif untuk penonton yang sudah paham dasar investasi.
-- tampilan: Terdapat kotak box UI biru tua transparan yang menutupi sebagian besar layar dan menghalangi visual latar belakang secara berlebihan.
-- tampilan: Beberapa teks di bagian bawah terpotong atau terlalu dekat dengan batas aman layar.
-- kalimat: Kalimat 'Proyeksi sekuritas ini mengancam gajimu, terus gimana?' terlalu menggantung dan kurang spesifik menjelaskan mekanisme dampaknya.
-- kalimat: Proyeksi sekuritas ini mengancam gajimu, terus gimana?
-- kalimat: Akhir 2027 Rp19.500, grafiknya naik bukan saldomu.
-- kalimat: Panik nggak bikin turun, cuma bikin capek.
-- CACAT TAMPILAN BERAT
-### 2026-12-14-q6 simpanan_timpang [None] hook:3 pembawaan:3 materi:3 tampilan:2 kalimat:3 alur:2
-- hook: Pertanyaan 'Isi rekening Rp1,7 juta?' cukup menarik bagi penonton Indonesia, tetapi frasa 'Data Mei 2026 beri jawab' terasa kaku dan terlalu futuristik/salah tahun.
-- hook: Frame pertama langsung menampilkan teks yang terpecah dan kurang memberikan konteks visual yang kuat tentang ketimpangan kekayaan.
-- pembawaan: Karena menggunakan suara AI (ElevenLabs) tanpa arahan variasi tempo, pembawaan terkesan monoton dan kurang emosional untuk topik yang seharusnya menggugah.
-- pembawaan: Tidak ada efek suara (SFX) yang membantu transisi antar adegan data makro ke tips personal.
-- materi: Memasukkan data distribusi LPS yang menarik, namun di paruh kedua tiba-tiba bergeser menjadi nasihat finansial generik ('Pisahkan uang belanja', 'Kurangi jajan online') yang tidak cocok untuk penonton yang sudah paham dasar investasi.
-- materi: Transisi dari fakta makroekonomi perbankan ke tips menabung harian terlalu lompat (disconnect).
-- tampilan: Terdapat kotak semi-transparan blur hitam yang menutupi bagian tengah/atas frame (terutama pada adegan grafik '99% rekening'), merusak estetika visual.
-- tampilan: Tata letak teks di beberapa frame terlalu bertumpuk dengan elemen gambar latar yang ramai, menurunkan tingkat keterbacaan (readability).
-- kalimat: Penggunaan frasa 'Data Mei 2026' membingungkan karena tahun tersebut belum terjadi atau merupakan salah ketik.
-- kalimat: Kalimat 'Sisa pertumbuhan di bawah 5%' kurang jelas subjeknya mengacu ke kelompok rekening yang mana.
-- alur: Alur terpecah di tengah: paruh awal membahas makroekonomi dan ketimpangan simpanan nasional, tetapi paruh akhir tiba-tiba menjadi tips keuangan personal dasar ala Reels motivasi umum.
-- alur: Penutup reel kembali ke pertanyaan pancingan interaksi komentar yang klise tanpa merangkum inti data.
-- kalimat: Data Mei 2026 beri jawab.
-- kalimat: Pisahkan uang belanja sejak awal.
-- kalimat: Banyak orang salah atur gaji bulanan.
-- CACAT TAMPILAN BERAT
-### 2026-12-14-q5 rapikan_2027 [None] hook:2 pembawaan:2 materi:2 tampilan:1 kalimat:2 alur:2
-- hook: Kalimat pembuka 'Tinggal 18 hari lagi... simpan video ini!' terlalu klise dan memaksa CTA simpan sebelum audiens mendapat nilai.
-- hook: Tidak ada taruhan (stakes) nyata atau paradoks yang membuat penonton yang sudah paham finansial penasaran.
-- pembawaan: Tanpa efek suara (SFX kosong) sehingga pergantian data angka terasa datar dan monoton.
-- pembawaan: Mood visual kontras tanpa alasan: narasi cek mutasi rekening malam hari dipasangkan dengan visual ibu di pasar tradisional siang hari.
-- materi: Materi hanya daftar normatif budgeting dasar (cek langganan, dana darurat 3-6 bulan) yang terlalu dangkal untuk audiens paham investasi.
-- materi: Hanya membeberkan target angka tanpa memberikan sudut pandang kontra-intuitif atau mekanisme aksi yang baru.
-- tampilan: Bocor label prompt/artefak internal di layar: teks 'Kalender meja' pada frame 1-2 dan 'Pasar pagi' pada frame 9.
-- tampilan: Mismatch total pada frame 7-8: teks kartu menulis 'Catat total aset', 'Bayar utang bunga tertinggi', sedangkan voiceover mendikte 'pisahkan rekening jajan' dan 'catatan belanja'.
-- kalimat: Poin di adegan 4 ('Tiga...', 'Empat...', 'Lima...') dicegat bertubi-tubi dalam tempo singkat tanpa konteks mekanisme.
-- kalimat: CTA di awal ('simpan video ini!') merusak ritme kalimat hook alami.
-- alur: Sinkronisasi narasi dan tampilan grafis rusak di adegan 4 karena voiceover dan teks kartu membawa daftar langkah yang berbeda.
-- alur: Penutup tidak memiliki resolusi puncak, langsung melompat dari daftar cepat ke ajakan cek mutasi.
-- kalimat: Segera **rapikan keuanganmu** dan **simpan** video ini!
-- kalimat: **Empat**, segera **pisahkan rekening** jajan.
-- kalimat: Mulai cek **mutasi rekening** malam ini.
-- heuristik: terlalu padat angka (3): **4 langganan** **Rp59.000 per bulan** jadi **Rp2.800.000**.
 - CACAT TAMPILAN BERAT
