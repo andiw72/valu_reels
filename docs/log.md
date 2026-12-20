@@ -444,3 +444,8 @@ Data `data/diagnosa.md` (16 Des 21:57 WIB) + `data/riwayat.jsonl`:
   Socialinsider 9,79 juta Reels Jan-Jun 2026 (45-60 dtk rata-rata views tertinggi).
 - Dipasang: variasi.py (11 dimensi), konsumen di naskah (prompt), suara (laju + nada TTS), musik (4 suasana), clay (fov/tinggi/potong), gaya2d (aksen, pola, tata, gelembung chat),
   belajar per dimensi.
+
+## 20 Des 2026 10:00: tinjau arahan semalam
+- r1 (dana_darurat render ulang) belum terbit ulang: terbit-rilis TERBIT tertahan aturan "antrean didahulukan". TERBIT sekarang dikecualikan; r1 dijadwal 20 Des 17:15 WIB.
+- 9 draf antrean (d1, r7, d3, r8, d2, r9, d4, r10, d6) diproduksi 18-19 Des sebelum pembawaan/variasi baru: draf dibuang dari riwayat supaya diproduksi ulang dengan aturan baru.
+- pinjol_setahun: arah hook menegaskan 0,3% untuk tenor sampai 6 bulan (naskah uji sempat menyebut 0,2%).

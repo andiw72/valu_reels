@@ -183,7 +183,7 @@ def pinjol_setahun(rng):
                   "catatan": "angka 0,1% per hari yang beredar berasal dari surat edaran 2023 yang sudah dicabut"},
         "adegan": [
             {"tpl": "hook", "data": {"kicker": "bunga pinjaman daring", "big": "0,3%", "sub": "per hari, kecil?"}, "n": 2, "warna": "merah",
-             "arah": "Kalimat 1: batas bunga pinjaman daring konsumtif 0,3% sehari, terdengar kecil. Kalimat 2: kalau disetahunkan jadi berapa?"},
+             "arah": "Kalimat 1: batas bunga pinjaman daring konsumtif 0,3% sehari (tenor sampai 6 bulan; 0,2% hanya untuk tenor di atas 6 bulan), terdengar kecil. Kalimat 2: kalau disetahunkan jadi berapa?"},
             {"tpl": "angka", "data": {"label": "setara per tahun", "nilai": tahunan, "teks": _p(tahunan, 1), "fmt": "num"}, "n": 3, "warna": "merah",
              "arah": "0,3% kali 365 hari. Sebut hasilnya dan bandingkan dengan perumpamaan sehari-hari tanpa angka baru."},
             {"tpl": "banding", "data": {"judul": f"pinjam {rp_singkat(pk)}", "rows": rows}, "n": 3, "warna": "emas",
