@@ -2,6 +2,7 @@
  "pelajaran": [
   "Gunakan hook yang memicu konflik atau anomali data yang ekstrem di 3 detik pertama untuk menghentikan jempol penonton.",
   "Gunakan kalimat pembuka yang langsung menantang asumsi atau memberikan celah rasa penasaran yang tajam pada 3 detik pertama.",
+  "Hindari pemenggalan kalimat yang menggantung antar frame agar penonton tidak perlu menebak kata sambungnya.",
   "Hindari menutup breakdown valuasi dengan wejangan normatif; tutup dengan rangkuman angka atau katalis spesifik emiten."
  ],
  "backlog_visual_audio": [
@@ -9,7 +10,10 @@
   "Selaraskan jenis musik latar dengan tingkat serius topik investasi agar tidak terkesan terlalu santai.",
   "Gunakan frame penutup untuk merangkum perbandingan angka akhir (harga kini vs harga wajar), bukan kartu kosong bertuliskan 'Simpan ini'.",
   "Pastikan seluruh teks metadata kartu diperiksa agar tidak meloloskan tanggal template/placeholder di masa depan.",
-  "Pastikan ukuran font pada angka-angka penting di grafik lebih besar agar nyaman dibaca tanpa harus menjeda video."
+  "Pastikan ukuran font pada angka-angka penting di grafik lebih besar agar nyaman dibaca tanpa harus menjeda video.",
+  "Hindari menempatkan teks penting atau footnote terlalu dekat dengan tepi bawah layar agar aman dari UI Reels.",
+  "Pastikan pemenggalan teks per frame berdiri sebagai satu kesatuan frasa yang utuh agar mudah dibaca sekilas tanpa terpotong aneh.",
+  "Hindari pengulangan frame atau teks yang sama persis di akhir video agar tetap memberikan nilai tambah."
  ],
  "larang": {
   "pembuka": [
@@ -30,27 +34,27 @@
  },
  "prioritas": [
   "tampilan",
-  "pembawaan",
-  "hook"
+  "hook",
+  "kalimat"
  ],
  "skor_rata": {
-  "hook": 3.45,
-  "pembawaan": 3.5,
-  "materi": 3.65,
-  "tampilan": 2.8,
-  "kalimat": 3.45,
-  "alur": 3.75
+  "hook": 3.65,
+  "pembawaan": 3.85,
+  "materi": 3.95,
+  "tampilan": 3.1,
+  "kalimat": 3.65,
+  "alur": 3.95
  },
  "korelasi_views": {
-  "lufs": -0.29,
+  "lufs": -0.26,
   "asr": null,
-  "durasi": 0.18,
-  "avg_watch": 0.58,
-  "hook": 0.01,
+  "durasi": 0.15,
+  "avg_watch": 0.57,
+  "hook": 0.02,
   "pembawaan": 0.14,
   "materi": -0.03,
-  "tampilan": 0.1,
-  "kalimat": -0.14,
+  "tampilan": 0.08,
+  "kalimat": -0.13,
   "alur": 0.1
  },
  "n_korelasi": 19,

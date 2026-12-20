@@ -1,10 +1,10 @@
 # Audit ideal reel (pipeline/audit.py)
 
-Reel teraudit: 24. Skor rata-rata 20 terakhir (1-5): hook 3.45, pembawaan 3.5, materi 3.65, tampilan 2.8, kalimat 3.45, alur 3.75
-Prioritas perbaikan: tampilan, pembawaan, hook
+Reel teraudit: 27. Skor rata-rata 20 terakhir (1-5): hook 3.65, pembawaan 3.85, materi 3.95, tampilan 3.1, kalimat 3.65, alur 3.95
+Prioritas perbaikan: tampilan, hook, kalimat
 
 ## Keputusan yang dipasang otomatis
-- Pelajaran naskah (masuk prompt): Gunakan hook yang memicu konflik atau anomali data yang ekstrem di 3 detik pertama untuk menghentikan jempol penonton.; Gunakan kalimat pembuka yang langsung menantang asumsi atau memberikan celah rasa penasaran yang tajam pada 3 detik pertama.; Hindari menutup breakdown valuasi dengan wejangan normatif; tutup dengan rangkuman angka atau katalis spesifik emiten.
+- Pelajaran naskah (masuk prompt): Gunakan hook yang memicu konflik atau anomali data yang ekstrem di 3 detik pertama untuk menghentikan jempol penonton.; Gunakan kalimat pembuka yang langsung menantang asumsi atau memberikan celah rasa penasaran yang tajam pada 3 detik pertama.; Hindari pemenggalan kalimat yang menggantung antar frame agar penonton tidak perlu menebak kata sambungnya.; Hindari menutup breakdown valuasi dengan wejangan normatif; tutup dengan rangkuman angka atau katalis spesifik emiten.
 - Dijeda dari pilihan: {"pembuka": ["klaim"], "penutup": ["loop"], "nada": ["hangat"], "belokan": ["pelaku_tak_terduga"], "caption": ["satu_cerita"]}
 
 ## Backlog visual/audio (dikerjakan riset harian)
@@ -13,6 +13,9 @@ Prioritas perbaikan: tampilan, pembawaan, hook
 - Gunakan frame penutup untuk merangkum perbandingan angka akhir (harga kini vs harga wajar), bukan kartu kosong bertuliskan 'Simpan ini'.
 - Pastikan seluruh teks metadata kartu diperiksa agar tidak meloloskan tanggal template/placeholder di masa depan.
 - Pastikan ukuran font pada angka-angka penting di grafik lebih besar agar nyaman dibaca tanpa harus menjeda video.
+- Hindari menempatkan teks penting atau footnote terlalu dekat dengan tepi bawah layar agar aman dari UI Reels.
+- Pastikan pemenggalan teks per frame berdiri sebagai satu kesatuan frasa yang utuh agar mudah dibaca sekilas tanpa terpotong aneh.
+- Hindari pengulangan frame atau teks yang sama persis di akhir video agar tetap memberikan nilai tambah.
 
 ## Variasi
 - pembuka: 'klaim' dipakai 4/8 reel terakhir
@@ -26,17 +29,43 @@ Prioritas perbaikan: tampilan, pembawaan, hook
 - kategori: 'simulasi' 3 reel berturut-turut
 
 ## QC dan skor vs views (Spearman, n=19)
-- lufs: -0.29
-- durasi: 0.18
-- avg_watch: 0.58
-- hook: 0.01
+- lufs: -0.26
+- durasi: 0.15
+- avg_watch: 0.57
+- hook: 0.02
 - pembawaan: 0.14
 - materi: -0.03
-- tampilan: 0.1
-- kalimat: -0.14
+- tampilan: 0.08
+- kalimat: -0.13
 - alur: 0.1
 
 ## Temuan per reel (terbaru dulu)
+### 2026-12-12-j simpanan_timpang [None] hook:4 pembawaan:5 materi:5 tampilan:4 kalimat:5 alur:5
+- hook: Kalimat pertama 'Saldo kebanyakan orang cuma Rp1,7 juta' cukup menarik, tapi kurang memberikan taruhan atau rasa penasaran yang mendesak untuk melanjutkan ke frame berikutnya.
+- tampilan: Terdapat pengulangan teks 'Simpanan ini.' pada frame terakhir di lembar visual yang membuat layar terasa mubazir.
+- kalimat: Simpanan ini.
+### 2026-12-12-f rapikan_2027 [None] hook:4 pembawaan:5 materi:3 tampilan:4 kalimat:3 alur:3
+- materi: Penyampaian 5 langkah keuangan dalam 60 detik terlalu padat sehingga materi terasa seperti daftar normatif yang terburu-buru.
+- materi: Kurang ada fakta yang benar-benar berlawanan intuisi karena langkah-langkah yang dibagikan sudah sangat umum diketahui.
+- kalimat: Kalimat '4 langganan Rp65.000 per bulan jadi Rp3.120.000' kurang jelas perhitungannya tanpa merinci jumlah langganan di awal kalimat.
+- kalimat: Pemenggalan teks di layar seperti 'tabungan dan' dan 'gajian turun.' membuat sebagian kalimat menjadi terpotong konteksnya.
+- alur: Terlalu banyak poin (5 langkah) membuat alur terpecah dan bergegas di bagian tengah, mengurangi fokus pada puncak pesan.
+- alur: Transisi dari pembahasan dana darurat langsung melompat ke pelunasan utang dan pemisahan rekening tanpa benang merah yang mengikat.
+- kalimat: 4 langganan Rp65.000 per bulan jadi Rp3.120.000.
+- kalimat: Tiga, lunasi dulu utang yang bunganya besar.
+- kalimat: Nah, bagian kelima ini yang sering kelewat.
+- heuristik: terlalu padat angka (3): **4 langganan** Rp65.000 per bulan jadi **Rp3.120.000**.
+- heuristik: terlalu padat angka (3): Biaya **Rp6.000.000**, simpan **Rp18.000.000** untuk 3 bulan.
+### 2026-12-12-i simpanan_timpang [None] hook:4 pembawaan:5 materi:5 tampilan:3 kalimat:4 alur:4
+- hook: Kalimat pembuka sudah kuat dengan data mengejutkan, tetapi frame pertama menampilkan teks yang terpotong secara visual.
+- tampilan: Terdapat teks footnote di bagian bawah yang terlalu kecil dan berisiko terpotong antarmuka aplikasi Reels.
+- tampilan: Beberapa frame memiliki kombinasi elemen visual yang terlalu statis dan kurang dinamis untuk mempertahankan retensi.
+- kalimat: Ada frasa rujukan yang agak menggantung seperti 'Simpan ini' tanpa langsung memperjelas objek yang dimaksud pada awal kalimat.
+- alur: Transisi dari data makro ke tips praktis di bagian akhir terasa sedikit melompat tanpa jembatan narasi yang mulus.
+- kalimat: Padahal uang di bank Rp10.330 triliun, ke mana?
+- kalimat: Intinya, Simpan ini.
+- heuristik: terlalu padat angka (3): Dari **682,06 juta** rekening, **675 juta** di bawah Rp100 juta.
+- heuristik: terlalu padat angka (3): Saldo **Rp5 miliar** ke atas pegang **58,34%**: Rp6.026,7 triliun.
 ### 2026-12-12-k harga_wajar [None] hook:4 pembawaan:5 materi:5 tampilan:4 kalimat:5 alur:5
 - hook: Pertanyaan awal 'Saham BACH sekarang Rp204, masuk akal?' cukup baik, tapi bisa dibuat lebih menantang untuk memaksa penonton berhenti menggulir.
 - tampilan: Beberapa frame di bagian tengah memiliki teks atau elemen visual yang agak kecil dan padat angka, membuatnya agak melelahkan dibaca sekilas.
@@ -150,46 +179,3 @@ Prioritas perbaikan: tampilan, pembawaan, hook
 - kalimat: Ada beberapa deretan angka yang cukup padat dalam satu kalimat penjelas yang bisa disederhanakan.
 - kalimat: Pertama, modal Rp2.299 mencetak laba 21%.
 - kalimat: Dari situ, pantasnya sekitar Rp3.346.
-### 2026-12-15-b mulai_umur [None] hook:3 pembawaan:4 materi:4 tampilan:3 kalimat:4 alur:4
-- hook: Kalimat pembuka 'Kamu telat mulai investasi, apa bedanya?' terlalu generik dan belum langsung menyentuh emosi pembaca.
-- hook: Frame pertama menampilkan visual yang tenang, kurang memberikan efek kejut atau taruhan yang kuat di 3 detik pertama.
-- tampilan: Beberapa teks di bagian bawah terlalu dekat dengan batas aman layar sehingga rentan tertutup oleh UI platform Reels.
-- tampilan: Visual pada beberapa frame terasa repetitif dengan penggunaan aset gambar yang mirip.
-- kalimat: Kamu telat mulai investasi, apa bedanya?
-- kalimat: Minggu ini, coba langsung tabung di awal sebelum jajan.
-- heuristik: terlalu padat angka (3): Mulai 25, **Rp1 juta** per bulan jadi sekitar **Rp1 miliar**.
-- heuristik: terlalu padat angka (3): Jika mulai **35** sampai 55, cuma jadi sekitar **Rp462 juta**.
-### 2026-12-15-a berita_aksi [None] hook:3 pembawaan:3 materi:3 tampilan:3 kalimat:3 alur:3
-- hook: Kalimat pertama '15.000 lembar saham BMRI diborong' kurang menggigit karena langsung menyebut angka tanpa konteks nilai uang yang besar.
-- hook: Frame pertama menampilkan visual orang memegang ponsel dengan teks terpotong '15.000 lembar' yang kurang dramatis untuk menghentikan jempol.
-- pembawaan: Data pembawaan kosong, menandakan tidak ada variasi tempo atau penekanan suara yang dinamis dalam naskah.
-- pembawaan: Tidak ada efek suara pendukung untuk memperkuat momen-momen penting seperti penyebutan harga diskon.
-- materi: Penyebutan jumlah lembar (15.000 lembar) terasa sangat kecil untuk ukuran saham emiten besar seperti BMRI (hanya sekitar Rp57 juta), sehingga kontras 'uang besar' kurang tepat.
-- materi: Terdapat peralihan ke nasihat umum di akhir adegan yang terasa normatif alih-alih fokus menguliti motif aksi orang dalam (insider buying).
-- tampilan: Terdapat label teks melayang acak seperti 'Ponsel', 'Gedung perkantoran', dan 'Teras rumah' yang mengganggu estetika visual.
-- tampilan: Kontras teks pada beberapa frame menyatu dengan latar belakang yang terlalu terang atau ramai.
-- kalimat: Penggunaan kalimat analogi 'mirip segelas kopi' untuk pembelian saham ratusan ribu rupiah kurang akurat secara skala ekonomi.
-- kalimat: Ada penggalan kalimat penutup yang terpotong secara visual di layar sehingga canggung dibaca.
-- alur: Transisi dari pembahasan aksi beli korporat tiba-tiba melompat menjadi tips keuangan umum di bagian tengah hingga akhir.
-- alur: Penutup reel kurang merangkum pertanyaan di awal hook secara tajam.
-- kalimat: Nilai per lembar mirip segelas kopi.
-- kalimat: Pertama, selalu perhatikan tujuan alokasi dana.
-- kalimat: Masalahnya, banyak orang cuma meniru tanpa rencana.
-- CACAT TAMPILAN BERAT
-### 2026-12-14-q8 berita_makro [None] hook:3 pembawaan:3 materi:3 tampilan:2 kalimat:3 alur:3
-- hook: Kalimat 'Hingga Oktober, subsidi BBM terserap 98%' kurang mencuri perhatian karena langsung menyajikan data tanpa urgensi bagi penonton.
-- hook: Frame pertama menampilkan visual yang terlalu lambat dan belum langsung mengaitkan subsidi dengan dampak finansial pribadi.
-- pembawaan: Tidak ada data pembawaan/audio yang disertakan (null), sehingga tempo dan dinamika suara tidak dapat dievaluasi secara optimal.
-- pembawaan: Transisi visual antar adegan kurang dinamis untuk mempertahankan retensi penonton yang sudah paham dasar investasi.
-- materi: Penyampaian fakta masih terasa normatif dan mirip berita konvensional alih-alih memberikan sudut pandang investasi yang mendalam.
-- materi: Mekanisme realokasi anggaran Rp170 triliun dijelaskan terlalu datar tanpa memperlihatkan konsekuensi makro yang mengejutkan.
-- tampilan: Terdapat teks di sisi kiri atas (seperti pada frame pertama) yang terpotong dan keluar dari area aman (safe zone).
-- tampilan: Beberapa frame menggunakan kotak UI gelap yang menutupi latar belakang secara kaku dan membuat visual terasa berat.
-- kalimat: Kalimat 'Uang jajan dialihkan menutupi ongkos bensin' terlalu menyederhanakan analogi makroekonomi dan terkesan kekanak-kanakan.
-- kalimat: Penggunaan rujukan seperti 'Nah, bagian ini penting...' terlalu abstrak dan menggantung.
-- alur: Transisi dari pembahasan subsidi makro ke kurs rupiah terasa melompat tanpa jembatan narasi yang mulus.
-- alur: Puncak narasi di tengah video kurang dipertajam dengan taruhan finansial yang membuat orang menonton sampai habis.
-- kalimat: Uang jajan dialihkan menutupi ongkos bensin.
-- kalimat: Banyak orang panik tanpa menghitung ulang pengeluaran.
-- kalimat: Bagaimana dampak harga minyak bagi kamu, tulis di komen!
-- CACAT TAMPILAN BERAT
