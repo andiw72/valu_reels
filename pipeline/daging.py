@@ -36,6 +36,7 @@ def volatility_drag(rng):
             {"label": f"Naik {_p(n * 100)}", "nilai": akhir, "teks": rp_label(akhir), "warna": "emas", "sorot": True}]
     return {
         "topik": "volatility_drag", "judul": f"Turun {_p(t * 100)}, naik {_p(n * 100)}, kok rugi?",
+        "_angka": {"m": m, "turun": turun, "akhir": akhir, "t": t, "n": n, "perlu": perlu},
         "fakta": {"modal_contoh": rp(m), "turun": _p(t * 100), "setelah_turun": rp(turun), "naik": _p(n * 100), "akhir": rp(akhir),
                   "rugi": rp(rugi), "naik_yang_dibutuhkan_untuk_balik_modal": _p(perlu * 100),
                   "rumus": "nilai akhir = modal x (1 - turun) x (1 + naik)"},
@@ -176,7 +177,7 @@ def pinjol_setahun(rng):
     rows = [{"label": f"{h} hari, maks", "nilai": biaya, "teks": rp_label(biaya), "warna": "emas"},
             {"label": "Batas total biaya+denda", "nilai": pk, "teks": rp_label(pk), "warna": "merah", "sorot": True}]
     return {
-        "topik": "pinjol_setahun", "judul": f"0,3% sehari = {_p(tahunan, 1)} setahun",
+        "topik": "pinjol_setahun", "judul": f"0,3% sehari = {_p(tahunan, 1)} setahun", "_angka": {"h": h, "pk": pk},
         "fakta": {"batas_konsumtif_tenor_sampai_6_bulan": "0,3% per hari", "batas_konsumtif_tenor_di_atas_6_bulan": "0,2% per hari",
                   "setara_per_tahun": _p(tahunan, 1), "pinjaman_contoh": rp(pk), "hari": f"{h} hari", "biaya_maksimal": rp(biaya),
                   "batas_total_biaya_dan_denda": "100% dari nilai pinjaman", "aturan": "SEOJK 19/SEOJK.06/2025, berlaku sejak 31 Juli 2025",
@@ -207,7 +208,7 @@ def deposito_riil(rng):
             {"label": "Setelah pajak 20%", "nilai": bersih * 100, "teks": _p(bersih * 100, 1), "warna": "emas"},
             {"label": f"Dikurangi inflasi {_p(inf * 100, 1)}", "nilai": max(riil, 0.05), "teks": _p(riil, 1), "warna": "merah", "sorot": True}]
     return {
-        "topik": "deposito_riil", "judul": f"Bunga {_p(r * 100, 1)}, yang kamu dapat {_p(riil, 1)}",
+        "topik": "deposito_riil", "judul": f"Bunga {_p(r * 100, 1)}, yang kamu dapat {_p(riil, 1)}", "_angka": {"r": r, "bersih": bersih, "riil": riil},
         "fakta": {"bunga_contoh": _p(r * 100, 1), "pajak_bunga_deposito": "20%", "bunga_setelah_pajak": _p(bersih * 100, 1),
                   "inflasi_contoh": _p(inf * 100, 1), "bunga_riil": _p(riil, 1), "modal_contoh": rp(m),
                   "pengecualian_pajak": "saldo deposito dan tabungan tidak melebihi Rp7.500.000"},

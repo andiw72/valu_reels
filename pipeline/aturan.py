@@ -132,8 +132,8 @@ PEMBAWAAN = {
     "aksi_korporasi":       dict(format="reel", visual=['terminal'], tokoh=False, suara="ringan", kata=9, pembuka="arti untuk pemegang saham kecil", penutup="pendapat satu kata", dasar="D1 D3; panel emiten, tanpa tokoh"),
     "tokoh_publik":         dict(format="reel", visual=['kertas', 'blueprint'], tokoh=False, suara="ringan", kata=9, pembuka="angka paling mengejutkan", penutup="pendapat satu kata", dasar="D3; tanpa tokoh fiktif agar tidak dikira orang aslinya"),
     "tren_harian":          dict(format="reel", visual=['lowpoly', 'kertas', 'clay', 'nyata'], tokoh=True,  suara="ringan", kata=8, pembuka="tren hari ini", penutup="satu kata", dasar="D2 D3"),
-    "daging_matematika":    dict(format="reel", visual=['blueprint', 'clay'], tokoh=True,  suara="penuh",  kata=11, pembuka="hasil yang terasa salah", penutup="tebak angka", dasar="D2 D4: penjelasan butuh kata"),
-    "daging_aturan":        dict(format="reel", visual=['ponsel', 'kertas', 'nyata'], tokoh=True,  suara="penuh",  kata=11, pembuka="aturan yang jarang diketahui", penutup="baru tahu?", dasar="D2 D4"),
+    "daging_matematika":    dict(format="reel", visual=['blueprint', 'clay', 'dunia'], tokoh=True,  suara="penuh",  kata=11, pembuka="hasil yang terasa salah", penutup="tebak angka", dasar="D2 D4: penjelasan butuh kata"),
+    "daging_aturan":        dict(format="reel", visual=['ponsel', 'kertas', 'nyata', 'dunia'], tokoh=True,  suara="penuh",  kata=11, pembuka="aturan yang jarang diketahui", penutup="baru tahu?", dasar="D2 D4"),
     "daging_data_pasar":    dict(format="reel", visual=['terminal'], tokoh=False, suara="ringan", kata=9, pembuka="pola sebagai pertanyaan", penutup="tebak tahun ini", dasar="D3: grafik yang bicara"),
     "kenyataan_pahit":      dict(format="reel", visual=['terminal', 'clay', 'nyata'], tokoh=True,  suara="penuh",  kata=11, pembuka="janji yang beredar", penutup="pernah ditawari?", dasar="D2 D4"),
     "simulasi_utang":       dict(format="reel", visual=['ponsel', 'clay', 'nyata'], tokoh=True,  suara="penuh",  kata=11, pembuka="total bayar mengejutkan", penutup="tebak angka", dasar="D2 D4"),
@@ -175,8 +175,9 @@ def aturan(nama):
     for f in ("suara", "tokoh"):  # hasil belajar boleh menimpa pembawaan bila datanya cukup
         if f in b:
             a[f] = b[f]
-    if b.get("visual"):
-        a["visual"] = [b["visual"]]
+    if b.get("visual") and b["visual"] in a["visual"]:
+        # pemenang dapat bobot 2x, tapi gaya lain dan gaya baru tetap ikut bergilir (pemilik 20 Des 2026: inovasi tanpa henti, bukan dikunci)
+        a["visual"] = [b["visual"]] + list(a["visual"])
     a["kategori"], a["subjenis"] = k, s
     return a
 

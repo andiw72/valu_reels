@@ -100,6 +100,15 @@ Claude dipakai manual untuk mengembangkan visual, audio, template, dan topik (ke
   disusun ulang dengan ElevenLabs (`ELEVENLABS_API`, pemilik 13 Des 2026 17:02; paket gratis tanpa lisensi komersial dan wajib atribusi, caption
   "Suara: ElevenLabs."); bila mati, reel menunggu kuota (reset 15:00 WIB). Chirp Umbriel hanya bila `IZINKAN_CHIRP=1`. VITS Wikidepia tidak dipakai.
 
+- DUNIA GERAK, BUKAN SLIDESHOW (pemilik 20 Des 2026 11:06-11:52): panel data di atas latar = slideshow, "nggak bakal viral". Topik yang
+  mekanismenya bisa diperagakan memakai satu dunia gerak utuh dari awal sampai akhir (`remotion/src/tangga.tsx`, `dunia.tsx`: tangga,
+  wadah, tumpuk; pembuat per topik di `pipeline/dunia.py`, kategori aturan_main langsung `tangga`): tiap babak satu kejadian fisik yang
+  terlihat, kata kinetik besar, getar saat benturan, bunyi kejadian (`produksi.peristiwa_tangga`, `suara._benturan`), naskah POV dengan
+  taruhan di kalimat 1 dan narasi mengikuti layar. Dunia = salah satu pilihan visual (`"dunia"` di aturan.PEMBAWAAN), bukan template wajib.
+- INOVASI TANPA HENTI (pemilik 20 Des 2026 11:52): tiap run riset harian wajib memasang minimal satu inovasi (dunia gerak, kategori/subjenis,
+  gaya visual/animasi, dimensi variasi/format) bergilir per hari, dicatat di `data/inovasi.md`. Hasil belajar memberi bobot ke pemenang,
+  tidak mengunci (gaya lain dan gaya baru tetap bergilir).
+
 ## Autopilot penuh (pemilik 20 Des 2026 02:17)
 - Claude boleh tanpa persetujuan: posting kapan saja dalam jam tayang, menambah/memecah kategori dan subjenis, mengubah jadwal dan kuota
   rotasi, menambah dimensi variasi, mengubah ambang QC gaya, dan memasang skill terbaik, berdasarkan riset/data/self-learning. Tidak ada

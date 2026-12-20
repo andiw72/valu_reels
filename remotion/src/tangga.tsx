@@ -23,7 +23,7 @@ export type TgBabak = {
   kembar?: Bola2;                    // bola pembanding di kolom kanan
   rata?: Zona[];                     // daftar zona sama tinggi (kategori), bola disembunyikan
 };
-export type TgSpec = {judul: string; fmt: 'rp' | 'pct'; dari: number; babak: TgBabak[]; aksen?: string; label?: string};
+export type TgSpec = {judul: string; fmt: 'rp' | 'pct' | 'jt'; dari: number; babak: TgBabak[]; aksen?: string; label?: string};
 
 const Y0 = 540, Y1 = 1010;           // area sumbu (di atas subtitle, di bawah kata kinetik)
 const XB = 470, XK = 800;
@@ -31,7 +31,7 @@ const BR = 54;                       // jari-jari bola            // kolom bola 
 const MERAH = '#FF4D5E', HIJAU = '#21D19F', EMAS = '#F7B538';
 
 const rp = (v: number) => 'Rp' + Math.round(v).toLocaleString('id-ID');
-const fmtV = (fmt: string, v: number) => (fmt === 'pct' ? (v === 0 ? '0%' : `${v > 0 ? '+' : ''}${(Math.round(v * 10) / 10).toString().replace('.', ',')}%`) : rp(v));
+const fmtV = (fmt: string, v: number) => fmt === 'jt' ? 'Rp' + (Math.round(v / 1e5) / 10).toLocaleString('id-ID') + ' jt' : (fmt === 'pct' ? (v === 0 ? '0%' : `${v > 0 ? '+' : ''}${(Math.round(v * 10) / 10).toString().replace('.', ',')}%`) : rp(v));
 
 function posisi(v: TgSpec, i: number, tl: number) {
   const b = v.babak[i]; const dari = b.dari ?? (i === 0 ? v.dari : (v.babak.slice(0, i).reverse().find((x) => x.ke !== undefined)?.ke ?? v.dari));
@@ -87,7 +87,7 @@ export const TanggaLayer: React.FC<{v: TgSpec; starts: number[]; durs: number[];
           if (bot <= top) return null; const o = prog(tl, 0.3 + k * 0.25, 0.7 + k * 0.25);
           return <React.Fragment key={'z' + k}>
             <div style={{position: 'absolute', left: 150, right: 150, top, height: bot - top, background: z.warna + '26', borderTop: `2px solid ${z.warna}88`, opacity: o}} />
-            <div style={{position: 'absolute', right: 160, top: (top + bot) / 2 - 22, color: z.warna, fontSize: 34, fontWeight: 800, opacity: o}}>{z.label}</div>
+            <div style={{position: 'absolute', left: 160, top: (top + bot) / 2 - 22, color: z.warna, fontSize: 34, fontWeight: 800, opacity: o}}>{z.label}</div>
           </React.Fragment>;
         })}
         {/* anak tangga */}
@@ -159,7 +159,7 @@ export const TanggaLayer: React.FC<{v: TgSpec; starts: number[]; durs: number[];
         {b.lencana && (() => {
           const m = b.lencana.mulai ?? ((b.mulai ?? 0.5) + (b.lama ?? 1.3) * 0.6); const k = prog(tl, m, m + 0.35, Easing.out(Easing.back(3)));
           const col = b.lencana.warna ?? MERAH;
-          return <div style={{position: 'absolute', ...(b.kembar ? {left: XB - 130} : {right: 100, textAlign: 'right' as const}), top: y(val) - (b.kembar ? -10 : 290), color: col, fontSize: b.kembar ? 96 : 150, fontWeight: 900,
+          return <div style={{position: 'absolute', ...(b.kembar ? {left: XB - 130} : {right: 100, textAlign: 'right' as const}), top: b.kembar ? y(val) + 10 : (y(val) > 780 ? 620 : 820), color: col, fontSize: b.kembar ? 96 : 150, fontWeight: 900,
             letterSpacing: -3, transform: `scale(${k})`, transformOrigin: b.kembar ? 'left center' : 'right center', textShadow: `0 0 50px ${col}88`}}>{b.lencana.teks}</div>;
         })()}
       </AbsoluteFill>

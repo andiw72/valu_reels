@@ -991,14 +991,24 @@ def buat(nama, seed, visual="cerita", **kw):
     except Exception:  # noqa: BLE001
         _riw = []
     # gaya per reel: tidak mengulang gaya reel terakhir subjenis yang sama (pemilik 20 Des 2026 01:40: variatif, bukan template)
-    vis = variasi.visual(at["visual"], seed, _riw, at["subjenis"])
+    import dunia  # dunia gerak per topik (20 Des 2026): hanya topik yang punya pembuatnya
+    _vis = [x for x in at["visual"] if x != "dunia" or nama in dunia.PEMBUAT] or at["visual"]
+    vis = variasi.visual(_vis, seed, _riw, at["subjenis"])
     _tetap = {"penutup": "loop", "struktur": "tanya_jawab"} if at["subjenis"] == "kasta" else None  # kasta: urutan kasta tetap, ujung loop
     b["variasi"] = variasi.pilih(seed, _riw, _tetap, garam=nama)
-    b["aturan_segmen"] += " " + variasi.arah(b["variasi"], bedah=nama in PANJANG or bool(b.get("tangga")))  # tangga: alur babak tetap (ikut gerak layar)
+    b["aturan_segmen"] += " " + variasi.arah(b["variasi"], bedah=nama in PANJANG or bool(b.get("tangga") or b.get("dunia")))  # tangga: alur babak tetap (ikut gerak layar)
     if os.environ.get("VISUAL") and "kasta" not in at["visual"]:  # uji: paksa gaya (workflow uji-reel input visual)
         vis = os.environ["VISUAL"]
-    at = dict(at, visual=vis, tokoh=at["tokoh"] and vis not in aturan.VISUAL_2D)
+    if vis == "dunia":
+        b = dunia.terapkan(nama, b)
+        if not b.get("dunia"):
+            vis = next((x for x in at["visual"] if x != "dunia"), "clay")
+    at = dict(at, visual=vis, tokoh=at["tokoh"] and vis not in aturan.VISUAL_2D and vis not in ("dunia", "tangga"))
     b["pembawaan"] = {k: at[k] for k in ("subjenis", "format", "visual", "tokoh", "suara")}
+    if b.get("dunia"):  # jenis dunia gerak ikut dicatat supaya belajar() bisa membandingkan antar dunia
+        b["pembawaan"]["dunia"] = b["dunia"].get("jenis")
+    elif b.get("tangga"):
+        b["pembawaan"]["dunia"] = "tangga"
     if at.get("jelajah"):
         b["pembawaan"]["jelajah"] = True
         b["aturan_segmen"] = b["aturan_segmen"].replace(aturan.SUARA_ARAH[aturan.aturan(nama)["suara"]], aturan.SUARA_ARAH[at["suara"]])

@@ -495,3 +495,8 @@ Data `data/diagnosa.md` (16 Des 21:57 WIB) + `data/riwayat.jsonl`:
   rem darurat, layar membeku dengan cincin 30 menit, anak tangga melebar, bola pembanding, zona kategori, kata kinetik besar per babak,
   getar layar saat benturan, kamera sumbu bergerak antar babak). Tiga topik aturan_main ditulis ulang: POV "kamu", taruhan di kalimat 1,
   belokan di tengah, narasi mengikuti kejadian di layar. Subjenis aturan_bursa memakai visual `tangga`; alur babak tetap (variasi hanya pembuka/nada/penutup).
+- 20 Des 11:52, pemilik setuju arah dunia gerak dan minta inovasi tanpa henti: `remotion/src/dunia.tsx` (dispatcher dunia gerak + wadah +
+  tumpuk), `pipeline/dunia.py` (pembuat dunia per topik: volatility_drag -> tangga jt, deposito_riil -> wadah bocor pajak + uap inflasi,
+  pinjol_setahun -> tumpuk balok harian menabrak plafon 100% di hari ke-334). Pilihan visual `dunia` masuk daging_matematika/daging_aturan;
+  topik tanpa pembuat jatuh ke visual lain. aturan.belajar tidak lagi mengunci visual (pemenang bobot 2x). Bunyi plafon dan bocor.
+  `data/inovasi.md` (daftar + antrean ide), riset harian wajib satu inovasi per run bergilir jenis.

@@ -51,6 +51,11 @@ def peristiwa_tangga(tg):
             out += [(i, m + L * (k + 0.2) / n, "tuk") for k in range(n)]  # lompatan langkah k mulai di m + L*k/n
         if b.get("tahan"):
             out.append((i, b["tahan"].get("mulai", 1.6), "dum"))
+        pl = b.get("plafon")  # tumpuk: balok menabrak plafon
+        if pl and b.get("n", 0) >= pl.get("n", 1e9) and i > 0 and (tg["babak"][i - 1].get("n", 0) != b["n"]):
+            out.append((i, b.get("mulai", 0.5) + b.get("lama", 1.8), "dum"))
+        if b.get("bocor"):  # wadah: bocor terdengar seperti retakan kecil
+            out.append((i, b.get("mulai", 0.6), "retak"))
     return out
 
 
@@ -259,7 +264,7 @@ def main():
     print(f"[{rid}] topik {bahan['topik']} | gaya {gaya} | suara {sv}", flush=True)
 
     pemb = bahan.get("pembawaan") or {}
-    if os.environ.get("SINEMA", "1") == "1" and not bahan.get("tier") and not bahan.get("tangga") and pemb.get("visual") not in aturan.VISUAL_2D:  # standar sinematik semua reel (pemilik 12 Des 2026 20:09), pipeline/sinema.py
+    if os.environ.get("SINEMA", "1") == "1" and not bahan.get("tier") and not bahan.get("tangga") and not bahan.get("dunia") and pemb.get("visual") not in aturan.VISUAL_2D:  # standar sinematik semua reel (pemilik 12 Des 2026 20:09), pipeline/sinema.py
         import sinema as sinemamod
         bahan = sinemamod.rencana(bahan)
         print("[sinema] rencana", json.dumps({"ticker": bahan["sinema"].get("ticker"), "tpl": [x["tpl"] for x in bahan["adegan"]]}, ensure_ascii=False), flush=True)
@@ -284,7 +289,7 @@ def main():
     import sfx
     tekan = sfx.titik_tekan(timing)  # zoom penekanan: sama untuk gambar (spec.tekan) dan bunyi
     suara.mix(vo, timing, os.path.join(pub, f"{rid}.wav"), musik=mus, tekan=tekan, seed=seed,
-              vokal=(bahan.get("pembawaan") or {}).get("suara") != "musik", peristiwa=peristiwa_tangga(bahan.get("tangga")))  # aturan segmen: tanpa suara
+              vokal=(bahan.get("pembawaan") or {}).get("suara") != "musik", peristiwa=peristiwa_tangga(bahan.get("tangga") or bahan.get("dunia")))  # aturan segmen: tanpa suara
     print("[suara]", json.dumps([(x["wer"], x["dur"]) for x in log]), flush=True)
     tahap("suara")
     sinema = None; foto_pexels = []
@@ -343,6 +348,10 @@ def main():
         vr = bahan.get("variasi") or {}
         spec["gaya2d"] = {"jenis": pemb["visual"], "judul": aturan.JUDUL_2D.get(pemb.get("subjenis")), "warna": vr.get("aksen"),
                           "tata": vr.get("tata", 0), "pola": vr.get("pola", 0), "kartu": vr.get("kartu", 0)}; spec.pop("latar", None)
+    if bahan.get("dunia"):  # dunia gerak lain (remotion/src/dunia.tsx: wadah, tumpuk, ...), 20 Des 2026
+        spec["dunia"] = {**bahan["dunia"]}; spec["dunia"].setdefault("aksen", (bahan.get("variasi") or {}).get("aksen"))
+        for k in ("latar", "clay", "sinema", "gaya2d", "papan"):
+            spec.pop(k, None)
     if bahan.get("tangga"):  # dunia gerak tangga harga (remotion/src/tangga.tsx, 20 Des 2026): satu animasi utuh, aksen dari variasi
         spec["tangga"] = {**bahan["tangga"]}; spec["tangga"].setdefault("aksen", (bahan.get("variasi") or {}).get("aksen"))
         for k in ("latar", "clay", "sinema", "gaya2d", "papan"):
