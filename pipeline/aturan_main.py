@@ -14,72 +14,107 @@ from daging import HASHTAG, _cta
 TAG = ["#bursaefekindonesia", "#saham"] + HASHTAG
 
 
+# Struktur naskah (perbaikan 20 Des 2026 siang, pemilik: "gitu-gitu aja, nggak bakal viral"): satu dunia gerak `tangga`
+# (remotion/src/tangga.tsx) yang menyambung dari awal sampai akhir; tiap babak = satu kejadian fisik yang terlihat (lantai pecah,
+# bola jatuh satu anak tangga, rem darurat, tangga melebar). Naskah POV "kamu", taruhan di kalimat pertama, belokan di tengah,
+# penutup menjawab hook. Kalimat pendek, satu gagasan per kalimat; narasi mengikuti apa yang sedang terjadi di layar.
+
+
+def _t(arah, n=2, warna="emas"):
+    return {"tpl": "tangga", "data": {}, "n": n, "warna": warna, "arah": arah}
+
+
 def gocap_hilang(rng):
     return {
-        "topik": "gocap_hilang", "judul": "Saham gocap sudah tidak ada",
+        "topik": "gocap_hilang", "judul": "Lantai Rp50 sudah dibongkar",
         "fakta": {"harga_minimum_lama": "Rp50", "harga_minimum_baru": "Rp1", "berlaku": "28 September 2026",
-                  "batas_gerak_rentang_rp1_sampai_rp10": "Rp1 naik atau turun per hari", "contoh_rp2": "Rp1 dari Rp2 = 50% dalam sehari",
-                  "contoh_rp10": "Rp1 dari Rp10 = 10%", "lot": "1 lot = 100 saham", "modal_minimal_1_lot": "Rp100 (dulu Rp5.000)",
-},
+                  "batas_gerak_rentang_rp1_sampai_rp10": "Rp1 naik atau turun per hari", "contoh_rp2": "Rp2 turun Rp1 = 50% dalam sehari",
+                  "contoh_rp10": "Rp10 turun Rp1 = 10%", "lot": "1 lot = 100 saham", "modal_minimal_1_lot": "Rp100, dulu Rp5.000"},
         "adegan": [
-            {"tpl": "hook", "data": {"kicker": "harga terendah saham", "big": "Rp1", "sub": "bukan Rp50 lagi"}, "n": 2, "warna": "merah",
-             "arah": "Kalimat 1 pendek: harga saham terendah kini Rp1. Kalimat 2: berlaku sejak 28 September 2026, dan ini bikin saham murah makin liar."},
-            {"tpl": "angka", "data": {"label": "gerak Rp1 di saham Rp2", "nilai": 50, "teks": "50%", "fmt": "num"}, "n": 2, "warna": "merah",
-             "arah": "Mekanisme: di rentang Rp1-Rp10 batas gerak harian Rp1, bukan persen. Di saham Rp2, Rp1 berarti 50% sehari."},
-            {"tpl": "banding", "data": {"judul": "batas gerak Rp1 per hari", "rows": [
-                {"label": "Saham Rp10", "nilai": 10, "teks": "10%", "warna": "emas"},
-                {"label": "Saham Rp2", "nilai": 50, "teks": "50%", "warna": "merah", "sorot": True}]}, "n": 2, "warna": "emas",
-             "arah": "Bandingkan: Rp1 di saham Rp10 cuma 10%, di saham Rp2 jadi 50%. Makin murah, makin liar dalam persen."},
-            {"tpl": "angka", "data": {"label": "modal minimal 1 lot", "nilai": 100, "teks": "Rp100", "fmt": "num"}, "n": 2, "warna": "hijau",
-             "arah": "1 lot tetap 100 saham, jadi modal minimal turun dari Rp5.000 ke Rp100. Implikasi: murah masuk, bukan berarti murah risikonya."},
-            _cta("Kamu masih pegang saham di bawah Rp50?", "ADA"),
+            _t("Hook, taruhan di kalimat 1 (maks 7 kata): saham Rp50 dulu tidak bisa turun lagi. Kalimat 2: Rp50 itu lantainya, "
+               "titik paling bawah. Layar: bola diam di atas lantai Rp50."),
+            _t("Belokan pertama: sejak 28 September 2026 lantai itu dibongkar. Kalimat 2: dasarnya sekarang Rp1. Layar: lantai pecah, "
+               "bola jatuh ke Rp1.", warna="merah"),
+            _t("Mekanisme: di bawah Rp10 harga bergerak satu rupiah per hari. Kalimat 2 (titik tekan): kalau sahammu Rp2, satu langkah "
+               "turun itu 50% dalam sehari. Layar: bola turun satu anak tangga, angka -50% muncul.", warna="merah"),
+            _t("Bandingkan: satu rupiah yang sama di saham Rp10 cuma 10%. Kalimat 2: makin murah sahamnya, makin brutal geraknya. "
+               "Layar: dua bola turun berdampingan."),
+            _t("Penutup menjawab hook: lantainya hilang, modal masuk satu lot cuma Rp100. Kalimat 2: murah masuknya, belum tentu murah "
+               "risikonya. Lalu tanya penonton satu kata: sahammu pernah nyangkut di gocap? Tulis di komen.", warna="hijau"),
         ],
+        "tangga": {"judul": "Harga terendah saham", "fmt": "rp", "dari": 50, "babak": [
+            {"lihat": [0, 62], "lantai": [{"nilai": 50, "label": "Rp50 LANTAI"}], "kata": "DULU ADA LANTAI"},
+            {"lihat": [0, 62], "ke": 1, "gerak": "jatuh", "mulai": 0.9, "lama": 1.6,
+             "lantai": [{"nilai": 50, "label": "Rp50 LANTAI", "pecah": True}, {"nilai": 1, "label": "Rp1", "warna": "#FF4D5E"}],
+             "kata": "LANTAI DIBONGKAR"},
+            {"lihat": [0, 11], "ke": 1, "gerak": "tangga", "mulai": 1.0, "lama": 0.6, "anak": [{"dari": 1, "ke": 10, "anak": 1}],
+             "lencana": {"teks": "-50%"}, "kata": "SATU LANGKAH", "dari": 2},
+            {"lihat": [0, 11], "anak": [{"dari": 1, "ke": 10, "anak": 1}], "kata": "RUPIAH YANG SAMA",
+             "kembar": {"dari": 10, "ke": 9, "label": "Rp10", "lencana": "-10%"}, "lencana": {"teks": "-50%", "mulai": 0.2}},
+            {"lihat": [0, 11], "anak": [{"dari": 1, "ke": 10, "anak": 1}], "kata": "1 LOT = Rp100", "lencana": {"teks": "Rp100", "warna": "#21D19F", "mulai": 0.4}},
+        ]},
         "sumber": "BEI Kep-00136/BEI/09-2026, idx.co.id (fraksi harga dan auto rejection)", "hashtag": ["#sahamgocap"] + TAG,
     }
 
 
 def trading_halt(rng):
     return {
-        "topik": "trading_halt", "judul": "Kapan bursa dihentikan paksa?",
-        "fakta": {"ambang_1": "IHSG turun lebih dari 8%: dihentikan 30 menit", "ambang_2": "turun lebih dari 15%: dihentikan 30 menit lagi",
+        "topik": "trading_halt", "judul": "Tombol darurat bursa",
+        "fakta": {"ambang_1": "IHSG turun lebih dari 8%: berhenti 30 menit", "ambang_2": "turun lebih dari 15%: berhenti 30 menit lagi",
                   "ambang_3": "turun lebih dari 20%: suspensi", "kejadian": "16 Oktober 2026, berhenti 08:58, dibuka lagi 09:28"},
         "adegan": [
-            {"tpl": "hook", "data": {"kicker": "bursa bisa dikunci", "big": "8%", "sub": "IHSG turun segini, semua berhenti"}, "n": 2, "warna": "merah",
-             "arah": "Kalimat 1 pendek: IHSG turun 8%, bursa dikunci. Kalimat 2: semua transaksi berhenti 30 menit, dan itu sudah terjadi tahun ini."},
-            {"tpl": "daftar", "data": {"judul": "tiga anak tangga rem darurat", "items": [{"t": "Turun > 8%: berhenti 30 menit"},
-                                                                                      {"t": "Turun > 15%: berhenti lagi 30 menit"},
-                                                                                      {"t": "Turun > 20%: suspensi"}]},
-             "n": 3, "warna": "emas", "arah": "Tiga tingkat rem darurat bursa, satu kalimat pendek per tingkat, tanpa istilah hukum."},
-            {"tpl": "angka", "data": {"label": "16 Oktober 2026, berhenti pukul", "nilai": 858, "teks": "08:58", "fmt": "num"}, "n": 2, "warna": "merah",
-             "arah": "Kejadian nyata 16 Oktober 2026: kalimat pertama jam berhenti, kalimat kedua jam dibuka lagi."},
-            {"tpl": "cerita", "data": {}, "n": 2, "warna": "emas",
-             "arah": ("Mekanisme: rem ini memberi jeda supaya orang tidak menjual karena panik. Implikasi: selama jeda, "
-                      "tidak ada transaksi yang terjadi. Kalimat pendek, bukan nasihat.")},
-            _cta("Kamu pernah kena saat bursa dihentikan?", "PERNAH"),
+            _t("Hook, taruhan di kalimat 1 (maks 7 kata): bursa kita punya tombol darurat. Kalimat 2: 16 Oktober 2026, tombol itu ditekan."),
+            _t("Mekanisme: IHSG turun lebih dari 8%, semua transaksi berhenti 30 menit. Layar: bola IHSG jatuh menghantam rem pertama, "
+               "layar membeku.", warna="merah"),
+            _t("Kejadian nyata: berhenti pukul 08:58, dibuka lagi 09:28. Satu kalimat per jam.", warna="merah"),
+            _t("Belokan: masih ada dua rem lagi. Lebih dari 15%, berhenti 30 menit lagi; lebih dari 20%, bursa disuspensi. Layar: tiga rem menyala."),
+            _t("Penutup implikasi: selama rem ditekan, tidak ada yang bisa jual, termasuk kamu. Lalu tanya penonton satu kata: "
+               "kamu ikut panik waktu itu? Tulis di komen.", warna="hijau"),
         ],
+        "tangga": {"judul": "IHSG hari itu", "fmt": "pct", "dari": 0, "label": "IHSG", "aksen": "#5B8FD6", "babak": [
+            {"lihat": [-24, 7], "kata": "TOMBOL DARURAT", "rem": [{"nilai": -8, "label": "-8%"}]},
+            {"lihat": [-24, 7], "ke": -8, "gerak": "jatuh", "mulai": 0.6, "lama": 1.4, "rem": [{"nilai": -8, "label": "-8%"}],
+             "kata": "REM PERTAMA", "tahan": {"teks": "30 MENIT", "mulai": 1.4}},
+            {"lihat": [-24, 7], "rem": [{"nilai": -8, "label": "-8%"}], "kata": "08:58 → 09:28", "tahan": {"teks": "16 OKT 2026", "mulai": 0.1}},
+            {"lihat": [-24, 7], "rem": [{"nilai": -8, "label": "-8%"}, {"nilai": -15, "label": "-15%"}, {"nilai": -20, "label": "-20% SUSPENSI"}],
+             "kata": "MASIH ADA 2 REM"},
+            {"lihat": [-24, 7], "rem": [{"nilai": -8, "label": "-8%"}, {"nilai": -15, "label": "-15%"}, {"nilai": -20, "label": "-20% SUSPENSI"}],
+             "kata": "TIDAK ADA YANG BISA JUAL"},
+        ]},
         "sumber": "BEI Kep-00002/BEI/04-2025, siaran pers BEI PR 093/BEI.SPR/10-2026", "hashtag": ["#tradinghalt", "#ihsg"] + TAG,
     }
 
 
 def fraksi_harga(rng):
     return {
-        "topik": "fraksi_harga", "judul": "Rp1.995 dan Rp2.000 beda aturan",
-        "fakta": {"di_bawah_rp200": "fraksi Rp1", "rp200_sampai_di_bawah_rp500": "fraksi Rp2", "rp500_sampai_di_bawah_rp2000": "fraksi Rp5",
-                  "rp2000_sampai_di_bawah_rp5000": "fraksi Rp10", "rp5000_ke_atas": "fraksi Rp25",
-                  "contoh": "saham Rp1.995 naik per langkah Rp5, saham Rp2.000 per langkah Rp10",
-                  "penyelesaian": "pasar reguler T+2", "lot": "1 lot = 100 saham"},
+        "topik": "fraksi_harga", "judul": "Harga saham naik pakai tangga",
+        "fakta": {"di_bawah_rp200": "langkah Rp1", "rp200_sampai_di_bawah_rp500": "langkah Rp2", "rp500_sampai_di_bawah_rp2000": "langkah Rp5",
+                  "rp2000_sampai_di_bawah_rp5000": "langkah Rp10", "rp5000_ke_atas": "langkah Rp25",
+                  "contoh": "Rp1.995 naik ke Rp2.000 (langkah Rp5), lalu Rp2.010 (langkah Rp10)", "lot": "1 lot = 100 saham"},
         "adegan": [
-            {"tpl": "hook", "data": {"kicker": "langkah harga", "big": "Rp5 vs Rp10", "sub": "beda Rp5 harga, beda aturan"}, "n": 2, "warna": "biru",
-             "arah": "Kalimat 1 pendek: beda Rp5, beda aturan. Kalimat 2: saham Rp1.995 naik per langkah Rp5, di Rp2.000 per langkah Rp10."},
-            {"tpl": "daftar", "data": {"judul": "langkah harga (fraksi)", "items": [{"t": "di bawah Rp200: Rp1"}, {"t": "Rp200 sampai Rp500: Rp2"},
-                                                                                {"t": "Rp500 sampai Rp2.000: Rp5"}, {"t": "Rp2.000 sampai Rp5.000: Rp10"},
-                                                                                {"t": "Rp5.000 ke atas: Rp25"}]},
-             "n": 2, "warna": "emas", "arah": "Sebut bahwa ada lima rentang dan langkahnya membesar; jangan bacakan semua baris."},
-            {"tpl": "cerita", "data": {}, "n": 2, "warna": "emas",
-             "arah": ("Mekanisme: di dekat batas rentang, satu langkah bisa jadi lebih mahal dalam persen, jadi antrean di harga bulat seperti Rp2.000 "
-                      "sering menumpuk. Implikasi, bukan nasihat.")},
-            _cta("Kamu sering antre di harga bulat?", "SERING"),
+            _t("Hook, taruhan di kalimat 1 (maks 7 kata): harga saham tidak naik mulus. Kalimat 2: dia naik pakai anak tangga."),
+            _t("Mekanisme: dari Rp1.995 ke Rp2.000, satu anak tangga Rp5. Layar: bola naik satu anak tangga."),
+            _t("Belokan (titik tekan): begitu lewat Rp2.000, anak tangganya melebar jadi Rp10. Layar: jarak anak tangga berlipat.", warna="merah"),
+            _t("Ada lima ukuran anak tangga, dari Rp1 sampai Rp25, makin mahal sahamnya makin lebar. Jangan bacakan semua; sebut ujung-ujungnya saja."),
+            _t("Penutup implikasi: di harga bulat seperti Rp2.000, satu langkah persennya berubah, jadi antrean sering menumpuk di situ. "
+               "Lalu tanya penonton satu kata: kamu sering antre di harga bulat? Tulis di komen.", warna="hijau"),
         ],
+        "tangga": {"judul": "Langkah harga saham", "fmt": "rp", "dari": 1990, "babak": [
+            {"lihat": [1970, 2040], "anak": [{"dari": 1975, "ke": 2000, "anak": 5}, {"dari": 2000, "ke": 2030, "anak": 10}], "kata": "BUKAN MULUS"},
+            {"lihat": [1970, 2040], "ke": 2000, "gerak": "tangga", "mulai": 0.5, "lama": 1.4,
+             "anak": [{"dari": 1975, "ke": 2000, "anak": 5}, {"dari": 2000, "ke": 2030, "anak": 10}], "kata": "Rp5 PER LANGKAH"},
+            {"lihat": [1970, 2040], "ke": 2020, "gerak": "tangga", "mulai": 0.6, "lama": 1.2,
+             "anak": [{"dari": 2000, "ke": 2030, "anak": 10}, {"dari": 1975, "ke": 2000, "anak": 5}], "kata": "TANGGA MELEBAR",
+             "lencana": {"teks": "Rp10", "warna": "#FF4D5E"}},
+            {"lihat": [1970, 2040], "kata": "5 UKURAN", "rata": [
+                {"dari": 0, "ke": 200, "label": "di bawah Rp200", "langkah": "Rp1", "warna": "#8E8A84"},
+                {"dari": 200, "ke": 500, "label": "Rp200 - Rp500", "langkah": "Rp2", "warna": "#5C8FB8"},
+                {"dari": 500, "ke": 2000, "label": "Rp500 - Rp2.000", "langkah": "Rp5", "warna": "#7BA05B"},
+                {"dari": 2000, "ke": 5000, "label": "Rp2.000 - Rp5.000", "langkah": "Rp10", "warna": "#E8A93A"},
+                {"dari": 5000, "ke": 99999, "label": "Rp5.000 ke atas", "langkah": "Rp25", "warna": "#FF4D5E"}]},
+            {"lihat": [1970, 2040], "anak": [{"dari": 1975, "ke": 2000, "anak": 5}, {"dari": 2000, "ke": 2030, "anak": 10}],
+             "lantai": [{"nilai": 2000, "label": "Rp2.000"}], "kata": "ANTREAN MENUMPUK"},
+        ]},
         "sumber": "idx.co.id (Trading Hours and Mechanism, Peraturan II-A)", "hashtag": ["#fraksiharga"] + TAG,
     }
 

@@ -238,7 +238,7 @@ def main():
     print(f"[{rid}] topik {bahan['topik']} | gaya {gaya} | suara {sv}", flush=True)
 
     pemb = bahan.get("pembawaan") or {}
-    if os.environ.get("SINEMA", "1") == "1" and not bahan.get("tier") and pemb.get("visual") not in aturan.VISUAL_2D:  # standar sinematik semua reel (pemilik 12 Des 2026 20:09), pipeline/sinema.py
+    if os.environ.get("SINEMA", "1") == "1" and not bahan.get("tier") and not bahan.get("tangga") and pemb.get("visual") not in aturan.VISUAL_2D:  # standar sinematik semua reel (pemilik 12 Des 2026 20:09), pipeline/sinema.py
         import sinema as sinemamod
         bahan = sinemamod.rencana(bahan)
         print("[sinema] rencana", json.dumps({"ticker": bahan["sinema"].get("ticker"), "tpl": [x["tpl"] for x in bahan["adegan"]]}, ensure_ascii=False), flush=True)
@@ -322,6 +322,10 @@ def main():
         vr = bahan.get("variasi") or {}
         spec["gaya2d"] = {"jenis": pemb["visual"], "judul": aturan.JUDUL_2D.get(pemb.get("subjenis")), "warna": vr.get("aksen"),
                           "tata": vr.get("tata", 0), "pola": vr.get("pola", 0), "kartu": vr.get("kartu", 0)}; spec.pop("latar", None)
+    if bahan.get("tangga"):  # dunia gerak tangga harga (remotion/src/tangga.tsx, 20 Des 2026): satu animasi utuh, aksen dari variasi
+        spec["tangga"] = {**bahan["tangga"]}; spec["tangga"].setdefault("aksen", (bahan.get("variasi") or {}).get("aksen"))
+        for k in ("latar", "clay", "sinema", "gaya2d", "papan"):
+            spec.pop(k, None)
     if bahan.get("tier"):  # selingan kasta: satu simulasi utuh (remotion/src/tier.tsx), seed ikut reel
         spec["tier"] = {**bahan["tier"], "seed": seed % 997 + 1}; spec.pop("latar", None)
     od = os.path.join(ROOT, a.keluar, rid); shutil.rmtree(od, ignore_errors=True); os.makedirs(od)

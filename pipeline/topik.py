@@ -975,7 +975,7 @@ def buat(nama, seed, visual="cerita", **kw):
     b = (TOPIK.get(nama) or SINEMA.get(nama) or BERITA[nama])(rng, **kw)
     if visual == "cerita" and not b.get("tanpa_tokoh") and os.environ.get("VOXEL", "0") != "0":  # VOXEL=0: grafik saja, tanpa tokoh  # tanpa_tokoh: berita tentang orang nyata, tidak ada tokoh fiktif
         b = jadikan_cerita(b, rng)
-    if not b.get("sinema") and not b.get("tier") and nama in PANJANG:  # adegan sinema/kasta sudah disusun lengkap (jumlah adegan = jumlah gambar)
+    if not b.get("sinema") and not b.get("tier") and not b.get("tangga") and nama in PANJANG:  # adegan sinema/kasta sudah disusun lengkap (jumlah adegan = jumlah gambar)
         b = perpanjang(b)
     import aturan  # aturan per segmen (kategori -> subjenis), belajar sendiri dari data (pipeline/aturan.py)
     if nama not in PANJANG:
@@ -994,7 +994,7 @@ def buat(nama, seed, visual="cerita", **kw):
     vis = variasi.visual(at["visual"], seed, _riw, at["subjenis"])
     _tetap = {"penutup": "loop", "struktur": "tanya_jawab"} if at["subjenis"] == "kasta" else None  # kasta: urutan kasta tetap, ujung loop
     b["variasi"] = variasi.pilih(seed, _riw, _tetap, garam=nama)
-    b["aturan_segmen"] += " " + variasi.arah(b["variasi"], bedah=nama in PANJANG)
+    b["aturan_segmen"] += " " + variasi.arah(b["variasi"], bedah=nama in PANJANG or bool(b.get("tangga")))  # tangga: alur babak tetap (ikut gerak layar)
     if os.environ.get("VISUAL") and "kasta" not in at["visual"]:  # uji: paksa gaya (workflow uji-reel input visual)
         vis = os.environ["VISUAL"]
     at = dict(at, visual=vis, tokoh=at["tokoh"] and vis not in aturan.VISUAL_2D)

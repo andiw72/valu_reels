@@ -490,3 +490,8 @@ Data `data/diagnosa.md` (16 Des 21:57 WIB) + `data/riwayat.jsonl`:
   mengatur urutan model bila satu model konsisten lambat (naskah 19 Des: 159 dtk di model pertama).
 - Tidak dipasang ke pipeline: ig-carousel (aturan: semua Reels), ig-dm, ig-story, ig-profile (butuh tindakan manual di akun), ig-viral
   bagian menjelajah akun (sudah ada `peers.py` dengan kelipatan outlier yang sama).
+- 20 Des siang, evaluasi pemilik atas uji gocap_hilang ("gitu-gitu aja, nggak bakal viral"): panel data di atas latar 3D = slideshow.
+  Template baru `remotion/src/tangga.tsx`: satu dunia gerak utuh (sumbu harga/persen, bola harga jatuh memantul, lantai pecah + serpihan,
+  rem darurat, layar membeku dengan cincin 30 menit, anak tangga melebar, bola pembanding, zona kategori, kata kinetik besar per babak,
+  getar layar saat benturan, kamera sumbu bergerak antar babak). Tiga topik aturan_main ditulis ulang: POV "kamu", taruhan di kalimat 1,
+  belokan di tengah, narasi mengikuti kejadian di layar. Subjenis aturan_bursa memakai visual `tangga`; alur babak tetap (variasi hanya pembuka/nada/penutup).

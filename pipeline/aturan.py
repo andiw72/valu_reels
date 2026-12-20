@@ -137,7 +137,7 @@ PEMBAWAAN = {
     "daging_data_pasar":    dict(format="reel", visual=['terminal'], tokoh=False, suara="ringan", kata=9, pembuka="pola sebagai pertanyaan", penutup="tebak tahun ini", dasar="D3: grafik yang bicara"),
     "kenyataan_pahit":      dict(format="reel", visual=['terminal', 'clay', 'nyata'], tokoh=True,  suara="penuh",  kata=11, pembuka="janji yang beredar", penutup="pernah ditawari?", dasar="D2 D4"),
     "simulasi_utang":       dict(format="reel", visual=['ponsel', 'clay', 'nyata'], tokoh=True,  suara="penuh",  kata=11, pembuka="total bayar mengejutkan", penutup="tebak angka", dasar="D2 D4"),
-    "aturan_bursa":         dict(format="reel", visual=['terminal', 'ponsel', 'blueprint', 'nyata'], tokoh=False, suara="penuh", kata=12, pembuka="angka aturan", penutup="satu kata", dasar="riset 20 Des 2026"),
+    "aturan_bursa":         dict(format="reel", visual=['tangga'], tokoh=False, suara="penuh", kata=10, pembuka="angka aturan", penutup="satu kata", dasar="riset 20 Des 2026"),
     "pemula":               dict(format="reel", visual=['kertas', 'lowpoly', 'clay', 'nyata'], tokoh=True,  suara="ringan", kata=9, pembuka="satu kejutan", penutup="satu kata", dasar="D1 D3"),
 }
 # nyata (20 Des 2026): bahan kasar realistis + kamera setinggi mata (referensi Blender). 

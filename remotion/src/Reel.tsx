@@ -10,9 +10,10 @@ import {SSpec, SinemaLabel, SinemaLayer, Ticker} from './sinema';
 import {CSpec, ClayLayer} from './clay';
 import {TSpec, TierLayer} from './tier';
 import {G2, Gaya2D, Notif, Papan} from './gaya2d';
+import {TgSpec, TanggaLayer} from './tangga';
 
 export type Scene = {tpl: string; dur: number; caps: Cap[]; data: any; warna?: string};
-export type Spec = {id: string; fps: number; tekan?: {at: number; tahan: number}[]; scenes: Scene[]; audio: string; disclaimer?: string; glow?: string; latar?: string; voxel?: VSpec; sinema?: SSpec; clay?: CSpec; tier?: TSpec; gaya2d?: G2; papan?: {warna?: string | null}};
+export type Spec = {id: string; fps: number; tekan?: {at: number; tahan: number}[]; scenes: Scene[]; audio: string; disclaimer?: string; glow?: string; latar?: string; voxel?: VSpec; sinema?: SSpec; clay?: CSpec; tier?: TSpec; tangga?: TgSpec; gaya2d?: G2; papan?: {warna?: string | null}};
 
 const WEIGHTS: [string, string][] = [['500', 'Medium'], ['600', 'SemiBold'], ['700', 'Bold'], ['800', 'ExtraBold'], ['900', 'Black']];
 
@@ -23,7 +24,7 @@ const PapanSeq: React.FC<{sc: Scene; babak: number; warna?: string | null}> = ({
 
 const Body: React.FC<{sc: Scene; first: boolean; voxel?: boolean; g2?: G2}> = ({sc, first, voxel, g2}) => {
   const f = useCurrentFrame(); const {fps} = useVideoConfig(); const T = TPL[sc.tpl];
-  if (sc.tpl === 'tier') return null;  // selingan kasta: semua gambar di TierLayer
+  if (sc.tpl === 'tier' || sc.tpl === 'tangga') return null;  // tangga: dunia gerak utuh di TanggaLayer  // selingan kasta: semua gambar di TierLayer
   if (g2 && (sc.tpl === 'cerita' || sc.tpl === 'sinema')) return <Notif caps={sc.caps as any} t={f / fps} jenis={g2.jenis} accent={g2.warna ?? warna(sc.warna)} kartu={g2.kartu} />;
   if (sc.tpl === 'sinema') return <SinemaLabel d={sc.data} t={f / fps} fps={fps} caps={sc.caps} />;
   if (!T) throw new Error('template tidak dikenal: ' + sc.tpl);
@@ -63,7 +64,7 @@ export const Reel: React.FC<{spec: Spec}> = ({spec}) => {
   return (
     <AbsoluteFill style={{fontVariantNumeric: 'tabular-nums'}}>
       <AbsoluteFill style={{transform: `scale(${z})`, transformOrigin: '50% 38%'}}>
-      {spec.gaya2d ? <Gaya2D v={spec.gaya2d} t={tAbs} /> : spec.tier ? <TierLayer v={spec.tier} starts={starts} durs={S.map((x) => x.dur)} t={tAbs} /> : spec.clay ? <ClayLayer v={spec.clay} starts={starts} durs={S.map((x) => x.dur)} t={tAbs} /> : spec.sinema ? <SinemaLayer v={spec.sinema} starts={starts} durs={S.map((x) => x.dur)} t={tAbs} /> : spec.voxel ? <VoxelLayer spec={spec} starts={starts} /> : spec.latar ? (() => {
+      {spec.tangga ? <TanggaLayer v={spec.tangga} starts={starts} durs={S.map((x) => x.dur)} t={tAbs} /> : spec.gaya2d ? <Gaya2D v={spec.gaya2d} t={tAbs} /> : spec.tier ? <TierLayer v={spec.tier} starts={starts} durs={S.map((x) => x.dur)} t={tAbs} /> : spec.clay ? <ClayLayer v={spec.clay} starts={starts} durs={S.map((x) => x.dur)} t={tAbs} /> : spec.sinema ? <SinemaLayer v={spec.sinema} starts={starts} durs={S.map((x) => x.dur)} t={tAbs} /> : spec.voxel ? <VoxelLayer spec={spec} starts={starts} /> : spec.latar ? (() => {
         // latar adegan hangat: terang saat adegan cerita, diredupkan di adegan data supaya kartu terbaca (transisi halus 0,4 dtk)
         const r = (i: number) => (S[i].tpl === 'cerita' ? 0 : 0.66);
         const tIn = tAbs - starts[idx]; const prev = idx > 0 ? r(idx - 1) : r(idx);
@@ -75,7 +76,7 @@ export const Reel: React.FC<{spec: Spec}> = ({spec}) => {
         return (
           <Sequence key={i} from={Math.round(starts[i] * fps)} durationInFrames={Math.round(sc.dur * fps) + (last ? 0 : Math.round(XFADE * fps))} name={`${i}-${sc.tpl}`}>
             <SceneShell dur={sc.dur} last={last} first={i === 0}><Body sc={sc} first={i === 0} voxel={!!spec.voxel || !!spec.sinema || !!spec.clay} g2={spec.gaya2d} /></SceneShell>
-            {spec.papan && !spec.tier && (sc.tpl === 'sinema' || sc.tpl === 'cerita') && <PapanSeq sc={sc} babak={i + 1} warna={spec.papan.warna} />}
+            {spec.papan && !spec.tier && !spec.tangga && (sc.tpl === 'sinema' || sc.tpl === 'cerita') && <PapanSeq sc={sc} babak={i + 1} warna={spec.papan.warna} />}
           </Sequence>
         );
       })}
