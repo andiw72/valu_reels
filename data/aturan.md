@@ -17,3 +17,14 @@ Reel dinilai: 22, median views akun 746.
 # Efek suara: belajar dari data
 Reel dengan catatan SFX: 0.
 - belum cukup data (minimal 3 reel per kata cari).
+
+# Audit outlier (skill ig-audit)
+Median views 30 reel terakhir: 1138.
+## Meledak (>= 3x median)
+- 2026-12-11-a harga_wajar 15.19x | pemicu - | struktur - | hook: Kamu tahu BUVA sekarang Rp300?
+## Sepi (<= 0,5x median)
+- 2026-12-14-q5 rapikan_2027 0.15x | pemicu - | struktur - | hook: Tinggal 18 hari lagi ke 2027?
+- 2026-12-14-q7 rupiah_2027 0.15x | pemicu - | struktur - | hook: Rupiah diproyeksi Rp19.500 akhir 2027?
+- 2026-12-15-b mulai_umur 0.11x | pemicu - | struktur - | hook: Kamu telat mulai investasi, apa bedanya?
+- 2026-12-14-q8 berita_makro 0.09x | pemicu - | struktur - | hook: Hingga Oktober, subsidi BBM terserap 98%.
+- 2026-12-18-d7 trading_ai 0.08x | pemicu - | struktur - | hook: Coba bayangkan bot untung ribuan dolar.
