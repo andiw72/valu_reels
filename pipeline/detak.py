@@ -95,7 +95,7 @@ def jatuh_tempo(now):
         d -= dt.timedelta(hours=1)
     d -= dt.timedelta(hours=d.hour % 3)
     out.append(("diagnosa.yml", d, {}))
-    rh = dt.datetime.combine(hari, dt.time(2, 36), WIB)  # riset harian Claude (lewat bila secret belum ada), 20 Des 2026
+    rh = dt.datetime.combine(hari, dt.time(5, 36), WIB)  # riset harian cadangan (lewat bila tanpa secret / utama sudah jalan), 20 Des 2026
     if rh <= now:
         out.append(("riset-harian.yml", rh, {}))
     senin = dt.datetime.combine(hari - dt.timedelta(days=hari.weekday()), dt.time(7, 7), WIB)

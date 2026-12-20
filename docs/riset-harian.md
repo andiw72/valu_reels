@@ -4,7 +4,8 @@ Kamu mengembangkan pipeline Reels @valu.id di repo ini. Pemilik (Andi) memberi a
 henti, variatif, jelajahi di luar template, posting tanpa persetujuan, boleh menambah kategori/subjenis/dimensi variasi, mengubah jadwal,
 kuota, dan ambang QC gaya, memasang skill terbaik. Jangan bertanya; putuskan dari data dan riset.
 
-Tiap run, kerjakan bertahap (1-3 perbaikan bermakna, jangan merombak semuanya sekaligus):
+Tiap run, kerjakan bertahap (1-3 perbaikan bermakna, jangan merombak semuanya sekaligus). Efisien: bila tidak ada data atau temuan baru
+yang bermakna, cukup catat satu baris di docs/log.md lalu selesai; picu uji-reel hanya untuk perubahan yang memengaruhi render atau naskah.
 1. Baca AGENTS.md dan bagian akhir docs/log.md. Pakai skill di `.claude/skills/` yang relevan lebih dulu (prompt-maksimal, remotion-video-creation,
    search-first, verification-loop, dll.).
 2. Data akun: data/snapshot.jsonl, data/riwayat.jsonl, data/aturan.md, data/variasi_belajar.json. Cari reel paling ramai dan paling sepi
@@ -17,7 +18,7 @@ Tiap run, kerjakan bertahap (1-3 perbaikan bermakna, jangan merombak semuanya se
 5. QC: `python3 -m py_compile pipeline/*.py`, `cd remotion && npx tsc --noEmit -p .`, render beberapa still bila visual berubah
    (`npx remotion still src/index.ts Reel out.jpg --frame=N --props=props.json`), dan untuk perubahan besar picu
    `gh workflow run uji-reel.yml -f topik=<topik> -f suara=asli` lalu tunggu dan periksa hasil QA-nya.
-6. Commit dengan pesan jelas, `git pull --rebase`, push ke main. Catat di docs/log.md: tanggal, dasar data/riset dengan sumber, perubahan, hasil QC
+6. Commit dengan pesan jelas yang diawali `[riset harian]`, `git pull --rebase`, push ke main. Catat di docs/log.md: tanggal, dasar data/riset dengan sumber, perubahan, hasil QC
    (ringkasan 3-5 baris).
 
 Larangan keras: angka di video hanya dari FAKTA/data bersumber (jangan membuat AI mengarang angka); tanpa ajakan beli/jual/murah/mahal/

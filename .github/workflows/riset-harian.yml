@@ -1,6 +1,7 @@
 name: riset-harian
 # Claude Code (langganan Pro pemilik, secret CLAUDE_CODE_OAUTH_TOKEN dari `claude setup-token`) meriset dan memperbaiki pipeline tiap hari.
-# Dipicu detak 02:36 WIB. Tanpa secret: dilewati. Rahasia produksi TIDAK diberikan ke job ini; uji render lewat workflow uji-reel.
+# CADANGAN: utama adalah scheduled task Claude "valu_reels riset harian" 02:36 WIB (punya konektor Windsor/PostHog/Parallel/Firecrawl).
+# Dipicu detak 05:36 WIB; dilewati bila tanpa secret atau bila sudah ada commit "[riset harian]" dalam 20 jam terakhir (hemat kuota Pro). Rahasia produksi TIDAK diberikan ke job ini; uji render lewat workflow uji-reel.
 on:
   workflow_dispatch:
 permissions:
@@ -25,6 +26,12 @@ jobs:
         if: env.ADA_TOKEN == 'true'
         with:
           fetch-depth: 0
+      - name: Cek riset utama sudah jalan
+        if: env.ADA_TOKEN == 'true'
+        run: |
+          if [ -n "$(git log --since='20 hours ago' --grep='\[riset harian\]' --format=%h | head -1)" ]; then
+            echo "Riset utama sudah jalan hari ini, lewati."; echo "ADA_TOKEN=false" >> "$GITHUB_ENV"
+          fi
       - uses: actions/setup-python@v5
         if: env.ADA_TOKEN == 'true'
         with: { python-version: "3.12" }
