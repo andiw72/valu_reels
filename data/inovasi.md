@@ -15,7 +15,7 @@ Tiap baris satu inovasi yang dipasang (tanggal, jenis, nama, tempat, status). Ri
 | 2026-12-20 | dunia gerak | tumpuk (balok harian menabrak plafon) | remotion/src/dunia.tsx | dipasang |
 | 2026-12-20 | variasi | papan angka, belokan, caption | pipeline/variasi.py | dipasang |
 | 2026-12-20 | jadwal | 3 reel Selasa/Kamis/Sabtu | pipeline/detak.py | dipasang |
-| 2026-12-21 | dunia gerak | lomba (dua jalur saldo berpacu per tahun, celah di garis finis): urutan_return, biaya_kecil | remotion/src/dunia.tsx, pipeline/dunia.py | dipasang (still lokal lolos) |
+| 2026-12-21 | dunia gerak | lomba (dua jalur saldo berpacu per tahun, celah di garis finis): urutan_return, biaya_kecil | remotion/src/dunia.tsx, pipeline/dunia.py | diuji (QA lolos) |
 
 ## Ide antrean (ambil dari sini, coret bila dipasang; tambah ide baru dari riset)
 - Dunia: timbangan (harga vs nilai, PER), jam pasir (waktu dan bunga majemuk), bola salju (majemuk/DCA), domino (rantai makro:

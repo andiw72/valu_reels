@@ -520,4 +520,5 @@ Data `data/diagnosa.md` (16 Des 21:57 WIB) + `data/riwayat.jsonl`:
   tidak masuk lewat penyelarasan pemicu. (2) backlog musik ceria di topik serius: musik 'ceria' hanya untuk nada hangat/penasaran.
   Backlog subtitle terpotong: zona subtitle 1080-1340 sudah di area aman; kemungkinan besar efek lembar 9 frame saat kata memantul, tidak diubah.
 - Riset: BEI belum memutuskan ARA/ARB 2027 (CNN, Kontan, Kompas, Bisnis 16 Des 2026; diumumkan sebelum 31 Des). Topik ARB tetap ditahan.
-- QC: py_compile ok, tsc ok, still lomba ok; uji Actions uji-reel topik=urutan_return visual=dunia suara=uji dipicu.
+- QC: py_compile ok, tsc ok, still lomba ok; uji Actions run 50671327480 (urutan_return, visual=dunia, suara=uji) sukses: 1080x1920 h264/aac,
+  -14,1 LUFS, klik 0, flicker 1 frame (di bawah ambang blokir 2). Catatan naskah uji: angka Rp15.808.000 dibulatkan jadi Rp16.000.000 (lolos cek angka).
