@@ -20,10 +20,10 @@ def gocap_hilang(rng):
         "fakta": {"harga_minimum_lama": "Rp50", "harga_minimum_baru": "Rp1", "berlaku": "28 September 2026",
                   "batas_gerak_rentang_rp1_sampai_rp10": "Rp1 naik atau turun per hari", "contoh_rp2": "Rp1 dari Rp2 = 50% dalam sehari",
                   "contoh_rp10": "Rp1 dari Rp10 = 10%", "lot": "1 lot = 100 saham", "modal_minimal_1_lot": "Rp100 (dulu Rp5.000)",
-                  "aturan": "Kep-00136/BEI/09-2026"},
+},
         "adegan": [
             {"tpl": "hook", "data": {"kicker": "harga terendah saham", "big": "Rp1", "sub": "bukan Rp50 lagi"}, "n": 2, "warna": "merah",
-             "arah": "Kalimat 1: sejak 28 September 2026 harga saham terendah di bursa Rp1, bukan Rp50. Kalimat 2: kenapa ini bikin saham murah makin berbahaya?"},
+             "arah": "Kalimat 1 pendek: harga saham terendah kini Rp1. Kalimat 2: berlaku sejak 28 September 2026, dan ini bikin saham murah makin liar."},
             {"tpl": "angka", "data": {"label": "gerak Rp1 di saham Rp2", "nilai": 50, "teks": "50%", "fmt": "num"}, "n": 2, "warna": "merah",
              "arah": "Mekanisme: di rentang Rp1-Rp10 batas gerak harian Rp1, bukan persen. Di saham Rp2, Rp1 berarti 50% sehari."},
             {"tpl": "banding", "data": {"judul": "batas gerak Rp1 per hari", "rows": [
@@ -42,21 +42,19 @@ def trading_halt(rng):
     return {
         "topik": "trading_halt", "judul": "Kapan bursa dihentikan paksa?",
         "fakta": {"ambang_1": "IHSG turun lebih dari 8%: dihentikan 30 menit", "ambang_2": "turun lebih dari 15%: dihentikan 30 menit lagi",
-                  "ambang_3": "turun lebih dari 20%: suspensi sampai akhir sesi atau lebih, dengan persetujuan OJK",
-                  "kejadian": "16 Oktober 2026, pukul 08:58 waktu JATS, dibuka lagi 09:28", "aturan": "Kep-00002/BEI/04-2025",
-                  "catatan": "bila terjadi kurang dari 30 menit sebelum sesi berakhir, halt berlangsung sampai sesi selesai"},
+                  "ambang_3": "turun lebih dari 20%: suspensi", "kejadian": "16 Oktober 2026, berhenti 08:58, dibuka lagi 09:28"},
         "adegan": [
             {"tpl": "hook", "data": {"kicker": "bursa bisa dikunci", "big": "8%", "sub": "IHSG turun segini, semua berhenti"}, "n": 2, "warna": "merah",
-             "arah": "Kalimat 1: kalau IHSG turun lebih dari 8% dalam sehari, seluruh perdagangan dihentikan 30 menit. Kalimat 2: dan ini sudah terjadi tahun ini."},
+             "arah": "Kalimat 1 pendek: IHSG turun 8%, bursa dikunci. Kalimat 2: semua transaksi berhenti 30 menit, dan itu sudah terjadi tahun ini."},
             {"tpl": "daftar", "data": {"judul": "tiga anak tangga rem darurat", "items": [{"t": "Turun > 8%: berhenti 30 menit"},
                                                                                       {"t": "Turun > 15%: berhenti lagi 30 menit"},
                                                                                       {"t": "Turun > 20%: suspensi"}]},
-             "n": 3, "warna": "emas", "arah": "Tiga tingkat rem darurat bursa, satu kalimat per tingkat."},
+             "n": 3, "warna": "emas", "arah": "Tiga tingkat rem darurat bursa, satu kalimat pendek per tingkat, tanpa istilah hukum."},
             {"tpl": "angka", "data": {"label": "16 Oktober 2026, berhenti pukul", "nilai": 858, "teks": "08:58", "fmt": "num"}, "n": 2, "warna": "merah",
-             "arah": "Kejadian nyata: 16 Oktober 2026 perdagangan dihentikan pukul 08:58 dan dibuka lagi 09:28."},
+             "arah": "Kejadian nyata 16 Oktober 2026: kalimat pertama jam berhenti, kalimat kedua jam dibuka lagi."},
             {"tpl": "cerita", "data": {}, "n": 2, "warna": "emas",
-             "arah": ("Mekanisme dan implikasi: rem ini memberi jeda supaya orang tidak menjual karena panik; order yang sudah ada tidak bisa "
-                      "dieksekusi selama jeda. Implikasi, bukan nasihat.")},
+             "arah": ("Mekanisme: rem ini memberi jeda supaya orang tidak menjual karena panik. Implikasi: selama jeda, "
+                      "tidak ada transaksi yang terjadi. Kalimat pendek, bukan nasihat.")},
             _cta("Kamu pernah kena saat bursa dihentikan?", "PERNAH"),
         ],
         "sumber": "BEI Kep-00002/BEI/04-2025, siaran pers BEI PR 093/BEI.SPR/10-2026", "hashtag": ["#tradinghalt", "#ihsg"] + TAG,
@@ -72,7 +70,7 @@ def fraksi_harga(rng):
                   "penyelesaian": "pasar reguler T+2", "lot": "1 lot = 100 saham"},
         "adegan": [
             {"tpl": "hook", "data": {"kicker": "langkah harga", "big": "Rp5 vs Rp10", "sub": "beda Rp5 harga, beda aturan"}, "n": 2, "warna": "biru",
-             "arah": "Kalimat 1: saham Rp1.995 naik per langkah Rp5, tapi di Rp2.000 per langkah Rp10. Kalimat 2: kenapa ini penting saat antre beli?"},
+             "arah": "Kalimat 1 pendek: beda Rp5, beda aturan. Kalimat 2: saham Rp1.995 naik per langkah Rp5, di Rp2.000 per langkah Rp10."},
             {"tpl": "daftar", "data": {"judul": "langkah harga (fraksi)", "items": [{"t": "di bawah Rp200: Rp1"}, {"t": "Rp200 sampai Rp500: Rp2"},
                                                                                 {"t": "Rp500 sampai Rp2.000: Rp5"}, {"t": "Rp2.000 sampai Rp5.000: Rp10"},
                                                                                 {"t": "Rp5.000 ke atas: Rp25"}]},
