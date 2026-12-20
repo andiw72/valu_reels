@@ -1,4 +1,4 @@
-# Diagnosa views (2026-12-20 12:45 WIB)
+# Diagnosa views (2026-12-20 12:53 WIB)
 
 Pembanding = reel lain pada umur yang sama. Turun = views < 60% median pembanding.
 
@@ -17,7 +17,7 @@ Pembanding = reel lain pada umur yang sama. Turun = views < 60% median pembandin
 | 2026-12-13-q1d | harga_wajar | 161 | 1608 | 1593 (9) | 46% | 26% | 0.9% | normal |
 | 2026-12-14-a | harga_wajar | 154 | 2485 | 1593 (9) | 45% | 36% | 1.6% | normal |
 | 2026-12-14-q2 | andai_nabung | 62 | 445 | 1457 (13) | 58% | 28% | 1.9% | TURUN |
-| 2026-12-14-q3 | harga_wajar | 147 | 1478 | 1608 (9) | 56% | 23% | 1.3% | normal |
+| 2026-12-14-q3 | harga_wajar | 147 | 1479 | 1608 (9) | 56% | 23% | 1.3% | normal |
 | 2026-12-14-q5 | rapikan_2027 | 54 | 172 | 1356 (15) | 75% | 13% | 0.0% | TURUN |
 | 2026-12-14-q7 | rupiah_2027 | 49 | 166 | 1350 (15) | 74% | 11% | 0.0% | TURUN |
 | 2026-12-14-q8 | berita_makro | 39 | 97 | 1330 (17) | 75% | 9% | 0.0% | TURUN |
@@ -26,7 +26,7 @@ Pembanding = reel lain pada umur yang sama. Turun = views < 60% median pembandin
 | 2026-12-16-a | harga_wajar | 97 | 1006 | 1536 (10) | 51% | 24% | 1.3% | normal |
 | 2026-12-17-a | inst_crypto | 67 | 190 | 1461 (13) | 44% | 28% | 1.3% | TURUN |
 | 2026-12-17-r1 | dana_darurat | 10 | 217 | 193 (20) | 29% | 44% | 1.1% | normal |
-| 2026-12-17-r6 | simpanan_timpang | 6 | 620 | 172 (21) | 34% | 57% | 0.0% | normal |
+| 2026-12-17-r6 | simpanan_timpang | 6 | 622 | 172 (21) | 34% | 57% | 0.0% | normal |
 | 2026-12-18-d5 | desember_ihsg | 29 | 491 | 1202 (19) | 42% | 35% | 0.0% | TURUN |
 | 2026-12-18-d7 | trading_ai | 49 | 95 | 1350 (15) | 54% | 18% | 0.6% | TURUN |
 
