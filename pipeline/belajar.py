@@ -69,6 +69,15 @@ def playbook():
     pola = os.path.join(DATA, "pola.md")
     if os.path.exists(pola):  # pola viral dari bedah referensi (manual, tetap)
         out += "\n" + open(pola).read().strip()[:1200]
+    au = os.path.join(DATA, "audit.json")
+    if os.path.exists(au):  # skill ig-audit: reel valu.id sendiri yang meledak/sepi dibanding median akun
+        a = json.load(open(au))
+        if a.get("meledak"):
+            out += "\nReel valu.id sendiri yang meledak (>= 3x median akun; ulangi polanya dengan topik baru):\n" + \
+                "\n".join(f"- {r['kali']}x {r['topik']}: {r.get('hook') or ''}" for r in a["meledak"][:4])
+        if a.get("sepi"):
+            out += "\nReel valu.id yang sepi (<= 0,5x median; hindari pola pembukanya):\n" + \
+                "\n".join(f"- {r['kali']}x {r['topik']}: {r.get('hook') or ''}" for r in a["sepi"][:3])
     if os.path.exists(pj):  # hook reel outlier (meledak dibanding median akunnya): tiru polanya, jangan salin
         top = json.load(open(pj)).get("reel", [])[:8]
         if top:

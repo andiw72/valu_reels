@@ -152,9 +152,14 @@ def main(dry=False):
             if kode:
                 item["permintaan"] = ([permintaan.catat(k, c.get("username"), c["id"], m["id"], valid, db, suka=c.get("like_count", 0)) for k in kode] if not dry
                                       else [{"kode": k, "status": "antre (dry)" if k in valid else "tidak bisa (dry)"} for k in kode])
+            item["_suka"] = c.get("like_count", 0)
             baru.append(item)
         if not baru:
             continue
+        # skill ig-reply (20 Des 2026): yang paling layak dibalas dulu (permintaan emiten, pertanyaan, lalu like), karena kuota per run terbatas
+        baru.sort(key=lambda x: (not x.get("permintaan"), "?" not in x["teks"], -x.get("_suka", 0)))
+        for x in baru:
+            x.pop("_suka", None)
         try:
             keputusan = {x["id"]: x for x in minta(cap, baru[:MAKS - n])}
         except Exception as e:  # noqa: BLE001

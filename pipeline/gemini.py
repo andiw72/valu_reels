@@ -14,6 +14,7 @@ import json, os, sys, time, urllib.error, urllib.request
 BAWAAN = "gemini-4-hydrogen,gemini-3.8-flash,gemini-3.5-flash-lite,gemini-3.1-flash-lite"
 MODELS = [m.strip() for m in os.environ.get("GEMINI_MODELS", BAWAAN).split(",") if m.strip()]
 URL = "https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent"
+STAT = []  # skill cost-aware-llm-pipeline (20 Des 2026): [model, detik, hasil] per panggilan, dicatat di meta.gemini
 LANJUT = {402, 403, 404, 429, 500, 502, 503, 504}  # 402: kredit prabayar habis untuk model ini; 403: model tidak diizinkan; coba model lain
 
 
@@ -36,13 +37,16 @@ def tanya(prompt, as_json=False, models=None, temperature=0.2):
     galat = []
     for m in models or MODELS:
         for coba in range(2):
+            t0 = time.monotonic()
             try:
                 teks = _panggil(m, body, key)
+                STAT.append([m, round(time.monotonic() - t0, 1), "ok" if teks.strip() else "kosong"])
                 if teks.strip():
                     return m, teks
                 galat.append(f"{m}: jawaban kosong")
                 break
             except urllib.error.HTTPError as e:
+                STAT.append([m, round(time.monotonic() - t0, 1), f"HTTP {e.code}"])
                 galat.append(f"{m}: HTTP {e.code} {e.read()[:300].decode('utf-8', 'replace')}")
                 if e.code not in LANJUT:
                     raise RuntimeError("Gemini menolak permintaan: " + "; ".join(galat)) from None
@@ -51,6 +55,7 @@ def tanya(prompt, as_json=False, models=None, temperature=0.2):
                     continue
                 break
             except (urllib.error.URLError, TimeoutError, KeyError, IndexError, ValueError) as e:
+                STAT.append([m, round(time.monotonic() - t0, 1), type(e).__name__])
                 galat.append(f"{m}: {type(e).__name__}")
                 break
     raise RuntimeError("semua model gagal: " + "; ".join(galat))

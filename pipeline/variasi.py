@@ -31,6 +31,7 @@ DIMENSI = {
     "nada": ["lugas", "penasaran", "hangat", "serius"],
     "belokan": ["angka_berbalik", "anggapan_terbalik", "biaya_tersembunyi", "pelaku_tak_terduga"],
     "caption": ["tanya", "angka", "satu_cerita", "daftar"],
+    "pemicu": ["penasaran", "kontra", "bukti", "emosi", "daftar", "tanya", "cerita", "mitos", "angka"],  # skill viral-hooks (20 Des 2026)
     # audio
     "tempo": [1.04, 1.08, 1.12],
     "musik": ["tenang", "tegang", "ceria", "minimal"],
@@ -75,6 +76,8 @@ ARAH["belokan"] = {
     "biaya_tersembunyi": "Plot twist di tengah: ada biaya, potongan, atau syarat tersembunyi yang mengubah hasil, dari FAKTA.",
     "pelaku_tak_terduga": "Plot twist di tengah: pihak yang paling diuntungkan/dirugikan ternyata bukan yang penonton kira.",
 }
+import igskill as _ig  # noqa: E402
+ARAH["pemicu"] = dict(_ig.PEMICU)
 ARAH["caption"] = {
     "tanya": "CAPTION: baris pertama pertanyaan pendek yang memancing jawaban satu kata.",
     "angka": "CAPTION: baris pertama satu angka paling mengejutkan dari FAKTA.",
@@ -129,6 +132,9 @@ def pilih(seed, riwayat, tetap=None, garam=""):
     rng = random.Random(seed * 7 + 3 + zlib.crc32(str(garam).encode()))
     v = {k: _pilih(rng, k, opsi, _akhir(riwayat, k)) for k, opsi in DIMENSI.items()}
     v.update(tetap or {})
+    # pemicu (viral-hooks) dan pembuka harus searah, supaya arahan hook tidak saling bertentangan
+    v["pembuka"] = {"tanya": "tanya", "angka": "angka", "kontra": "klaim", "mitos": "klaim", "daftar": "janji",
+                    "bukti": "angka"}.get(v.get("pemicu"), v["pembuka"]) if "pembuka" not in (tetap or {}) else v["pembuka"]
     v["fov"] = round(rng.uniform(28, 33), 1)  # < 28 memotong tokoh/benda di tepi (uji 20 Des 2026)
     v["tinggi"] = round(rng.uniform(0.9, 1.15), 2)
     return v
@@ -136,7 +142,7 @@ def pilih(seed, riwayat, tetap=None, garam=""):
 
 def arah(v, bedah=False):
     """Teks prompt naskah. Bedah saham punya struktur tetap (kartu.bedah_saham): hanya pembuka, nada, penutup."""
-    k = ["pembuka", "nada", "penutup", "caption"] if bedah else ["struktur", "pembuka", "belokan", "nada", "penutup", "caption"]
+    k = ["pemicu", "pembuka", "nada", "penutup", "caption"] if bedah else ["struktur", "pemicu", "pembuka", "belokan", "nada", "penutup", "caption"]
     t = " ".join(ARAH[x][v[x]] for x in k if v.get(x) in ARAH[x])
     return "VARIASI REEL INI (wajib, jangan sama dengan reel lain): " + t if t else ""
 

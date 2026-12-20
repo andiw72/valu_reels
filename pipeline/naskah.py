@@ -288,15 +288,31 @@ def tulis(bahan, gaya, playbook="", coba=4):
                     k = k.replace("harga harga wajar", "harga wajar")
                     k = re.sub(r"(\d+(?:,\d+)?)x(?![\w])", r"\1 kali", k)  # "0,75x laba" diucapkan "0,75 kali laba"
                     a[j] = (k[:1].upper() + k[1:]) if besar else k
+        import igskill  # skill ig-human: buang karakter tak terlihat dan tipografi mesin (20 Des 2026)
+        for a in h.get("adegan") or []:
+            if isinstance(a, list):
+                a[:] = [igskill.bersihkan(k) if isinstance(k, str) else k for k in a]
+        if isinstance(h.get("caption"), str):
+            h["caption"] = igskill.bersihkan(h["caption"])
         if bahan.get("disclaimer") and h.get("caption"):  # caption tanpa disclaimer (pemilik 13 Des 2026 21:36)
             h["caption"] = "\n".join(x for x in h["caption"].split("\n") if bahan["disclaimer"][:40] not in x
                                      and not re.search(r"bukan rekomendasi|data kartu emiten|hitungan (model )?sederhana", x, re.I))
             h["caption"] = re.sub(r"\n{3,}", "\n\n", h["caption"]).strip()
         catatan = periksa(bahan, h)
+        # skill ig-reel (hookscore) dan ig-caption: hook dan caption dinilai; lemah = minta perbaiki (gaya, tidak mengikat)
+        try:
+            hook = next(k for a in h.get("adegan") or [] for k in (a if isinstance(a, list) else []) if isinstance(k, str))
+            h["hook_skor"], rinci = igskill.skor_hook(hook)
+            if h["hook_skor"] < 50:
+                lemah = ", ".join(k for k, v in rinci.items() if v < 60)
+                catatan.append(f"hook lemah (skor {h['hook_skor']}/100, kurang: {lemah}): kalimat pertama <= 10 kata, ada angka/istilah konkret, ada taruhan (rugi/untung/bayar), langsung ke inti tanpa salam, sapa penonton atau berupa pertanyaan")
+        except StopIteration:
+            pass
+        catatan += igskill.cek_caption(h.get("caption"))
         # QC gaya tidak mengikat (pemilik 20 Des 2026 02:17: "sesuaikan parameter quality check biar gak itu-itu mulu"): sejak percobaan
         # kedua dari akhir, cek gaya (re-hook, manusiawi, panjang kalimat, total kalimat) jadi peringatan. Cek fakta/angka, kata terlarang,
         # emoji, jumlah adegan, dan normatif tetap keras.
-        GAYA_QC = ("re-hook", "manusiawi", "kalimat terlalu panjang", "total kalimat")
+        GAYA_QC = ("re-hook", "manusiawi", "kalimat terlalu panjang", "total kalimat", "hook lemah", "caption gaya")
         if i >= coba - 2 and catatan and all(c.startswith(GAYA_QC) for c in catatan):
             print("naskah diterima dengan peringatan gaya:", catatan[:3], flush=True)
             catatan = []

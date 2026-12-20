@@ -302,8 +302,35 @@ def belajar():
     vb = variasi.belajar([r for r in rows if r.get("variasi")])
     L += ["", "## Variasi per dimensi"] + ([f"- {k}: terbaik {v.get('terbaik', '-')} (n {v['n']})" for k, v in vb.items()] or ["- belum cukup data (minimal 3 reel per nilai)."])
     L += [""] + belajar_sfx(rows)
+    L += [""] + audit_ig()
     open(os.path.join(DATA, "aturan.md"), "w").write("\n".join(L) + "\n")
     print("\n".join(L))
+
+
+def audit_ig():
+    """Skill ig-audit (20 Des 2026): kelipatan outlier tiap reel = views / median 30 reel terakhir akun sendiri (bukan views mentah).
+    >= 3x = sinyal (pola hook, pemicu, struktur dicatat ke data/audit.json untuk playbook naskah); <= 0,5x = jangan diulang."""
+    import igskill
+    hook, vari = {}, {}
+    for x in open(os.path.join(DATA, "riwayat.jsonl")):
+        if x.strip():
+            r = json.loads(x); hook[r["id"]] = r.get("hook"); vari[r["id"]] = r.get("variasi") or {}
+    rows = sorted(_baris(), key=lambda r: r["id"])
+    a = igskill.audit([r for r in rows if r.get("umur", 0) >= 24])
+    L = ["# Audit outlier (skill ig-audit)"]
+    if not a["reel"]:
+        return L + ["- belum cukup reel berumur >= 24 jam."]
+    L.append(f"Median views 30 reel terakhir: {a['median']:.0f}.")
+    atas = [r for r in a["reel"] if r["kali"] >= 3][:5]; bawah = [r for r in a["reel"] if r["kali"] <= 0.5][-5:]
+    for judul, kel in (("Meledak (>= 3x median)", atas), ("Sepi (<= 0,5x median)", bawah)):
+        L.append(f"## {judul}")
+        L += [f"- {r['id']} {r['topik']} {r['kali']}x | pemicu {vari.get(r['id'], {}).get('pemicu', '-')} | struktur "
+              f"{vari.get(r['id'], {}).get('struktur', '-')} | hook: {hook.get(r['id']) or '-'}" for r in kel] or ["- tidak ada"]
+    json.dump({"median": a["median"], "meledak": [{"id": r["id"], "kali": r["kali"], "topik": r["topik"], "hook": hook.get(r["id"]),
+               "variasi": vari.get(r["id"])} for r in atas],
+               "sepi": [{"id": r["id"], "kali": r["kali"], "topik": r["topik"], "hook": hook.get(r["id"])} for r in bawah]},
+              open(os.path.join(DATA, "audit.json"), "w"), ensure_ascii=False, indent=1)
+    return L
 
 
 def belajar_sfx(rows):

@@ -471,3 +471,22 @@ Data `data/diagnosa.md` (16 Des 21:57 WIB) + `data/riwayat.jsonl`:
 - Uji trading_halt (20 Des): run 1-2 gagal validasi naskah (kalimat panjang, persona cerita dari VOXEL=1 di uji, judul seri berangka) lalu diperbaiki;
   run 3 lolos naskah tetapi TTS habis: Gemini TTS free tier 10 permintaan/hari per model (reset ~15:00 WIB), ElevenLabs sisa 16 dari 10.000 kredit.
   Uji berikutnya wajib `suara=uji` supaya kuota suara tersisa untuk produksi.
+
+## 20 Des 2026 siang — skill Instagram dan ECC dipakai langsung di pipeline (pemilik: "jangan cuma dicatat")
+- `pipeline/igskill.py` (adaptasi bahasa Indonesia dari skill MIT di akun pemilik; lisensi `docs/LICENSE-skill-ig.txt`):
+  - ig-human: `bersihkan()` membuang karakter tak terlihat, em dash, kutip melengkung, elipsis dari tiap kalimat naskah dan caption.
+  - ig-reel (hookscore): `skor_hook()` lima ciri hook (<= 10 kata, konkret, taruhan, inti di depan, sapa penonton); salam/pengantar maks 35.
+    Skor < 50 = naskah diminta perbaiki (QC gaya, tidak mengikat di 2 percobaan terakhir). Skor dicatat `meta/riwayat.hook_skor`.
+  - ig-caption: `cek_caption()` baris pertama <= 125 karakter tanpa salam/tagar, maks 5 tagar di akhir, satu ajakan, <= 2.200 karakter (QC gaya).
+  - viral-hooks: dimensi variasi baru `pemicu` (penasaran, kontra, bukti, emosi, daftar, tanya, cerita, mitos, angka; tanpa "pengakuan
+    pribadi" karena akun tanpa wajah). Pembuka diselaraskan dengan pemicu. Dipelajari otomatis dari views oleh `variasi.belajar`.
+  - ig-audit: `aturan.audit_ig()` (workflow diagnosa) menghitung kelipatan outlier tiap reel terhadap median 30 reel akun sendiri,
+    menulis `data/audit.json` + bagian di `data/aturan.md`; `belajar.playbook()` memasukkan hook reel sendiri yang meledak (>= 3x, ulangi
+    pola) dan yang sepi (<= 0,5x, hindari) ke prompt naskah. Hasil pertama: BUVA 15,2x; lima reel 0,08-0,15x (pembuka "Tinggal 18 hari",
+    "Rupiah diproyeksi", "Coba bayangkan bot", dst.).
+  - ig-reply: `komentar.py` mengurutkan komentar sebelum dibalas: permintaan emiten, lalu pertanyaan, lalu like terbanyak (kuota per run terbatas).
+  - riwayat sekarang menyimpan `hook` (kalimat pertama) untuk audit.
+- ECC cost-aware-llm-pipeline: `gemini.STAT` mencatat model, detik, dan hasil tiap panggilan Gemini ke `meta.gemini`, dasar untuk
+  mengatur urutan model bila satu model konsisten lambat (naskah 19 Des: 159 dtk di model pertama).
+- Tidak dipasang ke pipeline: ig-carousel (aturan: semua Reels), ig-dm, ig-story, ig-profile (butuh tindakan manual di akun), ig-viral
+  bagian menjelajah akun (sudah ada `peers.py` dengan kelipatan outlier yang sama).

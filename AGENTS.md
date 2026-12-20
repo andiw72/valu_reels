@@ -121,6 +121,10 @@ Claude dipakai manual untuk mengembangkan visual, audio, template, dan topik (ke
 - Hasil riset dan analitik data boleh langsung jadi keputusan dan dipasang tanpa persetujuan pemilik (pemilik 20 Des 2026), tetap dalam
   larangan keras, dicatat di `docs/log.md`.
 
+- Skill dipakai DI PIPELINE, bukan hanya dicatat (pemilik 20 Des 2026): `pipeline/igskill.py` (ig-human, ig-caption, ig-reel hookscore,
+  viral-hooks `pemicu`, ig-audit `aturan.audit_ig`, ig-reply urutan komentar), `gemini.STAT` (cost-aware-llm-pipeline), `produksi.tahap`
+  (benchmark). Skill baru yang relevan dipasang ke kode yang sama, lalu dicatat di docs/log.md.
+
 ## Peta
 | Bagian | Isi |
 |---|---|
