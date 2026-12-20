@@ -4,8 +4,11 @@ Reel teraudit: 18. Skor rata-rata 20 terakhir (1-5): hook 3.39, pembawaan 3.28, 
 Prioritas perbaikan: tampilan, pembawaan, kalimat
 
 ## Keputusan yang dipasang otomatis
-- Pelajaran naskah (masuk prompt): Gunakan hook yang memicu konflik atau anomali data yang ekstrem di 3 detik pertama untuk menghentikan jempol penonton.; Gunakan kalimat pembuka yang langsung menantang asumsi atau memberikan celah rasa penasaran yang tajam pada 3 detik pertama.; Pastikan teks berada di area aman tengah atas untuk menghindari gangguan elemen aplikasi.; Pastikan kotak elemen UI tidak menutupi objek visual utama dan tetap berada di dalam area aman.; Pastikan seluruh teks utama berada di dalam safe zone vertikal agar tidak terpotong elemen antarmuka platform.
+- Pelajaran naskah (masuk prompt): Gunakan hook yang memicu konflik atau anomali data yang ekstrem di 3 detik pertama untuk menghentikan jempol penonton.; Gunakan kalimat pembuka yang langsung menantang asumsi atau memberikan celah rasa penasaran yang tajam pada 3 detik pertama.
 - Dijeda dari pilihan: {"pembuka": ["klaim"], "penutup": ["loop"], "nada": ["hangat"], "belokan": ["pelaku_tak_terduga"], "caption": ["satu_cerita"]}
+
+## Backlog visual/audio (dikerjakan riset harian)
+- -
 
 ## Variasi
 - pembuka: 'klaim' dipakai 4/8 reel terakhir

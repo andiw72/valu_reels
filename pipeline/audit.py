@@ -49,8 +49,9 @@ Kembalikan JSON:
  "temuan": {"<dimensi>": ["..."]},           // maks 2 per dimensi, hanya bila skor < 5
  "cacat_tampilan_berat": true/false,          // teks terpotong/tumpang tindih yang mengganggu baca
  "kalimat_bermasalah": ["kalimat asli", ...], // maks 3
- "aturan": ["aturan umum singkat untuk reel berikutnya", ...]  // maks 2, berlaku umum, bukan khusus topik ini
-}"""
+ "aturan": [{"bidang": "naskah|visual|audio", "teks": "aturan umum singkat untuk reel berikutnya"}]  // maks 2, berlaku umum
+}
+Bila data pembawaan/efek suara kosong (reel lama), jangan menilai rendah karena datanya kosong; nilai dari yang terlihat saja."""
 
 
 def _gh(path, raw=False):
@@ -113,9 +114,15 @@ def audit_reel(r):
             "naskah_per_adegan": meta.get("naskah"), "fakta": (meta.get("spec") or {}).get("fakta") or meta.get("fakta"),
             "caption": (meta.get("caption") or "")[:400]}
     gb = [lembar(vid, float(meta.get("durasi") or 30))] if vid else []
-    _, teks = gemini.tanya(RUBRIK + "\n\nDATA REEL:\n" + json.dumps(info, ensure_ascii=False, default=str)[:12000]
-                           + ("\n\nGambar: lembar 9 frame berurutan (kiri-kanan, atas-bawah)." if gb else ""), as_json=True, gambar=gb)
-    h = json.loads(teks)
+    p = (RUBRIK + "\n\nDATA REEL:\n" + json.dumps(info, ensure_ascii=False, default=str)[:12000]
+         + ("\n\nGambar: lembar 9 frame berurutan (kiri-kanan, atas-bawah)." if gb else ""))
+    for coba in range(3):  # JSON model kadang rusak: ulangi
+        _, teks = gemini.tanya(p, as_json=True, gambar=gb)
+        try:
+            h = json.loads(teks); break
+        except ValueError:
+            if coba == 2:
+                raise
     h.update(id=r["id"], topik=r.get("topik"), kategori=r.get("kategori"), heuristik=cek_kalimat(kal),
              visual=(r.get("pembawaan") or {}).get("visual"), qa=meta.get("qa"))
     if vid:
@@ -207,7 +214,12 @@ def putuskan(hasil, riw, views):
         if vis and sum(xs[-6:]) >= 2:
             larang.setdefault("visual", []).append(vis)
     # aturan yang muncul di >= 2 reel (mirip) -> pelajaran naskah
-    semua = [a for h in hasil[-30:] for a in (h.get("aturan") or [])]
+    def _teks(a, bidang):
+        if isinstance(a, dict):
+            return a.get("teks") if a.get("bidang") == bidang else None
+        return a if bidang == "naskah" and not re.search(r"area aman|safe zone|teks|kotak|layar|frame|visual", a, re.I) else None
+    semua = [t for h in hasil[-30:] for a in (h.get("aturan") or []) if (t := _teks(a, "naskah"))]
+    backlog = [t for h in hasil[-30:] for a in (h.get("aturan") or []) for b in ("visual", "audio") if (t := _teks(a, b))]
     pel = []
     for a in semua:
         if sum(_sama(a, b) for b in semua) >= 2 and not any(_sama(a, p) for p in pel):
@@ -216,7 +228,11 @@ def putuskan(hasil, riw, views):
     rata = {d: round(statistics.mean([h["skor"][d] for h in hasil[-20:] if (h.get("skor") or {}).get(d)]), 2)
             for d in DIM if any((h.get("skor") or {}).get(d) for h in hasil[-20:])}
     prior = sorted(rata, key=lambda d: rata[d] - 0.5 * max(0, rho.get(d) or 0))[:3]
-    kep = {"pelajaran": pel[:8], "larang": larang, "prioritas": prior, "skor_rata": rata, "korelasi_views": rho, "n_korelasi": n,
+    bl = []
+    for a in backlog:
+        if not any(_sama(a, x) for x in bl):
+            bl.append(a)
+    kep = {"pelajaran": pel[:6], "backlog_visual_audio": bl[:10], "larang": larang, "prioritas": prior, "skor_rata": rata, "korelasi_views": rho, "n_korelasi": n,
            "variasi": var_temuan}
     json.dump(kep, open(F_KEP, "w"), ensure_ascii=False, indent=1)
     return kep
@@ -229,6 +245,7 @@ def laporan(hasil, kep):
          "## Keputusan yang dipasang otomatis",
          "- Pelajaran naskah (masuk prompt): " + ("; ".join(kep["pelajaran"]) or "-"),
          "- Dijeda dari pilihan: " + (json.dumps(kep["larang"], ensure_ascii=False) if kep["larang"] else "-"),
+         "", "## Backlog visual/audio (dikerjakan riset harian)", *[f"- {x}" for x in kep.get("backlog_visual_audio") or ["-"]],
          "", "## Variasi", *[f"- {x}" for x in kep["variasi"] or ["tidak ada yang dominan"]],
          "", f"## QC dan skor vs views (Spearman, n={kep['n_korelasi']})",
          *[f"- {k}: {v}" for k, v in kep["korelasi_views"].items() if v is not None],
