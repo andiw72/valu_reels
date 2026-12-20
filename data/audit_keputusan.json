@@ -3,7 +3,10 @@
   "Gunakan hook yang memicu konflik atau anomali data yang ekstrem di 3 detik pertama untuk menghentikan jempol penonton.",
   "Gunakan kalimat pembuka yang langsung menantang asumsi atau memberikan celah rasa penasaran yang tajam pada 3 detik pertama."
  ],
- "backlog_visual_audio": [],
+ "backlog_visual_audio": [
+  "Pastikan posisi teks subtitle berada di area aman (safe zone) dan tidak terpotong di bagian bawah frame.",
+  "Selaraskan jenis musik latar dengan tingkat serius topik investasi agar tidak terkesan terlalu santai."
+ ],
  "larang": {
   "pembuka": [
    "klaim"
@@ -27,26 +30,26 @@
   "kalimat"
  ],
  "skor_rata": {
-  "hook": 3.39,
-  "pembawaan": 3.28,
-  "materi": 3.5,
-  "tampilan": 2.67,
-  "kalimat": 3.22,
-  "alur": 3.56
+  "hook": 3.5,
+  "pembawaan": 3.45,
+  "materi": 3.65,
+  "tampilan": 2.75,
+  "kalimat": 3.35,
+  "alur": 3.75
  },
  "korelasi_views": {
-  "lufs": -0.08,
+  "lufs": -0.21,
   "asr": null,
-  "durasi": 0.18,
-  "avg_watch": 0.81,
-  "hook": 0.26,
-  "pembawaan": 0.45,
-  "materi": 0.21,
-  "tampilan": 0.34,
-  "kalimat": 0.05,
-  "alur": 0.37
+  "durasi": 0.21,
+  "avg_watch": 0.79,
+  "hook": 0.13,
+  "pembawaan": 0.28,
+  "materi": 0.09,
+  "tampilan": 0.25,
+  "kalimat": -0.04,
+  "alur": 0.23
  },
- "n_korelasi": 16,
+ "n_korelasi": 18,
  "variasi": [
   "pembuka: 'klaim' dipakai 4/8 reel terakhir",
   "pembuka: 'klaim' 3 reel berturut-turut",

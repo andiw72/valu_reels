@@ -1,6 +1,6 @@
 # Audit ideal reel (pipeline/audit.py)
 
-Reel teraudit: 18. Skor rata-rata 20 terakhir (1-5): hook 3.39, pembawaan 3.28, materi 3.5, tampilan 2.67, kalimat 3.22, alur 3.56
+Reel teraudit: 21. Skor rata-rata 20 terakhir (1-5): hook 3.5, pembawaan 3.45, materi 3.65, tampilan 2.75, kalimat 3.35, alur 3.75
 Prioritas perbaikan: tampilan, pembawaan, kalimat
 
 ## Keputusan yang dipasang otomatis
@@ -8,7 +8,8 @@ Prioritas perbaikan: tampilan, pembawaan, kalimat
 - Dijeda dari pilihan: {"pembuka": ["klaim"], "penutup": ["loop"], "nada": ["hangat"], "belokan": ["pelaku_tak_terduga"], "caption": ["satu_cerita"]}
 
 ## Backlog visual/audio (dikerjakan riset harian)
-- -
+- Pastikan posisi teks subtitle berada di area aman (safe zone) dan tidak terpotong di bagian bawah frame.
+- Selaraskan jenis musik latar dengan tingkat serius topik investasi agar tidak terkesan terlalu santai.
 
 ## Variasi
 - pembuka: 'klaim' dipakai 4/8 reel terakhir
@@ -21,18 +22,44 @@ Prioritas perbaikan: tampilan, pembawaan, kalimat
 - kategori: 'simulasi' dipakai 10/14 reel terakhir
 - kategori: 'simulasi' 3 reel berturut-turut
 
-## QC dan skor vs views (Spearman, n=16)
-- lufs: -0.08
-- durasi: 0.18
-- avg_watch: 0.81
-- hook: 0.26
-- pembawaan: 0.45
-- materi: 0.21
-- tampilan: 0.34
-- kalimat: 0.05
-- alur: 0.37
+## QC dan skor vs views (Spearman, n=18)
+- lufs: -0.21
+- durasi: 0.21
+- avg_watch: 0.79
+- hook: 0.13
+- pembawaan: 0.28
+- materi: 0.09
+- tampilan: 0.25
+- kalimat: -0.04
+- alur: 0.23
 
 ## Temuan per reel (terbaru dulu)
+### 2026-12-20-a kasta_emiten [kasta] hook:4 pembawaan:4 materi:5 tampilan:5 kalimat:4 alur:5
+- hook: Kalimat pertama 'Ini bagian 8 kasta saham di bursa' kurang memberikan taruhan atau rasa penasaran yang kuat bagi audiens.
+- pembawaan: Musik ceria yang digunakan kurang pas untuk topik hierarki atau kasta saham yang bernuansa serius.
+- kalimat: Kalimat pembuka menggantung dan terpotong antar frame ('Ini bagian 8 kasta...' lalu bersambung di frame berikutnya).
+- kalimat: Ini bagian 8 kasta saham di bursa.
+- heuristik: terlalu padat angka (3): **80** dari **150** saham masuk ke indeks IDX80.
+- heuristik: terlalu padat angka (3): **45** dari **80** saham terpilih masuk ke dalam indeks LQ45.
+- heuristik: terlalu padat angka (3): **30** dari **45** saham masuk kasta puncak IDX30.
+### 2026-12-18-d7 trading_ai [clay] hook:4 pembawaan:4 materi:5 tampilan:3 kalimat:4 alur:5
+- hook: Frame pertama menggunakan teks 'Coba bayangkan' yang terpotong dan kurang kuat menahan jempol tanpa konteks visual yang langsung menohok.
+- pembawaan: Gaya visual clay cukup menarik, namun transisi teks dan grafik statistik terasa terlalu cepat dibaca.
+- tampilan: Teks subtitle bawah sering kali terpotong atau terlalu dekat dengan batas bawah layar (safe area), mengganggu keterbacaan.
+- tampilan: Box hitam statistik menutupi sebagian besar latar belakang clay 3D secara kaku sehingga visual terasa repetitif.
+- kalimat: Penggalan kalimat pada adegan akhir 'Penjual bot dan' menggantung tanpa kejelasan langsung di layar.
+- kalimat: Sekali kena batas stop, rugi 3% modal.
+- kalimat: Penjual bot dan biaya transaksi yang untung.
+### 2026-12-17-r1 dana_darurat [None] hook:4 pembawaan:5 materi:4 tampilan:3 kalimat:4 alur:4
+- hook: Kalimat pertama 'Pengeluaranmu Rp6.000.000 sebulan, aman?' cukup relevan, namun kurang memberikan taruhan ekstrem atau rasa penasaran yang mendalam bagi audiens yang sudah paham dasar investasi.
+- materi: Angka kelipatan dana darurat (3x, 6x, 12x) sudah umum diketahui audiens yang paham investasi, kurang menyajikan fakta baru yang berlawanan dengan intuisi.
+- tampilan: Terdapat teks pada frame bawah seperti 'turun.' dan 'menunggu' yang terpotong di bagian bawah layar atau bertumpuk dengan elemen visual.
+- tampilan: UI kotak hijau 'Rp18 juta.' pada frame ketiga menutupi sebagian objek visual karakter di bawahnya.
+- kalimat: Penggunaan rujukan kata 'ini' pada kalimat 'ini bikin' kurang jelas merujuk pada kebiasaan yang mana tanpa konteks kalimat sebelumnya.
+- alur: Transisi dari pembahasan angka patokan dana darurat ke kriteria tempat penyimpanan terasa agak melompat langsung tanpa jembatan narasi yang mulus.
+- kalimat: ini bikin
+- kalimat: Terakhir, pastikan nilainya tetap aman, tidak gampang turun.
+- CACAT TAMPILAN BERAT
 ### 2026-12-17-r6 simpanan_timpang [None] hook:4 pembawaan:3 materi:5 tampilan:2 kalimat:4 alur:4
 - hook: Kalimat pertama 'Rata-rata isi rekening kita cuma Rp1,7 juta' berhasil memancing rasa penasaran, namun frame pertama kurang kuat secara visual karena teks tertutup objek game.
 - pembawaan: Data pembawaan kosong, tidak ada informasi audio atau musik latar yang terdeteksi untuk mendukung ritme visual.
@@ -179,44 +206,3 @@ Prioritas perbaikan: tampilan, pembawaan, kalimat
 - kalimat: Mulai cek **mutasi rekening** malam ini.
 - heuristik: terlalu padat angka (3): **4 langganan** **Rp59.000 per bulan** jadi **Rp2.800.000**.
 - CACAT TAMPILAN BERAT
-### 2026-12-14-q4 wapres_lhkpn [None] hook:3 pembawaan:3 materi:3 tampilan:2 kalimat:3 alur:3
-- hook: Pertanyaan 'Kamu tahu Andi?' di awal kurang spesifik untuk menarik perhatian penonton yang sudah paham dasar investasi.
-- pembawaan: Tidak ada efek suara dan variasi tempo yang dinamis untuk menjaga retensi penonton sepanjang video.
-- materi: Fakta tentang LHKPN pejabat sudah umum dibahas dan tidak memberikan sudut pandang yang sangat berlawanan intuisi.
-- tampilan: Teks subtitle utama di bagian bawah sering kali bertumpuk atau terlalu dekat dengan elemen visual latar belakang sehingga kontrasnya kurang optimal.
-- tampilan: Terdapat pengulangan teks kotak 'Rp1,7 triliun' di bagian atas yang terkesan memenuhi layar tanpa fungsi informasi baru yang esensial.
-- kalimat: Penggunaan frasa 'Dia resmi jadi Wakil Presiden' keliru secara fakta hukum/politik terkini bagi penonton yang kritis.
-- alur: Transisi dari pembahasan aset pejabat di awal langsung beralih ke rumus keuangan pribadi terasa agak melompat di tengah durasi.
-- kalimat: Dia resmi jadi Wakil Presiden.
-- kalimat: Hitung aset yang kamu punya.
-- CACAT TAMPILAN BERAT
-### 2026-12-14-q3 harga_wajar [None] hook:3 pembawaan:3 materi:2 tampilan:2 kalimat:3 alur:3
-- hook: Kalimat pembuka 'Kamu perhatikan saham PTRO Rp2.120?' terlalu pasif dan datar, tidak langsung melempar taruhan atau kontras ekstrem antara harga pasar dan valuasi aslinya.
-- hook: Frame pertama hanya menampilkan kartu harga standar tanpa visual pemantik rasa penasaran yang kuat untuk menghentikan jempol.
-- pembawaan: Durasi mencapai 95 detik tanpa efek suara sama sekali membuat ritme video terasa lambat dan menjemukan untuk format Reels.
-- pembawaan: Visual pekerja bengkel/mesin di latar belakang terasa generik dan kurang merepresentasikan konteks tambang/kontraktor EPC PTRO secara spesifik.
-- materi: Logika matematika keliru fatal: jika harga wajar Rp182 dan harga pasar Rp2.120, pasar berada >1.000% di atas harga wajar, bukan '91% di atas harga wajar' (terbalik menghitung diskon harga wajar dari harga pasar).
-- materi: Pada frame 4 dan 5 tercantum 'DATA 2026-12-11' yang tidak masuk akal karena mencantumkan tahun masa depan.
-- tampilan: Frame 5 mengalami teks tumpang tindih berat: teks 'cara 1' dan 'cara 2' serta angka 'Rp181' dan 'Rp183' bertumpuk menjadi satu sehingga tidak terbaca.
-- tampilan: Frame 4 menampilkan kartu grafik biru yang kosong melompong tanpa isi data di atas gambar timbangan.
-- kalimat: 'Posisi pasarnya 91% di atas harga wajar.' membingungkan dan salah secara perhitungan matematis.
-- kalimat: 'Pahami nilainya agar mudah dijual kembali.' keliru mengaitkan valuasi fundamental dengan likuiditas jual-beli saham.
-- kalimat: Penggunaan konjungsi 'Tapi ternyata' di adegan 3 dan 7 muncul tiba-tiba tanpa ada premis kontradiksi yang mendahuluinya.
-- alur: Setelah menyimpulkan harga wajar di adegan 4, alur melebar ke kas, dilusi saham, lalu kembali mengulang kesimpulan 'harga PTRO di atas harga wajar' di adegan 7.
-- alur: Penutup adegan 8 bergeser menjadi petuah normatif ('Minggu ini, biasakan memeriksa...') yang melemahkan fokus analisis inti saham PTRO.
-- kalimat: Posisi pasarnya 91% di atas harga wajar.
-- kalimat: Pahami nilainya agar mudah dijual kembali.
-- kalimat: Tapi ternyata, laba tahunan menentukan harganya.
-- CACAT TAMPILAN BERAT
-### 2026-12-14-q2 andai_nabung [None] hook:4 pembawaan:3 materi:3 tampilan:2 kalimat:3 alur:4
-- pembawaan: Suara AI ElevenLabs terdengar kurang natural pada beberapa penekanan angka.
-- pembawaan: Tidak ada efek suara transisi untuk mempertegas perubahan usia pada adegan.
-- materi: Pernyataan 'Rp110 juta... tanpa bunga bank' secara matematis (Rp10 ribu x 365 x 30) adalah Rp109,5 juta, pembulatan kurang tepat untuk audiens teliti.
-- materi: Simulasi menabung sejak lahir kurang relevan secara praktis bagi audiens dewasa penonton Reels.
-- tampilan: Terdapat kotak UI biru tua di tengah beberapa frame yang menutupi latar belakang visual secara kaku.
-- tampilan: Teks putih di bawah sering kali kurang kontras dengan latar belakang gambar yang terang.
-- kalimat: Simulasi ini bukti hebatnya waktu bekerja.
-- kalimat: Angka itu didapat tanpa bunga bank.
-- kalimat: Padahal dia belum pernah kerja sama sekali.
-- kalimat: Simulasi ini bukti hebatnya waktu bekerja.
-- kalimat: Angka itu didapat tanpa bunga bank.
