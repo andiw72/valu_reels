@@ -36,11 +36,11 @@ ANTREAN = [
     ("d7", "trading_ai", {}),  # permintaan pemilik 17 Des 2026 16:55: kenyataan trading pakai AI
     ("d5", "desember_ihsg", {}),  # sebelum Desember berakhir
     ("r6", "simpanan_timpang", {}),
-    ("d1", "pinjol_setahun", {"visual": "dunia"}),  # 20 Des 18:10: draf kertas 50 dtk diganti dunia gerak tumpuk
     ("r7", "rupiah_2027", {}),
     ("d3", "pajak_dividen", {}),  # sebelum batas investasi dividen 31 Maret
     ("r8", "wapres_lhkpn", {}),
     ("d2", "volatility_drag", {}),
+    ("d1", "pinjol_setahun", {"visual": "dunia"}),  # 20 Des 18:10: draf kertas 50 dtk diganti dunia gerak tumpuk
     ("r9", "berita_aksi", {}),
     ("d4", "biaya_kecil", {}),
     ("r10", "berita_makro", {"berita_link": "https://www.cnbcindonesia.com/news/20261211164840-4-793403/sudah-terserap-98-anggaran-subsidi-bbm-bisa-bengkak-ke-rp800-t"}),
@@ -123,7 +123,22 @@ def uji_frekuensi(hari):
     return a <= hari <= b and hari.weekday() in hr
 
 
+# Mode GAS (pemilik 20 Des 2026 18:13: "langsung upload sampai limit model di pipeline habis"): dalam jendela ini batas harian
+# dan batas antrean per hari dilepas, jarak antar posting 30 menit. Yang menghentikan hanya kuota model (naskah/TTS) dan jam tayang.
+GAS = (dt.datetime(2026, 12, 20, 18, 10, tzinfo=WIB), dt.datetime(2026, 12, 20, 21, 30, tzinfo=WIB))
+
+
+def gas(now):
+    return GAS[0] <= now <= GAS[1]
+
+
+def jarak_min(now):
+    return dt.timedelta(minutes=30) if gas(now) else JARAK_MIN
+
+
 def maks_hari(now):
+    if gas(now):
+        return 99
     return 3 if uji_frekuensi(now.date()) else MAKS_HARI
 
 
@@ -224,7 +239,7 @@ def antrean(now):
         _, sibuk_t = _jalan("terbit-rilis.yml")
         q_hari = sum(1 for r in riw if r.get("terbit") and str(r.get("id", "")).rsplit("-", 1)[-1] in {x[0] for x in ANTREAN}
                      and dt.datetime.fromisoformat(r["terbit"]).astimezone(WIB).date() == now.date())
-        if not sibuk_t and (not akhir_t or now - akhir_t >= JARAK_MIN) and terbit_hari_ini(now) < maks_hari(now) and q_hari < ANTREAN_PER_HARI:
+        if not sibuk_t and (not akhir_t or now - akhir_t >= jarak_min(now)) and terbit_hari_ini(now) < maks_hari(now) and (q_hari < ANTREAN_PER_HARI or gas(now)):
             picu("terbit-rilis.yml", {"id": st[berikut][1]})
     return True
 
@@ -264,7 +279,7 @@ def main():
                     continue  # di luar jam tayang: tunggu (slot yang lewat 21:30 gugur, tidak tayang tengah malam)
                 if posting:
                     akhir = terbit_terakhir()
-                    if akhir and now - akhir < JARAK_MIN:
+                    if akhir and now - akhir < jarak_min(now):
                         continue
                     if terbit_hari_ini(now) >= maks_hari(now):
                         continue
