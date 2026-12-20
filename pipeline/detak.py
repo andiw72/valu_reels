@@ -36,7 +36,7 @@ ANTREAN = [
     ("d7", "trading_ai", {}),  # permintaan pemilik 17 Des 2026 16:55: kenyataan trading pakai AI
     ("d5", "desember_ihsg", {}),  # sebelum Desember berakhir
     ("r6", "simpanan_timpang", {}),
-    ("d1", "pinjol_setahun", {}),
+    ("d1", "pinjol_setahun", {"visual": "dunia"}),  # 20 Des 18:10: draf kertas 50 dtk diganti dunia gerak tumpuk
     ("r7", "rupiah_2027", {}),
     ("d3", "pajak_dividen", {}),  # sebelum batas investasi dividen 31 Maret
     ("r8", "wapres_lhkpn", {}),
@@ -57,7 +57,7 @@ UJI = [("2026-12-13", 15, 30, {"topik": "berita_makro", "suara": "asli", "voxel"
 PRIORITAS = {"2026-12-12": ["c", "e", "k", "l"]}  # slot rutin menunggu reel prioritas hari itu
 # terbitkan reel yang sudah diproduksi tanpa posting: (tanggal, jam, menit, id reel)
 # 2026-12-12-e (Wapres) TIDAK diterbitkan: suaranya Chirp, pemilik 12 Des 17:56 hanya mau suara Gemini.
-TERBIT = [("2026-12-20", 17, 15, "2026-12-17-r1")]  # r1 versi render ulang (kamera clay diperbaiki); versi lama DhB5qGFzJTw sudah diarsipkan pemilik 17 Des 2026.
+TERBIT = [("2026-12-22", 15, 15, "2026-12-17-r1")]  # 20 Des tertahan maks 2/hari; dipindah ke Selasa (hari 3 reel)  # r1 versi render ulang (kamera clay diperbaiki); versi lama DhB5qGFzJTw sudah diarsipkan pemilik 17 Des 2026.
 # 2026-12-12-l (SIMP suara Chirp) TIDAK diterbitkan: pemilik 20:09 hanya mau suara Orus
 
 

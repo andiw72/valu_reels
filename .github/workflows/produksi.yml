@@ -28,6 +28,9 @@ on:
       berita_link:
         description: "Paksa artikel berita (topik berita_*)"
         default: ""
+      visual:
+        description: "Paksa visual (kosong = dipilih variasi), contoh dunia, nyata, ponsel"
+        default: ""
       otomatis:
         description: "Dipicu penjadwal detak (lewati bila slot hari ini sudah ada)"
         type: boolean
@@ -69,6 +72,7 @@ jobs:
       GAJI: ${{ inputs.gaji }}
       KODE: ${{ inputs.kode }}
       BERITA_LINK: ${{ inputs.berita_link }}
+      VISUAL: ${{ inputs.visual }}
     steps:
       - uses: actions/checkout@v4
       - name: Cek slot
