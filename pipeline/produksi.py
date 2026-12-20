@@ -25,6 +25,7 @@ import aturan
 import topik  # noqa: E402
 import tren as trenmod  # noqa: E402
 import rotasi  # noqa: E402
+import seri  # noqa: E402
 import angka  # noqa: E402
 
 WIB = dt.timezone(dt.timedelta(hours=7))
@@ -41,6 +42,10 @@ def pilih(tgl, slot, paksa=None):
     elif tgl.weekday() in HARI_WAJAR and slot == "a":
         nama = "harga_wajar"
         PILIHAN.update(kategori="harga_wajar")
+    elif rotasi.aktif(tgl) and seri.berikutnya(riw, tgl):  # seri bersambung: bagian berikutnya 1-3 hari setelah bagian sebelumnya (20 Des 2026)
+        nama = seri.berikutnya(riw, tgl)
+        PILIHAN.update(kategori=rotasi.kategori_dari({"topik_dasar": nama}), seri=True)
+        print(f"[seri] lanjut {nama}", flush=True)
     elif rotasi.aktif(tgl):  # rotasi mingguan 14 slot (pipeline/rotasi.py), mulai 14 Des 2026
         gg = rotasi.gugur(riw, tgl); st = rotasi.status(riw, tgl)
         t = trenmod.pilih_tren() if st["tren"]["sisa"] > 0 else None
@@ -352,7 +357,7 @@ def main():
         nk["caption"] = nk["caption"].strip() + f"\n\nSumber: {bahan['sumber']}."
     open(os.path.join(od, "caption.txt"), "w").write(nk["caption"].strip() + "\n")
     meta = {"id": rid, "tanggal": tgl.isoformat(), "slot": slot, "topik": bahan["topik"], "topik_dasar": nama, "kode": bahan.get("kode"), "kode_list": bahan.get("kode_list"), **PILIHAN,
-            "gaya": gaya, "suara": suara.suara_dipakai(sv), "visual": kw.get("visual"), "durasi": hasil_qa["durasi"], "naskah": nk["adegan"], "model_naskah": nk.get("model"), "pola_hook": nk.get("pola_hook"), "pembawaan": bahan.get("pembawaan"), "variasi": bahan.get("variasi"), "sfx": list(_sfx.PILIH),  # pilihan SFX untuk belajar (20 Des 2026)
+            "gaya": gaya, "suara": suara.suara_dipakai(sv), "visual": kw.get("visual"), "durasi": hasil_qa["durasi"], "naskah": nk["adegan"], "model_naskah": nk.get("model"), "pola_hook": nk.get("pola_hook"), "pembawaan": bahan.get("pembawaan"), "variasi": bahan.get("variasi"), "seri": bahan.get("seri"), "sfx": list(_sfx.PILIH),  # pilihan SFX untuk belajar (20 Des 2026)
             "suara_log": log, "qa": hasil_qa, "caption": nk["caption"], "judul_cover": nk.get("judul_cover"), "spec": spec}
     json.dump(meta, open(os.path.join(od, "meta.json"), "w"), ensure_ascii=False, indent=1)
     # Keputusan pemilik 9 Des 2026: posting tidak perlu terlalu ketat. Yang memblokir hanya cacat berat

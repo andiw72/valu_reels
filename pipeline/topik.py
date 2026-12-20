@@ -1009,6 +1009,8 @@ def buat(nama, seed, visual="cerita", **kw):
                 a["tpl"] = "cerita"
                 a["data"] = {"tokoh": tk, "kartu": {"label": "intinya", "nilai": "Simpan ini."}, "eks": ["datar", "bingung", "senang"]}
                 a["arah"] = f"{tk['nama']} menyampaikan pelajarannya ke penonton. " + a["arah"]
+    import seri  # seri bersambung (20 Des 2026): teaser bagian berikutnya / rujukan bagian sebelumnya
+    b = seri.tandai(nama, b)
     for a in b["adegan"]:  # hapus kunci kosong
         a["data"] = {k: v for k, v in a["data"].items() if v is not None}
     return b
