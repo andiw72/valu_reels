@@ -29,6 +29,8 @@ DIMENSI = {
     "pembuka": ["angka", "tanya", "klaim", "janji"],
     "penutup": ["rekap", "loop", "tanya"],
     "nada": ["lugas", "penasaran", "hangat", "serius"],
+    "belokan": ["angka_berbalik", "anggapan_terbalik", "biaya_tersembunyi", "pelaku_tak_terduga"],
+    "caption": ["tanya", "angka", "satu_cerita", "daftar"],
     # audio
     "tempo": [1.04, 1.08, 1.12],
     "musik": ["tenang", "tegang", "ceria", "minimal"],
@@ -38,6 +40,7 @@ DIMENSI = {
     "pola": [0, 1, 2],
     "kartu": [0, 1],
     "potong": [0, 1],  # 1 = ganti sudut kamera di tengah adegan 3D (lebih banyak potongan)
+    "papan": [0, 1],   # 1 = papan angka besar per babak (referensi cerita segaladuit/ceritaunikmu, 20 Des 2026)
 }
 
 ARAH = {
@@ -65,6 +68,18 @@ ARAH = {
         "hangat": "Nada hangat, seperti teman bercerita.",
         "serius": "Nada serius dan tenang, seperti analis.",
     },
+}
+ARAH["belokan"] = {
+    "angka_berbalik": "Plot twist di tengah: angka yang tadinya terlihat menguntungkan ternyata berbalik merugikan (atau sebaliknya), dari FAKTA.",
+    "anggapan_terbalik": "Plot twist di tengah: yang dianggap aman/benar oleh kebanyakan orang ternyata kebalikannya, dibuktikan FAKTA.",
+    "biaya_tersembunyi": "Plot twist di tengah: ada biaya, potongan, atau syarat tersembunyi yang mengubah hasil, dari FAKTA.",
+    "pelaku_tak_terduga": "Plot twist di tengah: pihak yang paling diuntungkan/dirugikan ternyata bukan yang penonton kira.",
+}
+ARAH["caption"] = {
+    "tanya": "CAPTION: baris pertama pertanyaan pendek yang memancing jawaban satu kata.",
+    "angka": "CAPTION: baris pertama satu angka paling mengejutkan dari FAKTA.",
+    "satu_cerita": "CAPTION: baris pertama satu kalimat cerita/situasi sehari-hari penonton.",
+    "daftar": "CAPTION: 2-3 baris berawalan nomor yang merangkum inti, lalu ajakan komentar.",
 }
 GAYA_SUARA = {
     "lugas": "Crisp, fast, matter-of-fact delivery.",
@@ -121,7 +136,7 @@ def pilih(seed, riwayat, tetap=None, garam=""):
 
 def arah(v, bedah=False):
     """Teks prompt naskah. Bedah saham punya struktur tetap (kartu.bedah_saham): hanya pembuka, nada, penutup."""
-    k = ["pembuka", "nada", "penutup"] if bedah else ["struktur", "pembuka", "nada", "penutup"]
+    k = ["pembuka", "nada", "penutup", "caption"] if bedah else ["struktur", "pembuka", "belokan", "nada", "penutup", "caption"]
     t = " ".join(ARAH[x][v[x]] for x in k if v.get(x) in ARAH[x])
     return "VARIASI REEL INI (wajib, jangan sama dengan reel lain): " + t if t else ""
 

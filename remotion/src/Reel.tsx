@@ -9,12 +9,17 @@ import {KartuVoxel, Panel, VSpec, VoxelAdegan} from './voxel';
 import {SSpec, SinemaLabel, SinemaLayer, Ticker} from './sinema';
 import {CSpec, ClayLayer} from './clay';
 import {TSpec, TierLayer} from './tier';
-import {G2, Gaya2D, Notif} from './gaya2d';
+import {G2, Gaya2D, Notif, Papan} from './gaya2d';
 
 export type Scene = {tpl: string; dur: number; caps: Cap[]; data: any; warna?: string};
-export type Spec = {id: string; fps: number; tekan?: {at: number; tahan: number}[]; scenes: Scene[]; audio: string; disclaimer?: string; glow?: string; latar?: string; voxel?: VSpec; sinema?: SSpec; clay?: CSpec; tier?: TSpec; gaya2d?: G2};
+export type Spec = {id: string; fps: number; tekan?: {at: number; tahan: number}[]; scenes: Scene[]; audio: string; disclaimer?: string; glow?: string; latar?: string; voxel?: VSpec; sinema?: SSpec; clay?: CSpec; tier?: TSpec; gaya2d?: G2; papan?: {warna?: string | null}};
 
 const WEIGHTS: [string, string][] = [['500', 'Medium'], ['600', 'SemiBold'], ['700', 'Bold'], ['800', 'ExtraBold'], ['900', 'Black']];
+
+const PapanSeq: React.FC<{sc: Scene; babak: number; warna?: string | null}> = ({sc, babak, warna}) => {
+  const {fps} = useVideoConfig(); const f = useCurrentFrame();
+  return <Papan caps={sc.caps as any} t={f / fps} babak={babak} accent={warna ?? '#F2B544'} />;
+};
 
 const Body: React.FC<{sc: Scene; first: boolean; voxel?: boolean; g2?: G2}> = ({sc, first, voxel, g2}) => {
   const f = useCurrentFrame(); const {fps} = useVideoConfig(); const T = TPL[sc.tpl];
@@ -70,6 +75,7 @@ export const Reel: React.FC<{spec: Spec}> = ({spec}) => {
         return (
           <Sequence key={i} from={Math.round(starts[i] * fps)} durationInFrames={Math.round(sc.dur * fps) + (last ? 0 : Math.round(XFADE * fps))} name={`${i}-${sc.tpl}`}>
             <SceneShell dur={sc.dur} last={last} first={i === 0}><Body sc={sc} first={i === 0} voxel={!!spec.voxel || !!spec.sinema || !!spec.clay} g2={spec.gaya2d} /></SceneShell>
+            {spec.papan && !spec.tier && (sc.tpl === 'sinema' || sc.tpl === 'cerita') && <PapanSeq sc={sc} babak={i + 1} warna={spec.papan.warna} />}
           </Sequence>
         );
       })}

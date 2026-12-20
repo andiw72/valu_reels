@@ -257,7 +257,7 @@ def main():
                                       ([{"aksi": "lambai", "baju": "biru", "jilbab": False}] if i == 0 else []))}
                            for i, x in enumerate(bahan["sinema"]["adegan"])],
                 "ticker": bahan["sinema"].get("ticker"),
-                "gaya": pemb.get("visual") if pemb.get("visual") in ("kertas", "blueprint", "lowpoly") else "clay",
+                "gaya": pemb.get("visual") if pemb.get("visual") in ("kertas", "blueprint", "lowpoly", "nyata") else "clay",
                 "ragam": {k: (bahan.get("variasi") or {}).get(k) for k in ("fov", "tinggi", "potong")}}
     if bahan.get("sinema") and not clay:  # gaya sinematik: gambar dibuat setelah suara jadi (kuota suara habis = tidak membuang kuota gambar)
         import gambar
@@ -292,6 +292,8 @@ def main():
         spec["sinema"] = sinema; spec.pop("latar", None)
     if clay:
         spec["clay"] = clay; spec.pop("latar", None); spec.pop("sinema", None)
+    if (bahan.get("variasi") or {}).get("papan"):  # papan angka per babak (variasi, 20 Des 2026)
+        spec["papan"] = {"warna": bahan["variasi"].get("aksen")}
     if pemb.get("visual") in aturan.VISUAL_2D:  # gaya non-3D (20 Des 2026): ponsel/terminal, isi tetap template data
         vr = bahan.get("variasi") or {}
         spec["gaya2d"] = {"jenis": pemb["visual"], "judul": aturan.JUDUL_2D.get(pemb.get("subjenis")), "warna": vr.get("aksen"),

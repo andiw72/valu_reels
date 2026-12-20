@@ -790,6 +790,10 @@ TOPIK.update(daging.PEMBUAT)
 import selingan  # noqa: E402
 TOPIK.update(selingan.PEMBUAT)
 KATEGORI_BARU.update(selingan.KAT)
+# aturan main bursa (20 Des 2026, kategori baru dari riset): mekanisme BEI yang berubah 2025-2026
+import aturan_main  # noqa: E402
+TOPIK.update(aturan_main.PEMBUAT)
+KATEGORI_BARU.update(aturan_main.KAT)
 # topik pemula yang tidak lagi diputar otomatis (masih bisa dipaksa lewat antrean/jadwal)
 PEMULA = {"dana_darurat", "checklist", "anggaran_503020", "target_tabungan", "jajan_harian", "gaji_habis", "langganan", "mitos_fakta",
           "mulai_umur", "inflasi", "harga_waktu", "untung_jualan", "gaji_pertama"}

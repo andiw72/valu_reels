@@ -197,10 +197,10 @@ export const Captions: React.FC<{caps: Cap[]; accent: string}> = ({caps, accent}
   // satu baris: ukuran huruf mengecil bila teks panjang, tidak pernah turun baris
   const size = Math.max(48, Math.min(84, Math.floor(bw / Math.max(1, (txt.length + row.kata.filter((x) => x.k).length * 1.2) * 0.58))));
   const out = interpolate(t, [row.end - 0.06, row.end], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
-  const pantul = Easing.out(Easing.back(2.6));
+  const pantul = Easing.out(Easing.back(1.8));  // 2.6 membuat kata membesar ~25% dan menempel ke tetangga ("Putrilangsung", 20 Des 2026)
   return (
     <div style={{position: 'absolute', left: Z.x0, width: bw, top: Z.capY0, height: Z.capY1 - Z.capY0, display: 'flex', flexWrap: 'nowrap',
-      whiteSpace: 'nowrap', justifyContent: 'center', alignItems: 'center', gap: '0 22px', fontFamily: FONT, fontSize: size, fontWeight: 900,
+      whiteSpace: 'nowrap', justifyContent: 'center', alignItems: 'center', gap: '0 0.36em', fontFamily: FONT, fontSize: size, fontWeight: 900,
       lineHeight: 1.1, opacity: out}}>
       {row.kata.map((o, i) => {
         const a = Math.max(row.at, o.at - 0.03);

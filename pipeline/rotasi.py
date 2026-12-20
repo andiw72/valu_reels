@@ -31,6 +31,7 @@ KUOTA = {  # kategori: kali per minggu
     "tokoh": 1,         # tokoh politik/pengusaha dan dampaknya ke emiten
     "simulasi": 1,      # hitungan/simulasi tanpa tokoh (pengganti cerita karakter, 12 Des 2026)
     "selingan": 2,      # selingan kasta (simulasi gabung-naik-tingkat), pemilik 17 Des 2026 17:01: "minimal 1x 2x"
+    "aturan_main": 1,   # aturan main bursa (gocap Rp1, trading halt, fraksi harga), 20 Des 2026
 }
 INSTRUMEN = ["crypto", "emas", "rdpu", "komoditas", "obligasi"]  # obligasi: kupon, yield, harga (tambahan pemilik 11 Des 2026)
 BERITA_KATEGORI = {"rupiah_2027": "makro", "wapres_lhkpn": "tokoh", "berita_makro": "makro", "berita_tokoh": "tokoh", "berita_prabowo": "makro",

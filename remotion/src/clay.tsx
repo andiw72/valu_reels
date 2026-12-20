@@ -14,7 +14,7 @@ export type CTokoh = {aksi?: 'diam' | 'lambai' | 'tunjuk' | 'senang' | 'sedih' |
 export type CAdegan = {set: CSet; luar?: boolean; tokoh?: CTokoh[]; gerak?: 'masuk' | 'keluar' | 'kiri' | 'kanan'; waktu?: 'pagi' | 'sore' | 'malam'; seed?: number};
 // gaya 3D (pemilik 20 Des 2026: tidak semua animasi harus clay; referensi "10 gaya animasi Claude"): clay, kertas (potongan kertas/toon),
 // blueprint (garis biru teknis), lowpoly (bidang bersudut), neon (gelap bercahaya). Dunia, tokoh, dan kamera sama; bahan dan cahaya beda.
-export type CGaya = 'clay' | 'kertas' | 'blueprint' | 'lowpoly' | 'neon';  // neon diuji 20 Des 2026: dinding ikut menyala, tidak dipakai
+export type CGaya = 'clay' | 'kertas' | 'blueprint' | 'lowpoly' | 'neon' | 'nyata';  // neon diuji 20 Des 2026: dinding ikut menyala, tidak dipakai
 // ragam per reel (variasi.py, 20 Des 2026): fov dan tinggi kamera digeser; potong=1: ganti sudut kamera di tengah adegan
 // (sering ganti sudut 5,81x vs sudut tetap 1,46x views, Blossom Nov 2026).
 export type CRagam = {fov?: number | null; tinggi?: number | null; potong?: number | null};
@@ -55,6 +55,9 @@ const clay = (warna: string) => {
     else if (GAYA === 'blueprint') m = new THREE.MeshBasicMaterial({color: '#2F74C4', transparent: true, opacity: 0.5});
     else if (GAYA === 'lowpoly') m = new THREE.MeshStandardMaterial({color: new THREE.Color(warna).offsetHSL(0, 0.08, 0.04), roughness: 0.7, metalness: 0, flatShading: true});
     else if (GAYA === 'neon') m = new THREE.MeshStandardMaterial({color: '#07081A', emissive: warna, emissiveIntensity: 0.3, roughness: 0.35, metalness: 0.3});
+    // nyata (referensi Blender 20 Des 2026: bahan tidak polos, variasi kasar/kotor): roughnessMap + bump lebih kuat, warna sedikit redup
+    else if (GAYA === 'nyata') m = new THREE.MeshStandardMaterial({color: new THREE.Color(warna).multiplyScalar(0.9), roughness: 0.8, roughnessMap: bump(),
+      metalness: 0.02, bumpMap: bump(), bumpScale: 0.04});
     else m = new THREE.MeshStandardMaterial({color: warna, roughness: 0.92, metalness: 0, bumpMap: bump(), bumpScale: 0.018});
     mats.set(key, m);
   }
@@ -327,13 +330,14 @@ const Adegan3D: React.FC<{a: CAdegan; tl: number; dur: number; w: number; h: num
   // kamera: tinggi 3/4 ke bawah (khas diorama), bergerak pelan
   const jarak = (g === 'masuk' ? 13.5 - 2.2 * e : g === 'keluar' ? 11.3 + 2.2 * e : 12.4) * (potong ? 0.84 : 1);
   const sudut = (g === 'kiri' ? 0.35 - 0.7 * e : g === 'kanan' ? -0.35 + 0.7 * e : 0.18 - 0.1 * e) * (potong ? -1.6 : 1);
-  const tinggi = (4.6 - 0.6 * e) * (RAGAM.tinggi ?? 1) * (potong ? 0.8 : 1);
+  // nyata: kamera setinggi mata (lensa lebar, menatap lurus), bukan sudut atas
+  const tinggi = (GAYA === 'nyata' ? 1.9 - 0.2 * e : (4.6 - 0.6 * e) * (RAGAM.tinggi ?? 1)) * (potong ? 0.8 : 1);
   const dekat = LUAR.has(a.set) ? 1 : 0.82;
   const cam: V3 = [Math.sin(sudut) * jarak * dekat, tinggi * dekat, Math.cos(sudut) * jarak * dekat];
   const [l1, l2] = LANGIT_GAYA[GAYA] ?? LANGIT[waktu];
   return (
     <AbsoluteFill style={{background: `linear-gradient(180deg, ${l1} 0%, ${l2} 70%)`}}>
-      <ThreeCanvas width={w} height={h} shadows camera={{fov: RAGAM.fov ?? 30, position: cam, near: 0.1, far: 100}}
+      <ThreeCanvas width={w} height={h} shadows camera={{fov: GAYA === 'nyata' ? 42 : RAGAM.fov ?? 30, position: cam, near: 0.1, far: 100}}
         gl={{antialias: true, toneMapping: THREE.ACESFilmicToneMapping, outputColorSpace: THREE.SRGBColorSpace, preserveDrawingBuffer: true}}
         onCreated={({camera}) => camera.lookAt(0, 0.5, 0)}>{/* sama dengan CamLook: still dan video harus sama */}
         <CamLook p={cam} />
