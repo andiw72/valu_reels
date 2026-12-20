@@ -68,7 +68,10 @@ def gh(*a):
 def jatuh_tempo(now):
     """Daftar (workflow, waktu jatuh tempo terakhir <= now, inputs)."""
     hari = now.date(); out = []
-    for jam, mnt, slot in ((11, 17, "a"), (19, 17, "b")):  # slot b 19:17 sejak 12 Des 2026 (puncak penonton malam)
+    slots = [(11, 17, "a"), (19, 17, "b")]  # slot b 19:17 sejak 12 Des 2026 (puncak penonton malam)
+    if uji_frekuensi(hari):  # eksperimen 3 reel/hari (20 Des 2026): slot c 15:17 Selasa/Kamis/Sabtu
+        slots.append((15, 17, "c"))
+    for jam, mnt, slot in slots:
         t = dt.datetime.combine(hari, dt.time(jam, mnt), WIB)
         if t <= now:
             out.append(("produksi.yml", t, {"slot": slot, "posting": "true", "otomatis": "true"}))
@@ -107,6 +110,21 @@ def jatuh_tempo(now):
 JENDELA = (7, 0), (21, 30)  # jam tayang yang boleh (WIB): reel yang terbit 23:00-05:00 kalah jauh (data 11-12 Des: ~210 views vs ~1.300)
 JARAK_MIN = dt.timedelta(hours=2, minutes=30)  # jarak minimal antar posting: dua reel berdekatan saling memakan jangkauan
 MAKS_HARI = 2  # maksimal posting per hari WIB (diagnosa 16 Des 2026: 14 Des terbit 7 reel, semua non-harga-wajar TURUN)
+# Eksperimen frekuensi (autopilot pemilik 20 Des 2026 02:17 "perbaiki jadwal dari self-learning"). Data 37 reel sampai 20 Des:
+# median views per reel 292 (1 reel/hari, n=4), 612 (2/hari, n=6), 1.524 (3/hari, n=9), 217 (4+/hari, n=10). Sampel kecil dan
+# bercampur topik, jadi diuji terkendali: hari Selasa/Kamis/Sabtu 21 Des 2026-3 Jan 2027 boleh 3 reel (slot c 15:17), hari lain tetap 2.
+# Evaluasi 4 Jan 2027 (riset harian): bandingkan median views per reel dan total views per hari antara hari 3 dan hari 2;
+# pertahankan bila median per reel tidak turun > 20% dan total per hari naik, kalau tidak kembalikan ke 2.
+UJI_FREKUENSI = (dt.date(2026, 12, 21), dt.date(2027, 1, 3), {1, 3, 5})
+
+
+def uji_frekuensi(hari):
+    a, b, hr = UJI_FREKUENSI
+    return a <= hari <= b and hari.weekday() in hr
+
+
+def maks_hari(now):
+    return 3 if uji_frekuensi(now.date()) else MAKS_HARI
 
 
 def terbit_hari_ini(now):
@@ -206,7 +224,7 @@ def antrean(now):
         _, sibuk_t = _jalan("terbit-rilis.yml")
         q_hari = sum(1 for r in riw if r.get("terbit") and str(r.get("id", "")).rsplit("-", 1)[-1] in {x[0] for x in ANTREAN}
                      and dt.datetime.fromisoformat(r["terbit"]).astimezone(WIB).date() == now.date())
-        if not sibuk_t and (not akhir_t or now - akhir_t >= JARAK_MIN) and terbit_hari_ini(now) < MAKS_HARI and q_hari < ANTREAN_PER_HARI:
+        if not sibuk_t and (not akhir_t or now - akhir_t >= JARAK_MIN) and terbit_hari_ini(now) < maks_hari(now) and q_hari < ANTREAN_PER_HARI:
             picu("terbit-rilis.yml", {"id": st[berikut][1]})
     return True
 
@@ -248,7 +266,7 @@ def main():
                     akhir = terbit_terakhir()
                     if akhir and now - akhir < JARAK_MIN:
                         continue
-                    if terbit_hari_ini(now) >= MAKS_HARI:
+                    if terbit_hari_ini(now) >= maks_hari(now):
                         continue
                 if not sudah_jalan(wf, t, inp):
                     picu(wf, inp)

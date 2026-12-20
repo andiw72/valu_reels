@@ -456,3 +456,15 @@ Data `data/diagnosa.md` (16 Des 21:57 WIB) + `data/riwayat.jsonl`:
 - Render: `--concurrency` bawaan sekarang = jumlah inti runner (`os.cpu_count()`, runner publik 4), dulu tetap 2. `CONC` tetap bisa menimpa.
 - Pengukuran permanen: `produksi.tahap()` mencetak `[waktu] <tahap> <detik>` (pilih, bahan, rencana, naskah, suara, siap_render, render, qa)
   dan menyimpannya di `meta.waktu` + `riwayat.waktu`, supaya tahap paling lambat terlihat per reel dan optimasi berikutnya berbasis data.
+## 20 Des 2026 (siang) — semua backlog arahan malam 19-20 Des
+- Gaya 3D `nyata`: kamera setinggi mata (tinggi 1,9, fov 42), bahan roughnessMap + bump 0,04; still dicek (meja dan kota, objek utuh).
+  Masuk daftar visual makro, tren, daging aturan, kenyataan pahit, simulasi utang, pemula, instrumen lindung; produksi meneruskannya ke clay.tsx.
+- Kategori baru `aturan_main` (kuota 1/minggu, subjenis `aturan_bursa`, visual terminal/blueprint/nyata, suara penuh): `gocap_hilang`
+  (harga minimum Rp1 sejak 28 Sep 2026, Kep-00136/BEI/09-2026), `trading_halt` (8%/15%/20%, Kep-00002/BEI/04-2025, kejadian 16 Okt 2026
+  PR 093/BEI.SPR/10-2026), `fraksi_harga` (idx.co.id). Persentase ARB sengaja tidak dipakai (sumber berbeda; BEI mengumumkan aturan 2027 sebelum 31 Des).
+- Seri bersambung `pipeline/seri.py`: rantai aturan_bursa (gocap, fraksi, halt) dan kasta (instrumen, emiten); teaser bagian berikutnya
+  di penutup, rujukan bagian sebelumnya di pembuka, bagian berikutnya dipilih otomatis 1-3 hari setelahnya; nomor bagian masuk FAKTA.
+- Papan angka per babak (variasi `papan`), dimensi variasi `caption` dan `belokan`, subtitle tidak menempel (gap 0,36em).
+- Eksperimen frekuensi: slot c 15:17 WIB Selasa/Kamis/Sabtu 21 Des 2026-3 Jan 2027 (maks 3/hari hari itu). Dasar: median views per reel
+  292/612/1.524/217 untuk 1/2/3/4+ reel per hari (37 reel, sampel kecil). Evaluasi 4 Jan 2027 di riset harian.
+- Jalur "ide dari postingan orang" dan evaluasi terjadwal ditulis di docs/riset-harian.md. Openverse dicoret (sudah dikerjakan sesi lain).
