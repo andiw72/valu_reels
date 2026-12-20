@@ -33,6 +33,27 @@ PILIHAN = {}  # kategori rotasi slot ini, dicatat di meta/riwayat
 HARI_WAJAR = {0, 2, 4}  # Senin, Rabu, Jumat: slot a = harga wajar (keputusan pemilik 9 Des 2026)
 
 
+def peristiwa_tangga(tg):
+    """Waktu bunyi kejadian di template tangga (harus sama dengan remotion/src/tangga.tsx): lantai pecah, bola mendarat, anak tangga, jeda."""
+    out = []
+    for i, b in enumerate((tg or {}).get("babak", [])):
+        m, L = b.get("mulai", 0.5), b.get("lama", 1.3)
+        if any(x.get("pecah") for x in b.get("lantai", [])):
+            out.append((i, m - 0.05, "retak"))
+        if b.get("ke") is not None and b.get("gerak") == "jatuh":
+            out.append((i, m + L * 0.36, "dum"))
+        if b.get("ke") is not None and b.get("gerak") == "tangga" and b.get("anak"):
+            dari = b.get("dari")
+            if dari is None:
+                prev = [x.get("ke") for x in tg["babak"][:i] if x.get("ke") is not None]
+                dari = prev[-1] if prev else tg.get("dari", 0)
+            n = max(1, round(abs(b["ke"] - dari) / b["anak"][0]["anak"]))
+            out += [(i, m + L * (k + 0.2) / n, "tuk") for k in range(n)]  # lompatan langkah k mulai di m + L*k/n
+        if b.get("tahan"):
+            out.append((i, b["tahan"].get("mulai", 1.6), "dum"))
+    return out
+
+
 def pilih(tgl, slot, paksa=None):
     riw = belajar.riwayat()
     mm = trenmod.momen(tgl); kw = {}
@@ -263,7 +284,7 @@ def main():
     import sfx
     tekan = sfx.titik_tekan(timing)  # zoom penekanan: sama untuk gambar (spec.tekan) dan bunyi
     suara.mix(vo, timing, os.path.join(pub, f"{rid}.wav"), musik=mus, tekan=tekan, seed=seed,
-              vokal=(bahan.get("pembawaan") or {}).get("suara") != "musik")  # aturan segmen: tanpa suara
+              vokal=(bahan.get("pembawaan") or {}).get("suara") != "musik", peristiwa=peristiwa_tangga(bahan.get("tangga")))  # aturan segmen: tanpa suara
     print("[suara]", json.dumps([(x["wer"], x["dur"]) for x in log]), flush=True)
     tahap("suara")
     sinema = None; foto_pexels = []

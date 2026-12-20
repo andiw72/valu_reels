@@ -424,7 +424,20 @@ def _sfx(kind, rng):
     return (np.sin(2 * np.pi * 660 * q * (1 + 0.2 * np.exp(-q * 30))) * np.exp(-q * 22) * np.minimum(1, q / 0.004) * 0.1).astype(np.float32)
 
 
-def mix(vo, timing, out, musik=None, vol_musik=0.14, tekan=None, seed=11, vokal=True):
+def _benturan(jenis, rng):
+    """Bunyi kejadian fisik template tangga (20 Des 2026, arahan suara: tiap gerak besar berbunyi). Sintetis, serangan 4 ms (tanpa klik)."""
+    n = int(SR * (0.5 if jenis in ("dum", "retak") else 0.12)); t = np.arange(n) / SR
+    serang = np.minimum(1, t / 0.004)
+    if jenis == "dum":      # bola mendarat / layar membeku: dentum rendah
+        x = np.sin(2 * np.pi * (70 - 30 * t) * t) * np.exp(-t * 9) + 0.15 * rng.standard_normal(n) * np.exp(-t * 40)
+    elif jenis == "retak":  # lantai pecah: derak bernada turun + desis
+        x = 0.6 * rng.standard_normal(n) * np.exp(-t * 7) * (1 + np.sin(2 * np.pi * 23 * t)) / 2 + 0.5 * np.sin(2 * np.pi * (180 - 120 * t) * t) * np.exp(-t * 6)
+    else:                   # anak tangga: ketukan kayu pendek
+        x = np.sin(2 * np.pi * 900 * t) * np.exp(-t * 60) + 0.3 * np.sin(2 * np.pi * 1800 * t) * np.exp(-t * 90)
+    return (x * serang / (np.abs(x).max() + 1e-9)).astype(np.float32)
+
+
+def mix(vo, timing, out, musik=None, vol_musik=0.14, tekan=None, seed=11, vokal=True, peristiwa=None):
     """vokal=False: reel tanpa suara (aturan segmen `musik`): narasi tetap jadi patokan waktu teks, tapi yang terdengar musik + SFX."""
     N = len(vo); tot = N / SR
     rng = np.random.default_rng(11); fx = np.zeros(N, np.float32); t0 = 0.0
@@ -447,6 +460,11 @@ def mix(vo, timing, out, musik=None, vol_musik=0.14, tekan=None, seed=11, vokal=
             else:
                 taruh(_sfx("pop", rng), t0 + c["at"] - 0.22, 1.0)
         t0 += sc["dur"]
+    if peristiwa:  # [(indeks adegan, detik relatif, jenis)] dari template tangga
+        mulai = np.cumsum([0.0] + [sc["dur"] for sc in timing])
+        for i, d, j in peristiwa:
+            if i < len(timing):
+                taruh(_benturan(j, rng), float(mulai[i]) + d, {"dum": 0.5, "retak": 0.42, "tuk": 0.22}.get(j, 0.3))
     for z in tekan or []:  # zoom penekanan: puncak bunyi saat kamera mencapai zoom (0,14 dtk setelah titik)
         if "zoom" in bk:
             taruh(bk["zoom"], z["at"] + 0.1 - _s.puncak(bk["zoom"], SR), 0.18)
