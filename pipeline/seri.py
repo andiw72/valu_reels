@@ -13,7 +13,8 @@ SERI = {
     "aturan_bursa": ["gocap_hilang", "fraksi_harga", "trading_halt"],
     "kasta": ["kasta_instrumen", "kasta_emiten"],
 }
-JUDUL = {"gocap_hilang": "saham Rp1", "fraksi_harga": "langkah harga Rp5 vs Rp10", "trading_halt": "kapan bursa dikunci",
+JUDUL = {  # tanpa angka: judul bagian lain masuk naskah, angkanya tidak ada di FAKTA bagian ini
+   "gocap_hilang": "harga saham termurah", "fraksi_harga": "langkah harga saham", "trading_halt": "kapan bursa dikunci",
          "kasta_instrumen": "kasta tempat uang", "kasta_emiten": "kasta saham di bursa"}
 
 

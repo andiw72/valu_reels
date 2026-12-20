@@ -86,7 +86,7 @@ def fraksi_harga(rng):
 
 def _bungkus(f):
     def g(rng):
-        b = f(rng); b.setdefault("disclaimer", "Edukasi mekanisme bursa, bukan nasihat keuangan."); b.setdefault("tanpa_tokoh", False)
+        b = f(rng); b.setdefault("disclaimer", "Edukasi mekanisme bursa, bukan nasihat keuangan."); b.setdefault("tanpa_tokoh", True)  # mekanisme bursa: tanpa persona cerita (pembawaan tokoh=False)
         return b
     g.__name__ = f.__name__
     return g
