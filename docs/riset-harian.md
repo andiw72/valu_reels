@@ -17,7 +17,8 @@ yang bermakna, cukup catat satu baris di docs/log.md lalu selesai; picu uji-reel
    fakta bersumber (pipeline/daging.py, selingan.py, dll.), gaya visual (remotion/src), audio, jadwal (pipeline/detak.py) bila data mendukung.
 5. QC: `python3 -m py_compile pipeline/*.py`, `cd remotion && npx tsc --noEmit -p .`, render beberapa still bila visual berubah
    (`npx remotion still src/index.ts Reel out.jpg --frame=N --props=props.json`), dan untuk perubahan besar picu
-   `gh workflow run uji-reel.yml -f topik=<topik> -f suara=asli` lalu tunggu dan periksa hasil QA-nya.
+   `gh workflow run uji-reel.yml -f topik=<topik> -f suara=uji -f voxel=0` lalu tunggu dan periksa hasil QA-nya. JANGAN pakai
+   `suara=asli` untuk uji: kuota TTS (Gemini free tier 10 permintaan/hari per model, ElevenLabs 10.000 kredit/bulan) dipakai produksi.
 6. Commit dengan pesan jelas yang diawali `[riset harian]`, `git pull --rebase`, push ke main. Catat di docs/log.md: tanggal, dasar data/riset dengan sumber, perubahan, hasil QC
    (ringkasan 3-5 baris).
 

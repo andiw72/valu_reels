@@ -468,3 +468,6 @@ Data `data/diagnosa.md` (16 Des 21:57 WIB) + `data/riwayat.jsonl`:
 - Eksperimen frekuensi: slot c 15:17 WIB Selasa/Kamis/Sabtu 21 Des 2026-3 Jan 2027 (maks 3/hari hari itu). Dasar: median views per reel
   292/612/1.524/217 untuk 1/2/3/4+ reel per hari (37 reel, sampel kecil). Evaluasi 4 Jan 2027 di riset harian.
 - Jalur "ide dari postingan orang" dan evaluasi terjadwal ditulis di docs/riset-harian.md. Openverse dicoret (sudah dikerjakan sesi lain).
+- Uji trading_halt (20 Des): run 1-2 gagal validasi naskah (kalimat panjang, persona cerita dari VOXEL=1 di uji, judul seri berangka) lalu diperbaiki;
+  run 3 lolos naskah tetapi TTS habis: Gemini TTS free tier 10 permintaan/hari per model (reset ~15:00 WIB), ElevenLabs sisa 16 dari 10.000 kredit.
+  Uji berikutnya wajib `suara=uji` supaya kuota suara tersisa untuk produksi.
