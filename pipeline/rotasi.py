@@ -23,15 +23,18 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 
 MULAI = dt.date(2026, 12, 14)
 KUOTA = {  # kategori: kali per minggu
-    "harga_wajar": 4,   # Senin, Rabu, Jumat slot a (keputusan pemilik 9 Des 2026) + 1 slot bebas, diutamakan antrean permintaan
+    # 20 Des 2026 22:39 (pemilik: porsi kategori emiten dikurangi sedikit). Data 37 reel: harga wajar median 1.553 views (n=8, tertinggi),
+    # aksi 208 (n=1), tokoh 177 (n=1), simulasi/daging 445 (n=19). Jadi yang dipangkas porsi emiten yang lemah: slot bebas harga wajar
+    # (4 -> 3, Senin/Rabu/Jumat tetap) dan aksi (2 -> 1); slotnya pindah ke simulasi/daging (dunia gerak) dan aturan_main. Emiten 7 -> 5 dari 17.
+    "harga_wajar": 3,   # Senin, Rabu, Jumat slot a (keputusan pemilik 9 Des 2026); permintaan komentar tetap lewat slot ini / bedah kilat
     "makro": 3,         # berita makro global/nasional dan kebijakan pemerintah (termasuk pernyataan Presiden soal ekonomi)
-    "aksi": 2,          # aksi korporasi emiten BEI: dividen, buyback, rights issue, stock split, IPO, transaksi orang dalam
+    "aksi": 1,          # aksi korporasi emiten BEI: dividen, buyback, rights issue, stock split, IPO, transaksi orang dalam
     "instrumen": 2,     # rotasi instrumen, satu instrumen sekali per minggu
     "tren": 1,          # tren non-finansial yang berdampak ke perilaku uang
     "tokoh": 1,         # tokoh politik/pengusaha dan dampaknya ke emiten
-    "simulasi": 1,      # hitungan/simulasi tanpa tokoh (pengganti cerita karakter, 12 Des 2026)
+    "simulasi": 2,      # hitungan/simulasi tanpa tokoh (pengganti cerita karakter, 12 Des 2026)
     "selingan": 2,      # selingan kasta (simulasi gabung-naik-tingkat), pemilik 17 Des 2026 17:01: "minimal 1x 2x"
-    "aturan_main": 1,   # aturan main bursa (gocap Rp1, trading halt, fraksi harga), 20 Des 2026
+    "aturan_main": 2,   # aturan main bursa (gocap Rp1, trading halt, fraksi harga), 20 Des 2026
 }
 INSTRUMEN = ["crypto", "emas", "rdpu", "komoditas", "obligasi"]  # obligasi: kupon, yield, harga (tambahan pemilik 11 Des 2026)
 BERITA_KATEGORI = {"rupiah_2027": "makro", "wapres_lhkpn": "tokoh", "berita_makro": "makro", "berita_tokoh": "tokoh", "berita_prabowo": "makro",

@@ -500,3 +500,4 @@ Data `data/diagnosa.md` (16 Des 21:57 WIB) + `data/riwayat.jsonl`:
   pinjol_setahun -> tumpuk balok harian menabrak plafon 100% di hari ke-334). Pilihan visual `dunia` masuk daging_matematika/daging_aturan;
   topik tanpa pembuat jatuh ke visual lain. aturan.belajar tidak lagi mengunci visual (pemenang bobot 2x). Bunyi plafon dan bocor.
   `data/inovasi.md` (daftar + antrean ide), riset harian wajib satu inovasi per run bergilir jenis.
+- 20 Des 22:39: porsi emiten dikurangi (pemilik): harga wajar 4->3 (slot bebas dihapus, Sen/Rab/Jum tetap), aksi 2->1; simulasi/daging 1->2, aturan_main 1->2. Dasar median views per kategori di komentar rotasi.KUOTA.

@@ -7,6 +7,7 @@ Claude dipakai manual untuk mengembangkan visual, audio, template, dan topik (ke
 - Bahasa: Indonesia. Gaya jawaban di chat: ultracave. Dokumen, kode, commit ditulis normal.
 - Posting otomatis 2 Reel per hari tanpa persetujuan manual (keputusan pemilik 9 Des 2026). Senin, Rabu, Jumat slot a = harga wajar.
   Rotasi mingguan 14 slot (`pipeline/rotasi.py`, 12 Des 2026): harga wajar 4, makro dan kebijakan 3, aksi korporasi 2, instrumen 2, tren 1, tokoh 1, simulasi 1.
+  Sejak 20 Des 2026 22:39 (pemilik: porsi emiten dikurangi sedikit, ditimbang data): harga wajar 3, aksi 1, simulasi/daging 2, aturan_main 2, selingan 2 (total 17).
 - Rotasi berlaku mulai 14 Des 2026. Yang sudah tayang minggu itu gugur sampai Senin. Kategori tanpa pembuat dilewati; slot kosong
   diisi simulasi hitungan (`pengisi: true`). Pembuat kategori baru didaftarkan di `topik.KATEGORI_BARU`. Instrumen: crypto, emas, RDPU,
   komoditas, obligasi. Kongres AS, insider terpisah, cerita karakter, dan kategori pidato Presiden dikeluarkan 12 Des 2026.
