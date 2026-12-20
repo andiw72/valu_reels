@@ -1,13 +1,13 @@
 # Aturan segmen: belajar dari data
 
-Reel dinilai: 23, median views akun 808.
+Reel dinilai: 23, median views akun 838.
 
 - aksi_korporasi: tidak ada data baru (n 1), maks kalimat 10
 - bedah_tunggal: tidak ada data baru (n 6), maks kalimat None
 - daging_data_pasar: tidak ada data baru (n 1), maks kalimat 12
 - instrumen_volatil: tidak ada data baru (n 1), maks kalimat 11
 - kenyataan_pahit: tidak ada data baru (n 1), maks kalimat 13
-- makro_dampak: n 4, views median 169, ditonton 12%, durasi 62.0 dtk, maks kalimat 10 -> 9 (reel ramai lebih pendek (47 vs 73 dtk); terbaik simpanan_timpang 808 views pada 39 dtk.)
+- makro_dampak: tidak ada data baru (n 4), maks kalimat 9
 - pemula: tidak ada data baru (n 8), maks kalimat 9
 - tren_harian: tidak ada data baru (n 1), maks kalimat 9
 
