@@ -40,11 +40,12 @@
  },
  "makro_dampak": {
   "basis": 10,
-  "n": 3,
-  "views_median": 166,
-  "tonton_median": 0.111,
-  "durasi_median": 68.5,
-  "kalimat": 10
+  "n": 4,
+  "views_median": 169.0,
+  "tonton_median": 0.119,
+  "durasi_median": 62.0,
+  "kalimat": 9,
+  "catatan": "reel ramai lebih pendek (47 vs 73 dtk); terbaik simpanan_timpang 808 views pada 39 dtk."
  },
  "pemula": {
   "basis": 10,
