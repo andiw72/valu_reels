@@ -507,3 +507,17 @@ Data `data/diagnosa.md` (16 Des 21:57 WIB) + `data/riwayat.jsonl`:
   3x berturut-turut); audit QC (Spearman metrik QC dan skor vs kelipatan views). Keputusan otomatis `data/audit_keputusan.json`: pelajaran
   (aturan yang muncul di >= 2 reel) masuk prompt naskah; nilai variasi dominan dan gaya visual bercacat berat >= 2x dijeda (variasi._larang);
   prioritas perbaikan + temuan per reel di `data/audit.md` untuk riset harian. Rutin 3 reel per run diagnosa; manual workflow `audit`.
+
+## 21 Des 2026 — [riset harian] dunia gerak `lomba`, perbaikan variasi dari audit
+- Data (snapshot 20 Des + Windsor IG 21 Des): pajak_dividen (visual nyata, struktur mitos_fakta, pembuka tanya) 3.517 views, 43 simpan,
+  10 share dalam <1 hari = reel terbaik per jam sejauh ini; volatility_drag (dunia tangga, mitos_fakta) 1.578; pinjol_setahun (dunia, cerita_pov,
+  klaim) 185, wapres_lhkpn (blueprint, tanya_jawab) 187. Dua teratas sama-sama mitos_fakta; dipelajari otomatis setelah n >= 3 (variasi_belajar masih kosong).
+  PostHog 822540 hanya berisi reel_snapshot (sama dengan snapshot.jsonl), tidak ada data baru.
+- Inovasi (Senin, dunia gerak): `lomba` di remotion/src/dunia.tsx + pembuat urutan_return dan biaya_kecil di pipeline/dunia.py: dua jalur saldo
+  berangkat dari titik sama, tiap babak membuka tahun berikutnya, label saldo muncul setelah kepala berhenti (nilai rumus dari pipeline),
+  `hentak` (getar + bunyi dum di produksi.peristiwa_tangga), kurung merah `celah` berlabel selisih. Still lokal 4 babak dicek (area aman, label tidak tumpang tindih).
+- Audit: (1) pemicu kontra/mitos menimpa jeda audit pada pembuka 'klaim' (sebab klaim tetap 3x berturut-turut); sekarang nilai yang dijeda
+  tidak masuk lewat penyelarasan pemicu. (2) backlog musik ceria di topik serius: musik 'ceria' hanya untuk nada hangat/penasaran.
+  Backlog subtitle terpotong: zona subtitle 1080-1340 sudah di area aman; kemungkinan besar efek lembar 9 frame saat kata memantul, tidak diubah.
+- Riset: BEI belum memutuskan ARA/ARB 2027 (CNN, Kontan, Kompas, Bisnis 16 Des 2026; diumumkan sebelum 31 Des). Topik ARB tetap ditahan.
+- QC: py_compile ok, tsc ok, still lomba ok; uji Actions uji-reel topik=urutan_return visual=dunia suara=uji dipicu.

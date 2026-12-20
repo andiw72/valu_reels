@@ -144,8 +144,15 @@ def pilih(seed, riwayat, tetap=None, garam=""):
     v = {k: _pilih(rng, k, opsi, _akhir(riwayat, k)) for k, opsi in DIMENSI.items()}
     v.update(tetap or {})
     # pemicu (viral-hooks) dan pembuka harus searah, supaya arahan hook tidak saling bertentangan
-    v["pembuka"] = {"tanya": "tanya", "angka": "angka", "kontra": "klaim", "mitos": "klaim", "daftar": "janji",
-                    "bukti": "angka"}.get(v.get("pemicu"), v["pembuka"]) if "pembuka" not in (tetap or {}) else v["pembuka"]
+    if "pembuka" not in (tetap or {}):
+        selaras = {"tanya": "tanya", "angka": "angka", "kontra": "klaim", "mitos": "klaim", "daftar": "janji", "bukti": "angka"}.get(v.get("pemicu"))
+        # Riset harian 21 Des 2026: penyelarasan ini dulu menimpa jeda audit (klaim dijeda tetapi tetap 3x berturut-turut lewat pemicu
+        # kontra/mitos). Nilai yang dijeda audit tidak boleh masuk lewat jalur ini.
+        if selaras and selaras not in _larang("pembuka"):
+            v["pembuka"] = selaras
+    # Musik searah nada (audit 20 Des 2026: musik ceria di topik serius terasa terlalu santai). Ceria hanya untuk nada hangat/penasaran.
+    if v.get("musik") == "ceria" and v.get("nada") not in ("hangat", "penasaran") and "musik" not in (tetap or {}):
+        v["musik"] = rng.choice(["tenang", "tegang", "minimal"])
     v["fov"] = round(rng.uniform(28, 33), 1)  # < 28 memotong tokoh/benda di tepi (uji 20 Des 2026)
     v["tinggi"] = round(rng.uniform(0.9, 1.15), 2)
     return v

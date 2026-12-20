@@ -94,6 +94,7 @@ def biaya_kecil(rng):
             {"label": f"Biaya {_p(f2 * 100, 1)}/thn", "nilai": a2, "teks": rp_label(a2), "warna": "merah", "sorot": True}]
     return {
         "topik": "biaya_kecil", "judul": f"Selisih biaya {_p((f2 - f1) * 100, 1)} = {rp_singkat(hilang)}",
+        "_angka": {"m": m, "r": r, "th": th, "f1": f1, "f2": f2},
         "fakta": {"modal_contoh": rp(m), "hasil_contoh_per_tahun": _p(r * 100), "tahun": f"{th} tahun", "biaya_rendah": _p(f1 * 100, 1),
                   "biaya_tinggi": _p(f2 * 100, 1), "akhir_biaya_rendah": rp(a1), "akhir_biaya_tinggi": rp(a2), "selisih": rp(hilang),
                   "porsi_hilang": _p(porsi)},
@@ -243,6 +244,7 @@ def urutan_return(rng):
             {"label": "Turun di akhir", "nilai": b, "teks": rp_label(b), "warna": "hijau", "sorot": True}]
     return {
         "topik": "urutan_return", "judul": "Return sama, hasil beda",
+        "_angka": {"m": m, "tarik": tarik, "r": r},
         "fakta": {"modal_contoh": rp(m), "tarik_per_tahun": rp(tarik), "return_5_tahun": "-20%, 0%, +10%, +10%, +20%",
                   "akhir_turun_di_awal": rp(a), "akhir_turun_di_akhir": rp(b), "selisih": rp(b - a)},
         "adegan": [

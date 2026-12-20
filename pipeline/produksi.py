@@ -54,6 +54,9 @@ def peristiwa_tangga(tg):
         pl = b.get("plafon")  # tumpuk: balok menabrak plafon
         if pl and b.get("n", 0) >= pl.get("n", 1e9) and i > 0 and (tg["babak"][i - 1].get("n", 0) != b["n"]):
             out.append((i, b.get("mulai", 0.5) + b.get("lama", 1.8), "dum"))
+        if b.get("hentak"):  # lomba: benturan saat kepala jalur berhenti (harus sama dengan dunia.tsx LombaLayer)
+            n_ = abs(b.get("sampai", 0) - (tg["babak"][i - 1].get("sampai", 0) if i else 0))
+            out.append((i, b.get("mulai", 0.5) + b.get("lama", max(0.9, 0.7 * n_)), "dum"))
         if b.get("bocor"):  # wadah: bocor terdengar seperti retakan kecil
             out.append((i, b.get("mulai", 0.6), "retak"))
     return out

@@ -4,6 +4,7 @@
 //  - tangga : sumbu harga/persen, bola jatuh/naik, lantai pecah, rem darurat (tangga.tsx)
 //  - wadah  : gelas berisi uang cair; bocor (pajak/biaya), menguap (inflasi), garis acuan (wadah di bawah)
 //  - tumpuk : balok harian bertumpuk sampai menyentuh plafon (bunga harian, cicilan) (tumpuk di bawah)
+//  - lomba  : dua pelari (garis bersaldo) berpacu tahun demi tahun dari titik start sama; celah di garis finis (21 Des 2026)
 import React from 'react';
 import {AbsoluteFill, Easing, interpolate} from 'remotion';
 import {FONT, prog} from './kit';
@@ -11,7 +12,7 @@ import {TanggaLayer, TgSpec} from './tangga';
 
 const MERAH = '#FF4D5E', EMAS = '#F7B538';
 type Kata = {kata?: string; lencana?: {teks: string; warna?: string; mulai?: number}};
-export type DuniaSpec = ({jenis: 'tangga'} & TgSpec) | ({jenis: 'wadah'} & WdSpec) | ({jenis: 'tumpuk'} & TpSpec);
+export type DuniaSpec = ({jenis: 'tangga'} & TgSpec) | ({jenis: 'wadah'} & WdSpec) | ({jenis: 'tumpuk'} & TpSpec) | ({jenis: 'lomba'} & LbSpec);
 
 const indeks = (starts: number[], t: number, n: number) => { let i = 0; for (let k = 0; k < starts.length; k++) if (t >= starts[k] - 1e-6) i = k; return Math.min(i, n - 1); };
 
@@ -116,8 +117,68 @@ const TumpukLayer: React.FC<{v: TpSpec; starts: number[]; durs: number[]; t: num
   );
 };
 
+// ================================================================== lomba (21 Des 2026)
+// Dua jalur berangkat dari saldo yang sama. Tiap babak membuka titik (tahun) berikutnya: kepala jalur melaju dengan ease, garis jejak
+// tertinggal di belakang, label saldo muncul setelah kepala berhenti (nilai persis dari spec, hasil rumus pipeline). `hentak` = benturan
+// (layar bergetar + bunyi dum di produksi.peristiwa_tangga). `celah` = kurung merah di antara dua kepala dengan label selisih.
+type LbJalur = {label: string; warna: string; nilai: number[]; teks: string[]};
+type LbBabak = Kata & {sampai: number; mulai?: number; lama?: number; celah?: string; hentak?: boolean};
+export type LbSpec = {judul: string; sumbu: string[]; jalur: LbJalur[]; babak: LbBabak[]; aksen?: string; acuan?: {nilai: number; label: string}};
+const LX0 = 150, LX1 = 860, LY0 = 740, LY1 = 1100;   // plot di bawah lencana (560-700), label tahun di atas subtitle
+
+const LombaLayer: React.FC<{v: LbSpec; starts: number[]; durs: number[]; t: number}> = ({v, starts, t}) => {
+  const i = indeks(starts, t, v.babak.length); const b = v.babak[i]; const tl = t - starts[i]; const aks = v.aksen ?? EMAS;
+  const dari = i === 0 ? 0 : v.babak[i - 1].sampai; const m = b.mulai ?? 0.5; const L = b.lama ?? Math.max(0.9, 0.7 * Math.abs(b.sampai - dari));
+  const pos = dari + (b.sampai - dari) * interpolate(tl, [m, m + L], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.inOut(Easing.cubic)});
+  const semua = v.jalur.flatMap((j) => j.nilai).concat(v.acuan ? [v.acuan.nilai] : []);
+  const lo = Math.min(...semua), hi = Math.max(...semua); const pad = (hi - lo) * 0.12 || hi * 0.1; const padB = pad * 2.2;  // bawah lebih lega: label jalur bawah tidak menabrak label tahun
+  const n = v.sumbu.length - 1;
+  const X = (k: number) => LX0 + (LX1 - LX0) * k / Math.max(1, n);
+  const Y = (val: number) => LY1 - (LY1 - LY0) * (val - (lo - padB)) / (hi + pad - (lo - padB));
+  const nilaiDi = (j: LbJalur, x: number) => { const k = Math.min(n - 1, Math.floor(x)); const f = x - k; return n === 0 ? j.nilai[0] : j.nilai[k] + (j.nilai[k + 1] - j.nilai[k]) * f; };
+  const diam = tl >= m + L || b.sampai === dari; const kLabel = Math.round(pos);
+  const g = b.hentak && tl > m + L && tl < m + L + 0.4 ? 1 - (tl - m - L) / 0.4 : 0;
+  const kepala = v.jalur.map((j) => ({x: X(pos), y: Y(nilaiDi(j, pos))}));
+  const atas = kepala.length > 1 && kepala[0].y <= kepala[1].y ? 0 : 1;
+  return (
+    <Latar t={t} g={g}>
+      <Judul judul={v.judul} b={b} tl={tl} aks={aks} />
+      {/* legenda */}
+      <div style={{position: 'absolute', top: 500, width: '100%', display: 'flex', justifyContent: 'center', gap: 44}}>
+        {v.jalur.map((j, k) => <div key={k} style={{display: 'flex', alignItems: 'center', gap: 12, color: 'rgba(255,255,255,0.85)', fontSize: 30, fontWeight: 800}}>
+          <div style={{width: 22, height: 22, borderRadius: 11, background: j.warna, boxShadow: `0 0 12px ${j.warna}`}} />{j.label}</div>)}
+      </div>
+      <svg width={1080} height={1920} style={{position: 'absolute', left: 0, top: 0, overflow: 'visible'}}>
+        {/* lintasan: garis tahun */}
+        {v.sumbu.map((s, k) => <g key={k}><line x1={X(k)} x2={X(k)} y1={LY0 - 10} y2={LY1 + 6} stroke="rgba(255,255,255,0.08)" strokeWidth={2} />
+          <text x={X(k)} y={LY1 + 44} fill={k <= pos + 1e-6 ? 'rgba(255,255,255,0.8)' : 'rgba(255,255,255,0.3)'} fontSize={28} fontWeight={800} textAnchor="middle" fontFamily={FONT}>{s}</text></g>)}
+        {v.acuan && !b.celah && <><line x1={LX0 - 20} x2={LX1 + 20} y1={Y(v.acuan.nilai)} y2={Y(v.acuan.nilai)} stroke="rgba(255,255,255,0.45)" strokeWidth={3} strokeDasharray="14 10" />
+          <text x={LX1 + 20} y={Y(v.acuan.nilai) - 12} fill="rgba(255,255,255,0.6)" fontSize={26} fontWeight={800} textAnchor="end" fontFamily={FONT}>{v.acuan.label}</text></>}
+        {/* jejak */}
+        {v.jalur.map((j, k) => { const pts: string[] = []; for (let q = 0; q <= Math.floor(pos); q++) pts.push(`${X(q)},${Y(j.nilai[q])}`); pts.push(`${X(pos)},${Y(nilaiDi(j, pos))}`);
+          return <polyline key={k} points={pts.join(' ')} fill="none" stroke={j.warna} strokeWidth={10} strokeLinecap="round" strokeLinejoin="round" opacity={0.9} style={{filter: `drop-shadow(0 0 10px ${j.warna}88)`}} />; })}
+        {/* celah */}
+        {b.celah && kepala.length > 1 && (() => { const o = prog(tl, diam ? Math.max(0.2, m + L) : 99, (diam ? Math.max(0.2, m + L) : 99) + 0.4); const x = X(pos) + 52;
+          const y0 = Math.min(kepala[0].y, kepala[1].y), y1 = Math.max(kepala[0].y, kepala[1].y);
+          const w = b.celah.length * 23 + 30; const yc = y1 - y0 >= 100 ? (y0 + y1) / 2 : y0 - 120;   // celah sempit: badge di atas label jalur atas
+          return <g opacity={o}><path d={`M ${x - 14},${y0} L ${x},${y0} L ${x},${y1} L ${x - 14},${y1}`} fill="none" stroke={MERAH} strokeWidth={6} />
+            <rect x={x - 20 - w} y={yc - 36} width={w} height={70} rx={12} fill="rgba(5,8,14,0.88)" stroke={MERAH} strokeWidth={3} />
+            <text x={x - 20 - w / 2} y={yc + 14} fill={MERAH} fontSize={40} fontWeight={900} textAnchor="middle" fontFamily={FONT}>{b.celah}</text></g>; })()}
+        {/* kepala pelari + label saldo */}
+        {v.jalur.map((j, k) => { const h = kepala[k]; const kembar = k > 0 && j.teks[kLabel] === v.jalur[0].teks[kLabel]; const o = kembar ? 0 : diam ? prog(tl, b.sampai === dari ? 0.1 : m + L, (b.sampai === dari ? 0.1 : m + L) + 0.3) : 0;
+          const dy = k === atas ? -40 : 66; const kanan = h.x > 700;
+          return <g key={k}><circle cx={h.x} cy={h.y} r={24} fill={j.warna} stroke="#fff" strokeWidth={5} style={{filter: `drop-shadow(0 0 16px ${j.warna})`}} />
+            <text x={kanan ? h.x - 34 : h.x + 34} y={h.y + dy} fill="#fff" opacity={o} fontSize={40} fontWeight={900} textAnchor={kanan ? 'end' : 'start'} fontFamily={FONT}
+              style={{paintOrder: 'stroke', stroke: 'rgba(5,8,14,0.9)', strokeWidth: 10}}>{j.teks[kLabel]}</text></g>; })}
+      </svg>
+      <Lencana b={b} tl={tl} top={560} />
+    </Latar>
+  );
+};
+
 export const DuniaLayer: React.FC<{v: DuniaSpec; starts: number[]; durs: number[]; t: number}> = ({v, starts, durs, t}) => {
   if (v.jenis === 'wadah') return <WadahLayer v={v} starts={starts} durs={durs} t={t} />;
   if (v.jenis === 'tumpuk') return <TumpukLayer v={v} starts={starts} durs={durs} t={t} />;
+  if (v.jenis === 'lomba') return <LombaLayer v={v} starts={starts} durs={durs} t={t} />;
   return <TanggaLayer v={v as TgSpec} starts={starts} durs={durs} t={t} />;
 };

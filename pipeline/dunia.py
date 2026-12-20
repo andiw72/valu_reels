@@ -5,7 +5,7 @@ aturan.PEMBAWAAN ("dunia"), jadi variasi.visual tetap bergilir dan aturan.belaja
 bundel topik yang sudah dihitung (FAKTA dan angka dari rumus) lalu mengembalikan (spec dunia, adegan). Angka di spec hanya dari bundel.
 Menambah dunia baru: tulis komponen di dunia.tsx, daftarkan pembuatnya di PEMBUAT di sini, catat di docs/log.md.
 """
-from angka import pct, rp_singkat
+from angka import pct, rp_label, rp_singkat
 
 
 def _t(arah, n=2, warna="emas"):
@@ -83,7 +83,75 @@ def pinjol_setahun(b):
     return spec, ad
 
 
-PEMBUAT = {"volatility_drag": volatility_drag, "deposito_riil": deposito_riil, "pinjol_setahun": pinjol_setahun}
+def _jalur(label, warna, nilai):
+    return {"label": label, "warna": warna, "nilai": [round(x) for x in nilai], "teks": [rp_label(x) for x in nilai]}
+
+
+def urutan_return(b):
+    """Dunia lomba (21 Des 2026): dua orang, return lima tahun sama persis, urutannya dibalik, sama-sama menarik uang tiap tahun."""
+    f = b["fakta"]; F = b["_angka"]; m, tarik, r = F["m"], F["tarik"], F["r"]
+
+    def jalan(seq):
+        s, out = m, [m]
+        for x in seq:
+            s = s * (1 + x) - tarik
+            out.append(s)
+        return out
+    a, z = jalan(r), jalan(list(reversed(r)))
+    sumbu = ["Awal"] + [f"Th {k}" for k in range(1, len(r) + 1)]
+    selisih = rp_label(z[-1] - a[-1])
+    spec = {"jenis": "lomba", "judul": f"Tarik {rp_singkat(tarik)} tiap tahun", "sumbu": sumbu, "acuan": {"nilai": m, "label": "MODAL AWAL"},
+            "jalur": [_jalur("Turun di awal", "#FF4D5E", a), _jalur("Turun di akhir", "#21D19F", z)],
+            "babak": [
+                {"sampai": 0, "kata": "RETURN SAMA PERSIS"},
+                {"sampai": 1, "mulai": 0.5, "lama": 1.2, "hentak": True, "kata": "TAHUN 1 BEDA NASIB",
+                 "lencana": {"teks": "-20% vs +20%", "warna": "#F7B538", "mulai": 2.0}},
+                {"sampai": len(r), "mulai": 0.3, "lama": 2.6, "kata": "LALU SAMA-SAMA PULIH?"},
+                {"sampai": len(r), "celah": selisih, "kata": "SELISIH DI GARIS FINIS"},
+                {"sampai": len(r), "celah": selisih, "kata": "URUTAN MENGALAHKAN RATA-RATA"},
+            ]}
+    ad = [
+        _t(f"Hook POV, taruhan di kalimat 1 (maks 7 kata): dua orang, modal {f['modal_contoh']}, return lima tahun sama persis: "
+           f"{f['return_5_tahun']}. Kalimat 2: siapa yang finis lebih kaya? Layar: dua pelari di garis start."),
+        _t(f"Layar: tahun pertama, satu jalur jatuh, satu naik. Dua-duanya menarik {f['tarik_per_tahun']} tiap tahun. Penarikan saat saldo jatuh "
+           "memaksa menjual di harga rendah.", warna="merah"),
+        _t("Belokan: pasar pulih untuk keduanya, tapi uang yang sudah ditarik saat jatuh tidak ikut pulih. Layar: jalur merah tertinggal.", warna="merah"),
+        _t(f"Titik tekan: di garis finis, {f['akhir_turun_di_awal']} lawan {f['akhir_turun_di_akhir']}. Selisih {f['selisih']} hanya karena urutan."),
+        _cta_dari(b),
+    ]
+    return spec, ad
+
+
+def biaya_kecil(b):
+    """Dunia lomba (21 Des 2026): dua produk hasil kotor sama, beda biaya tahunan; celah melebar seiring tahun (biaya ikut majemuk)."""
+    f = b["fakta"]; F = b["_angka"]; m, r, th, f1, f2 = F["m"], F["r"], F["th"], F["f1"], F["f2"]
+    ys = list(range(0, th + 1, 5))
+    a = [m * (1 + r - f1) ** y for y in ys]; z = [m * (1 + r - f2) ** y for y in ys]
+    sumbu = ["Awal"] + [f"Th {y}" for y in ys[1:]]
+    selisih = rp_label(a[-1] - z[-1]); k1 = max(1, len(ys) // 3)
+    spec = {"jenis": "lomba", "judul": f"{rp_singkat(m)}, hasil kotor sama", "sumbu": sumbu,
+            "jalur": [_jalur(f"Biaya {f['biaya_rendah']}", "#21D19F", a), _jalur(f"Biaya {f['biaya_tinggi']}", "#FF4D5E", z)],
+            "babak": [
+                {"sampai": 0, "kata": f"SELISIH {pct((f2 - f1) * 100)}"},
+                {"sampai": k1, "mulai": 0.4, "lama": 1.6, "kata": "AWALNYA NYARIS SAMA"},
+                {"sampai": len(ys) - 1, "mulai": 0.3, "lama": 2.6, "kata": "MAKIN LAMA MAKIN JAUH"},
+                {"sampai": len(ys) - 1, "celah": selisih, "kata": "HILANG KARENA BIAYA", "lencana": {"teks": f["porsi_hilang"], "warna": "#FF4D5E", "mulai": 1.6}},
+                {"sampai": len(ys) - 1, "celah": selisih, "kata": "BIAYA IKUT BERBUNGA"},
+            ]}
+    ad = [
+        _t(f"Hook, taruhan di kalimat 1 (maks 7 kata): beda biaya tahunan {f['biaya_rendah']} dan {f['biaya_tinggi']} terdengar sepele. "
+           f"Kalimat 2: dalam {f['tahun']} jadi {f['selisih']}. Layar: dua pelari di garis start."),
+        _t(f"Layar: tahun-tahun awal kedua jalur nyaris berimpit. Hasil kotor sama-sama {f['hasil_contoh_per_tahun']} per tahun."),
+        _t("Belokan: biaya dipotong dari saldo tiap tahun, jadi biaya ikut berbunga majemuk melawanmu. Layar: celah melebar.", warna="merah"),
+        _t(f"Titik tekan: di garis finis, {f['akhir_biaya_rendah']} lawan {f['akhir_biaya_tinggi']}. Selisih {f['selisih']}, "
+           f"{f['porsi_hilang']} dari hasil hilang.", warna="merah"),
+        _cta_dari(b),
+    ]
+    return spec, ad
+
+
+PEMBUAT = {"volatility_drag": volatility_drag, "deposito_riil": deposito_riil, "pinjol_setahun": pinjol_setahun,
+           "urutan_return": urutan_return, "biaya_kecil": biaya_kecil}
 
 
 def terapkan(nama, b):
