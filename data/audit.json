@@ -1,16 +1,16 @@
 {
- "median": 1262,
+ "median": 1198,
  "meledak": [
   {
    "id": "2026-12-11-a",
-   "kali": 13.7,
+   "kali": 14.43,
    "topik": "harga_wajar",
    "hook": "Kamu tahu BUVA sekarang Rp300?",
    "variasi": {}
   },
   {
    "id": "2026-12-20-d3",
-   "kali": 12.01,
+   "kali": 13.09,
    "topik": "pajak_dividen",
    "hook": "Dividen saham kena pajak 10%.",
    "variasi": {
@@ -36,32 +36,32 @@
  ],
  "sepi": [
   {
-   "id": "2026-12-14-q5",
-   "kali": 0.14,
-   "topik": "rapikan_2027",
-   "hook": "Tinggal 18 hari lagi ke 2027?"
-  },
-  {
-   "id": "2026-12-14-q7",
-   "kali": 0.13,
-   "topik": "rupiah_2027",
-   "hook": "Rupiah diproyeksi Rp19.500 akhir 2027?"
+   "id": "2026-12-15-a",
+   "kali": 0.0,
+   "topik": "berita_aksi",
+   "hook": "15.000 lembar saham BMRI diborong."
   },
   {
    "id": "2026-12-15-b",
-   "kali": 0.1,
+   "kali": 0.0,
    "topik": "mulai_umur",
    "hook": "Kamu telat mulai investasi, apa bedanya?"
   },
   {
-   "id": "2026-12-14-q8",
-   "kali": 0.08,
-   "topik": "berita_makro",
-   "hook": "Hingga Oktober, subsidi BBM terserap 98%."
+   "id": "2026-12-17-a",
+   "kali": 0.0,
+   "topik": "inst_crypto",
+   "hook": "Satu bitcoin sekarang sekitar Rp832 juta."
+  },
+  {
+   "id": "2026-12-18-d5",
+   "kali": 0.0,
+   "topik": "desember_ihsg",
+   "hook": "IHSG naik 7 kali di Desember."
   },
   {
    "id": "2026-12-18-d7",
-   "kali": 0.08,
+   "kali": 0.0,
    "topik": "trading_ai",
    "hook": "Coba bayangkan bot untung ribuan dolar."
   }

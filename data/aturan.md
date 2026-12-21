@@ -1,6 +1,6 @@
 # Aturan segmen: belajar dari data
 
-Reel dinilai: 28, median views akun 1100.
+Reel dinilai: 28, median views akun 606.
 
 - aksi_korporasi: tidak ada data baru (n 1), maks kalimat 10
 - bedah_tunggal: tidak ada data baru (n 6), maks kalimat None
@@ -22,13 +22,13 @@ Reel dengan catatan SFX: 5.
 - belum cukup data (minimal 3 reel per kata cari).
 
 # Audit outlier (skill ig-audit)
-Median views 30 reel terakhir: 1262.
+Median views 30 reel terakhir: 1198.
 ## Meledak (>= 3x median)
-- 2026-12-11-a harga_wajar 13.7x | pemicu - | struktur - | hook: Kamu tahu BUVA sekarang Rp300?
-- 2026-12-20-d3 pajak_dividen 12.01x | pemicu penasaran | struktur mitos_fakta | hook: Dividen saham kena pajak 10%.
+- 2026-12-11-a harga_wajar 14.43x | pemicu - | struktur - | hook: Kamu tahu BUVA sekarang Rp300?
+- 2026-12-20-d3 pajak_dividen 13.09x | pemicu penasaran | struktur mitos_fakta | hook: Dividen saham kena pajak 10%.
 ## Sepi (<= 0,5x median)
-- 2026-12-14-q5 rapikan_2027 0.14x | pemicu - | struktur - | hook: Tinggal 18 hari lagi ke 2027?
-- 2026-12-14-q7 rupiah_2027 0.13x | pemicu - | struktur - | hook: Rupiah diproyeksi Rp19.500 akhir 2027?
-- 2026-12-15-b mulai_umur 0.1x | pemicu - | struktur - | hook: Kamu telat mulai investasi, apa bedanya?
-- 2026-12-14-q8 berita_makro 0.08x | pemicu - | struktur - | hook: Hingga Oktober, subsidi BBM terserap 98%.
-- 2026-12-18-d7 trading_ai 0.08x | pemicu - | struktur - | hook: Coba bayangkan bot untung ribuan dolar.
+- 2026-12-15-a berita_aksi 0.0x | pemicu - | struktur - | hook: 15.000 lembar saham BMRI diborong.
+- 2026-12-15-b mulai_umur 0.0x | pemicu - | struktur - | hook: Kamu telat mulai investasi, apa bedanya?
+- 2026-12-17-a inst_crypto 0.0x | pemicu - | struktur - | hook: Satu bitcoin sekarang sekitar Rp832 juta.
+- 2026-12-18-d5 desember_ihsg 0.0x | pemicu - | struktur - | hook: IHSG naik 7 kali di Desember.
+- 2026-12-18-d7 trading_ai 0.0x | pemicu - | struktur - | hook: Coba bayangkan bot untung ribuan dolar.

@@ -1,6 +1,6 @@
 # Audit ideal reel (pipeline/audit.py)
 
-Reel teraudit: 42. Skor rata-rata 20 terakhir (1-5): hook 3.6, pembawaan 4.15, materi 3.8, tampilan 3.6, kalimat 4.05, alur 4
+Reel teraudit: 43. Skor rata-rata 20 terakhir (1-5): hook 3.6, pembawaan 4.15, materi 3.75, tampilan 3.55, kalimat 4, alur 3.9
 Prioritas perbaikan: tampilan, hook, materi
 
 ## Keputusan yang dipasang otomatis
@@ -22,18 +22,30 @@ Prioritas perbaikan: tampilan, hook, materi
 ## Variasi
 - kategori: 'simulasi' dipakai 9/14 reel terakhir
 
-## QC dan skor vs views (Spearman, n=33)
-- lufs: 0.11
-- durasi: -0.23
-- avg_watch: 0.44
-- hook: 0.31
-- pembawaan: 0.44
+## QC dan skor vs views (Spearman, n=34)
+- lufs: 0.07
+- durasi: -0.2
+- avg_watch: 0.47
+- hook: 0.3
+- pembawaan: 0.4
 - materi: 0.32
-- tampilan: 0.46
-- kalimat: 0.38
-- alur: 0.45
+- tampilan: 0.44
+- kalimat: 0.4
+- alur: 0.46
 
 ## Temuan per reel (terbaru dulu)
+### 2026-12-21-r9 berita_aksi [terminal] hook:3 pembawaan:4 materi:2 tampilan:3 kalimat:2 alur:2
+- hook: Kalimat 'Nilai Rp1,1 T ini bikin kaget' terlalu generik dan tidak memberikan konteks mengapa penonton harus peduli.
+- hook: Tidak ada taruhan atau urgensi yang jelas di 3 detik pertama untuk menahan penonton.
+- materi: Terlalu banyak pengulangan angka (Rp1,1 T dan Rp1,2 T) tanpa penjelasan mendalam mengenai implikasi strategis bagi investor.
+- materi: Tidak ada 'insight' atau analisis berlawanan intuisi; hanya penyampaian data mentah yang bisa dibaca di berita.
+- kalimat: Penggunaan kata 'SMA' dan 'Metaside' tanpa penjelasan konteks membuat penonton awam bingung.
+- kalimat: Kalimat 'Aku mau bongkar dampaknya untuk dompet' tidak terbukti di akhir video karena tidak ada penjelasan dampak ke dompet penonton.
+- alur: Narasi terasa melompat-lompat antara angka akuisisi dan kepemilikan saham tanpa transisi logika yang mulus.
+- alur: Penutup tidak menjawab hook; tidak ada kesimpulan yang memberikan nilai tambah bagi penonton.
+- kalimat: Aku mau bongkar dampaknya untuk dompet.
+- kalimat: Saham Metaside pada SMA 100 persen dikuasai.
+- kalimat: Artinya uang tunai ini sangat besar.
 ### 2026-12-10-c untung_jualan [None] hook:4 pembawaan:4 materi:4 tampilan:3 kalimat:4 alur:4
 - hook: Kalimat pembuka 'Jangan salah, Bima jual es teh Rp5 ribu!' sudah cukup menarik, namun taruhan atau rasa penasaran bisa lebih dipertajam dengan langsung menyebutkan angka omzet fantastis di detik pertama.
 - tampilan: Terdapat teks kecil di bagian bawah (seperti catatan kaki ilustrasi) yang kontrasnya terlalu rendah dan hampir tidak terbaca.
@@ -149,14 +161,3 @@ Prioritas perbaikan: tampilan, hook, materi
 - tampilan: Beberapa frame menampilkan kotak UI yang terlalu mendominasi ruang visual sehingga terkesan padat.
 - kalimat: Kuartal satu Rp18.800, kuartal dua Rp19.300.
 - CACAT TAMPILAN BERAT
-### 2026-12-12-c rupiah_2027 [None] hook:4 pembawaan:3 materi:3 tampilan:3 kalimat:3 alur:3
-- hook: Penyebutan tokoh fiktif 'seperti Andi' di detik pertama mengurangi urgensi personal dan keterkejutan penonton terhadap angka Rp19.500.
-- pembawaan: Visual karakter voxel dan latar kamar statis berulang selama 85 detik tanpa variasi shot, menimbulkan kebosanan visual.
-- materi: Topik makro kurs rupiah hanya diselesaikan dengan tips budgeting normatif (pangkas langganan, siapkan dana cadangan) tanpa membahas instrumen lindung nilai (hedging) yang relevan bagi investor.
-- tampilan: Kartu 'US$100 JADI Rp1.950.000' muncul berulang di frame 5, 6, dan muncul kembali di frame 8 saat narasi sudah berganti membahas tabungan.
-- tampilan: Ukuran kartu overlay terlalu besar dan kerap menutupi kepala karakter di beberapa frame.
-- kalimat: Poin tips 'Ketiga, panik nggak turunkan kurs, cuma bikin capek' tidak memberikan aksi konkret dan terasa membuang durasi.
-- alur: Durasi 85 detik terlalu panjang karena babak solusi berputar di ide yang sama (cek pengeluaran, tabung di awal) dari adegan 4 hingga 6.
-- kalimat: Dompet Andi teriak tunggu, belanja harian bisa kena.
-- kalimat: Ketiga, panik nggak turunkan kurs, cuma bikin capek.
-- heuristik: terlalu padat angka (4): Akhir kuartal 1 **Rp18.800**, lalu kuartal 2 **Rp19.300**.
