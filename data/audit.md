@@ -1,11 +1,11 @@
 # Audit ideal reel (pipeline/audit.py)
 
-Reel teraudit: 33. Skor rata-rata 20 terakhir (1-5): hook 3.6, pembawaan 4, materi 3.85, tampilan 3.3, kalimat 3.8, alur 3.95
+Reel teraudit: 36. Skor rata-rata 20 terakhir (1-5): hook 3.8, pembawaan 4.2, materi 4.1, tampilan 3.6, kalimat 4.05, alur 4.15
 Prioritas perbaikan: tampilan, hook, kalimat
 
 ## Keputusan yang dipasang otomatis
 - Pelajaran naskah (masuk prompt): Hindari pemenggalan kalimat yang menggantung antar frame agar penonton tidak perlu menebak kata sambungnya.; Hindari menutup breakdown valuasi dengan wejangan normatif; tutup dengan rangkuman angka atau katalis spesifik emiten.
-- Dijeda dari pilihan: {"pembuka": ["klaim"], "penutup": ["loop"], "nada": ["hangat"], "belokan": ["pelaku_tak_terduga"], "caption": ["satu_cerita"]}
+- Dijeda dari pilihan: -
 
 ## Backlog visual/audio (dikerjakan riset harian)
 - Pastikan posisi teks subtitle berada di area aman (safe zone) dan tidak terpotong di bagian bawah frame.
@@ -20,28 +20,30 @@ Prioritas perbaikan: tampilan, hook, kalimat
 - Tampilkan grafik data pasar atau visualisasi perbandingan alih-alih mempertahankan latar karakter statis sepanjang video.
 
 ## Variasi
-- pembuka: 'klaim' dipakai 4/8 reel terakhir
-- pembuka: 'klaim' 3 reel berturut-turut
-- penutup: 'loop' dipakai 4/8 reel terakhir
-- nada: 'hangat' dipakai 4/8 reel terakhir
-- belokan: 'pelaku_tak_terduga' dipakai 4/8 reel terakhir
-- caption: 'satu_cerita' dipakai 4/8 reel terakhir
-- visual: 'dunia' 3 reel berturut-turut
-- kategori: 'simulasi' dipakai 10/14 reel terakhir
-- kategori: 'simulasi' 3 reel berturut-turut
+- kategori: 'simulasi' dipakai 9/14 reel terakhir
 
-## QC dan skor vs views (Spearman, n=24)
-- lufs: -0.16
-- durasi: -0.08
-- avg_watch: 0.56
-- hook: 0.19
-- pembawaan: 0.31
-- materi: 0.13
-- tampilan: 0.24
-- kalimat: 0.11
-- alur: 0.29
+## QC dan skor vs views (Spearman, n=27)
+- lufs: 0.01
+- durasi: -0.23
+- avg_watch: 0.49
+- hook: 0.31
+- pembawaan: 0.38
+- materi: 0.27
+- tampilan: 0.35
+- kalimat: 0.25
+- alur: 0.39
 
 ## Temuan per reel (terbaru dulu)
+### 2026-12-20-d2 volatility_drag [dunia] hook:5 pembawaan:4 materi:5 tampilan:4 kalimat:5 alur:5
+- pembawaan: Musik ceria kurang pas dengan narasi yang membahas kerugian dan jebakan investasi.
+- tampilan: Terdapat teks latar belakang transparan yang agak bertumpuk dengan teks utama di beberapa frame sehingga sedikit menurunkan kenyamanan baca.
+- heuristik: terlalu padat angka (3): Modal **Rp100.000.000** turun **20%**, lalu naik **20%**.
+### 2026-12-20-d1 pinjol_setahun [dunia] hook:5 pembawaan:5 materi:5 tampilan:5 kalimat:5 alur:5
+- heuristik: terlalu padat angka (3): Pinjam **Rp1.000.000** selama 90 hari, biayanya **Rp270.000**.
+### 2026-12-20-d2 volatility_drag [dunia] hook:5 pembawaan:5 materi:5 tampilan:4 kalimat:5 alur:5
+- tampilan: Terdapat teks latar belakang transparan yang agak bertumpuk dengan teks utama di beberapa frame.
+- tampilan: Elemen visual bola emas berada terlalu dekat dengan garis batas atas area aman.
+- heuristik: terlalu padat angka (3): Modal **Rp100.000.000** turun **20%**, lalu naik **20%**.
 ### 2026-12-20-r8 wapres_lhkpn [blueprint] hook:3 pembawaan:4 materi:3 tampilan:4 kalimat:4 alur:3
 - hook: Hanya menyebut nominal dan ajakan bedah LHKPN standar tanpa ada misteri, anomali, atau taruhan yang menghentikan jempol.
 - hook: Visual frame pembuka terasa hampa karena hanya menampilkan kartu kecil bertuliskan 'Babak 1'.
@@ -161,29 +163,3 @@ Prioritas perbaikan: tampilan, hook, kalimat
 - kalimat: Penting dipahami biar uangmu tidak ambyar.
 - kalimat: Dihargai 5 kali, hasilnya sekitar Rp211.
 - kalimat: Banyak orang bertindak cuma ikut tren.
-### 2026-12-20-a kasta_emiten [kasta] hook:4 pembawaan:4 materi:5 tampilan:5 kalimat:4 alur:5
-- hook: Kalimat pertama 'Ini bagian 8 kasta saham di bursa' kurang memberikan taruhan atau rasa penasaran yang kuat bagi audiens.
-- pembawaan: Musik ceria yang digunakan kurang pas untuk topik hierarki atau kasta saham yang bernuansa serius.
-- kalimat: Kalimat pembuka menggantung dan terpotong antar frame ('Ini bagian 8 kasta...' lalu bersambung di frame berikutnya).
-- kalimat: Ini bagian 8 kasta saham di bursa.
-- heuristik: terlalu padat angka (3): **80** dari **150** saham masuk ke indeks IDX80.
-- heuristik: terlalu padat angka (3): **45** dari **80** saham terpilih masuk ke dalam indeks LQ45.
-- heuristik: terlalu padat angka (3): **30** dari **45** saham masuk kasta puncak IDX30.
-### 2026-12-18-d7 trading_ai [clay] hook:4 pembawaan:4 materi:5 tampilan:3 kalimat:4 alur:5
-- hook: Frame pertama menggunakan teks 'Coba bayangkan' yang terpotong dan kurang kuat menahan jempol tanpa konteks visual yang langsung menohok.
-- pembawaan: Gaya visual clay cukup menarik, namun transisi teks dan grafik statistik terasa terlalu cepat dibaca.
-- tampilan: Teks subtitle bawah sering kali terpotong atau terlalu dekat dengan batas bawah layar (safe area), mengganggu keterbacaan.
-- tampilan: Box hitam statistik menutupi sebagian besar latar belakang clay 3D secara kaku sehingga visual terasa repetitif.
-- kalimat: Penggalan kalimat pada adegan akhir 'Penjual bot dan' menggantung tanpa kejelasan langsung di layar.
-- kalimat: Sekali kena batas stop, rugi 3% modal.
-- kalimat: Penjual bot dan biaya transaksi yang untung.
-### 2026-12-17-r1 dana_darurat [None] hook:4 pembawaan:5 materi:4 tampilan:3 kalimat:4 alur:4
-- hook: Kalimat pertama 'Pengeluaranmu Rp6.000.000 sebulan, aman?' cukup relevan, namun kurang memberikan taruhan ekstrem atau rasa penasaran yang mendalam bagi audiens yang sudah paham dasar investasi.
-- materi: Angka kelipatan dana darurat (3x, 6x, 12x) sudah umum diketahui audiens yang paham investasi, kurang menyajikan fakta baru yang berlawanan dengan intuisi.
-- tampilan: Terdapat teks pada frame bawah seperti 'turun.' dan 'menunggu' yang terpotong di bagian bawah layar atau bertumpuk dengan elemen visual.
-- tampilan: UI kotak hijau 'Rp18 juta.' pada frame ketiga menutupi sebagian objek visual karakter di bawahnya.
-- kalimat: Penggunaan rujukan kata 'ini' pada kalimat 'ini bikin' kurang jelas merujuk pada kebiasaan yang mana tanpa konteks kalimat sebelumnya.
-- alur: Transisi dari pembahasan angka patokan dana darurat ke kriteria tempat penyimpanan terasa agak melompat langsung tanpa jembatan narasi yang mulus.
-- kalimat: ini bikin
-- kalimat: Terakhir, pastikan nilainya tetap aman, tidak gampang turun.
-- CACAT TAMPILAN BERAT

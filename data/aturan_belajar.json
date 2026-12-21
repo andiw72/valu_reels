@@ -16,10 +16,10 @@
  },
  "daging_aturan": {
   "basis": 12,
-  "n": 1,
-  "views_median": 5539,
-  "tonton_median": 0.614,
-  "durasi_median": 33.5,
+  "n": 2,
+  "views_median": 3520.0,
+  "tonton_median": 0.526,
+  "durasi_median": 36.1,
   "kalimat": 12
  },
  "daging_data_pasar": {
@@ -28,6 +28,14 @@
   "views_median": 417,
   "tonton_median": 0.353,
   "durasi_median": 34.8,
+  "kalimat": 12
+ },
+ "daging_matematika": {
+  "basis": 12,
+  "n": 1,
+  "views_median": 1693,
+  "tonton_median": 0.399,
+  "durasi_median": 32.5,
   "kalimat": 12
  },
  "instrumen_volatil": {

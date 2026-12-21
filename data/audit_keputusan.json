@@ -15,58 +15,34 @@
   "Hindari menampilkan kartu grafis angka yang sama di beberapa frame berurutan agar alur visual terasa terus bergerak maju.",
   "Tampilkan grafik data pasar atau visualisasi perbandingan alih-alih mempertahankan latar karakter statis sepanjang video."
  ],
- "larang": {
-  "pembuka": [
-   "klaim"
-  ],
-  "penutup": [
-   "loop"
-  ],
-  "nada": [
-   "hangat"
-  ],
-  "belokan": [
-   "pelaku_tak_terduga"
-  ],
-  "caption": [
-   "satu_cerita"
-  ]
- },
+ "larang": {},
  "prioritas": [
   "tampilan",
   "hook",
   "kalimat"
  ],
  "skor_rata": {
-  "hook": 3.6,
-  "pembawaan": 4,
-  "materi": 3.85,
-  "tampilan": 3.3,
-  "kalimat": 3.8,
-  "alur": 3.95
+  "hook": 3.8,
+  "pembawaan": 4.2,
+  "materi": 4.1,
+  "tampilan": 3.6,
+  "kalimat": 4.05,
+  "alur": 4.15
  },
  "korelasi_views": {
-  "lufs": -0.16,
+  "lufs": 0.01,
   "asr": null,
-  "durasi": -0.08,
-  "avg_watch": 0.56,
-  "hook": 0.19,
-  "pembawaan": 0.31,
-  "materi": 0.13,
-  "tampilan": 0.24,
-  "kalimat": 0.11,
-  "alur": 0.29
+  "durasi": -0.23,
+  "avg_watch": 0.49,
+  "hook": 0.31,
+  "pembawaan": 0.38,
+  "materi": 0.27,
+  "tampilan": 0.35,
+  "kalimat": 0.25,
+  "alur": 0.39
  },
- "n_korelasi": 24,
+ "n_korelasi": 27,
  "variasi": [
-  "pembuka: 'klaim' dipakai 4/8 reel terakhir",
-  "pembuka: 'klaim' 3 reel berturut-turut",
-  "penutup: 'loop' dipakai 4/8 reel terakhir",
-  "nada: 'hangat' dipakai 4/8 reel terakhir",
-  "belokan: 'pelaku_tak_terduga' dipakai 4/8 reel terakhir",
-  "caption: 'satu_cerita' dipakai 4/8 reel terakhir",
-  "visual: 'dunia' 3 reel berturut-turut",
-  "kategori: 'simulasi' dipakai 10/14 reel terakhir",
-  "kategori: 'simulasi' 3 reel berturut-turut"
+  "kategori: 'simulasi' dipakai 9/14 reel terakhir"
  ]
 }
