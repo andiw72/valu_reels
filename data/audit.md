@@ -29,7 +29,7 @@ Prioritas perbaikan: tampilan, hook, materi
 - hook: 0.3
 - pembawaan: 0.4
 - materi: 0.32
-- tampilan: 0.44
+- tampilan: 0.45
 - kalimat: 0.4
 - alur: 0.46
 
