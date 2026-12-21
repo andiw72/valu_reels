@@ -25,7 +25,7 @@ Reel dengan catatan SFX: 5.
 Median views 30 reel terakhir: 1198.
 ## Meledak (>= 3x median)
 - 2026-12-11-a harga_wajar 14.43x | pemicu - | struktur - | hook: Kamu tahu BUVA sekarang Rp300?
-- 2026-12-20-d3 pajak_dividen 13.09x | pemicu penasaran | struktur mitos_fakta | hook: Dividen saham kena pajak 10%.
+- 2026-12-20-d3 pajak_dividen 13.45x | pemicu penasaran | struktur mitos_fakta | hook: Dividen saham kena pajak 10%.
 ## Sepi (<= 0,5x median)
 - 2026-12-15-a berita_aksi 0.0x | pemicu - | struktur - | hook: 15.000 lembar saham BMRI diborong.
 - 2026-12-15-b mulai_umur 0.0x | pemicu - | struktur - | hook: Kamu telat mulai investasi, apa bedanya?
