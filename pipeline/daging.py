@@ -404,10 +404,10 @@ def pajak_jual_rugi(rng):
 
 def pajak_reksadana(rng):
     """Keuntungan reksa dana bukan objek PPh bagi investor, tetapi kupon obligasi di dalam portofolio sudah dipotong 10% (tercermin di NAB)."""
-    kupon = rng.choice([0.06, 0.065, 0.07])
+    kupon = rng.choice([0.05, 0.06])  # uji 22 Des 2026: 6,5% -> 5,20%/5,85% dibulatkan naskah jadi "5%"/"6%"; pilih yang bersih 1 desimal
     dep = kupon * 0.8; obl = kupon * 0.9
-    rows = [{"label": "Bunga deposito (pajak 20%)", "nilai": dep * 100, "teks": _p(dep * 100, 2), "warna": "merah"},
-            {"label": "Kupon obligasi (pajak 10%)", "nilai": obl * 100, "teks": _p(obl * 100, 2), "warna": "emas", "sorot": True},
+    rows = [{"label": "Bunga deposito (pajak 20%)", "nilai": dep * 100, "teks": _p(dep * 100, 1), "warna": "merah"},
+            {"label": "Kupon obligasi (pajak 10%)", "nilai": obl * 100, "teks": _p(obl * 100, 1), "warna": "emas", "sorot": True},
             {"label": "Saat unit reksa dana dijual", "nilai": obl * 100, "teks": "0% lagi", "warna": "hijau"}]
     return {
         "topik": "pajak_reksadana", "judul": "Reksa dana bebas pajak? Setengah benar",
@@ -415,15 +415,17 @@ def pajak_reksadana(rng):
                   "dasar_bebas": "UU PPh Pasal 4 ayat 3 huruf i (pemegang unit penyertaan kontrak investasi kolektif)",
                   "pajak_di_dalam_portofolio": "bunga obligasi yang diterima reksa dana kena PPh final 10% (PP 91/2021), dibayar reksa dana, tercermin di NAB",
                   "pajak_bunga_deposito": "20%", "pajak_bunga_obligasi": "10%", "bunga_contoh": _p(kupon * 100, 1),
-                  "bersih_deposito": _p(dep * 100, 2), "bersih_obligasi": _p(obl * 100, 2),
+                  "bersih_deposito": _p(dep * 100, 1), "bersih_obligasi": _p(obl * 100, 1),
                   "lapor": "keuntungan reksa dana dilaporkan di SPT sebagai penghasilan bukan objek pajak"},
         "adegan": [
             {"tpl": "hook", "data": {"kicker": "pajak reksa dana", "big": "0%?", "sub": "setengah benar"}, "n": 2, "warna": "hijau",
              "arah": "Kalimat 1: untung reksa dana tidak dipotong pajak saat dicairkan. Kalimat 2: tapi pajaknya sudah dibayar di tempat lain."},
             {"tpl": "mitos", "data": {"mitos": "Reksa dana bebas pajak", "fakta": "Pajaknya dipotong di dalam, sebelum masuk NAB"},
-             "n": 2, "warna": "emas", "arah": "Anggapan lalu fakta: bagi investor bukan objek pajak (sebut pasalnya sekali), tetapi bunga obligasi di dalam portofolio sudah kena 10%."},
+             "n": 2, "warna": "emas", "arah": ("Anggapan lalu fakta: KEUNTUNGAN yang diterima pemegang unit bukan objek pajak (yang dikecualikan penghasilannya, bukan orangnya; "
+                      "sebut pasalnya sekali), tetapi bunga obligasi di dalam portofolio sudah kena 10%.")},
             {"tpl": "banding", "data": {"judul": f"bunga contoh {_p(kupon * 100, 1)}", "rows": rows}, "n": 3, "warna": "emas",
-             "arah": "Bandingkan sisa bunga setelah pajak: deposito 20% vs obligasi 10%, lalu saat unit dijual tidak dipotong lagi. Angka hanya dari FAKTA, sebut contoh."},
+             "arah": ("Bandingkan sisa bunga setelah pajak: deposito 20% vs obligasi 10%, lalu saat unit dijual tidak dipotong lagi. "
+                      "Sebut angka persis seperti di FAKTA (satu desimal, jangan dibulatkan), sebut bahwa bunganya contoh.")},
             {"tpl": "angka", "data": {"label": "selisih pajak", "nilai": 10, "teks": "20% vs 10%", "fmt": "num", "sub": "deposito vs obligasi"},
              "n": 2, "warna": "hijau", "arah": "Implikasi: yang menentukan bukan 'bebas pajak', tapi di lapis mana pajaknya dipotong. Tanpa nasihat beli."},
             _cta("Kamu kira untung reksa dana kena pajak berapa?", "nol"),

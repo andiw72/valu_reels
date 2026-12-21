@@ -524,3 +524,19 @@ Data `data/diagnosa.md` (16 Des 21:57 WIB) + `data/riwayat.jsonl`:
   -14,1 LUFS, klik 0, flicker 1 frame (di bawah ambang blokir 2). Catatan naskah uji: angka Rp15.808.000 dibulatkan jadi Rp16.000.000 (lolos cek angka).
 - 21 Des 20:01: balasan komentar selektif (pemilik): reel biasa maks 6, reel hype (>= 20 komentar) hanya 5 top comment, komentar remeh dilewati, satu balasan per orang per reel (komentar.saring).
 - 21 Des 20:02, pemilik: arsip reel / hapus komentar = kurang, jangan bingung. pipeline/sinyal_pemilik.py (2x pengecekan berturut-turut sebelum dianggap arsip), efek ke aturan._baris (views 0), topik.buat (topik+visual tidak diulang 21 hari), audit (catatan pemilik), komentar.minta (balasan dihapus = jangan ditiru). Balas selektif sudah dipasang sesi lain (86f95a9).
+
+## 22 Des 2026 — [riset harian] subjenis baru `daging_pajak`
+- Data (Windsor IG 22 Des 2026): pajak_dividen (nyata, mitos_fakta, pembuka tanya) melonjak ke 16.360 views, 309 simpan, 81 bagikan, 23 komentar
+  (sekitar 13x median 1.198); volatility_drag 1.907 (mitos_fakta); harga_wajar 16 Des 1.032; rupiah_2027 1.262; wapres_lhkpn 210.
+  pinjol_setahun dan berita_aksi 21 Des tidak muncul lagi di data 7 hari dan tercatat diarsip pemilik (data/sinyal_pemilik.json).
+- Inovasi (Selasa, subjenis): `daging_pajak` di aturan.py (segmen, ATURAN, PEMBAWAAN visual nyata/ponsel/kertas, judul 2D "Bukti potong");
+  pajak_dividen dipindah dari daging_aturan. Topik baru di daging.py: `pajak_jual_rugi` (PPh final 0,1% dari nilai jual bruto, rugi tetap dipungut;
+  sisi lain: saat untung pajaknya 0,6% dari untung) dan `pajak_reksadana` (untung reksa dana bukan objek PPh, Pasal 4 ayat 3 huruf i; kupon
+  obligasi di dalam portofolio kena 10% PP 91/2021 vs deposito 20%). Separuh reel daging_pajak memakai struktur mitos_fakta (topik.buat).
+  `pajak_jual_rugi` masuk detak.ANTREAN (d8, visual nyata) setelah d6.
+- Sumber fakta (dicek 22 Des 2026): pajak.go.id (PPh Pasal 4 ayat 2; PP 41/1994 jo. PP 14/1997; PP 91/2021; artikel DJP reksa dana 8 Feb 2021),
+  opini.kemenkeu.go.id 4 Des 2026 (Pasal 244 PMK 81/2024), ortax.org 26 Okt 2026. Ide dan asal sudut dicatat di data/ide.md (baru).
+- Riset: BEI masih belum memutuskan ARA/ARB 2027 (bantahan 16 Des 2026; CNN, Kontan, Kompas, CNBC, Bisnis); topik ARB tetap ditahan.
+- QC: py_compile ok; uji Actions suara=uji: pajak_jual_rugi (visual nyata) run 50882756859 dan pajak_reksadana run 50882769192 sukses,
+  1080x1920 h264/aac, -14,0 LUFS, klik 0, flicker 0. Naskah reksa dana membulatkan 5,85% jadi 6% (bulatkan_bahan) dan menulis "investor bukan
+  objek pajak": contoh bunga diganti 5%/6% (hasil bersih satu desimal) dan arahan dipertegas (yang dikecualikan keuntungannya).
