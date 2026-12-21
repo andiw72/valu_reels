@@ -16,10 +16,10 @@
  },
  "daging_aturan": {
   "basis": 12,
-  "n": 2,
-  "views_median": 3520.0,
-  "tonton_median": 0.526,
-  "durasi_median": 36.1,
+  "n": 1,
+  "views_median": 0,
+  "tonton_median": 0.403,
+  "durasi_median": 38.7,
   "kalimat": 12
  },
  "daging_data_pasar": {
@@ -37,6 +37,14 @@
   "tonton_median": 0.399,
   "durasi_median": 32.5,
   "kalimat": 12
+ },
+ "daging_pajak": {
+  "basis": 11,
+  "n": 1,
+  "views_median": 16489,
+  "tonton_median": 0.688,
+  "durasi_median": 33.5,
+  "kalimat": 11
  },
  "instrumen_volatil": {
   "basis": 11,
