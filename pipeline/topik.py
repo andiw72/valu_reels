@@ -1001,6 +1001,10 @@ def buat(nama, seed, visual="cerita", **kw):
         pass
     vis = variasi.visual(_vis, seed, _riw, at["subjenis"])
     _tetap = {"penutup": "loop", "struktur": "tanya_jawab"} if at["subjenis"] == "kasta" else None  # kasta: urutan kasta tetap, ujung loop
+    # daging_pajak (riset harian 22 Des 2026): dua reel teratas pekan ini (pajak_dividen 16.360, volatility_drag 1.907 views) sama-sama
+    # mitos_fakta; separuh reel pajak memakai struktur itu, separuh tetap menjelajah (belajar variasi belum punya n >= 3).
+    if at["subjenis"] == "daging_pajak" and _r.Random(seed * 31 + 7).random() < 0.5:
+        _tetap = {"struktur": "mitos_fakta"}
     b["variasi"] = variasi.pilih(seed, _riw, _tetap, garam=nama)
     b["aturan_segmen"] += " " + variasi.arah(b["variasi"], bedah=nama in PANJANG or bool(b.get("tangga") or b.get("dunia")))  # tangga: alur babak tetap (ikut gerak layar)
     if os.environ.get("VISUAL") and "kasta" not in at["visual"]:  # uji: paksa gaya (workflow uji-reel input visual)

@@ -22,8 +22,10 @@ Tiap baris satu inovasi yang dipasang (tanggal, jenis, nama, tempat, status). Ri
   BI rate -> bunga kredit -> cicilan), balon (gelembung valuasi meletus), ember berlubang
   (biaya kecil reksa dana), peta panas sektor (IHSG per sektor), antrean bid/offer (order book), magnet (dana asing masuk/keluar).
 - Kategori/subjenis: istilah bursa 30 detik, kalender emiten (RUPS, cum date dividen), mitos vs data, "kalau dulu" (simulasi historis
-  bersumber), pajak investasi, perbandingan negara (bunga, IHSG vs indeks lain), kasus nyata yang sudah inkrah.
+  bersumber), ~~pajak investasi~~ (dipasang 22 Des: daging_pajak), perbandingan negara (bunga, IHSG vs indeks lain), kasus nyata yang sudah inkrah.
 - Visual: kertas guntingan (stop motion), papan tulis kapur, peta Indonesia, infografis tipografi penuh, layar split dua kemungkinan.
 - Format: carousel IG (bila data mendukung), seri harian 5 hari, jawab komentar jadi reel, kuis tebak angka sebelum jawaban.
 - Dunia lomba lanjutan: rata_rata_semu (jalur rata-rata vs saldo nyata), mulai_umur (start telat), dua instrumen setahun dari data Yahoo.
 - Kategori: pajak kreator afiliasi PPh 22 0,5% mulai 1 Jan 2027, dikecualikan bila komisi setahun <= Rp500 juta dengan surat pernyataan (PMK 37/2025; Warta Ekonomi 18 Des 2026, cek dokumen PMK sebelum dipakai).
+| 2026-12-22 | subjenis | daging_pajak (pajak investasi berlawanan intuisi): pajak_jual_rugi, pajak_reksadana, pajak_dividen dipindah ke sini; separuh reel struktur mitos_fakta | pipeline/daging.py, pipeline/aturan.py, pipeline/topik.py, detak.ANTREAN d8 | dipasang |
+- Lanjutan daging_pajak: kripto PPh 22 final 0,21% di platform dalam negeri vs 1% luar negeri (cek PMK 50/2025 dulu); kupon SBN 10% vs deposito 20% sebagai dunia `wadah` (dua wadah bocor beda lubang); emas batangan PPh 22 (cek PMK 48/2023/51/2025).

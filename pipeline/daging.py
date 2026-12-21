@@ -360,6 +360,79 @@ def trading_ai(rng):
     }
 
 
+# ------------------------------------------------------------------ subjenis daging_pajak (riset harian 22 Des 2026)
+# Dasar: pajak_dividen (mitos_fakta, visual nyata) 16.360 views, 309 simpan, 81 bagikan dalam 2 hari (Windsor IG 22 Des 2026),
+# sekitar 13x median akun. Pajak investasi yang berlawanan intuisi jadi subjenis sendiri. Fakta dicek 22 Des 2026 ke sumber primer:
+# pajak.go.id (PPh Pasal 4 ayat 2; PP 41/1994 jo. PP 14/1997; PP 91/2021; artikel DJP reksa dana 8 Feb 2021), opini.kemenkeu.go.id
+# 4 Des 2026 "Untung atau Rugi Jual Beli Saham di Bursa, Kok Tetap Kena Pajak?" (Pasal 244 PMK 81/2024).
+
+def pajak_jual_rugi(rng):
+    """PPh final jual saham 0,1% dari nilai jual bruto: rugi pun tetap dipungut; untung besar pun pajaknya tetap kecil."""
+    beli = rng.choice([10e6, 20e6, 50e6])
+    rugi_jual = beli * 0.8; untung_jual = beli * 1.2
+    p_rugi = rugi_jual * 0.001; p_untung = untung_jual * 0.001
+    untung = untung_jual - beli; rugi = beli - rugi_jual
+    efektif = p_untung / untung * 100
+    rows = [{"label": f"Jual rugi {rp_label(rugi)}", "nilai": p_rugi, "teks": rp_label(p_rugi), "warna": "merah", "sorot": True},
+            {"label": f"Jual untung {rp_label(untung)}", "nilai": p_untung, "teks": rp_label(p_untung), "warna": "hijau"}]
+    return {
+        "topik": "pajak_jual_rugi", "judul": "Rugi jual saham, tetap kena pajak",
+        "fakta": {"tarif": "0,1% dari nilai bruto penjualan saham di bursa, final", "beli_contoh": rp(beli),
+                  "jual_rugi_contoh": rp(rugi_jual), "rugi": rp(rugi), "pajak_saat_rugi": rp(p_rugi),
+                  "jual_untung_contoh": rp(untung_jual), "untung": rp(untung), "pajak_saat_untung": rp(p_untung),
+                  "pajak_dibanding_untung": _p(efektif, 1),
+                  "pemungut": "penyelenggara bursa lewat perusahaan sekuritas saat penyelesaian transaksi, otomatis",
+                  "kerugian": "tidak bisa dikompensasikan karena pajaknya final",
+                  "dasar": "UU PPh Pasal 4 ayat 2, PP 41/1994 jo. PP 14/1997, Pasal 244 PMK 81/2024"},
+        "adegan": [
+            {"tpl": "hook", "data": {"kicker": "pajak jual saham", "big": "rugi tetap bayar", "sub": "kok bisa?"}, "n": 2, "warna": "merah",
+             "arah": "Kalimat 1: jual saham dalam keadaan rugi, tetap dipotong pajak. Kalimat 2: pertanyaan kenapa, tanpa menjawab dulu."},
+            {"tpl": "mitos", "data": {"mitos": "Pajak saham dihitung dari untung", "fakta": "Dihitung 0,1% dari nilai jual, untung atau rugi"},
+             "n": 2, "warna": "emas", "arah": "Anggapan umum lalu faktanya: dasar pajaknya nilai jual bruto, bukan keuntungan. Sebut nama aturannya sekali."},
+            {"tpl": "banding", "data": {"judul": f"beli {rp_singkat(beli)}", "rows": rows}, "n": 3, "warna": "emas",
+             "arah": "Dua contoh dari FAKTA: jual rugi tetap dipotong sekian; jual untung dipotong sekian. Sebut nominalnya persis."},
+            {"tpl": "angka", "data": {"label": "pajak dibanding untung", "nilai": efektif, "teks": _p(efektif, 1), "fmt": "num",
+                                      "sub": "sisi lain pajak final"},
+             "n": 2, "warna": "hijau", "arah": ("Belokan: saat untung, pajaknya justru hanya sekian persen dari untung (angka di FAKTA). "
+                                                 "Implikasi: kerugian tidak bisa dikurangkan karena final. Tanpa nasihat.")},
+            _cta("Kamu kira pajak saham dihitung dari apa?", "untung"),
+        ],
+        "sumber": "PP 41/1994 jo. PP 14/1997, PMK 81/2024 Pasal 244, DJP (pajak.go.id), Kemenkeu (opini.kemenkeu.go.id, 4 Des 2026)",
+        "hashtag": ["#pajaksaham", "#saham"] + HASHTAG,
+    }
+
+
+def pajak_reksadana(rng):
+    """Keuntungan reksa dana bukan objek PPh bagi investor, tetapi kupon obligasi di dalam portofolio sudah dipotong 10% (tercermin di NAB)."""
+    kupon = rng.choice([0.06, 0.065, 0.07])
+    dep = kupon * 0.8; obl = kupon * 0.9
+    rows = [{"label": "Bunga deposito (pajak 20%)", "nilai": dep * 100, "teks": _p(dep * 100, 2), "warna": "merah"},
+            {"label": "Kupon obligasi (pajak 10%)", "nilai": obl * 100, "teks": _p(obl * 100, 2), "warna": "emas", "sorot": True},
+            {"label": "Saat unit reksa dana dijual", "nilai": obl * 100, "teks": "0% lagi", "warna": "hijau"}]
+    return {
+        "topik": "pajak_reksadana", "judul": "Reksa dana bebas pajak? Setengah benar",
+        "fakta": {"untung_reksa_dana_bagi_investor": "bukan objek pajak penghasilan", "pajak_saat_unit_dijual": "0%",
+                  "dasar_bebas": "UU PPh Pasal 4 ayat 3 huruf i (pemegang unit penyertaan kontrak investasi kolektif)",
+                  "pajak_di_dalam_portofolio": "bunga obligasi yang diterima reksa dana kena PPh final 10% (PP 91/2021), dibayar reksa dana, tercermin di NAB",
+                  "pajak_bunga_deposito": "20%", "pajak_bunga_obligasi": "10%", "bunga_contoh": _p(kupon * 100, 1),
+                  "bersih_deposito": _p(dep * 100, 2), "bersih_obligasi": _p(obl * 100, 2),
+                  "lapor": "keuntungan reksa dana dilaporkan di SPT sebagai penghasilan bukan objek pajak"},
+        "adegan": [
+            {"tpl": "hook", "data": {"kicker": "pajak reksa dana", "big": "0%?", "sub": "setengah benar"}, "n": 2, "warna": "hijau",
+             "arah": "Kalimat 1: untung reksa dana tidak dipotong pajak saat dicairkan. Kalimat 2: tapi pajaknya sudah dibayar di tempat lain."},
+            {"tpl": "mitos", "data": {"mitos": "Reksa dana bebas pajak", "fakta": "Pajaknya dipotong di dalam, sebelum masuk NAB"},
+             "n": 2, "warna": "emas", "arah": "Anggapan lalu fakta: bagi investor bukan objek pajak (sebut pasalnya sekali), tetapi bunga obligasi di dalam portofolio sudah kena 10%."},
+            {"tpl": "banding", "data": {"judul": f"bunga contoh {_p(kupon * 100, 1)}", "rows": rows}, "n": 3, "warna": "emas",
+             "arah": "Bandingkan sisa bunga setelah pajak: deposito 20% vs obligasi 10%, lalu saat unit dijual tidak dipotong lagi. Angka hanya dari FAKTA, sebut contoh."},
+            {"tpl": "angka", "data": {"label": "selisih pajak", "nilai": 10, "teks": "20% vs 10%", "fmt": "num", "sub": "deposito vs obligasi"},
+             "n": 2, "warna": "hijau", "arah": "Implikasi: yang menentukan bukan 'bebas pajak', tapi di lapis mana pajaknya dipotong. Tanpa nasihat beli."},
+            _cta("Kamu kira untung reksa dana kena pajak berapa?", "nol"),
+        ],
+        "sumber": "UU PPh Pasal 4 ayat 3 huruf i, PP 91/2021, DJP (pajak.go.id)",
+        "hashtag": ["#reksadana", "#pajakinvestasi"] + HASHTAG,
+    }
+
+
 def _bungkus(f):
     def g(rng):
         b = f(rng)
@@ -372,5 +445,6 @@ def _bungkus(f):
 
 _DASAR = {"volatility_drag": volatility_drag, "rata_rata_semu": rata_rata_semu, "biaya_kecil": biaya_kecil, "jebakan_dividen": jebakan_dividen,
            "pajak_dividen": pajak_dividen, "pinjol_setahun": pinjol_setahun, "deposito_riil": deposito_riil, "urutan_return": urutan_return,
-           "desember_ihsg": desember_ihsg, "trading_ai": trading_ai}
+           "desember_ihsg": desember_ihsg, "trading_ai": trading_ai,
+           "pajak_jual_rugi": pajak_jual_rugi, "pajak_reksadana": pajak_reksadana}
 PEMBUAT = {k: _bungkus(v) for k, v in _DASAR.items()}
