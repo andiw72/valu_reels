@@ -10,19 +10,19 @@
   },
   "checklist": {
    "n": 2,
-   "rata": 31.6
+   "rata": 31.7
   },
   "harga_wajar": {
    "n": 10,
-   "rata": 35.6
+   "rata": 35.7
   },
   "anggaran_503020": {
    "n": 2,
-   "rata": 51.3
+   "rata": 51.4
   },
   "untung_jualan": {
    "n": 1,
-   "rata": 44.5
+   "rata": 44.6
   },
   "harga_waktu": {
    "n": 1,
@@ -79,20 +79,28 @@
   "trading_ai": {
    "n": 1,
    "rata": 17.5
+  },
+  "desember_ihsg": {
+   "n": 1,
+   "rata": 35.5
+  },
+  "kasta_instrumen": {
+   "n": 1,
+   "rata": 17.5
   }
  },
  "gaya": {
   "tanya": {
    "n": 15,
-   "rata": 32.0
+   "rata": 32.1
   },
   "angka": {
-   "n": 9,
-   "rata": 24.4
+   "n": 10,
+   "rata": 25.5
   },
   "salah": {
-   "n": 3,
-   "rata": 26.5
+   "n": 4,
+   "rata": 24.3
   },
   "kontras": {
    "n": 7,
@@ -110,11 +118,11 @@
   },
   "Fenrir": {
    "n": 3,
-   "rata": 50.2
+   "rata": 50.3
   },
   "Orus": {
-   "n": 14,
-   "rata": 23.3
+   "n": 16,
+   "rata": 23.7
   },
   "chirp:Fenrir": {
    "n": 6,
@@ -135,18 +143,18 @@
  },
  "visual": {
   "cerita": {
-   "n": 29,
-   "rata": 24.4
+   "n": 31,
+   "rata": 24.6
   }
  },
  "kategori": {
   "simulasi": {
-   "n": 17,
-   "rata": 26.7
+   "n": 18,
+   "rata": 27.2
   },
   "harga_wajar": {
    "n": 10,
-   "rata": 35.6
+   "rata": 35.7
   },
   "tren": {
    "n": 1,
@@ -165,6 +173,10 @@
    "rata": 17.5
   },
   "instrumen": {
+   "n": 1,
+   "rata": 17.5
+  },
+  "selingan": {
    "n": 1,
    "rata": 17.5
   }
