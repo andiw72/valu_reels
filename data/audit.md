@@ -1,10 +1,10 @@
 # Audit ideal reel (pipeline/audit.py)
 
-Reel teraudit: 30. Skor rata-rata 20 terakhir (1-5): hook 3.75, pembawaan 4.05, materi 4.1, tampilan 3.3, kalimat 3.85, alur 4.15
+Reel teraudit: 33. Skor rata-rata 20 terakhir (1-5): hook 3.6, pembawaan 4, materi 3.85, tampilan 3.3, kalimat 3.8, alur 3.95
 Prioritas perbaikan: tampilan, hook, kalimat
 
 ## Keputusan yang dipasang otomatis
-- Pelajaran naskah (masuk prompt): Gunakan hook yang memicu konflik atau anomali data yang ekstrem di 3 detik pertama untuk menghentikan jempol penonton.; Gunakan kalimat pembuka yang langsung menantang asumsi atau memberikan celah rasa penasaran yang tajam pada 3 detik pertama.; Hindari pemenggalan kalimat yang menggantung antar frame agar penonton tidak perlu menebak kata sambungnya.; Hindari menutup breakdown valuasi dengan wejangan normatif; tutup dengan rangkuman angka atau katalis spesifik emiten.
+- Pelajaran naskah (masuk prompt): Hindari pemenggalan kalimat yang menggantung antar frame agar penonton tidak perlu menebak kata sambungnya.; Hindari menutup breakdown valuasi dengan wejangan normatif; tutup dengan rangkuman angka atau katalis spesifik emiten.
 - Dijeda dari pilihan: {"pembuka": ["klaim"], "penutup": ["loop"], "nada": ["hangat"], "belokan": ["pelaku_tak_terduga"], "caption": ["satu_cerita"]}
 
 ## Backlog visual/audio (dikerjakan riset harian)
@@ -17,6 +17,7 @@ Prioritas perbaikan: tampilan, hook, kalimat
 - Pastikan pemenggalan teks per frame berdiri sebagai satu kesatuan frasa yang utuh agar mudah dibaca sekilas tanpa terpotong aneh.
 - Hindari pengulangan frame atau teks yang sama persis di akhir video agar tetap memberikan nilai tambah.
 - Hindari menampilkan kartu grafis angka yang sama di beberapa frame berurutan agar alur visual terasa terus bergerak maju.
+- Tampilkan grafik data pasar atau visualisasi perbandingan alih-alih mempertahankan latar karakter statis sepanjang video.
 
 ## Variasi
 - pembuka: 'klaim' dipakai 4/8 reel terakhir
@@ -29,18 +30,60 @@ Prioritas perbaikan: tampilan, hook, kalimat
 - kategori: 'simulasi' dipakai 10/14 reel terakhir
 - kategori: 'simulasi' 3 reel berturut-turut
 
-## QC dan skor vs views (Spearman, n=21)
-- lufs: -0.13
+## QC dan skor vs views (Spearman, n=24)
+- lufs: -0.16
 - durasi: -0.08
-- avg_watch: 0.54
-- hook: 0.21
+- avg_watch: 0.56
+- hook: 0.19
 - pembawaan: 0.31
-- materi: 0.15
-- tampilan: 0.25
-- kalimat: 0.1
-- alur: 0.27
+- materi: 0.13
+- tampilan: 0.24
+- kalimat: 0.11
+- alur: 0.29
 
 ## Temuan per reel (terbaru dulu)
+### 2026-12-20-r8 wapres_lhkpn [blueprint] hook:3 pembawaan:4 materi:3 tampilan:4 kalimat:4 alur:3
+- hook: Hanya menyebut nominal dan ajakan bedah LHKPN standar tanpa ada misteri, anomali, atau taruhan yang menghentikan jempol.
+- hook: Visual frame pembuka terasa hampa karena hanya menampilkan kartu kecil bertuliskan 'Babak 1'.
+- pembawaan: Tempo dan visual cenderung datar tanpa aksen grafis penekan pada titik balik angka utang/aset.
+- materi: Bagi penonton yang paham investasi, kesimpulan 'kekayaan bersih = aset - utang' terlalu mendasar dan normatif.
+- materi: Tidak ada bedah mekanisme mendalam mengapa porsi surat berharga begitu dominan dibanding aset lainnya.
+- tampilan: Frame 1 dan 2 menyisakan terlalu banyak ruang kosong di tengah layar sebelum kartu rincian muncul.
+- kalimat: Pernyataan 'Bentuknya mirip simpanan saham kamu' terlalu menyederhanakan aset kepemilikan bisnis pada LHKPN pejabat.
+- alur: Janji hook 'bedah LHKPN' terputus prematur di frame 6, lalu mendadak berganti topik menjadi tutorial menghitung aset pribadi.
+- alur: Pelajaran di akhir tidak menjawab tuntas rasa penasaran audiens terhadap profil kekayaan tokoh yang diangkat.
+- kalimat: Bentuknya mirip simpanan saham kamu.
+### 2026-12-12-a checklist_checkout_promo [None] hook:2 pembawaan:3 materi:2 tampilan:3 kalimat:3 alur:2
+- hook: Frame 1 tidak memiliki teks headline di bagian atas sehingga layar terlihat kosong dan gagal memicu rasa penasaran dalam 3 detik pertama.
+- hook: Kalimat pembuka 'Dinda, jangan borong belanjaan 12.12' terdengar seperti teguran personal tanpa taruhan atau masalah finansial yang relevan bagi audiens umum.
+- pembawaan: Animasi visual di paruh kedua video (frame 6-9) monoton hanya menampilkan karakter berdiri, kurang menjaga retensi tontonan.
+- pembawaan: Format checklist statis terasa datar tanpa variasi visual yang memperlihatkan contoh riil diskon palsu.
+- materi: Daftar checklist yang disajikan (cek ongkir, tunda sehari) adalah nasihat klise/normatif tanpa bedah mekanisme psikologi marketing atau data yang mengejutkan.
+- materi: Kurang mendalam untuk audiens yang sudah paham dasar investasi, tidak ada perspektif 'opportunity cost' yang berbobot.
+- tampilan: Teks disclaimer 'Informasi umum. Bukan nasihat keuangan' bertabrakan langsung dengan tubuh karakter di frame 6 hingga 9.
+- tampilan: Frame 1 tampak sepi tanpa overlay grafis yang mempertegas topik Harbolnas/diskon.
+- kalimat: Transisi kalimat 'Tapi ternyata, Dinda berhasil menahan diri' mendadak mengubah sudut pandang dari instruksi praktis menjadi cerita fiktif.
+- kalimat: 'Dia menghapus barang tanpa kebutuhan jelas' terasa kaku dan tidak natural sebagai bahasa percakapan harian.
+- alur: Struktur berantakan: checklist teknis nomor 1-5 tiba-tiba diputus oleh dongeng resolusi karakter Dinda di adegan 3.
+- alur: Penutupan kembali lagi ke wejangan umum ilusi diskon palsu setelah sebelumnya narasi cerita Dinda sudah dianggap selesai.
+- kalimat: Tapi ternyata, Dinda berhasil menahan diri.
+- kalimat: Dia menghapus barang tanpa kebutuhan jelas.
+### 2026-12-11-b tren [None] hook:2 pembawaan:3 materi:2 tampilan:3 kalimat:3 alur:3
+- hook: Kalimat pembuka 'Putri kaget lihat harga emas turun' terlalu kekanak-kanakan dan tidak memberi taruhan finansial yang relevan.
+- hook: Visual frame pertama tidak menyajikan kontras tajam atau elemen visual mengejutkan yang mampu menghentikan jempol.
+- pembawaan: Gaya visual karakter voxel 3D terasa terlalu kartunis dan kurang selaras dengan topik penurunan harga komoditas serius.
+- pembawaan: Monoton secara visual karena 9 frame hanya mengulang sudut pandang ruangan yang sama di depan jendela hujan.
+- materi: Materi hanya menyajikan nasihat normatif DCA (beli rutin, jangka panjang) yang sudah umum diketahui oleh audiens investasi.
+- materi: Tidak menjelaskan mekanisme fundamental mengapa Antam turun Rp45.000 atau harga dunia anjlok 2,80%.
+- tampilan: Subtitle kata per kata di area tengah bawah kerap bertumpuk langsung di atas badan karakter kuning.
+- tampilan: Frame terasa repetitif tanpa adanya grafik harga riil atau data pergerakan pasar yang memperjelas angka.
+- kalimat: Logika kalimat 'Apa ini pertanda dompet kamu aman?' janggal dan membingungkan konteks penonton saat harga komoditas jatuh.
+- kalimat: Kalimat 'Langkah ini jaga kondisi finansial kamu' terasa kaku dan formal tanpa daya persuasi.
+- alur: Alur melompat dari berita penurunan harga harian langsung ke tips dasar menabung tanpa menyajikan konflik atau belokan argumen.
+- alur: Resolusi akhir tidak menjawab pertanyaan di hook awal mengenai apakah dompet penonton aman atau terancam.
+- kalimat: Apa ini pertanda dompet kamu aman?
+- kalimat: Langkah ini jaga kondisi finansial kamu.
+- kalimat: Apakah kamu tertarik beli emas saat turun, tulis di komen.
 ### 2026-12-20-d3 pajak_dividen [nyata] hook:4 pembawaan:5 materi:5 tampilan:4 kalimat:5 alur:5
 - hook: Teks awal terpotong kata per kata ('Dividen saham' lalu 'tidak'), membuat pembaca harus menebak kalimat utuh di detik pertama.
 - tampilan: Teks di bagian bawah terlalu dekat dengan batas aman (safe zone) dan kadang menimpa elemen visual latar.
@@ -143,29 +186,4 @@ Prioritas perbaikan: tampilan, hook, kalimat
 - alur: Transisi dari pembahasan angka patokan dana darurat ke kriteria tempat penyimpanan terasa agak melompat langsung tanpa jembatan narasi yang mulus.
 - kalimat: ini bikin
 - kalimat: Terakhir, pastikan nilainya tetap aman, tidak gampang turun.
-- CACAT TAMPILAN BERAT
-### 2026-12-17-r6 simpanan_timpang [None] hook:4 pembawaan:3 materi:5 tampilan:2 kalimat:4 alur:4
-- hook: Kalimat pertama 'Rata-rata isi rekening kita cuma Rp1,7 juta' berhasil memancing rasa penasaran, namun frame pertama kurang kuat secara visual karena teks tertutup objek game.
-- pembawaan: Data pembawaan kosong, tidak ada informasi audio atau musik latar yang terdeteksi untuk mendukung ritme visual.
-- tampilan: Terdapat kotak UI gelap semi-transparan besar di tengah layar (frame 3, 4, 5, 8) yang menutupi latar belakang visual game secara masif.
-- tampilan: Beberapa teks di bagian bawah terlalu dekat dengan batas tepi bawah dan terpotong oleh elemen antarmuka.
-- kalimat: Kalimat 'Terus uang segede itu di bank lari ke mana?' agak terlalu informal dan kurang tajam untuk audiens yang sudah paham dasar investasi.
-- alur: Transisi dari penjelasan data makro ke ajakan aksi di akhir terasa agak mendadak tanpa jembatan narasi yang mulus.
-- kalimat: Terus uang segede itu di bank lari ke mana?
-- CACAT TAMPILAN BERAT
-### 2026-12-19-a kasta_instrumen [kasta] hook:4 pembawaan:4 materi:5 tampilan:4 kalimat:4 alur:5
-- hook: Kalimat pertama 'Semakin tinggi kastanya, perlindungan uang semakin tipis' cukup menarik, tetapi frame pertama visualnya masih kosong (hanya 1 koin jatuh) sehingga kurang memukul secara visual.
-- pembawaan: Tidak ada efek suara (sound effect) saat koin jatuh ke dalam wadah pada setiap pergantian frame, membuat visualisasi kurang hidup.
-- tampilan: Indikator kasta di sisi kiri (TAB, DEP, dll) ukurannya terlalu kecil dan kontrasnya rendah dengan latar belakang gelap.
-- kalimat: Pemenggalan kalimat antar frame terasa terpotong di tengah klausa, seperti pada frame 'Semua cashback ikut dihitung sebagai' lalu lanjut ke frame berikutnya 'bunga tambahan'.
-- kalimat: Semua cashback ikut dihitung sebagai bunga tambahan.
-- kalimat: Tapi ini baru kasta empat yang aman.
-- kalimat: Uangmu sekarang berada di kasta nomor berapa?
-### 2026-12-18-d5 desember_ihsg [clay] hook:4 pembawaan:4 materi:4 tampilan:3 kalimat:4 alur:4
-- hook: Frame pertama menggunakan visual aset perumahan clay yang kurang relevan langsung dengan topik IHSG.
-- hook: Pertanyaan 'Kebetulan semata, atau ada yang mengatur?' sedikit klise untuk audiens yang sudah paham dasar investasi.
-- tampilan: Beberapa teks seperti 'Pengelola' dan 'Ini penjelasan' terpotong secara visual di bagian bawah layar.
-- tampilan: Kontras warna teks latar belakang pada beberapa frame menyatu dengan aset 3D clay sehingga agak melelahkan untuk dibaca.
-- kalimat: Ini penjelasan pelaku pasar, bukan kepastian.
-- kalimat: Desember ini IHSG naik atau turun, tulis di komen!
 - CACAT TAMPILAN BERAT

@@ -1,7 +1,5 @@
 {
  "pelajaran": [
-  "Gunakan hook yang memicu konflik atau anomali data yang ekstrem di 3 detik pertama untuk menghentikan jempol penonton.",
-  "Gunakan kalimat pembuka yang langsung menantang asumsi atau memberikan celah rasa penasaran yang tajam pada 3 detik pertama.",
   "Hindari pemenggalan kalimat yang menggantung antar frame agar penonton tidak perlu menebak kata sambungnya.",
   "Hindari menutup breakdown valuasi dengan wejangan normatif; tutup dengan rangkuman angka atau katalis spesifik emiten."
  ],
@@ -14,7 +12,8 @@
   "Hindari menempatkan teks penting atau footnote terlalu dekat dengan tepi bawah layar agar aman dari UI Reels.",
   "Pastikan pemenggalan teks per frame berdiri sebagai satu kesatuan frasa yang utuh agar mudah dibaca sekilas tanpa terpotong aneh.",
   "Hindari pengulangan frame atau teks yang sama persis di akhir video agar tetap memberikan nilai tambah.",
-  "Hindari menampilkan kartu grafis angka yang sama di beberapa frame berurutan agar alur visual terasa terus bergerak maju."
+  "Hindari menampilkan kartu grafis angka yang sama di beberapa frame berurutan agar alur visual terasa terus bergerak maju.",
+  "Tampilkan grafik data pasar atau visualisasi perbandingan alih-alih mempertahankan latar karakter statis sepanjang video."
  ],
  "larang": {
   "pembuka": [
@@ -39,26 +38,26 @@
   "kalimat"
  ],
  "skor_rata": {
-  "hook": 3.75,
-  "pembawaan": 4.05,
-  "materi": 4.1,
+  "hook": 3.6,
+  "pembawaan": 4,
+  "materi": 3.85,
   "tampilan": 3.3,
-  "kalimat": 3.85,
-  "alur": 4.15
+  "kalimat": 3.8,
+  "alur": 3.95
  },
  "korelasi_views": {
-  "lufs": -0.13,
+  "lufs": -0.16,
   "asr": null,
   "durasi": -0.08,
-  "avg_watch": 0.54,
-  "hook": 0.21,
+  "avg_watch": 0.56,
+  "hook": 0.19,
   "pembawaan": 0.31,
-  "materi": 0.15,
-  "tampilan": 0.25,
-  "kalimat": 0.1,
-  "alur": 0.27
+  "materi": 0.13,
+  "tampilan": 0.24,
+  "kalimat": 0.11,
+  "alur": 0.29
  },
- "n_korelasi": 21,
+ "n_korelasi": 24,
  "variasi": [
   "pembuka: 'klaim' dipakai 4/8 reel terakhir",
   "pembuka: 'klaim' 3 reel berturut-turut",

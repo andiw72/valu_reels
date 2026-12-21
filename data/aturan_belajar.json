@@ -14,6 +14,14 @@
   "tonton_median": 0.309,
   "durasi_median": 87.6
  },
+ "daging_aturan": {
+  "basis": 12,
+  "n": 1,
+  "views_median": 5539,
+  "tonton_median": 0.614,
+  "durasi_median": 33.5,
+  "kalimat": 12
+ },
  "daging_data_pasar": {
   "basis": 12,
   "n": 1,
@@ -55,6 +63,14 @@
   "durasi_median": 50.2,
   "kalimat": 9,
   "catatan": "reel ramai lebih pendek (43 vs 60 dtk); terbaik target_tabungan 1585 views pada 45 dtk."
+ },
+ "tokoh_publik": {
+  "basis": 10,
+  "n": 1,
+  "views_median": 191,
+  "tonton_median": 0.342,
+  "durasi_median": 29.4,
+  "kalimat": 10
  },
  "tren_harian": {
   "basis": 9,

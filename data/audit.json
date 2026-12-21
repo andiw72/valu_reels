@@ -1,9 +1,9 @@
 {
- "median": 1137.5,
+ "median": 1188,
  "meledak": [
   {
    "id": "2026-12-11-a",
-   "kali": 15.19,
+   "kali": 14.55,
    "topik": "harga_wajar",
    "hook": "Kamu tahu BUVA sekarang Rp300?",
    "variasi": {}
@@ -12,25 +12,25 @@
  "sepi": [
   {
    "id": "2026-12-14-q5",
-   "kali": 0.15,
+   "kali": 0.14,
    "topik": "rapikan_2027",
    "hook": "Tinggal 18 hari lagi ke 2027?"
   },
   {
    "id": "2026-12-14-q7",
-   "kali": 0.15,
+   "kali": 0.14,
    "topik": "rupiah_2027",
    "hook": "Rupiah diproyeksi Rp19.500 akhir 2027?"
   },
   {
    "id": "2026-12-15-b",
-   "kali": 0.11,
+   "kali": 0.1,
    "topik": "mulai_umur",
    "hook": "Kamu telat mulai investasi, apa bedanya?"
   },
   {
    "id": "2026-12-14-q8",
-   "kali": 0.09,
+   "kali": 0.08,
    "topik": "berita_makro",
    "hook": "Hingga Oktober, subsidi BBM terserap 98%."
   },
