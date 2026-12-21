@@ -1,6 +1,6 @@
 # Audit ideal reel (pipeline/audit.py)
 
-Reel teraudit: 27. Skor rata-rata 20 terakhir (1-5): hook 3.65, pembawaan 3.85, materi 3.95, tampilan 3.1, kalimat 3.65, alur 3.95
+Reel teraudit: 30. Skor rata-rata 20 terakhir (1-5): hook 3.75, pembawaan 4.05, materi 4.1, tampilan 3.3, kalimat 3.85, alur 4.15
 Prioritas perbaikan: tampilan, hook, kalimat
 
 ## Keputusan yang dipasang otomatis
@@ -16,6 +16,7 @@ Prioritas perbaikan: tampilan, hook, kalimat
 - Hindari menempatkan teks penting atau footnote terlalu dekat dengan tepi bawah layar agar aman dari UI Reels.
 - Pastikan pemenggalan teks per frame berdiri sebagai satu kesatuan frasa yang utuh agar mudah dibaca sekilas tanpa terpotong aneh.
 - Hindari pengulangan frame atau teks yang sama persis di akhir video agar tetap memberikan nilai tambah.
+- Hindari menampilkan kartu grafis angka yang sama di beberapa frame berurutan agar alur visual terasa terus bergerak maju.
 
 ## Variasi
 - pembuka: 'klaim' dipakai 4/8 reel terakhir
@@ -28,18 +29,40 @@ Prioritas perbaikan: tampilan, hook, kalimat
 - kategori: 'simulasi' dipakai 10/14 reel terakhir
 - kategori: 'simulasi' 3 reel berturut-turut
 
-## QC dan skor vs views (Spearman, n=19)
-- lufs: -0.26
-- durasi: 0.15
-- avg_watch: 0.57
-- hook: 0.02
-- pembawaan: 0.14
-- materi: -0.03
-- tampilan: 0.08
-- kalimat: -0.13
-- alur: 0.1
+## QC dan skor vs views (Spearman, n=21)
+- lufs: -0.13
+- durasi: -0.08
+- avg_watch: 0.54
+- hook: 0.21
+- pembawaan: 0.31
+- materi: 0.15
+- tampilan: 0.25
+- kalimat: 0.1
+- alur: 0.27
 
 ## Temuan per reel (terbaru dulu)
+### 2026-12-20-d3 pajak_dividen [nyata] hook:4 pembawaan:5 materi:5 tampilan:4 kalimat:5 alur:5
+- hook: Teks awal terpotong kata per kata ('Dividen saham' lalu 'tidak'), membuat pembaca harus menebak kalimat utuh di detik pertama.
+- tampilan: Teks di bagian bawah terlalu dekat dengan batas aman (safe zone) dan kadang menimpa elemen visual latar.
+- kalimat: Dividen saham kena pajak 10%. Banyak yang tidak tahu bisa nol.
+### 2026-12-20-r7 rupiah_2027 [nyata] hook:4 pembawaan:5 materi:4 tampilan:3 kalimat:5 alur:5
+- hook: Frame pertama langsung menampilkan angka proyeksi yang kuat, namun kalimat pembuka bisa dibuat lebih menantang asumsi penonton agar jempol benar-benar terkunci.
+- materi: Materi sudah relevan dengan proyeksi makro, namun mekanisme mitigasi risiko (poin aksi) masih bersifat normatif dan umum.
+- tampilan: Teks subtitle di bagian bawah (seperti pada frame 'Kuartal satu') terpotong dan bertabrakan dengan elemen latar belakang sehingga sulit dibaca dengan cepat.
+- tampilan: Beberapa frame menampilkan kotak UI yang terlalu mendominasi ruang visual sehingga terkesan padat.
+- kalimat: Kuartal satu Rp18.800, kuartal dua Rp19.300.
+- CACAT TAMPILAN BERAT
+### 2026-12-12-c rupiah_2027 [None] hook:4 pembawaan:3 materi:3 tampilan:3 kalimat:3 alur:3
+- hook: Penyebutan tokoh fiktif 'seperti Andi' di detik pertama mengurangi urgensi personal dan keterkejutan penonton terhadap angka Rp19.500.
+- pembawaan: Visual karakter voxel dan latar kamar statis berulang selama 85 detik tanpa variasi shot, menimbulkan kebosanan visual.
+- materi: Topik makro kurs rupiah hanya diselesaikan dengan tips budgeting normatif (pangkas langganan, siapkan dana cadangan) tanpa membahas instrumen lindung nilai (hedging) yang relevan bagi investor.
+- tampilan: Kartu 'US$100 JADI Rp1.950.000' muncul berulang di frame 5, 6, dan muncul kembali di frame 8 saat narasi sudah berganti membahas tabungan.
+- tampilan: Ukuran kartu overlay terlalu besar dan kerap menutupi kepala karakter di beberapa frame.
+- kalimat: Poin tips 'Ketiga, panik nggak turunkan kurs, cuma bikin capek' tidak memberikan aksi konkret dan terasa membuang durasi.
+- alur: Durasi 85 detik terlalu panjang karena babak solusi berputar di ide yang sama (cek pengeluaran, tabung di awal) dari adegan 4 hingga 6.
+- kalimat: Dompet Andi teriak tunggu, belanja harian bisa kena.
+- kalimat: Ketiga, panik nggak turunkan kurs, cuma bikin capek.
+- heuristik: terlalu padat angka (4): Akhir kuartal 1 **Rp18.800**, lalu kuartal 2 **Rp19.300**.
 ### 2026-12-12-j simpanan_timpang [None] hook:4 pembawaan:5 materi:5 tampilan:4 kalimat:5 alur:5
 - hook: Kalimat pertama 'Saldo kebanyakan orang cuma Rp1,7 juta' cukup menarik, tapi kurang memberikan taruhan atau rasa penasaran yang mendesak untuk melanjutkan ke frame berikutnya.
 - tampilan: Terdapat pengulangan teks 'Simpanan ini.' pada frame terakhir di lembar visual yang membuat layar terasa mubazir.
@@ -146,36 +169,3 @@ Prioritas perbaikan: tampilan, hook, kalimat
 - kalimat: Ini penjelasan pelaku pasar, bukan kepastian.
 - kalimat: Desember ini IHSG naik atau turun, tulis di komen!
 - CACAT TAMPILAN BERAT
-### 2026-12-17-a inst_crypto [None] hook:3 pembawaan:3 materi:2 tampilan:2 kalimat:2 alur:3
-- hook: Kalimat pembuka 'Satu bitcoin sekarang sekitar Rp832 juta' terlalu datar dan umum bagi penonton yang sudah paham dasar investasi.
-- hook: Tidak ada taruhan atau rasa penasaran yang kuat di 3 detik pertama karena langsung menyebutkan harga pasar secara harfiah.
-- pembawaan: Data pembawaan tidak tersedia secara audio, namun dari visual aset 3D yang statis terasa kurang dinamis untuk menjaga retensi penonton.
-- materi: Masuk ke bagian 'selalu gunakan dana dingin' dan 'jangan taruh semua telurmu' yang merupakan nasihat klise dan normatif bagi audiens yang sudah paham investasi.
-- materi: Tidak ada mekanisme mendalam yang dibahas selain penyebutan angka penurunan persentase.
-- tampilan: Kotak teks semi-transparan menutupi sebagian besar objek visual 3D di latar belakang sehingga tampak menumpuk dan mengganggu estetika.
-- tampilan: Beberapa frame menampilkan kotak dialog 'ATURAN MAIN' yang berulang dan statis tanpa dinamika visual yang menarik.
-- kalimat: Penggunaan kalimat klise seperti 'jangan taruh semua telurmu' sudah terlalu sering didengar dan kehilangan daya tarik.
-- kalimat: Kalimat 'Nilainya menyusut seharga mobil baru' kurang presisi karena Rp832 juta masih berada di kisaran harga mobil baru, padahal konteksnya adalah penurunan nilai investasi.
-- alur: Transisi dari pembahasan angka penurunan harga ke bagian tips umum terasa melompat dan kehilangan ketajaman narasi di paruh akhir video.
-- kalimat: Satu bitcoin sekarang sekitar Rp832 juta.
-- kalimat: Nilainya menyusut seharga mobil baru.
-- kalimat: Kedua, jangan taruh semua telurmu di sana.
-- CACAT TAMPILAN BERAT
-### 2026-12-16-b inflasi [None] hook:4 pembawaan:3 materi:4 tampilan:2 kalimat:4 alur:4
-- pembawaan: Data pembawaan dan efek suara tidak tersedia dalam data reel, namun gaya visual pada frame 3-8 menggunakan kotak gelap menutupi latar belakang yang mengurangi estetika.
-- pembawaan: Tidak ada variasi visual yang dinamis selain pergantian teks kotak.
-- tampilan: Teks pada frame ke-3 terpotong di bagian bawah ("Inflasi 3% per"), merusak kenyamanan membaca.
-- tampilan: Elemen kotak informasi gelap di tengah layar terlalu mendominasi dan menutupi visual utama di bawahnya.
-- kalimat: Kalimat "Lagi, menyusut." terpotong secara canggung di antara dua frame sehingga kehilangan konteks utuh saat dibaca sekilas.
-- kalimat: Inflasi 3% per
-- kalimat: Lagi,
-- kalimat: menyusut.
-- heuristik: terlalu padat angka (3): Inflasi **3% per tahun**, 10 tahun sisa sekitar **Rp7,4 juta**.
-- CACAT TAMPILAN BERAT
-### 2026-12-16-a harga_wajar [None] hook:4 pembawaan:4 materi:5 tampilan:4 kalimat:4 alur:5
-- hook: Pertanyaan awal cukup memancing rasa penasaran, namun frame pertama kurang memberikan kontras visual yang kuat untuk menghentikan jempol.
-- pembawaan: Variasi visual antar frame sudah baik, tetapi penggunaan elemen teks di beberapa titik masih terasa monoton.
-- tampilan: Beberapa grafik memiliki ukuran teks pendukung yang agak kecil untuk ukuran layar ponsel.
-- kalimat: Ada beberapa deretan angka yang cukup padat dalam satu kalimat penjelas yang bisa disederhanakan.
-- kalimat: Pertama, modal Rp2.299 mencetak laba 21%.
-- kalimat: Dari situ, pantasnya sekitar Rp3.346.
