@@ -4,9 +4,9 @@ Reel dinilai: 28, median views akun 1096.
 
 - aksi_korporasi: tidak ada data baru (n 1), maks kalimat 10
 - bedah_tunggal: tidak ada data baru (n 6), maks kalimat None
-- daging_aturan: n 2, views median 3520, ditonton 53%, durasi 36.1 dtk, maks kalimat 12 -> 12
+- daging_aturan: tidak ada data baru (n 2), maks kalimat 12
 - daging_data_pasar: tidak ada data baru (n 1), maks kalimat 12
-- daging_matematika: n 1, views median 1693, ditonton 40%, durasi 32.5 dtk, maks kalimat 12 -> 12
+- daging_matematika: tidak ada data baru (n 1), maks kalimat 12
 - instrumen_volatil: tidak ada data baru (n 1), maks kalimat 11
 - kenyataan_pahit: tidak ada data baru (n 1), maks kalimat 13
 - makro_dampak: tidak ada data baru (n 5), maks kalimat 8
@@ -22,9 +22,9 @@ Reel dengan catatan SFX: 5.
 - belum cukup data (minimal 3 reel per kata cari).
 
 # Audit outlier (skill ig-audit)
-Median views 30 reel terakhir: 1189.
+Median views 30 reel terakhir: 1191.
 ## Meledak (>= 3x median)
-- 2026-12-11-a harga_wajar 14.54x | pemicu - | struktur - | hook: Kamu tahu BUVA sekarang Rp300?
+- 2026-12-11-a harga_wajar 14.51x | pemicu - | struktur - | hook: Kamu tahu BUVA sekarang Rp300?
 ## Sepi (<= 0,5x median)
 - 2026-12-14-q5 rapikan_2027 0.14x | pemicu - | struktur - | hook: Tinggal 18 hari lagi ke 2027?
 - 2026-12-14-q7 rupiah_2027 0.14x | pemicu - | struktur - | hook: Rupiah diproyeksi Rp19.500 akhir 2027?

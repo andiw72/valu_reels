@@ -1,10 +1,10 @@
 # Audit ideal reel (pipeline/audit.py)
 
-Reel teraudit: 36. Skor rata-rata 20 terakhir (1-5): hook 3.8, pembawaan 4.2, materi 4.1, tampilan 3.6, kalimat 4.05, alur 4.15
-Prioritas perbaikan: tampilan, hook, kalimat
+Reel teraudit: 39. Skor rata-rata 20 terakhir (1-5): hook 3.7, pembawaan 4.15, materi 3.95, tampilan 3.7, kalimat 4, alur 4.1
+Prioritas perbaikan: tampilan, hook, materi
 
 ## Keputusan yang dipasang otomatis
-- Pelajaran naskah (masuk prompt): Hindari pemenggalan kalimat yang menggantung antar frame agar penonton tidak perlu menebak kata sambungnya.; Hindari menutup breakdown valuasi dengan wejangan normatif; tutup dengan rangkuman angka atau katalis spesifik emiten.
+- Pelajaran naskah (masuk prompt): Hindari pemenggalan kalimat yang menggantung antar frame agar penonton tidak perlu menebak kata sambungnya.; Hindari menutup breakdown valuasi dengan wejangan normatif; tutup dengan rangkuman angka atau katalis spesifik emiten.; Gunakan perumpamaan yang lebih dekat dengan keseharian penonton keuangan agar konsep valuasi langsung masuk dalam satu detik.
 - Dijeda dari pilihan: -
 
 ## Backlog visual/audio (dikerjakan riset harian)
@@ -22,18 +22,44 @@ Prioritas perbaikan: tampilan, hook, kalimat
 ## Variasi
 - kategori: 'simulasi' dipakai 9/14 reel terakhir
 
-## QC dan skor vs views (Spearman, n=27)
-- lufs: 0.01
-- durasi: -0.23
-- avg_watch: 0.49
-- hook: 0.31
-- pembawaan: 0.38
-- materi: 0.27
-- tampilan: 0.35
-- kalimat: 0.25
-- alur: 0.39
+## QC dan skor vs views (Spearman, n=30)
+- lufs: 0.11
+- durasi: -0.15
+- avg_watch: 0.5
+- hook: 0.36
+- pembawaan: 0.41
+- materi: 0.33
+- tampilan: 0.43
+- kalimat: 0.31
+- alur: 0.45
 
 ## Temuan per reel (terbaru dulu)
+### 2026-12-11-d anggaran_503020 [None] hook:3 pembawaan:4 materi:3 tampilan:4 kalimat:4 alur:4
+- hook: Kalimat pertama 'Gaji Rp4 juta, Dinda selalu habis?' terlalu klise dan kurang memberi taruhan yang kuat bagi penonton yang sudah paham dasar investasi.
+- materi: Materi menggunakan aturan 50/30/20 yang sudah sangat umum (basic), sehingga kurang memberikan wawasan baru yang berlawanan intuisi bagi audiens valu.id.
+- kalimat: Gaji Rp4 juta, Dinda selalu habis?
+- heuristik: terlalu padat angka (3): Coba aturan **50 30 20**.
+### 2026-12-11-c harga_waktu [None] hook:3 pembawaan:3 materi:3 tampilan:3 kalimat:3 alur:3
+- hook: Kata pembuka pada layar frame pertama hanya 'Putri jajan', belum memunculkan perbandingan waktu atau taruhan yang menghentikan scroll.
+- hook: Visual awal statis hanya menampilkan karakter berdiri tanpa aset visual pendukung (uang/jam) yang memancing rasa penasaran.
+- pembawaan: Latar visual jendela hujan dan posisi karakter statis selama 78 detik terasa monoton dan memperlambat tempo tonton.
+- pembawaan: Durasi 78 detik terlalu panjang untuk ide tunggal konversi harga ke jam kerja, membuat penonton rentan bosan sebelum akhir.
+- materi: Konsep menukar jam kerja dengan barang belanjaan merupakan materi personal finance mendasar yang sudah lumrah bagi audiens melek investasi.
+- materi: Klaim manfaat investasi disajikan sebagai nasihat normatif tanpa memberikan mekanisme atau data komparasi yang berlawanan dengan intuisi.
+- tampilan: Kartu UI angka (frame 3, 4, 5, dan 7) menimpa kepala dan badan karakter voxel di tengah layar secara canggung.
+- tampilan: Teks disclaimer di bawah kartu UI berwarna abu-abu redup dan menabrak tubuh karakter sehingga tidak terbaca jelas.
+- kalimat: Frasa 'Tiap menit berlalu harganya cuma Rp663' membingungkan dan memberi kesan waktu itu murah, bertentangan dengan pesan utama.
+- kalimat: Kalimat 'Jam kerja terbatas, makanya orang rajin berinvestasi' terasa sebagai lompatan logika yang mendadak dari analogi jajan.
+- alur: Transisi dari hitungan jajan/ongkir mendadak beralih ke ajakan investasi di adegan 5, memecah fokus bahasan frugal living.
+- alur: Pesan di adegan 6 dan 7 berulang-ulang menyampaikan nasihat moral yang sama tentang berhenti impulsif dan masa depan.
+- kalimat: Tiap menit berlalu harganya cuma Rp663.
+- kalimat: Jam kerja terbatas, makanya orang rajin berinvestasi.
+- kalimat: Putri jajan Rp40 ribu seharga 60 menit!
+### 2026-12-11-a harga_wajar [None] hook:4 pembawaan:4 materi:5 tampilan:4 kalimat:4 alur:5
+- hook: Kalimat 'Kamu tahu BUVA sekarang Rp300?' sudah bagus, namun frame pertama kurang memberikan visual kejutan yang memicu rasa penasaran mendalam.
+- tampilan: Ada sedikit potensi penumpukan elemen teks kecil di bagian bawah card grafik pada frame penutup yang agak padat dibaca dalam waktu singkat.
+- kalimat: Kalimat 'Harga sekarang 97% di atas harga wajar model' agak kaku untuk ditangkap secara lisan dalam sekali tonton.
+- kalimat: Harga sekarang 97% di atas harga wajar model.
 ### 2026-12-20-d2 volatility_drag [dunia] hook:5 pembawaan:4 materi:5 tampilan:4 kalimat:5 alur:5
 - pembawaan: Musik ceria kurang pas dengan narasi yang membahas kerugian dan jebakan investasi.
 - tampilan: Terdapat teks latar belakang transparan yang agak bertumpuk dengan teks utama di beberapa frame sehingga sedikit menurunkan kenyamanan baca.
@@ -134,32 +160,3 @@ Prioritas perbaikan: tampilan, hook, kalimat
 - kalimat: Intinya, Simpan ini.
 - heuristik: terlalu padat angka (3): Dari **682,06 juta** rekening, **675 juta** di bawah Rp100 juta.
 - heuristik: terlalu padat angka (3): Saldo **Rp5 miliar** ke atas pegang **58,34%**: Rp6.026,7 triliun.
-### 2026-12-12-k harga_wajar [None] hook:4 pembawaan:5 materi:5 tampilan:4 kalimat:5 alur:5
-- hook: Pertanyaan awal 'Saham BACH sekarang Rp204, masuk akal?' cukup baik, tapi bisa dibuat lebih menantang untuk memaksa penonton berhenti menggulir.
-- tampilan: Beberapa frame di bagian tengah memiliki teks atau elemen visual yang agak kecil dan padat angka, membuatnya agak melelahkan dibaca sekilas.
-- kalimat: Kayaknya hargai warung bakso, tapi hasilnya kok beda?
-### 2026-12-12-h harga_wajar [None] hook:3 pembawaan:4 materi:3 tampilan:4 kalimat:3 alur:4
-- hook: Pola hook terlalu klise dan templatis ('Kamu pantau saham SIMP Rp540?'), tanpa misteri atau anomali yang memaksa jempol berhenti.
-- hook: Taruhan 'jangan sampai uangmu terjebak rugi' terasa generik dan tidak spesifik pada dinamika saham SIMP.
-- materi: Bagian akhir terjebak nasihat normatif ('Banyak orang asal tebak...') yang membosankan bagi audiens yang sudah paham dasar investasi.
-- materi: Terdapat anomali data pada grafik kartu di frame 7 dan 8 yang menampilkan tanggal masa depan ('DATA 2026-12-11').
-- tampilan: Teks metadata di bagian atas kartu ('SIMP, DATA 2026-12-11') berukuran terlalu kecil sehingga sulit terbaca di layar HP.
-- kalimat: Lompatan logika dari 'Modal bersihnya Rp1.425 cetak laba 7%' menjadi 'Rp527' terlalu mendadak tanpa jembatan kalimat yang menjelaskan bagaimana angka itu terbentuk.
-- kalimat: Kalimat 'Banyak orang asal tebak tanpa perhitungan' bernada menggurui dan tidak memberi wawasan baru.
-- alur: Setelah menemukan diskon valuasi 27% (klimaks), alur beralih ke wejangan moral investor pemula alih-alih membahas konteks/katalis emiten.
-- kalimat: Modal bersihnya Rp1.425 cetak laba 7%.
-- kalimat: Dari modal, harga pantasnya sekitar Rp527.
-- kalimat: Banyak orang asal tebak tanpa perhitungan.
-### 2026-12-12-g harga_wajar [None] hook:3 pembawaan:3 materi:3 tampilan:3 kalimat:3 alur:3
-- hook: Hook pertanyaan retoris 'Kamu tahu harga saham BACH Rp204?' terlalu klise dan pasif, tidak menyajikan kontras atau anomali yang memaksa jempol berhenti.
-- pembawaan: Visual frame 8 dan 9 statis hanya menahan kartu 'Simpan ini' berdurasi lama, menurunkan energi video di bagian akhir.
-- materi: Pengali '5 kali' pada Cara 2 muncul tanpa dasar alasan pembanding (apakah rata-rata historis atau industri), sehingga terasa arbitrer.
-- materi: Bagian penutup tergelincir menjadi nasihat normatif umum ('jangan ikut tren, amati fundamental') alih-alih memberikan wawasan bisnis emiten.
-- tampilan: Terdapat teks anomali tanggal di frame 7 ('DATA 2026-12-11') yang mengurangi kredibilitas data.
-- tampilan: Frame kartu kesimpulan (frame 8-9) hanya bertuliskan 'INTINYA Simpan ini' tanpa menampilkan ringkasan angka valuasi yang baru dihitung.
-- kalimat: Frasa 'biar uangmu tidak ambyar' terdengar klise dan tidak mencerminkan audiens yang paham dasar investasi.
-- kalimat: Kalimat 'Dihargai 5 kali, hasilnya sekitar Rp211' membingungkan karena tidak memperjelas istilah rasio kelipatan yang digunakan.
-- alur: Alur mengalami antiklimaks di adegan ke-5, dari analisis valuasi konkret mendadak lompat ke ceramah psikologi pasar yang terputus dari hitungan.
-- kalimat: Penting dipahami biar uangmu tidak ambyar.
-- kalimat: Dihargai 5 kali, hasilnya sekitar Rp211.
-- kalimat: Banyak orang bertindak cuma ikut tren.

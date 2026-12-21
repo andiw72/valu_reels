@@ -1,7 +1,8 @@
 {
  "pelajaran": [
   "Hindari pemenggalan kalimat yang menggantung antar frame agar penonton tidak perlu menebak kata sambungnya.",
-  "Hindari menutup breakdown valuasi dengan wejangan normatif; tutup dengan rangkuman angka atau katalis spesifik emiten."
+  "Hindari menutup breakdown valuasi dengan wejangan normatif; tutup dengan rangkuman angka atau katalis spesifik emiten.",
+  "Gunakan perumpamaan yang lebih dekat dengan keseharian penonton keuangan agar konsep valuasi langsung masuk dalam satu detik."
  ],
  "backlog_visual_audio": [
   "Pastikan posisi teks subtitle berada di area aman (safe zone) dan tidak terpotong di bagian bawah frame.",
@@ -19,29 +20,29 @@
  "prioritas": [
   "tampilan",
   "hook",
-  "kalimat"
+  "materi"
  ],
  "skor_rata": {
-  "hook": 3.8,
-  "pembawaan": 4.2,
-  "materi": 4.1,
-  "tampilan": 3.6,
-  "kalimat": 4.05,
-  "alur": 4.15
+  "hook": 3.7,
+  "pembawaan": 4.15,
+  "materi": 3.95,
+  "tampilan": 3.7,
+  "kalimat": 4,
+  "alur": 4.1
  },
  "korelasi_views": {
-  "lufs": 0.01,
+  "lufs": 0.11,
   "asr": null,
-  "durasi": -0.23,
-  "avg_watch": 0.49,
-  "hook": 0.31,
-  "pembawaan": 0.38,
-  "materi": 0.27,
-  "tampilan": 0.35,
-  "kalimat": 0.25,
-  "alur": 0.39
+  "durasi": -0.15,
+  "avg_watch": 0.5,
+  "hook": 0.36,
+  "pembawaan": 0.41,
+  "materi": 0.33,
+  "tampilan": 0.43,
+  "kalimat": 0.31,
+  "alur": 0.45
  },
- "n_korelasi": 27,
+ "n_korelasi": 30,
  "variasi": [
   "kategori: 'simulasi' dipakai 9/14 reel terakhir"
  ]
