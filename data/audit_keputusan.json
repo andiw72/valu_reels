@@ -23,26 +23,26 @@
   "materi"
  ],
  "skor_rata": {
-  "hook": 3.7,
+  "hook": 3.6,
   "pembawaan": 4.15,
-  "materi": 3.95,
-  "tampilan": 3.7,
-  "kalimat": 4,
-  "alur": 4.1
+  "materi": 3.8,
+  "tampilan": 3.6,
+  "kalimat": 4.05,
+  "alur": 4
  },
  "korelasi_views": {
-  "lufs": 0.11,
+  "lufs": 0.1,
   "asr": null,
-  "durasi": -0.15,
-  "avg_watch": 0.5,
-  "hook": 0.36,
-  "pembawaan": 0.41,
-  "materi": 0.33,
-  "tampilan": 0.43,
-  "kalimat": 0.31,
-  "alur": 0.45
+  "durasi": -0.22,
+  "avg_watch": 0.45,
+  "hook": 0.3,
+  "pembawaan": 0.43,
+  "materi": 0.32,
+  "tampilan": 0.45,
+  "kalimat": 0.37,
+  "alur": 0.44
  },
- "n_korelasi": 30,
+ "n_korelasi": 33,
  "variasi": [
   "kategori: 'simulasi' dipakai 9/14 reel terakhir"
  ]

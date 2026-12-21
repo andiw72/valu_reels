@@ -1,6 +1,6 @@
 # Audit ideal reel (pipeline/audit.py)
 
-Reel teraudit: 39. Skor rata-rata 20 terakhir (1-5): hook 3.7, pembawaan 4.15, materi 3.95, tampilan 3.7, kalimat 4, alur 4.1
+Reel teraudit: 42. Skor rata-rata 20 terakhir (1-5): hook 3.6, pembawaan 4.15, materi 3.8, tampilan 3.6, kalimat 4.05, alur 4
 Prioritas perbaikan: tampilan, hook, materi
 
 ## Keputusan yang dipasang otomatis
@@ -22,18 +22,44 @@ Prioritas perbaikan: tampilan, hook, materi
 ## Variasi
 - kategori: 'simulasi' dipakai 9/14 reel terakhir
 
-## QC dan skor vs views (Spearman, n=30)
-- lufs: 0.11
-- durasi: -0.15
-- avg_watch: 0.5
-- hook: 0.36
-- pembawaan: 0.41
-- materi: 0.33
-- tampilan: 0.43
-- kalimat: 0.31
-- alur: 0.45
+## QC dan skor vs views (Spearman, n=33)
+- lufs: 0.1
+- durasi: -0.22
+- avg_watch: 0.45
+- hook: 0.3
+- pembawaan: 0.43
+- materi: 0.32
+- tampilan: 0.45
+- kalimat: 0.37
+- alur: 0.44
 
 ## Temuan per reel (terbaru dulu)
+### 2026-12-10-c untung_jualan [None] hook:4 pembawaan:4 materi:4 tampilan:3 kalimat:4 alur:4
+- hook: Kalimat pembuka 'Jangan salah, Bima jual es teh Rp5 ribu!' sudah cukup menarik, namun taruhan atau rasa penasaran bisa lebih dipertajam dengan langsung menyebutkan angka omzet fantastis di detik pertama.
+- tampilan: Terdapat teks kecil di bagian bawah (seperti catatan kaki ilustrasi) yang kontrasnya terlalu rendah dan hampir tidak terbaca.
+- tampilan: Beberapa frame terasa kosong di bagian bawah karena teks utama terpotong ke baris baru dengan jarak yang cukup jauh dari elemen visual.
+- kalimat: Kalimat transisi seperti 'mencapai' dan 'hitung modal.' berdiri sendiri tanpa konteks yang utuh jika penonton hanya melihat teks kilat tersebut.
+- kalimat: Daripada pusing cicilan Harbolnas 12.12, mending cari cuan!
+- kalimat: Banyak yang langsung belanja tanpa hitung modal.
+### 2026-12-10-a anggaran_503020 [None] hook:2 pembawaan:3 materi:2 tampilan:3 kalimat:4 alur:3
+- hook: Premis 'Kamu kayak Dinda, gaji Rp4 juta selalu habis?' terlalu generik dan klise, tidak menciptakan rasa penasaran atau taruhan tinggi bagi penonton.
+- hook: Visual frame awal hanya karakter flat statis dengan teks nominal gaji biasa yang kurang menghentikan jempol.
+- pembawaan: Gaya visual ilustrasi datar dan transisi angka terasa monoton tanpa dinamika visual yang menarik hingga akhir durasi.
+- materi: Materi aturan 50/30/20 murni edukasi normatif pemula, tidak ada fakta kontraintuitif maupun mekanisme mendalam bagi audiens teredukasi.
+- materi: Perhitungan setahun Rp9,6 juta hanya perkalian dasar (800 ribu x 12), tanpa memperhitungkan instrumen atau friksi riil seperti inflasi/biaya hidup.
+- tampilan: Porsi tengah frame memiliki ruang kosong gelap yang terlalu dominan, membuat tampilan tampak sepi dan membosankan.
+- tampilan: Pada frame 6, penempatan teks nominal 'Rp800 rb' menumpuk di tepi batas batang grafik tabungan.
+- kalimat: Kalimat 'Coba cara Dinda pakai aturan 50 30 20' terdengar seperti skrip template iklan edukasi yang kaku.
+- alur: Alur berjalan linear dan datar (masalah -> bagi pos -> total tahunan) tanpa ada belokan (twist) atau puncak pembahasan yang mengejutkan.
+- kalimat: Kamu kayak Dinda, gaji Rp4 juta selalu habis?
+- kalimat: Coba cara Dinda pakai aturan 50 30 20.
+- heuristik: terlalu padat angka (3): Coba cara Dinda pakai aturan **50 30 20**.
+### 2026-12-09-a harga_wajar [None] hook:3 pembawaan:4 materi:4 tampilan:3 kalimat:4 alur:4
+- hook: Pertanyaan 'Kamu pantau JPFA di Rp1.385?' kurang memberikan taruhan atau rasa penasaran yang kuat bagi penonton umum.
+- tampilan: Ukuran teks pada bagian bawah (seperti keterangan rumus dan disclaimer) terlalu kecil dan kontrasnya rendah sehingga sulit dibaca dengan cepat.
+- tampilan: Beberapa frame awal terasa kosong dan monoton secara visual karena hanya menampilkan teks harga tanpa elemen grafis pendukung.
+- kalimat: Kamu pantau JPFA di Rp1.385?
+- heuristik: terlalu padat angka (3): Laba **Rp288** kali PER **5**, hasilnya **Rp1.435**.
 ### 2026-12-11-d anggaran_503020 [None] hook:3 pembawaan:4 materi:3 tampilan:4 kalimat:4 alur:4
 - hook: Kalimat pertama 'Gaji Rp4 juta, Dinda selalu habis?' terlalu klise dan kurang memberi taruhan yang kuat bagi penonton yang sudah paham dasar investasi.
 - materi: Materi menggunakan aturan 50/30/20 yang sudah sangat umum (basic), sehingga kurang memberikan wawasan baru yang berlawanan intuisi bagi audiens valu.id.
@@ -134,29 +160,3 @@ Prioritas perbaikan: tampilan, hook, materi
 - kalimat: Dompet Andi teriak tunggu, belanja harian bisa kena.
 - kalimat: Ketiga, panik nggak turunkan kurs, cuma bikin capek.
 - heuristik: terlalu padat angka (4): Akhir kuartal 1 **Rp18.800**, lalu kuartal 2 **Rp19.300**.
-### 2026-12-12-j simpanan_timpang [None] hook:4 pembawaan:5 materi:5 tampilan:4 kalimat:5 alur:5
-- hook: Kalimat pertama 'Saldo kebanyakan orang cuma Rp1,7 juta' cukup menarik, tapi kurang memberikan taruhan atau rasa penasaran yang mendesak untuk melanjutkan ke frame berikutnya.
-- tampilan: Terdapat pengulangan teks 'Simpanan ini.' pada frame terakhir di lembar visual yang membuat layar terasa mubazir.
-- kalimat: Simpanan ini.
-### 2026-12-12-f rapikan_2027 [None] hook:4 pembawaan:5 materi:3 tampilan:4 kalimat:3 alur:3
-- materi: Penyampaian 5 langkah keuangan dalam 60 detik terlalu padat sehingga materi terasa seperti daftar normatif yang terburu-buru.
-- materi: Kurang ada fakta yang benar-benar berlawanan intuisi karena langkah-langkah yang dibagikan sudah sangat umum diketahui.
-- kalimat: Kalimat '4 langganan Rp65.000 per bulan jadi Rp3.120.000' kurang jelas perhitungannya tanpa merinci jumlah langganan di awal kalimat.
-- kalimat: Pemenggalan teks di layar seperti 'tabungan dan' dan 'gajian turun.' membuat sebagian kalimat menjadi terpotong konteksnya.
-- alur: Terlalu banyak poin (5 langkah) membuat alur terpecah dan bergegas di bagian tengah, mengurangi fokus pada puncak pesan.
-- alur: Transisi dari pembahasan dana darurat langsung melompat ke pelunasan utang dan pemisahan rekening tanpa benang merah yang mengikat.
-- kalimat: 4 langganan Rp65.000 per bulan jadi Rp3.120.000.
-- kalimat: Tiga, lunasi dulu utang yang bunganya besar.
-- kalimat: Nah, bagian kelima ini yang sering kelewat.
-- heuristik: terlalu padat angka (3): **4 langganan** Rp65.000 per bulan jadi **Rp3.120.000**.
-- heuristik: terlalu padat angka (3): Biaya **Rp6.000.000**, simpan **Rp18.000.000** untuk 3 bulan.
-### 2026-12-12-i simpanan_timpang [None] hook:4 pembawaan:5 materi:5 tampilan:3 kalimat:4 alur:4
-- hook: Kalimat pembuka sudah kuat dengan data mengejutkan, tetapi frame pertama menampilkan teks yang terpotong secara visual.
-- tampilan: Terdapat teks footnote di bagian bawah yang terlalu kecil dan berisiko terpotong antarmuka aplikasi Reels.
-- tampilan: Beberapa frame memiliki kombinasi elemen visual yang terlalu statis dan kurang dinamis untuk mempertahankan retensi.
-- kalimat: Ada frasa rujukan yang agak menggantung seperti 'Simpan ini' tanpa langsung memperjelas objek yang dimaksud pada awal kalimat.
-- alur: Transisi dari data makro ke tips praktis di bagian akhir terasa sedikit melompat tanpa jembatan narasi yang mulus.
-- kalimat: Padahal uang di bank Rp10.330 triliun, ke mana?
-- kalimat: Intinya, Simpan ini.
-- heuristik: terlalu padat angka (3): Dari **682,06 juta** rekening, **675 juta** di bawah Rp100 juta.
-- heuristik: terlalu padat angka (3): Saldo **Rp5 miliar** ke atas pegang **58,34%**: Rp6.026,7 triliun.
