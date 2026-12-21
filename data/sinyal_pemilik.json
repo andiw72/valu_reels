@@ -1,32 +1,197 @@
 {
- "arsip": {},
+ "arsip": {
+  "2026-12-10-a": {
+   "tanggal": "2026-12-21",
+   "topik": "anggaran_503020",
+   "visual": null,
+   "kategori": null,
+   "media_id": "18122682185052410"
+  },
+  "2026-12-11-c": {
+   "tanggal": "2026-12-21",
+   "topik": "harga_waktu",
+   "visual": null,
+   "kategori": null,
+   "media_id": "18136122361703972"
+  },
+  "2026-12-11-b": {
+   "tanggal": "2026-12-21",
+   "topik": "tren",
+   "visual": null,
+   "kategori": null,
+   "media_id": "17964059223267281"
+  },
+  "2026-12-12-a": {
+   "tanggal": "2026-12-21",
+   "topik": "checklist",
+   "visual": null,
+   "kategori": null,
+   "media_id": "18198418714402239"
+  },
+  "2026-12-12-c": {
+   "tanggal": "2026-12-21",
+   "topik": "rupiah_2027",
+   "visual": null,
+   "kategori": "makro",
+   "media_id": "18110552651127912"
+  },
+  "2026-12-12-f": {
+   "tanggal": "2026-12-21",
+   "topik": "rapikan_2027",
+   "visual": null,
+   "kategori": "simulasi",
+   "media_id": "17913372531599693"
+  },
+  "2026-12-12-j": {
+   "tanggal": "2026-12-21",
+   "topik": "simpanan_timpang",
+   "visual": null,
+   "kategori": "simulasi",
+   "media_id": "17925162420532681"
+  },
+  "2026-12-12-g": {
+   "tanggal": "2026-12-21",
+   "topik": "harga_wajar",
+   "visual": null,
+   "kategori": "harga_wajar",
+   "media_id": "18132845144482942"
+  },
+  "2026-12-12-h": {
+   "tanggal": "2026-12-21",
+   "topik": "harga_wajar",
+   "visual": null,
+   "kategori": "harga_wajar",
+   "media_id": "18034283870688759"
+  },
+  "2026-12-12-k": {
+   "tanggal": "2026-12-21",
+   "topik": "harga_wajar",
+   "visual": null,
+   "kategori": "harga_wajar",
+   "media_id": "17983745151139692"
+  },
+  "2026-12-13-q1": {
+   "tanggal": "2026-12-21",
+   "topik": "harga_wajar",
+   "visual": null,
+   "kategori": "harga_wajar",
+   "media_id": "18157052518527402"
+  },
+  "2026-12-14-q2": {
+   "tanggal": "2026-12-21",
+   "topik": "andai_nabung",
+   "visual": null,
+   "kategori": "simulasi",
+   "media_id": "18106802417533616"
+  },
+  "2026-12-14-q4": {
+   "tanggal": "2026-12-21",
+   "topik": "wapres_lhkpn",
+   "visual": null,
+   "kategori": "tokoh",
+   "media_id": "18082098194448291"
+  },
+  "2026-12-14-q5": {
+   "tanggal": "2026-12-21",
+   "topik": "rapikan_2027",
+   "visual": null,
+   "kategori": "simulasi",
+   "media_id": "17926366413533508"
+  },
+  "2026-12-14-q6": {
+   "tanggal": "2026-12-21",
+   "topik": "simpanan_timpang",
+   "visual": null,
+   "kategori": "simulasi",
+   "media_id": "18659083684057883"
+  },
+  "2026-12-14-q7": {
+   "tanggal": "2026-12-21",
+   "topik": "rupiah_2027",
+   "visual": null,
+   "kategori": "makro",
+   "media_id": "17930674242434038"
+  },
+  "2026-12-14-q8": {
+   "tanggal": "2026-12-21",
+   "topik": "berita_makro",
+   "visual": null,
+   "kategori": "makro",
+   "media_id": "18038321357673193"
+  },
+  "2026-12-15-a": {
+   "tanggal": "2026-12-21",
+   "topik": "berita_aksi",
+   "visual": null,
+   "kategori": "aksi",
+   "media_id": "17969108994218672"
+  },
+  "2026-12-15-b": {
+   "tanggal": "2026-12-21",
+   "topik": "mulai_umur",
+   "visual": null,
+   "kategori": "simulasi",
+   "media_id": "17973553704077535"
+  },
+  "2026-12-16-b": {
+   "tanggal": "2026-12-21",
+   "topik": "inflasi",
+   "visual": null,
+   "kategori": "simulasi",
+   "media_id": "17981330724189010"
+  },
+  "2026-12-17-r1": {
+   "tanggal": "2026-12-21",
+   "topik": "dana_darurat",
+   "visual": null,
+   "kategori": "simulasi",
+   "media_id": "18654406450024226"
+  },
+  "2026-12-17-a": {
+   "tanggal": "2026-12-21",
+   "topik": "inst_crypto",
+   "visual": null,
+   "kategori": "instrumen",
+   "media_id": "18235717375334249"
+  },
+  "2026-12-18-d7": {
+   "tanggal": "2026-12-21",
+   "topik": "trading_ai",
+   "visual": "clay",
+   "kategori": "simulasi",
+   "media_id": "17957040555346487"
+  },
+  "2026-12-18-d5": {
+   "tanggal": "2026-12-21",
+   "topik": "desember_ihsg",
+   "visual": "clay",
+   "kategori": "simulasi",
+   "media_id": "18040125362883628"
+  },
+  "2026-12-19-a": {
+   "tanggal": "2026-12-21",
+   "topik": "kasta_instrumen",
+   "visual": "kasta",
+   "kategori": "selingan",
+   "media_id": "18112955930292559"
+  },
+  "2026-12-20-a": {
+   "tanggal": "2026-12-21",
+   "topik": "kasta_emiten",
+   "visual": "kasta",
+   "kategori": "simulasi",
+   "media_id": "18086440805708398"
+  },
+  "2026-12-20-d1": {
+   "tanggal": "2026-12-21",
+   "topik": "pinjol_setahun",
+   "visual": "dunia",
+   "kategori": "simulasi",
+   "media_id": "18080566892469067"
+  }
+ },
  "curiga": {
-  "2026-12-10-a": 1,
-  "2026-12-11-c": 1,
-  "2026-12-11-b": 1,
-  "2026-12-12-a": 1,
-  "2026-12-12-c": 1,
-  "2026-12-12-f": 1,
-  "2026-12-12-j": 1,
-  "2026-12-12-g": 1,
-  "2026-12-12-h": 1,
-  "2026-12-12-k": 1,
-  "2026-12-13-q1": 1,
-  "2026-12-14-q2": 1,
-  "2026-12-14-q4": 1,
-  "2026-12-14-q5": 1,
-  "2026-12-14-q6": 1,
-  "2026-12-14-q7": 1,
-  "2026-12-14-q8": 1,
-  "2026-12-15-a": 1,
-  "2026-12-15-b": 1,
-  "2026-12-16-b": 1,
-  "2026-12-17-r1": 1,
-  "2026-12-17-a": 1,
-  "2026-12-18-d7": 1,
-  "2026-12-18-d5": 1,
-  "2026-12-19-a": 1,
-  "2026-12-20-a": 1
+  "2026-12-21-r9": 1
  },
  "balasan_dihapus": [
   {
