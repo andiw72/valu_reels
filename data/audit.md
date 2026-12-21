@@ -26,12 +26,12 @@ Prioritas perbaikan: tampilan, hook, materi
 - lufs: 0.1
 - durasi: -0.22
 - avg_watch: 0.45
-- hook: 0.3
+- hook: 0.31
 - pembawaan: 0.43
 - materi: 0.32
 - tampilan: 0.45
 - kalimat: 0.37
-- alur: 0.44
+- alur: 0.45
 
 ## Temuan per reel (terbaru dulu)
 ### 2026-12-10-c untung_jualan [None] hook:4 pembawaan:4 materi:4 tampilan:3 kalimat:4 alur:4
