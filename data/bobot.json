@@ -13,8 +13,8 @@
    "rata": 31.6
   },
   "harga_wajar": {
-   "n": 5,
-   "rata": 32.0
+   "n": 10,
+   "rata": 35.6
   },
   "anggaran_503020": {
    "n": 2,
@@ -33,34 +33,70 @@
    "rata": 17.5
   },
   "rupiah_2027": {
-   "n": 1,
+   "n": 2,
    "rata": 17.5
   },
   "rapikan_2027": {
-   "n": 1,
+   "n": 2,
    "rata": 17.5
   },
   "simpanan_timpang": {
+   "n": 2,
+   "rata": 17.5
+  },
+  "andai_nabung": {
+   "n": 1,
+   "rata": 17.5
+  },
+  "wapres_lhkpn": {
+   "n": 1,
+   "rata": 17.5
+  },
+  "berita_makro": {
+   "n": 1,
+   "rata": 17.5
+  },
+  "berita_aksi": {
+   "n": 1,
+   "rata": 17.5
+  },
+  "mulai_umur": {
+   "n": 1,
+   "rata": 17.5
+  },
+  "inflasi": {
+   "n": 1,
+   "rata": 17.5
+  },
+  "dana_darurat": {
+   "n": 1,
+   "rata": 17.5
+  },
+  "inst_crypto": {
+   "n": 1,
+   "rata": 17.5
+  },
+  "trading_ai": {
    "n": 1,
    "rata": 17.5
   }
  },
  "gaya": {
   "tanya": {
-   "n": 7,
-   "rata": 38.0
+   "n": 15,
+   "rata": 32.0
   },
   "angka": {
-   "n": 6,
-   "rata": 22.2
+   "n": 9,
+   "rata": 24.4
   },
   "salah": {
    "n": 3,
    "rata": 26.5
   },
   "kontras": {
-   "n": 1,
-   "rata": 48.5
+   "n": 7,
+   "rata": 21.9
   }
  },
  "suara": {
@@ -77,8 +113,8 @@
    "rata": 50.2
   },
   "Orus": {
-   "n": 3,
-   "rata": 27.8
+   "n": 14,
+   "rata": 23.3
   },
   "chirp:Fenrir": {
    "n": 6,
@@ -87,28 +123,48 @@
   "chirp:Umbriel": {
    "n": 1,
    "rata": 17.5
+  },
+  "elevenlabs:Brian": {
+   "n": 1,
+   "rata": 17.5
+  },
+  "elevenlabs:Liam": {
+   "n": 5,
+   "rata": 29.3
   }
  },
  "visual": {
   "cerita": {
-   "n": 12,
-   "rata": 25.2
+   "n": 29,
+   "rata": 24.4
   }
  },
  "kategori": {
   "simulasi": {
-   "n": 10,
-   "rata": 33.2
+   "n": 17,
+   "rata": 26.7
   },
   "harga_wajar": {
-   "n": 5,
-   "rata": 32.0
+   "n": 10,
+   "rata": 35.6
   },
   "tren": {
    "n": 1,
    "rata": 17.5
   },
   "makro": {
+   "n": 3,
+   "rata": 17.5
+  },
+  "tokoh": {
+   "n": 1,
+   "rata": 17.5
+  },
+  "aksi": {
+   "n": 1,
+   "rata": 17.5
+  },
+  "instrumen": {
    "n": 1,
    "rata": 17.5
   }
