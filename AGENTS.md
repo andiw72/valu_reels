@@ -163,6 +163,8 @@ Claude dipakai manual untuk mengembangkan visual, audio, template, dan topik (ke
   berurutan di jam tayang; slot rutin ditahan sampai semua terbit.
 - `produksi`: 11:17 dan 19:17 WIB, dipicu detak saja. Posting hanya 07:00-21:30 WIB, jarak minimal 2,5 jam. Manual: Actions, produksi, Run workflow (posting bawaan mati).
 - `komentar`: tiap 2 jam menit ke-23 (balas komentar 7 hari terakhir, maks 30 per run). Manual bawaan dry.
+  Balas selektif (pemilik 21 Des 2026): tidak semua dibalas. Reel biasa maks 6 (pertanyaan dan permintaan emiten dulu, lalu ~35% komentar
+  bermakna dengan like terbanyak, satu per orang); reel hype (>= 20 komentar) hanya 5 komentar teratas; komentar remeh dilewati. Permintaan emiten tetap masuk antrean.
 - `belajar`: Senin 07:07 WIB (perpanjang token, insight, bobot, laporan `data/laporan.md`).
 
 ## Cara kerja yang diharapkan

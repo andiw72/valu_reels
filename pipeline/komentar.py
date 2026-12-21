@@ -5,7 +5,9 @@ Tiap run: baca komentar 7 hari terakhir di 25 media terbaru, lewati yang sudah d
 data/komentar.jsonl, minta Gemini memilih aksi (balas / lewati) dan menulis balasan, validasi, lalu kirim.
 Tidak pernah menyembunyikan atau menghapus komentar (keputusan pemilik 10 Des 2026).
 Pengaman: tanpa saran beli/jual, tanpa janji hasil, tanpa link/promosi, angka hanya yang ada di caption reel,
-maksimal 1 balasan per komentar, maksimal 30 balasan per run. Semua aksi dicatat di data/komentar.jsonl.
+maksimal 1 balasan per komentar, maksimal 30 balasan per run.
+Selektif (21 Des 2026): reel biasa maks 6 balasan (pertanyaan/permintaan + ~35% komentar bermakna, like terbanyak dulu,
+satu per orang); reel hype (>= 20 komentar) hanya 5 komentar teratas; komentar remeh (emoji, 'mantap') dilewati. Semua aksi dicatat di data/komentar.jsonl.
 """
 import datetime as dt
 import json
@@ -26,8 +28,50 @@ MINTA = re.compile(r"\b(coba|bahas|hitung|request|req|minta|next|selanjutnya|ber
 
 LOG = os.path.join(ROOT, "data", "komentar.jsonl")
 MAKS = 30
+# Kebijakan balas selektif (pemilik 21 Des 2026 20:01: "jangan reply semua, beberapa saja; kalau post hype, top comment saja").
+HYPE = 20          # >= 20 komentar di satu reel = hype: hanya komentar teratas (like terbanyak) yang dibalas
+TOP_HYPE = 5       # jumlah komentar teratas yang dibalas di reel hype
+MAKS_MEDIA = 6     # batas balasan per reel biasa (seluruh waktu, termasuk run sebelumnya)
+PORSI_BIASA = 0.35 # komentar biasa (bukan pertanyaan/permintaan) yang dibalas, dipilih dari like terbanyak
 LARANG = ["beli saham", "jual saham", "pasti untung", "dijamin", "cuan pasti", "link", "bio", "http", "www.", "wa.me", "dm aku", "transfer",
           "rekomendasi saham", "borong", "valu.id"]
+
+
+def dibalas_per_media():
+    if not os.path.exists(LOG):
+        return {}
+    c = {}
+    for x in open(LOG):
+        if x.strip():
+            r = json.loads(x)
+            if r.get("aksi") == "balas":
+                c[r.get("media")] = c.get(r.get("media"), 0) + 1
+    return c
+
+
+def _remeh(t):
+    """Komentar pendek tanpa isi (emoji, 'mantap', 'keren') tidak perlu dibalas kecuali termasuk teratas."""
+    kata = re.findall(r"[A-Za-z0-9]+", t)
+    return len(kata) < 3 and "?" not in t
+
+
+def saring(baru, total, sudah_media):
+    """Pilih komentar yang layak dibalas di satu reel. Permintaan emiten tetap tercatat di antrean walau tidak dibalas."""
+    urut = sorted(baru, key=lambda x: -x.get("_suka", 0))
+    if total >= HYPE:  # reel ramai: balas top comment saja
+        sisa = max(0, TOP_HYPE - sudah_media)
+        top = sorted(urut, key=lambda x: -x.get("_suka", 0))[:TOP_HYPE]
+        return [x for x in top if x.get("_suka", 0) > 0 or x.get("permintaan")][:sisa]
+    sisa = max(0, MAKS_MEDIA - sudah_media)
+    penting = [x for x in urut if x.get("permintaan") or "?" in x["teks"]]
+    biasa = [x for x in urut if x not in penting and not _remeh(x["teks"])]
+    n_biasa = max(1 if biasa and not penting else 0, round(len(biasa) * PORSI_BIASA))
+    pilih, satu_orang = [], set()
+    for x in penting + biasa[:n_biasa]:
+        if x["username"] in satu_orang:  # satu balasan per orang per reel
+            continue
+        satu_orang.add(x["username"]); pilih.append(x)
+    return pilih[:sisa]
 
 
 def sudah():
@@ -134,13 +178,15 @@ def main(dry=False):
         print("data emiten gagal dibaca:", str(e)[:150]); db, kode_ada, valid = {}, set(), set()
     batas = dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=7)
     media, uid = media_terbaru()
-    akun_kami = ig.akun().get("username", "valu.id")
+    akun_kami = ig.akun().get("username", "valu.id"); per_media = dibalas_per_media()
     for m in media:
         if n >= MAKS:
             break
         cap = m.get("caption") or ""
-        baru = []
-        for c in komentar(m["id"]):
+        baru = []; semua = komentar(m["id"])
+        total = len([c for c in semua if c.get("username") != akun_kami])
+        sudah_media = per_media.get(m["id"], 0) + sum(1 for c in semua if any(r.get("username") == akun_kami for r in (c.get("replies") or {}).get("data", [])))
+        for c in semua:
             t = dt.datetime.fromisoformat(c["timestamp"].replace("+0000", "+00:00"))
             dibalas = any(r.get("username") == akun_kami for r in (c.get("replies") or {}).get("data", []))
             if c.get("username") == akun_kami or dibalas or c["id"] in ok or t < batas:
@@ -157,6 +203,10 @@ def main(dry=False):
         if not baru:
             continue
         # skill ig-reply (20 Des 2026): yang paling layak dibalas dulu (permintaan emiten, pertanyaan, lalu like), karena kuota per run terbatas
+        baru = saring(baru, total, sudah_media)  # balas selektif: beberapa saja, reel hype hanya top comment
+        if not baru:
+            continue
+        print(f"[komentar] {m['id']}: {total} komentar, sudah dibalas {sudah_media}, pilih {len(baru)}", flush=True)
         baru.sort(key=lambda x: (not x.get("permintaan"), "?" not in x["teks"], -x.get("_suka", 0)))
         for x in baru:
             x.pop("_suka", None)

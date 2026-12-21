@@ -522,3 +522,4 @@ Data `data/diagnosa.md` (16 Des 21:57 WIB) + `data/riwayat.jsonl`:
 - Riset: BEI belum memutuskan ARA/ARB 2027 (CNN, Kontan, Kompas, Bisnis 16 Des 2026; diumumkan sebelum 31 Des). Topik ARB tetap ditahan.
 - QC: py_compile ok, tsc ok, still lomba ok; uji Actions run 50671327480 (urutan_return, visual=dunia, suara=uji) sukses: 1080x1920 h264/aac,
   -14,1 LUFS, klik 0, flicker 1 frame (di bawah ambang blokir 2). Catatan naskah uji: angka Rp15.808.000 dibulatkan jadi Rp16.000.000 (lolos cek angka).
+- 21 Des 20:01: balasan komentar selektif (pemilik): reel biasa maks 6, reel hype (>= 20 komentar) hanya 5 top comment, komentar remeh dilewati, satu balasan per orang per reel (komentar.saring).
