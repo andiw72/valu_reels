@@ -236,8 +236,15 @@ def _baris():
             r = json.loads(x)
             if r.get("media_id"):
                 topik[r["id"]] = r.get("topik_dasar") or r.get("topik"); pemb[r["id"]] = r.get("pembawaan"); vari[r["id"]] = r.get("variasi"); sfx[r["id"]] = r.get("sfx")
+    try:  # reel diarsip/dihapus pemilik = contoh terburuk (pemilik 21 Des 2026: "artinya menurutku kurang")
+        import sinyal_pemilik
+        _arsip = sinyal_pemilik.arsip()
+    except Exception:  # noqa: BLE001
+        _arsip = set()
     out = []
     for rid, r in snap.items():
+        if rid in _arsip:
+            r = dict(r, views=0, arsip=True)
         t = topik.get(rid) or r.get("topik")
         if not t or not r.get("durasi"):
             continue

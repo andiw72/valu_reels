@@ -113,6 +113,12 @@ def audit_reel(r):
             "efek_suara": [x.get("q") or x.get("peran") for x in (meta.get("sfx") or [])][:8],
             "naskah_per_adegan": meta.get("naskah"), "fakta": (meta.get("spec") or {}).get("fakta") or meta.get("fakta"),
             "caption": (meta.get("caption") or "")[:400]}
+    try:
+        import sinyal_pemilik
+        if r["id"] in sinyal_pemilik.arsip():
+            info["catatan_pemilik"] = "Reel ini DIARSIP pemilik karena menurutnya kurang. Cari apa yang membuatnya kurang."
+    except Exception:  # noqa: BLE001
+        pass
     gb = [lembar(vid, float(meta.get("durasi") or 30))] if vid else []
     p = (RUBRIK + "\n\nDATA REEL:\n" + json.dumps(info, ensure_ascii=False, default=str)[:12000]
          + ("\n\nGambar: lembar 9 frame berurutan (kiri-kanan, atas-bawah)." if gb else ""))

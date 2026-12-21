@@ -165,6 +165,9 @@ Claude dipakai manual untuk mengembangkan visual, audio, template, dan topik (ke
 - `komentar`: tiap 2 jam menit ke-23 (balas komentar 7 hari terakhir, maks 30 per run). Manual bawaan dry.
   Balas selektif (pemilik 21 Des 2026): tidak semua dibalas. Reel biasa maks 6 (pertanyaan dan permintaan emiten dulu, lalu ~35% komentar
   bermakna dengan like terbanyak, satu per orang); reel hype (>= 20 komentar) hanya 5 komentar teratas; komentar remeh dilewati. Permintaan emiten tetap masuk antrean.
+  Kurasi pemilik (21 Des 2026): reel yang diarsip/dihapus dan balasan akun yang dihapus pemilik = "menurut pemilik kurang", bukan galat
+  (`pipeline/sinyal_pemilik.py`, dicek tiap run komentar, `data/sinyal_pemilik.json`). Reel arsip: views dianggap 0 untuk belajar, ditandai
+  di audit, kombinasi topik + visual tidak diulang 21 hari, tidak pernah diposting ulang otomatis. Balasan yang dihapus: contoh "jangan ditiru" di prompt balasan.
 - `belajar`: Senin 07:07 WIB (perpanjang token, insight, bobot, laporan `data/laporan.md`).
 
 ## Cara kerja yang diharapkan

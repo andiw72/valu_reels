@@ -96,6 +96,17 @@ def komentar(mid):
     return d.get("data", [])
 
 
+def _buruk():
+    """Balasan yang dihapus pemilik (sinyal_pemilik): contoh yang tidak boleh ditiru gaya/isinya."""
+    try:
+        import sinyal_pemilik
+        c = sinyal_pemilik.contoh_buruk()
+    except Exception:  # noqa: BLE001
+        c = []
+    return ("Balasan berikut pernah DIHAPUS pemilik karena kurang pas; jangan tiru gaya maupun isinya:\n"
+            + "\n".join(f"- {x}" for x in c) + "\n\n") if c else ""
+
+
 def minta(caption, daftar):
     p = f"""Kamu admin akun Instagram edukasi keuangan pribadi Indonesia (tanpa wajah). Tulis balasan komentar.
 Gaya: ramah, santai, singkat (1-2 kalimat, maksimal 200 karakter), pakai "kamu", boleh 1 emoji. Bahasa mengikuti komentator.
@@ -115,7 +126,7 @@ Aturan:
 - Bila komentar punya field "permintaan" (penonton minta emiten dihitung): balas sesuai "status" di field itu, sebut kodenya,
   jangan janji tanggal pasti, jangan bilang masuk antrean bila statusnya belum bisa dihitung. Tanpa field itu, jangan pernah bilang "masuk antrean".
 
-Komentar:
+{_buruk()}Komentar:
 {json.dumps(daftar, ensure_ascii=False, indent=1)}
 
 Jawab JSON saja: [{{"id": "...", "aksi": "balas|lewati", "balasan": "..."}}]"""
@@ -167,6 +178,11 @@ def pulihkan_media_id(dry=False):
 
 def main(dry=False):
     ok = sudah(); n = 0
+    try:  # reel diarsip / balasan dihapus pemilik = sinyal "kurang" (pemilik 21 Des 2026), bukan galat
+        import sinyal_pemilik
+        sinyal_pemilik.periksa(dry)
+    except Exception as e:  # noqa: BLE001
+        print("sinyal pemilik gagal:", str(e)[:150])
     kirim_tertunda(dry)
     try:
         pulihkan_media_id(dry)

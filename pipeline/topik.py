@@ -993,6 +993,12 @@ def buat(nama, seed, visual="cerita", **kw):
     # gaya per reel: tidak mengulang gaya reel terakhir subjenis yang sama (pemilik 20 Des 2026 01:40: variatif, bukan template)
     import dunia  # dunia gerak per topik (20 Des 2026): hanya topik yang punya pembuatnya
     _vis = [x for x in at["visual"] if x != "dunia" or nama in dunia.PEMBUAT] or at["visual"]
+    try:  # kombinasi topik + visual dari reel yang diarsip pemilik (21 hari) tidak diulang
+        import sinyal_pemilik
+        _tl = sinyal_pemilik.terlarang()
+        _vis = [x for x in _vis if (nama, x) not in _tl] or _vis
+    except Exception:  # noqa: BLE001
+        pass
     vis = variasi.visual(_vis, seed, _riw, at["subjenis"])
     _tetap = {"penutup": "loop", "struktur": "tanya_jawab"} if at["subjenis"] == "kasta" else None  # kasta: urutan kasta tetap, ujung loop
     b["variasi"] = variasi.pilih(seed, _riw, _tetap, garam=nama)
