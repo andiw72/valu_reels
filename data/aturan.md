@@ -1,6 +1,6 @@
 # Aturan segmen: belajar dari data
 
-Reel dinilai: 28, median views akun 1097.
+Reel dinilai: 28, median views akun 1098.
 
 - aksi_korporasi: tidak ada data baru (n 1), maks kalimat 10
 - bedah_tunggal: tidak ada data baru (n 6), maks kalimat None
@@ -22,9 +22,9 @@ Reel dengan catatan SFX: 5.
 - belum cukup data (minimal 3 reel per kata cari).
 
 # Audit outlier (skill ig-audit)
-Median views 30 reel terakhir: 1192.
+Median views 30 reel terakhir: 1226.
 ## Meledak (>= 3x median)
-- 2026-12-11-a harga_wajar 14.5x | pemicu - | struktur - | hook: Kamu tahu BUVA sekarang Rp300?
+- 2026-12-11-a harga_wajar 14.1x | pemicu - | struktur - | hook: Kamu tahu BUVA sekarang Rp300?
 ## Sepi (<= 0,5x median)
 - 2026-12-14-q5 rapikan_2027 0.14x | pemicu - | struktur - | hook: Tinggal 18 hari lagi ke 2027?
 - 2026-12-14-q7 rupiah_2027 0.14x | pemicu - | struktur - | hook: Rupiah diproyeksi Rp19.500 akhir 2027?
