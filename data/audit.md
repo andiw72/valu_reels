@@ -23,14 +23,14 @@ Prioritas perbaikan: tampilan, hook, materi
 - kategori: 'simulasi' dipakai 9/14 reel terakhir
 
 ## QC dan skor vs views (Spearman, n=33)
-- lufs: 0.1
-- durasi: -0.22
-- avg_watch: 0.45
+- lufs: 0.11
+- durasi: -0.23
+- avg_watch: 0.44
 - hook: 0.31
-- pembawaan: 0.43
+- pembawaan: 0.44
 - materi: 0.32
-- tampilan: 0.45
-- kalimat: 0.37
+- tampilan: 0.46
+- kalimat: 0.38
 - alur: 0.45
 
 ## Temuan per reel (terbaru dulu)

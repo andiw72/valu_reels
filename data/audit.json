@@ -1,12 +1,37 @@
 {
- "median": 1225.5,
+ "median": 1262,
  "meledak": [
   {
    "id": "2026-12-11-a",
-   "kali": 14.1,
+   "kali": 13.7,
    "topik": "harga_wajar",
    "hook": "Kamu tahu BUVA sekarang Rp300?",
    "variasi": {}
+  },
+  {
+   "id": "2026-12-20-d3",
+   "kali": 12.01,
+   "topik": "pajak_dividen",
+   "hook": "Dividen saham kena pajak 10%.",
+   "variasi": {
+    "struktur": "mitos_fakta",
+    "pembuka": "tanya",
+    "penutup": "loop",
+    "nada": "hangat",
+    "belokan": "pelaku_tak_terduga",
+    "caption": "satu_cerita",
+    "pemicu": "penasaran",
+    "tempo": 1.12,
+    "musik": "minimal",
+    "aksen": "#9B8CFF",
+    "tata": 1,
+    "pola": 0,
+    "kartu": 1,
+    "potong": 0,
+    "papan": 0,
+    "fov": 29.3,
+    "tinggi": 0.98
+   }
   }
  ],
  "sepi": [
@@ -18,7 +43,7 @@
   },
   {
    "id": "2026-12-14-q7",
-   "kali": 0.14,
+   "kali": 0.13,
    "topik": "rupiah_2027",
    "hook": "Rupiah diproyeksi Rp19.500 akhir 2027?"
   },
