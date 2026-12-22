@@ -26,7 +26,7 @@ Prioritas perbaikan: tampilan, hook, materi
 ## QC dan skor vs views (Spearman, n=34)
 - lufs: 0.07
 - durasi: -0.2
-- avg_watch: 0.49
+- avg_watch: 0.48
 - hook: 0.3
 - pembawaan: 0.4
 - materi: 0.32

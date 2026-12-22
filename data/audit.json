@@ -1,9 +1,9 @@
 {
- "median": 1205,
+ "median": 1206,
  "meledak": [
   {
    "id": "2026-12-20-d3",
-   "kali": 14.76,
+   "kali": 15.2,
    "topik": "pajak_dividen",
    "hook": "Dividen saham kena pajak 10%.",
    "variasi": {
@@ -28,19 +28,13 @@
   },
   {
    "id": "2026-12-11-a",
-   "kali": 14.34,
+   "kali": 14.33,
    "topik": "harga_wajar",
    "hook": "Kamu tahu BUVA sekarang Rp300?",
    "variasi": {}
   }
  ],
  "sepi": [
-  {
-   "id": "2026-12-15-a",
-   "kali": 0.0,
-   "topik": "berita_aksi",
-   "hook": "15.000 lembar saham BMRI diborong."
-  },
   {
    "id": "2026-12-15-b",
    "kali": 0.0,
@@ -64,6 +58,12 @@
    "kali": 0.0,
    "topik": "trading_ai",
    "hook": "Coba bayangkan bot untung ribuan dolar."
+  },
+  {
+   "id": "2026-12-20-r8",
+   "kali": 0.0,
+   "topik": "wapres_lhkpn",
+   "hook": "Andi Amran punya harta Rp1,7 triliun."
   }
  ]
 }
