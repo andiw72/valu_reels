@@ -16,7 +16,11 @@
   "Hindari menampilkan kartu grafis angka yang sama di beberapa frame berurutan agar alur visual terasa terus bergerak maju.",
   "Tampilkan grafik data pasar atau visualisasi perbandingan alih-alih mempertahankan latar karakter statis sepanjang video."
  ],
- "larang": {},
+ "larang": {
+  "penutup": [
+   "loop"
+  ]
+ },
  "prioritas": [
   "tampilan",
   "hook",
@@ -44,6 +48,7 @@
  },
  "n_korelasi": 34,
  "variasi": [
-  "kategori: 'simulasi' dipakai 9/14 reel terakhir"
+  "penutup: 'loop' dipakai 5/10 reel terakhir",
+  "kategori: 'simulasi' dipakai 10/14 reel terakhir"
  ]
 }

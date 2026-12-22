@@ -2,15 +2,8 @@
  "median": 1203,
  "meledak": [
   {
-   "id": "2026-12-11-a",
-   "kali": 14.37,
-   "topik": "harga_wajar",
-   "hook": "Kamu tahu BUVA sekarang Rp300?",
-   "variasi": {}
-  },
-  {
    "id": "2026-12-20-d3",
-   "kali": 14.16,
+   "kali": 14.49,
    "topik": "pajak_dividen",
    "hook": "Dividen saham kena pajak 10%.",
    "variasi": {
@@ -32,6 +25,13 @@
     "fov": 29.3,
     "tinggi": 0.98
    }
+  },
+  {
+   "id": "2026-12-11-a",
+   "kali": 14.37,
+   "topik": "harga_wajar",
+   "hook": "Kamu tahu BUVA sekarang Rp300?",
+   "variasi": {}
   }
  ],
  "sepi": [
