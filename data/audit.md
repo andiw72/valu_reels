@@ -1,6 +1,6 @@
 # Audit ideal reel (pipeline/audit.py)
 
-Reel teraudit: 43. Skor rata-rata 20 terakhir (1-5): hook 3.6, pembawaan 4.15, materi 3.75, tampilan 3.55, kalimat 4, alur 3.9
+Reel teraudit: 44. Skor rata-rata 20 terakhir (1-5): hook 3.6, pembawaan 4.1, materi 3.75, tampilan 3.45, kalimat 3.95, alur 3.85
 Prioritas perbaikan: tampilan, hook, materi
 
 ## Keputusan yang dipasang otomatis
@@ -26,18 +26,27 @@ Prioritas perbaikan: tampilan, hook, materi
 - belokan: 'pelaku_tak_terduga' dipakai 5/11 reel terakhir
 - kategori: 'simulasi' dipakai 9/14 reel terakhir
 
-## QC dan skor vs views (Spearman, n=34)
-- lufs: 0.07
-- durasi: -0.2
-- avg_watch: 0.48
+## QC dan skor vs views (Spearman, n=35)
+- lufs: 0.05
+- durasi: -0.22
+- avg_watch: 0.49
 - hook: 0.3
-- pembawaan: 0.4
-- materi: 0.32
-- tampilan: 0.45
-- kalimat: 0.4
-- alur: 0.46
+- pembawaan: 0.39
+- materi: 0.31
+- tampilan: 0.44
+- kalimat: 0.39
+- alur: 0.45
 
 ## Temuan per reel (terbaru dulu)
+### 2026-12-21-d4 biaya_kecil [blueprint] hook:4 pembawaan:4 materi:5 tampilan:2 kalimat:4 alur:4
+- hook: Kalimat pertama cukup kuat dengan mempertanyakan biaya 3%, namun frame pertama terlalu lambat menampilkan teks secara utuh.
+- pembawaan: Gaya visual blueprint sudah pas dengan tema keuangan, tetapi pergantian kartu data terasa agak monoton sepanjang durasi.
+- tampilan: Banyak kartu teks di bagian atas yang terlalu mepet dengan batas aman dan terpotong secara visual.
+- tampilan: Beberapa teks di bagian bawah tertumpuk dengan latar belakang blueprint sehingga kontrasnya kurang optimal.
+- kalimat: Transisi kalimat dari penjelasan angka ke daftar biaya di bagian akhir terasa sedikit terburu-buru.
+- alur: Alur dari simulasi angka ke poin-poin biaya di akhir agak melompat dari narasi kuantitatif ke kualitatif.
+- kalimat: Bunga majemuk justru berbalik merugikan uangmu.
+- CACAT TAMPILAN BERAT
 ### 2026-12-21-r9 berita_aksi [terminal] hook:3 pembawaan:4 materi:2 tampilan:3 kalimat:2 alur:2
 - hook: Kalimat 'Nilai Rp1,1 T ini bikin kaget' terlalu generik dan tidak memberikan konteks mengapa penonton harus peduli.
 - hook: Tidak ada taruhan atau urgensi yang jelas di 3 detik pertama untuk menahan penonton.
@@ -158,10 +167,3 @@ Prioritas perbaikan: tampilan, hook, materi
 - hook: Teks awal terpotong kata per kata ('Dividen saham' lalu 'tidak'), membuat pembaca harus menebak kalimat utuh di detik pertama.
 - tampilan: Teks di bagian bawah terlalu dekat dengan batas aman (safe zone) dan kadang menimpa elemen visual latar.
 - kalimat: Dividen saham kena pajak 10%. Banyak yang tidak tahu bisa nol.
-### 2026-12-20-r7 rupiah_2027 [nyata] hook:4 pembawaan:5 materi:4 tampilan:3 kalimat:5 alur:5
-- hook: Frame pertama langsung menampilkan angka proyeksi yang kuat, namun kalimat pembuka bisa dibuat lebih menantang asumsi penonton agar jempol benar-benar terkunci.
-- materi: Materi sudah relevan dengan proyeksi makro, namun mekanisme mitigasi risiko (poin aksi) masih bersifat normatif dan umum.
-- tampilan: Teks subtitle di bagian bawah (seperti pada frame 'Kuartal satu') terpotong dan bertabrakan dengan elemen latar belakang sehingga sulit dibaca dengan cepat.
-- tampilan: Beberapa frame menampilkan kotak UI yang terlalu mendominasi ruang visual sehingga terkesan padat.
-- kalimat: Kuartal satu Rp18.800, kuartal dua Rp19.300.
-- CACAT TAMPILAN BERAT

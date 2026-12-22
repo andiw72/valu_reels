@@ -23,10 +23,10 @@ Reel dengan catatan SFX: 5.
 - belum cukup data (minimal 3 reel per kata cari).
 
 # Audit outlier (skill ig-audit)
-Median views 30 reel terakhir: 1207.
+Median views 30 reel terakhir: 1209.
 ## Meledak (>= 3x median)
-- 2026-12-20-d3 pajak_dividen 16.0x | pemicu penasaran | struktur mitos_fakta | hook: Dividen saham kena pajak 10%.
-- 2026-12-11-a harga_wajar 14.32x | pemicu - | struktur - | hook: Kamu tahu BUVA sekarang Rp300?
+- 2026-12-20-d3 pajak_dividen 16.78x | pemicu penasaran | struktur mitos_fakta | hook: Dividen saham kena pajak 10%.
+- 2026-12-11-a harga_wajar 14.3x | pemicu - | struktur - | hook: Kamu tahu BUVA sekarang Rp300?
 ## Sepi (<= 0,5x median)
 - 2026-12-15-b mulai_umur 0.0x | pemicu - | struktur - | hook: Kamu telat mulai investasi, apa bedanya?
 - 2026-12-17-a inst_crypto 0.0x | pemicu - | struktur - | hook: Satu bitcoin sekarang sekitar Rp832 juta.

@@ -34,25 +34,25 @@
  ],
  "skor_rata": {
   "hook": 3.6,
-  "pembawaan": 4.15,
+  "pembawaan": 4.1,
   "materi": 3.75,
-  "tampilan": 3.55,
-  "kalimat": 4,
-  "alur": 3.9
+  "tampilan": 3.45,
+  "kalimat": 3.95,
+  "alur": 3.85
  },
  "korelasi_views": {
-  "lufs": 0.07,
+  "lufs": 0.05,
   "asr": null,
-  "durasi": -0.2,
-  "avg_watch": 0.48,
+  "durasi": -0.22,
+  "avg_watch": 0.49,
   "hook": 0.3,
-  "pembawaan": 0.4,
-  "materi": 0.32,
-  "tampilan": 0.45,
-  "kalimat": 0.4,
-  "alur": 0.46
+  "pembawaan": 0.39,
+  "materi": 0.31,
+  "tampilan": 0.44,
+  "kalimat": 0.39,
+  "alur": 0.45
  },
- "n_korelasi": 34,
+ "n_korelasi": 35,
  "variasi": [
   "pembuka: 'angka' 3 reel berturut-turut",
   "penutup: 'loop' dipakai 5/11 reel terakhir",
