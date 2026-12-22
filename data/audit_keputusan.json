@@ -19,6 +19,12 @@
  "larang": {
   "penutup": [
    "loop"
+  ],
+  "nada": [
+   "hangat"
+  ],
+  "belokan": [
+   "pelaku_tak_terduga"
   ]
  },
  "prioritas": [
@@ -48,7 +54,10 @@
  },
  "n_korelasi": 34,
  "variasi": [
-  "penutup: 'loop' dipakai 5/10 reel terakhir",
-  "kategori: 'simulasi' dipakai 10/14 reel terakhir"
+  "pembuka: 'angka' 3 reel berturut-turut",
+  "penutup: 'loop' dipakai 5/11 reel terakhir",
+  "nada: 'hangat' dipakai 5/11 reel terakhir",
+  "belokan: 'pelaku_tak_terduga' dipakai 5/11 reel terakhir",
+  "kategori: 'simulasi' dipakai 9/14 reel terakhir"
  ]
 }
