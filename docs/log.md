@@ -553,3 +553,4 @@ Data `data/diagnosa.md` (16 Des 21:57 WIB) + `data/riwayat.jsonl`:
   subtitle), tiap kalimat ditulis kiri ke kanan dengan nomor langkah, baris terakhir digaris bawahi kapur aksen, maks 2 baris per kalimat.
   Isi tetap frasa tebal narasi (sudah lolos cek angka). Still lokal 3 frame dicek (area aman, tidak tumpang tindih, teks 2 baris terpotong rapi).
 - Catatan data: harga_wajar 22 Des berdurasi 90 dtk (target ~60, `kartu.bedah_saham`); dipantau, belum diubah (n=1).
+- QC: py_compile ok, tsc ok; uji Actions run 51151817830 (biaya_kecil, visual=kapur, suara=uji) sukses: 1080x1920 h264/aac, 37,1 dtk, -14,0 LUFS, klik 0, flicker 0.
