@@ -1,11 +1,11 @@
 # Audit ideal reel (pipeline/audit.py)
 
-Reel teraudit: 44. Skor rata-rata 20 terakhir (1-5): hook 3.6, pembawaan 4.1, materi 3.75, tampilan 3.45, kalimat 3.95, alur 3.85
+Reel teraudit: 45. Skor rata-rata 20 terakhir (1-5): hook 3.5, pembawaan 4, materi 3.65, tampilan 3.4, kalimat 3.9, alur 3.8
 Prioritas perbaikan: tampilan, hook, materi
 
 ## Keputusan yang dipasang otomatis
 - Pelajaran naskah (masuk prompt): Hindari pemenggalan kalimat yang menggantung antar frame agar penonton tidak perlu menebak kata sambungnya.; Hindari menutup breakdown valuasi dengan wejangan normatif; tutup dengan rangkuman angka atau katalis spesifik emiten.; Gunakan perumpamaan yang lebih dekat dengan keseharian penonton keuangan agar konsep valuasi langsung masuk dalam satu detik.
-- Dijeda dari pilihan: {"penutup": ["loop"], "nada": ["hangat"], "belokan": ["pelaku_tak_terduga"]}
+- Dijeda dari pilihan: {"penutup": ["loop"], "nada": ["hangat"], "belokan": ["pelaku_tak_terduga"], "visual": ["clay"]}
 
 ## Backlog visual/audio (dikerjakan riset harian)
 - Pastikan posisi teks subtitle berada di area aman (safe zone) dan tidak terpotong di bagian bawah frame.
@@ -26,18 +26,35 @@ Prioritas perbaikan: tampilan, hook, materi
 - belokan: 'pelaku_tak_terduga' dipakai 5/11 reel terakhir
 - kategori: 'simulasi' dipakai 9/14 reel terakhir
 
-## QC dan skor vs views (Spearman, n=35)
-- lufs: 0.05
-- durasi: -0.22
-- avg_watch: 0.49
-- hook: 0.3
+## QC dan skor vs views (Spearman, n=36)
+- lufs: 0.06
+- durasi: -0.19
+- avg_watch: 0.48
+- hook: 0.28
 - pembawaan: 0.39
-- materi: 0.31
-- tampilan: 0.44
+- materi: 0.32
+- tampilan: 0.43
 - kalimat: 0.39
 - alur: 0.45
 
 ## Temuan per reel (terbaru dulu)
+### 2026-12-22-a harga_wajar [clay] hook:2 pembawaan:3 materi:3 tampilan:2 kalimat:3 alur:3
+- hook: Kalimat pembuka 'Rp3.300. Itu harga saham RATU.' hanya menyebut angka datar di atas visual rumah clay generik tanpa konflik atau pertanyaan yang menahan jempol di 3 detik pertama.
+- hook: Taruhan bagi penonton baru disinggung di akhir adegan 6 ('Guncangan di anak usaha bisa menggoyang induknya'), terlalu lambat untuk membangun rasa penasaran awal.
+- pembawaan: Nada suara 'hangat' dan visual rumah clay yang imut bertabrakan dengan musik latar 'tegang' serta topik valuasi bisnis migas.
+- pembawaan: Durasi 90,11 detik terasa bertele-tele karena pengulangan pembacaan daftar angka yang sama untuk dua emiten.
+- materi: Adegan 6 dan 7 jatuh ke nasihat normatif ('Pantau arus kas operasional', 'Coba bandingkan kas masuk') alih-alih membedah mekanisme konkret kenapa kas RATU hanya 0,3 kali laba.
+- materi: Konten lebih banyak membacakan daftar metrik valuasi secara berurutan tanpa menjelaskan secara tajam fakta berlawanan intuisi antara harga pasar dan arus kasnya.
+- tampilan: Pada frame 5, kartu 'KONDISI RATU' dan 'RAJA, DATA 21 DES 2026' saling tumpang tindih sehingga teks bertumpuk dan sulit dibaca.
+- tampilan: Subteks di dalam kartu (seperti 'sekitar biasanya, 1,42 kali laba normal' pada frame 4 dan 7) terlalu kecil dengan kontras rendah, sementara frame 1, 2, 8, dan 9 hanya menampilkan desa clay tanpa penunjang informasi.
+- kalimat: Adegan 2-5 terlalu padat angka dan istilah tanpa konteks singkat (seperti 'laba normalnya' dan 'pasar menilai 5 tahun ke belakang'), ditambah rujukan kabur seperti 'bagian ini' dan 'Cara ini'.
+- kalimat: Analogi melompat dari 'warung induk' (adegan 1) ke 'kontrakan premium' (adegan 2), serta terdapat frasa mubazir 'ilusi keuntungan semu' di adegan 7.
+- alur: Alur terasa seperti membacakan dua kartu data terpisah (RATU lalu RAJA) dengan pola metrik berulang, bukan bergerak dari taruhan menuju puncak jawaban.
+- alur: Narasi tidak sepenuhnya sinkron dengan layar: kartu 'KONDISI RAJA' di frame 7 menampilkan poin 'Kemampuan bayar utang', tetapi poin tersebut tidak pernah disebut dalam suara.
+- kalimat: Rata-rata pasar menilai 5 tahun ke belakang Rp11.143.
+- kalimat: Nah, bagian ini penting karena keduanya saling terkait.
+- kalimat: Cara ini melindungimu dari ilusi keuntungan semu.
+- CACAT TAMPILAN BERAT
 ### 2026-12-21-d4 biaya_kecil [blueprint] hook:4 pembawaan:4 materi:5 tampilan:2 kalimat:4 alur:4
 - hook: Kalimat pertama cukup kuat dengan mempertanyakan biaya 3%, namun frame pertama terlalu lambat menampilkan teks secara utuh.
 - pembawaan: Gaya visual blueprint sudah pas dengan tema keuangan, tetapi pergantian kartu data terasa agak monoton sepanjang durasi.
@@ -163,7 +180,3 @@ Prioritas perbaikan: tampilan, hook, materi
 - kalimat: Apa ini pertanda dompet kamu aman?
 - kalimat: Langkah ini jaga kondisi finansial kamu.
 - kalimat: Apakah kamu tertarik beli emas saat turun, tulis di komen.
-### 2026-12-20-d3 pajak_dividen [nyata] hook:4 pembawaan:5 materi:5 tampilan:4 kalimat:5 alur:5
-- hook: Teks awal terpotong kata per kata ('Dividen saham' lalu 'tidak'), membuat pembaca harus menebak kalimat utuh di detik pertama.
-- tampilan: Teks di bagian bawah terlalu dekat dengan batas aman (safe zone) dan kadang menimpa elemen visual latar.
-- kalimat: Dividen saham kena pajak 10%. Banyak yang tidak tahu bisa nol.

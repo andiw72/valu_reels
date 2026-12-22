@@ -1,9 +1,9 @@
 # Aturan segmen: belajar dari data
 
-Reel dinilai: 28, median views akun 501.
+Reel dinilai: 29, median views akun 474.
 
 - aksi_korporasi: tidak ada data baru (n 1), maks kalimat 10
-- bedah_tunggal: tidak ada data baru (n 6), maks kalimat None
+- bedah_tunggal: n 7, views median 1579, ditonton 26%, durasi 88.4 dtk
 - daging_aturan: tidak ada data baru (n 1), maks kalimat 12
 - daging_data_pasar: tidak ada data baru (n 1), maks kalimat 12
 - daging_matematika: tidak ada data baru (n 1), maks kalimat 12
@@ -16,16 +16,18 @@ Reel dinilai: 28, median views akun 501.
 - tren_harian: tidak ada data baru (n 1), maks kalimat 9
 
 ## Variasi per dimensi
-- belum cukup data (minimal 3 reel per nilai).
+- kartu: terbaik 1 (n {'0': 3, '1': 3})
+- potong: terbaik 0 (n {'1': 3, '0': 3})
+- papan: terbaik 0 (n {'1': 3, '0': 3})
 
 # Efek suara: belajar dari data
-Reel dengan catatan SFX: 5.
+Reel dengan catatan SFX: 6.
 - belum cukup data (minimal 3 reel per kata cari).
 
 # Audit outlier (skill ig-audit)
 Median views 30 reel terakhir: 1209.
 ## Meledak (>= 3x median)
-- 2026-12-20-d3 pajak_dividen 17.74x | pemicu penasaran | struktur mitos_fakta | hook: Dividen saham kena pajak 10%.
+- 2026-12-20-d3 pajak_dividen 18.13x | pemicu penasaran | struktur mitos_fakta | hook: Dividen saham kena pajak 10%.
 - 2026-12-11-a harga_wajar 14.3x | pemicu - | struktur - | hook: Kamu tahu BUVA sekarang Rp300?
 ## Sepi (<= 0,5x median)
 - 2026-12-15-b mulai_umur 0.0x | pemicu - | struktur - | hook: Kamu telat mulai investasi, apa bedanya?

@@ -25,6 +25,9 @@
   ],
   "belokan": [
    "pelaku_tak_terduga"
+  ],
+  "visual": [
+   "clay"
   ]
  },
  "prioritas": [
@@ -33,26 +36,26 @@
   "materi"
  ],
  "skor_rata": {
-  "hook": 3.6,
-  "pembawaan": 4.1,
-  "materi": 3.75,
-  "tampilan": 3.45,
-  "kalimat": 3.95,
-  "alur": 3.85
+  "hook": 3.5,
+  "pembawaan": 4,
+  "materi": 3.65,
+  "tampilan": 3.4,
+  "kalimat": 3.9,
+  "alur": 3.8
  },
  "korelasi_views": {
-  "lufs": 0.05,
+  "lufs": 0.06,
   "asr": null,
-  "durasi": -0.22,
-  "avg_watch": 0.49,
-  "hook": 0.3,
+  "durasi": -0.19,
+  "avg_watch": 0.48,
+  "hook": 0.28,
   "pembawaan": 0.39,
-  "materi": 0.31,
-  "tampilan": 0.44,
+  "materi": 0.32,
+  "tampilan": 0.43,
   "kalimat": 0.39,
   "alur": 0.45
  },
- "n_korelasi": 35,
+ "n_korelasi": 36,
  "variasi": [
   "pembuka: 'angka' 3 reel berturut-turut",
   "penutup: 'loop' dipakai 5/11 reel terakhir",
