@@ -1,42 +1,42 @@
-# Diagnosa views (2026-12-22 21:55 WIB)
+# Diagnosa views (2026-12-23 00:55 WIB)
 
 Pembanding = reel lain pada umur yang sama. Turun = views < 60% median pembanding.
 
 | Reel | Topik | Umur (jam) | Views | Median pembanding | Skip 3 dtk | Ditonton | Simpan+bagikan | Status |
 |---|---|---|---|---|---|---|---|---|
-| 2026-12-09-a | harga_wajar | 312 | 2244 | 1491 (4) | 53% | 48% | 2.5% | normal |
+| 2026-12-09-a | harga_wajar | 315 | 2244 | 1491 (4) | 53% | 48% | 2.5% | normal |
 | 2026-12-09-manual-1 | target_tabungan | 172 | 1708 | 1552 (10) | 47% | 38% | 1.6% | normal |
-| 2026-12-09-manual-3 | checklist | 256 | 1524 | 1911 (6) | 55% | 22% | 2.2% | normal |
+| 2026-12-09-manual-3 | checklist | 256 | 1524 | 1626 (7) | 55% | 22% | 2.2% | normal |
 | 2026-12-10-a | anggaran_503020 | 153 | 1593 | 1558 (10) | 47% | 37% | 2.3% | normal |
-| 2026-12-10-c | untung_jualan | 290 | 1365 | 1882 (4) | 41% | 28% | 0.6% | normal |
-| 2026-12-11-a | harga_wajar | 274 | 20258 | 1491 (4) | 51% | 37% | 2.1% | normal |
+| 2026-12-10-c | untung_jualan | 293 | 1365 | 1882 (4) | 41% | 28% | 0.6% | normal |
+| 2026-12-11-a | harga_wajar | 277 | 20273 | 1491 (4) | 51% | 37% | 2.1% | normal |
 | 2026-12-11-b | tren | 13 | 223 | 405 (25) | 45% | 19% | 1.0% | TURUN |
 | 2026-12-11-c | harga_waktu | 21 | 210 | 1054 (26) | 49% | 18% | 0.0% | TURUN |
-| 2026-12-11-d | anggaran_503020 | 270 | 1458 | 1626 (5) | 36% | 30% | 0.7% | normal |
-| 2026-12-12-a | checklist | 9 | 210 | 191 (27) | 44% | 35% | 0.0% | normal |
-| 2026-12-13-q1d | harga_wajar | 218 | 1626 | 1520 (7) | 45% | 26% | 0.9% | normal |
-| 2026-12-14-a | harga_wajar | 211 | 2512 | 1572 (8) | 45% | 36% | 1.6% | normal |
-| 2026-12-14-q2 | andai_nabung | 62 | 445 | 1378 (17) | 58% | 28% | 1.9% | TURUN |
-| 2026-12-14-q3 | harga_wajar | 204 | 1517 | 1666 (8) | 56% | 23% | 1.3% | normal |
+| 2026-12-11-d | anggaran_503020 | 273 | 1458 | 1626 (5) | 36% | 30% | 0.7% | normal |
+| 2026-12-12-a | checklist | 9 | 210 | 199 (28) | 44% | 35% | 0.0% | normal |
+| 2026-12-13-q1d | harga_wajar | 221 | 1626 | 1521 (7) | 45% | 26% | 0.9% | normal |
+| 2026-12-14-a | harga_wajar | 214 | 2512 | 1572 (8) | 45% | 36% | 1.6% | normal |
+| 2026-12-14-q2 | andai_nabung | 62 | 445 | 1417 (18) | 58% | 28% | 1.9% | TURUN |
+| 2026-12-14-q3 | harga_wajar | 207 | 1517 | 1666 (8) | 56% | 23% | 1.3% | normal |
 | 2026-12-14-q5 | rapikan_2027 | 54 | 172 | 1355 (20) | 75% | 13% | 0.0% | TURUN |
 | 2026-12-14-q7 | rupiah_2027 | 49 | 166 | 1344 (20) | 74% | 11% | 0.0% | TURUN |
 | 2026-12-14-q8 | berita_makro | 39 | 97 | 1264 (23) | 75% | 9% | 0.0% | TURUN |
 | 2026-12-15-a | berita_aksi | 34 | 208 | 1262 (23) | 49% | 22% | 1.2% | TURUN |
 | 2026-12-15-b | mulai_umur | 26 | 122 | 1191 (26) | 69% | 46% | 0.0% | TURUN |
-| 2026-12-16-a | harga_wajar | 154 | 1036 | 1600 (10) | 51% | 24% | 1.4% | normal |
-| 2026-12-17-a | inst_crypto | 67 | 190 | 1403 (15) | 44% | 28% | 1.3% | TURUN |
-| 2026-12-17-r1 | dana_darurat | 10 | 217 | 195 (27) | 29% | 44% | 1.1% | normal |
-| 2026-12-17-r6 | simpanan_timpang | 63 | 1209 | 1379 (17) | 36% | 44% | 0.3% | normal |
+| 2026-12-16-a | harga_wajar | 157 | 1036 | 1600 (10) | 51% | 24% | 1.4% | normal |
+| 2026-12-17-a | inst_crypto | 67 | 190 | 1403 (17) | 44% | 28% | 1.3% | TURUN |
+| 2026-12-17-r1 | dana_darurat | 10 | 217 | 199 (28) | 29% | 44% | 1.1% | normal |
+| 2026-12-17-r6 | simpanan_timpang | 66 | 1209 | 1429 (18) | 36% | 44% | 0.3% | normal |
 | 2026-12-18-d5 | desember_ihsg | 59 | 512 | 1368 (20) | 42% | 34% | 0.0% | TURUN |
 | 2026-12-18-d7 | trading_ai | 49 | 95 | 1344 (20) | 54% | 18% | 0.6% | TURUN |
 | 2026-12-20-d1 | pinjol_setahun | 22 | 205 | 1095 (26) | 45% | 40% | 0.0% | TURUN |
-| 2026-12-20-d2 | volatility_drag | 50 | 1925 | 1304 (20) | 48% | 40% | 0.5% | normal |
-| 2026-12-20-d3 | pajak_dividen | 51 | 20282 | 1307 (20) | 40% | 69% | 3.4% | normal |
-| 2026-12-20-r7 | rupiah_2027 | 51 | 1270 | 1350 (20) | 44% | 37% | 0.0% | normal |
+| 2026-12-20-d2 | volatility_drag | 53 | 1926 | 1311 (20) | 48% | 40% | 0.5% | normal |
+| 2026-12-20-d3 | pajak_dividen | 54 | 21117 | 1312 (20) | 41% | 68% | 3.4% | normal |
+| 2026-12-20-r7 | rupiah_2027 | 55 | 1270 | 1357 (20) | 44% | 37% | 0.0% | normal |
 | 2026-12-20-r8 | wapres_lhkpn | 35 | 211 | 1263 (23) | 44% | 34% | 1.3% | TURUN |
 | 2026-12-21-d4 | biaya_kecil | 6 | 369 | 191 (29) | 43% | 28% | 0.3% | normal |
-| 2026-12-21-r9 | berita_aksi | 10 | 188 | 210 (27) | 47% | 33% | 0.7% | normal |
-| 2026-12-22-a | harga_wajar | 6 | 276 | 191 (29) | 42% | 17% | 0.4% | normal |
+| 2026-12-21-r9 | berita_aksi | 10 | 188 | 213 (28) | 47% | 33% | 0.7% | normal |
+| 2026-12-22-a | harga_wajar | 9 | 339 | 201 (28) | 39% | 18% | 0.3% | normal |
 
 ## Akar masalah dan hal baik per reel
 - 2026-12-09-a (harga_wajar): BAIK retensi: ditonton 48% durasi vs median 28%; BAIK nilai: simpan+bagikan 2.5% reach vs median 0.6%
@@ -64,11 +64,11 @@ Pembanding = reel lain pada umur yang sama. Turun = views < 60% median pembandin
 - 2026-12-18-d5 (desember_ihsg): BURUK nilai: simpan+bagikan 0.0% reach vs median 0.6%
 - 2026-12-18-d7 (trading_ai): BURUK hook: skip 3 detik 54% vs median 45%; BURUK retensi: ditonton 19% durasi vs median 29%
 - 2026-12-20-d1 (pinjol_setahun): BURUK nilai: simpan+bagikan 0.0% reach vs median 0.6%; BAIK retensi: ditonton 40% durasi vs median 28%
-- 2026-12-20-d2 (volatility_drag): BAIK retensi: ditonton 40% durasi vs median 28%
+- 2026-12-20-d2 (volatility_drag): BAIK retensi: ditonton 39% durasi vs median 28%
 - 2026-12-20-d3 (pajak_dividen): BAIK retensi: ditonton 69% durasi vs median 28%; BAIK nilai: simpan+bagikan 3.4% reach vs median 0.6%
 - 2026-12-20-r7 (rupiah_2027): BURUK nilai: simpan+bagikan 0.0% reach vs median 0.6%; BAIK retensi: ditonton 37% durasi vs median 28%
 - 2026-12-20-r8 (wapres_lhkpn): BURUK distribusi: hook, retensi, dan nilai normal tapi views rendah: topik wapres_lhkpn, jam 19:00, judul/cover; BAIK nilai: simpan+bagikan 1.3% reach vs median 0.6%
-- 2026-12-22-a (harga_wajar): BURUK retensi: ditonton 17% durasi vs median 29%
+- 2026-12-22-a (harga_wajar): BURUK retensi: ditonton 18% durasi vs median 29%
 
 ## Tindakan aktif (otomatis, kedaluwarsa 7 hari)
 - Kalimat pertama maks 6 kata; kalimat lain maks 10 kata.
