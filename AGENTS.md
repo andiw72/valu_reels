@@ -8,6 +8,8 @@ Claude dipakai manual untuk mengembangkan visual, audio, template, dan topik (ke
 - Posting otomatis 2 Reel per hari tanpa persetujuan manual (keputusan pemilik 9 Des 2026). Senin, Rabu, Jumat slot a = harga wajar.
   Rotasi mingguan 14 slot (`pipeline/rotasi.py`, 12 Des 2026): harga wajar 4, makro dan kebijakan 3, aksi korporasi 2, instrumen 2, tren 1, tokoh 1, simulasi 1.
   Sejak 20 Des 2026 22:39 (pemilik: porsi emiten dikurangi sedikit, ditimbang data): harga wajar 3, aksi 1, simulasi/daging 2, aturan_main 2, selingan 2 (total 17).
+  Riset harian 23 Des 2026: selingan 2 -> 1 (kedua reel kasta diarsip pemilik), simulasi/daging 2 -> 3. Gaya `blueprint` keluar dari daftar visual
+  (dua reel blueprint diarsip, cacat tampilan berat), diganti 2D `kapur`; gaya yang >= 2x diarsip (>= 75% reel gaya itu, 14 hari) dijeda otomatis (`sinyal_pemilik.visual_kurang`).
 - Rotasi berlaku mulai 14 Des 2026. Yang sudah tayang minggu itu gugur sampai Senin. Kategori tanpa pembuat dilewati; slot kosong
   diisi simulasi hitungan (`pengisi: true`). Pembuat kategori baru didaftarkan di `topik.KATEGORI_BARU`. Instrumen: crypto, emas, RDPU,
   komoditas, obligasi. Kongres AS, insider terpisah, cerita karakter, dan kategori pidato Presiden dikeluarkan 12 Des 2026.

@@ -10,7 +10,7 @@ artinya "menurut pemilik kurang". Bukan galat: pipeline tidak boleh bingung, men
   komentar.minta sebagai "jangan ditiru".
 Hasil: data/sinyal_pemilik.json. Dijalankan di workflow komentar sebelum membalas.
 """
-import datetime as dt, json, os, sys
+import collections, datetime as dt, json, os, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__)); DATA = os.path.join(os.path.dirname(HERE), "data")
 sys.path.insert(0, HERE)
@@ -37,6 +37,25 @@ def terlarang(hari=21):
         if str(v.get("tanggal", "")) >= batas:
             out.add((v.get("topik"), v.get("visual")))
     return out
+
+
+def visual_kurang(hari=14, ambang=2, porsi=0.75):
+    """Gaya visual yang berulang diarsip pemilik (riset harian 23 Des 2026: dua reel blueprint diarsip 22 Des).
+    Dijeda bila dalam `hari` hari terakhir >= `ambang` reel bergaya itu diarsip DAN arsip >= `porsi` dari reel bergaya itu yang terbit.
+    Satu arsip saja tidak cukup (bisa soal topik); kasta diatur lewat kuota rotasi, bukan di sini."""
+    s = muat(); batas = (dt.date.today() - dt.timedelta(days=hari)).isoformat()
+    ars = collections.Counter(v.get("visual") for v in s.get("arsip", {}).values()
+                              if v.get("visual") and str(v.get("tanggal", "")) >= batas)
+    per_id = {}  # riwayat bisa memuat baris ganda per reel
+    try:
+        for l in open(os.path.join(os.path.dirname(F), "riwayat.jsonl")):
+            r = json.loads(l)
+            if r.get("media_id") and str(r.get("tanggal", "")) >= batas:
+                per_id[r["id"]] = (r.get("pembawaan") or {}).get("visual")
+    except (OSError, ValueError):
+        pass
+    terbit = collections.Counter(per_id.values())
+    return {v for v, n in ars.items() if v != "kasta" and n >= ambang and n >= porsi * max(n, terbit.get(v, 0))}
 
 
 def contoh_buruk(n=5):

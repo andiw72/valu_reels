@@ -540,3 +540,16 @@ Data `data/diagnosa.md` (16 Des 21:57 WIB) + `data/riwayat.jsonl`:
 - QC: py_compile ok; uji Actions suara=uji: pajak_jual_rugi (visual nyata) run 50882756859 dan pajak_reksadana run 50882769192 sukses,
   1080x1920 h264/aac, -14,0 LUFS, klik 0, flicker 0. Naskah reksa dana membulatkan 5,85% jadi 6% (bulatkan_bahan) dan menulis "investor bukan
   objek pajak": contoh bunga diganti 5%/6% (hasil bersih satu desimal) dan arahan dipertegas (yang dikecualikan keuntungannya).
+
+## 23 Des 2026 — [riset harian] gaya 2D `kapur`, sinyal arsip per gaya, kuota kasta
+- Data (Windsor IG 23 Des 2026 + snapshot 22 Des): pajak_dividen (nyata) 21.343 views, 404 simpan, 108 bagikan, rata tonton 23,0 dtk;
+  volatility_drag (dunia) 1.926; rupiah_2027 (nyata) 1.270; simpanan_timpang 1.209; harga_wajar 22 Des (clay, 90 dtk) 375.
+  Pemilik mengarsip kedua reel blueprint 22 Des (wapres_lhkpn 211, biaya_kecil 369; audit: cacat tampilan berat, kartu mepet tepi atas)
+  dan kedua reel kasta (19-20 Des) 21 Des. PostHog 822540 hanya reel_snapshot (sama dengan snapshot.jsonl).
+- Keputusan: blueprint keluar dari semua daftar visual aturan.PEMBAWAAN; `sinyal_pemilik.visual_kurang` menjeda otomatis gaya yang >= 2x
+  diarsip dalam 14 hari dan >= 75% dari reel gaya itu (sekarang: blueprint). Kuota selingan 2 -> 1 (batas bawah arahan pemilik "minimal 1x"),
+  simulasi/daging 2 -> 3. daging_matematika mendapat `nyata`.
+- Inovasi (Rabu, gaya visual): 2D `kapur` (gaya2d.tsx): papan tulis hijau tua berbingkai kayu y 236-1066 (di bawah bar atas IG, di atas zona
+  subtitle), tiap kalimat ditulis kiri ke kanan dengan nomor langkah, baris terakhir digaris bawahi kapur aksen, maks 2 baris per kalimat.
+  Isi tetap frasa tebal narasi (sudah lolos cek angka). Still lokal 3 frame dicek (area aman, tidak tumpang tindih, teks 2 baris terpotong rapi).
+- Catatan data: harga_wajar 22 Des berdurasi 90 dtk (target ~60, `kartu.bedah_saham`); dipantau, belum diubah (n=1).

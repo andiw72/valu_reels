@@ -32,8 +32,11 @@ KUOTA = {  # kategori: kali per minggu
     "instrumen": 2,     # rotasi instrumen, satu instrumen sekali per minggu
     "tren": 1,          # tren non-finansial yang berdampak ke perilaku uang
     "tokoh": 1,         # tokoh politik/pengusaha dan dampaknya ke emiten
-    "simulasi": 2,      # hitungan/simulasi tanpa tokoh (pengganti cerita karakter, 12 Des 2026)
-    "selingan": 2,      # selingan kasta (simulasi gabung-naik-tingkat), pemilik 17 Des 2026 17:01: "minimal 1x 2x"
+    "simulasi": 3,      # hitungan/simulasi tanpa tokoh (pengganti cerita karakter, 12 Des 2026); 2 -> 3 riset harian 23 Des 2026
+    # selingan kasta (simulasi gabung-naik-tingkat), pemilik 17 Des 2026 17:01: "minimal 1x 2x". Riset harian 23 Des 2026: 2 -> 1
+    # (batas bawah arahan pemilik) karena kedua reel kasta (kasta_instrumen 19 Des, kasta_emiten 20 Des) diarsip pemilik 21 Des 2026;
+    # slotnya ke simulasi/daging (pajak_dividen 21 rb views = reel terbaik pekan ini).
+    "selingan": 1,
     "aturan_main": 2,   # aturan main bursa (gocap Rp1, trading halt, fraksi harga), 20 Des 2026
 }
 INSTRUMEN = ["crypto", "emas", "rdpu", "komoditas", "obligasi"]  # obligasi: kupon, yield, harga (tambahan pemilik 11 Des 2026)

@@ -997,6 +997,8 @@ def buat(nama, seed, visual="cerita", **kw):
         import sinyal_pemilik
         _tl = sinyal_pemilik.terlarang()
         _vis = [x for x in _vis if (nama, x) not in _tl] or _vis
+        _vk = sinyal_pemilik.visual_kurang()  # gaya yang berulang diarsip pemilik (23 Des 2026) dijeda 14 hari
+        _vis = [x for x in _vis if x not in _vk] or _vis
     except Exception:  # noqa: BLE001
         pass
     vis = variasi.visual(_vis, seed, _riw, at["subjenis"])
