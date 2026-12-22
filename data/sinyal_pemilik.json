@@ -202,11 +202,16 @@
    "visual": "blueprint",
    "kategori": "tokoh",
    "media_id": "18216837208365522"
+  },
+  "2026-12-21-d4": {
+   "tanggal": "2026-12-22",
+   "topik": "biaya_kecil",
+   "visual": "blueprint",
+   "kategori": "simulasi",
+   "media_id": "18135667141698892"
   }
  },
- "curiga": {
-  "2026-12-21-d4": 1
- },
+ "curiga": {},
  "balasan_dihapus": [
   {
    "reply_id": "18116046791352036",
