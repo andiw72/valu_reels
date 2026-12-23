@@ -276,8 +276,11 @@ def tulis(bahan, gaya, playbook="", coba=4):
                                    as_json=True, temperature=0.8)
         try:
             h = json.loads(teks)
-        except json.JSONDecodeError:
-            catatan = ["jawaban bukan JSON valid"]
+            h = h[0] if isinstance(h, list) and len(h) == 1 else h
+            if not isinstance(h, dict):
+                raise ValueError("bukan objek")
+        except ValueError:
+            catatan = ["jawaban bukan JSON valid (harus satu objek)"]
             continue
         for a in h.get("adegan") or []:  # "wajar model" diganti otomatis jadi "harga wajar" (pemilik 13 Des 2026)
             if isinstance(a, list):

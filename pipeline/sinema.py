@@ -81,10 +81,12 @@ Pilih satu penanda angka premis untuk pojok kiri atas: label pendek dan nilai ya
 Jawab JSON: {{"ticker": {{"label": "...", "nilai": "...", "sub": "..."}}, "adegan": [{{"gambar": "...", "cari": "...", "set3d": "kota", "waktu": "sore", "kamera": "masuk", "tokoh": [{{"aksi": "lambai", "baju": "biru", "jilbab": false}}]}}]}}"""
     _, teks = gemini.tanya(p, as_json=True, temperature=0.7)
     d = json.loads(teks)
-    rows = d.get("adegan") or []
+    if isinstance(d, list):  # Gemini kadang menjawab daftar: [objek] atau langsung daftar adegan (gagal produksi 23 Des 2026)
+        d = d[0] if len(d) == 1 and isinstance(d[0], dict) and "adegan" in d[0] else {"adegan": d}
+    rows = [r for r in d.get("adegan") or [] if isinstance(r, dict)]
     if len(rows) < len(ad):
         rows += [{"gambar": rows[-1]["gambar"] if rows else "A quiet Indonesian street at golden hour"}] * (len(ad) - len(rows))
-    tk = d.get("ticker") or {}
+    tk = d.get("ticker") if isinstance(d.get("ticker"), dict) else {}
     tk = {"label": str(tk.get("label", ""))[:24], "nilai": str(tk.get("nilai", "")).strip(), "sub": str(tk.get("sub", ""))[:28]} \
         if str(tk.get("nilai", "")).strip() in nf and tk.get("label") else None
     if tk and re.search(r"\d", tk["sub"]) and tk["sub"] not in nf:

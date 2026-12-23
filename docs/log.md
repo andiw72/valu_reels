@@ -561,3 +561,4 @@ Data `data/diagnosa.md` (16 Des 21:57 WIB) + `data/riwayat.jsonl`:
   pesanan ditolak INSUFFICIENT_BALANCE; cuplikan Pixabay jalan; PEXELS_API_KEY tidak ada di secret. Biaya terpakai US$0.
 - Klip gagal tidak menggagalkan reel: jatuh ke cuplikan, lalu dunia 3D.
 - Dasar rancangan: caption referensi pemilik (videonya sendiri tidak bisa ditonton dari sini, hanya teks dan angka).
+- Produksi uji kedua gagal karena Gemini menjawab daftar, bukan objek (sinema.py); sekarang sinema, naskah, dan sutradara menerima kedua bentuk.

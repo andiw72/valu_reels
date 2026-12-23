@@ -292,9 +292,13 @@ Never ask for text, numbers, charts with labels, logos or real people.
 "stock market crash screen", "empty wallet", "counting rupiah"); each must show money, markets, loss, gain or the exact object in the narration, never mood scenery.
 JSON: {{"adegan": {{"<number>": {{"prompt": "...", "cari": ["...", "...", "...", "..."]}}}}}}"""
     _, t = gemini.tanya(p, as_json=True, temperature=0.8)
-    d = json.loads(t).get("adegan") or {}; out = {}
+    d = json.loads(t); out = {}
+    d = d[0] if isinstance(d, list) and len(d) == 1 and isinstance(d[0], dict) and "adegan" in d[0] else d
+    d = d.get("adegan", d) if isinstance(d, dict) else d
+    if isinstance(d, list):  # daftar berurutan sesuai nomor
+        d = {str(i): x for i, x in zip(nomor, d)}
     for i in nomor:
-        x = d.get(str(i)) or {}
+        x = d.get(str(i)); x = x if isinstance(x, dict) else {}
         isi = re.sub(r"\s+", " ", str(x.get("prompt", ""))).strip()[:900]
         if isi:
             out[i] = {"prompt": isi + LARANG, "cari": [str(c)[:50] for c in (x["cari"] if isinstance(x.get("cari"), list) else [x.get("cari") or "coins falling"])][:4]}
