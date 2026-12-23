@@ -178,7 +178,7 @@ def periksa(bahan, hasil):
                 salah.append(f"tanda ** tidak berpasangan: {k!r}")
             if bahan["topik"] in ("harga_wajar", "bedah_kilat") and re.search(r"(?<![\w])kartu", polos.lower()):
                 salah.append(f"istilah: jangan sebut 'kartu', sebut harga wajar atau datanya: {polos!r}")
-            kena = [w for w in larang if re.search(r"(?<![\w])" + re.escape(w), uji.lower())]
+            kena = [w for w in larang if re.search(r"(?<![\w])" + re.escape(w) + (r"(?![\w])" if w == "bio" else ""), uji.lower())]  # "Biosolar" bukan "bio"
             if kena:
                 salah.append(f"kata terlarang {kena} di: {polos!r}")
             if re.search(r"[\U0001F300-\U0001FAFF]", polos):
@@ -204,7 +204,7 @@ def periksa(bahan, hasil):
         salah.append("caption kosong")
     for v in angka.angka_sah(cap.split("#")[0], z):
         salah.append(f"angka {angka.num(v, 2)} di caption tidak ada di FAKTA")
-    if any(w in cap.lower() for w in ("link", "bio", "aplikasi")):
+    if re.search(r"link|\bbio\b|aplikasi", cap.lower()):
         salah.append("caption menyebut link/bio/aplikasi")
     return salah
 
