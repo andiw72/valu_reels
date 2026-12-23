@@ -209,11 +209,16 @@
    "visual": "blueprint",
    "kategori": "simulasi",
    "media_id": "18135667141698892"
+  },
+  "2026-12-21-r10": {
+   "tanggal": "2026-12-23",
+   "topik": "berita_makro",
+   "visual": "ponsel",
+   "kategori": "makro",
+   "media_id": "18094793993277228"
   }
  },
- "curiga": {
-  "2026-12-21-r10": 1
- },
+ "curiga": {},
  "balasan_dihapus": [
   {
    "reply_id": "18116046791352036",
