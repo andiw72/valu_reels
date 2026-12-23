@@ -10,6 +10,7 @@ import json
 import os
 import random
 import re
+import zlib
 
 import gemini
 
@@ -98,7 +99,7 @@ def _cadangan(k, i):
 
 def rencana(bahan, narasi, seed, riwayat=None):
     """{"tema","palet","ikon":{nama: svg},"adegan":[{"aksi","bentuk","ikon"}]} untuk spec.panggung."""
-    rng = random.Random(seed * 17 + 3); ubah_hw(bahan); ada = _ikon(); lalu4, lalu2 = _lalu(riwayat, 4), _lalu(riwayat, 2)
+    rng = random.Random(seed * 17 + zlib.crc32(str(bahan.get("judul")).encode())); ubah_hw(bahan); ada = _ikon(); lalu4, lalu2 = _lalu(riwayat, 4), _lalu(riwayat, 2)
     tema = rng.choice([x for x in TEMA if x not in {p.get("tema") for p in lalu4}])
     pakai = {b for p in lalu2 for b in p.get("bentuk", [])}; teks = [[k.replace("**", "") for k in a] for a in narasi]
     boleh = []
