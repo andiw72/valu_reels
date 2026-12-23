@@ -16,6 +16,7 @@ jobs:
       MUSE_API: ${{ secrets.MUSE_API || secrets.MUSE_API_KEY }}
       SEEDANCE_API: ${{ secrets.SEEDANCE_API || secrets.SEEDANCE_API_KEY || secrets.ARK_API_KEY }}
       PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+      PIXABAY_API: ${{ secrets.PIXABAY_API || secrets.PIXABAY_API_KEY }}
       VIDEO_AI_BATAS_USD: ${{ vars.VIDEO_AI_BATAS_USD }}
     steps:
       - uses: actions/checkout@v4

@@ -97,6 +97,24 @@ def taksir(mesin, detik):
     return 0.0
 
 
+def pola_kunci(k):
+    """Golongan bentuk kunci Seedance (bukan isinya): membantu tahu kunci itu dari penyedia mana tanpa mencetak rahasia."""
+    k = k.strip()
+    if k != k.strip("\"' ") or k.lower().startswith("bearer"):
+        return "ada tanda kutip atau kata Bearer yang ikut tersalin"
+    if re.fullmatch(r"[0-9a-f-]{36}:[0-9a-f]+", k, re.I):
+        return "pola fal.ai"
+    if re.fullmatch(r"[0-9a-f-]{36}", k, re.I) or k.startswith("ark-"):
+        return "pola BytePlus ModelArk"
+    if k.startswith(("AKLT", "AKAP")):
+        return "pola Access Key Volcengine/BytePlus (bukan API key ModelArk)"
+    if k.startswith("r8_"):
+        return "pola Replicate"
+    if k.startswith("sk-"):
+        return "pola sk- (perantara pihak ketiga)"
+    return "pola tidak dikenal"
+
+
 def tersedia():
     out = []
     if (os.environ.get("MUSE_API") or "").strip():
@@ -284,13 +302,14 @@ if __name__ == "__main__":
     a = sys.argv[1:]
     if a[:1] == ["cek"]:
         print("MUSE_API:", "ada" if "muse" in tersedia() else "TIDAK ADA"); print("SEEDANCE_API:", "ada" if "seedance" in tersedia() else "TIDAK ADA")
-        print("PEXELS_API_KEY:", "ada" if os.environ.get("PEXELS_API_KEY") else "TIDAK ADA"); print("terpakai 30 hari US$", terpakai(), "dari", BATAS_30HARI)
+        print("PEXELS_API_KEY:", "ada" if os.environ.get("PEXELS_API_KEY") else "TIDAK ADA", "| PIXABAY_API:", "ada" if os.environ.get("PIXABAY_API") else "TIDAK ADA"); print("terpakai 30 hari US$", terpakai(), "dari", BATAS_30HARI)
         if "muse" in tersedia():
             try:
                 print("muse daftar video:", str(_http(MUSE, key="Bearer " + os.environ["MUSE_API"].strip()))[:160])
             except Gagal as e:
                 print("muse daftar gagal:", str(e)[:240])
         if "seedance" in tersedia():
+            print("bentuk kunci seedance:", pola_kunci(os.environ["SEEDANCE_API"]))
             try:
                 print("seedance daftar tugas:", str(_http(SD + "?page_num=1&page_size=1", key="Bearer " + os.environ["SEEDANCE_API"].strip()))[:160])
             except Gagal as e:
