@@ -42,7 +42,8 @@ BATAS_REEL = 0.75  # US$ per reel
 MUSE_USD = 0.08
 # Seedance lewat Nereo (kunci pemilik dari api.nereo.io, 23 Des 2026 20:34). Urutan dicoba; harga pasti dari endpoint estimate.
 NEREO = "https://api.nereo.io/api/v1"
-MODEL_SD = ["byteplus/seedance-2.5-flash/text-to-video", "byteplus/seedance-2.0-fast/text-to-video", "byteplus/seedance-2.0-mini/text-to-video"]
+# 23 Des 2026, 5 dtk 720p: 2.0-fast US$0,378; 2.0-mini US$0,189; 2.5-flash US$0,945 (di atas batas per reel, dipakai bila harganya turun)
+MODEL_SD = ["byteplus/seedance-2.0-fast/text-to-video", "byteplus/seedance-2.0-mini/text-to-video", "byteplus/seedance-2.5-flash/text-to-video"]
 MUSE = "https://api.meta.ai/v1/videos"
 TANPA_AI = {"tokoh_publik", "aksi_korporasi", "makro_dampak", "tren_harian", "bedah_tunggal", "bedah_kilat"}
 TANPA_KLIP = {"tokoh_publik"}  # orang nyata: cuplikan orang lain bisa disangka orangnya
