@@ -1,0 +1,41 @@
+name: uji-video
+# Cek kunci dan satu klip uji Muse Video / Seedance / cuplikan Pexels (pipeline/video_ai.py, 23 Des 2026). Nilai rahasia tidak dicetak.
+on:
+  workflow_dispatch:
+    inputs:
+      mesin:
+        description: "cek (tanpa biaya), muse, seedance, atau cuplikan"
+        default: "cek"
+permissions:
+  contents: write
+jobs:
+  uji:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      MUSE_API: ${{ secrets.MUSE_API || secrets.MUSE_API_KEY }}
+      SEEDANCE_API: ${{ secrets.SEEDANCE_API || secrets.SEEDANCE_API_KEY || secrets.ARK_API_KEY }}
+      PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+      VIDEO_AI_BATAS_USD: ${{ vars.VIDEO_AI_BATAS_USD }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Cek kunci
+        run: python3 pipeline/video_ai.py cek
+      - name: Klip uji
+        if: inputs.mesin != 'cek'
+        env:
+          MESIN: ${{ inputs.mesin }}
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          python3 pipeline/video_ai.py uji "$MESIN"
+      - uses: actions/upload-artifact@v4
+        if: always() && inputs.mesin != 'cek'
+        with: { name: "video-${{ inputs.mesin }}", path: "uji-video/*", retention-days: 5, if-no-files-found: ignore }
+      - name: Catat biaya
+        if: always() && inputs.mesin != 'cek'
+        run: |
+          git config user.name valu-reels-bot; git config user.email actions@users.noreply.github.com
+          [ -f data/video_ai.jsonl ] && git add data/video_ai.jsonl && git commit -q -m "video ai: biaya uji ${{ inputs.mesin }}" || exit 0
+          for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done
