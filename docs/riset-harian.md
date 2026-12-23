@@ -89,3 +89,8 @@ dan aturan.belajar memberi bobot lebih ke yang ramai tanpa mengunci. Angka di du
 Tiap hari baca `paham` dan `naskah` di meta reel terbaru sebagai orang awam. Bila inti atau sebab tidak jelas, perbaiki `penjelasan` topiknya atau
 `paham.py`, lalu jalankan workflow `uji-naskah` untuk topik itu. Jangan menambah aturan gaya baru ke `naskah.prompt` bila mengganggu penjelasan. Topik
 baru: mekanisme yang membuat orang berkata "oh, ternyata begitu", bukan pengingat menabung, investasi dasar, cicilan, atau pinjol.
+
+## Panggung 2D (pemilik 24 Des 2026)
+Tiap hari lihat frame reel terbaru: apakah ikon dan geraknya nyambung dengan kalimat, apakah latar dan bentuk datanya terasa beda dari reel kemarin. Minimal
+dua kali seminggu tambah satu yang baru di `panggung.tsx` + `panggung.py` (tema latar, gerak ikon, atau bentuk data), render galerinya, periksa teks tidak
+terpotong atau bertabrakan. Jangan mengembalikan latar polos atau 3D hiasan.

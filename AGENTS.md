@@ -19,11 +19,14 @@ Claude dipakai manual untuk mengembangkan visual, audio, template, dan topik (ke
   pelan, warna hangat, label benda (gambar: Cloudflare flux-2-klein-4b, lalu flux-1-schnell, lalu Canva Craft (`pipeline/canva.py`, kredit AI akun Canva pemilik, izin lewat workflow `canva-izin`), lalu Pollinations (`POLLINATIONS_API`, flux tanpa watermark), lalu foto stok Pexels (`PEXELS_API_KEY`) atau Pixabay (`PIXABAY_API`),
   sumber "Foto: Pexels/Pixabay (fotografer)" otomatis di caption; lucid-origin hanya lewat `CF_GAMBAR_MODELS`), penanda angka kiri atas (nilai wajib persis dari fakta), adegan data di panel semi-transparan di atas gambar.
   Bawaan `SINEMA=1`. Tetap dikembangkan dari data peer/konten viral (playbook, diagnosa), tanpa meniru.
-- TANPA 3D HIASAN (pemilik 24 Des 2026 00:19: "animasinya itu itu aja ... kadang tidak masuk konteksnya dengan naskah"; versi tanpa animasi lebih
-  bagus). Mengalahkan semua aturan lama yang menyebut dunia 3D clay sebagai standar. Bawaan `bersih`: latar polos, yang bergerak hanya angka dan
-  grafik yang sedang diucapkan. clay, kertas, blueprint, lowpoly, nyata tidak boleh dipilih (`aturan.VISUAL_3D_HIASAN`; uji: env IZIN_3D). Animasi
-  boleh hanya bila memperagakan mekanisme topiknya (dunia, tangga, kasta). Cuplikan nyata hanya bila nilai kecocokan dengan narasi >= 8/10;
-  tidak ada yang cocok = latar bersih. Riset harian tidak boleh mengembalikan 3D hiasan walau satu reel 3D ramai.
+- PANGGUNG 2D (pemilik 24 Des 2026 01:21). Mengalahkan semua aturan visual lama, termasuk standar clay dan sinematik. Tiga aturan pemilik:
+  1. Latar TIDAK BOLEH polos. Bawaan `panggung` (`pipeline/panggung.py`, `remotion/src/panggung.tsx`): 7 tema latar 2D bergerak x 3 palet, ikon berwarna
+     yang MEMPERAGAKAN tiap kalimat (17 gerak: jatuh, pecah, bocor, timbang, ...). Ikon dan gerak dipilih dari naskah lalu dinilai terpisah.
+  2. Penyajian data harus berganti: bentuk 2 reel terakhir dan tema 4 reel terakhir tidak diulang (riwayat kunci `panggung`). Riset harian menambah
+     tema, gerak, dan bentuk baru secara berkala; jangan hanya memutar yang ada.
+  3. 3D ditahan (clay, kertas, blueprint, lowpoly, nyata = `aturan.VISUAL_3D_HIASAN`). Hanya boleh lagi bila adegannya dibuat khusus sesuai naskah, bukan
+     set umum (mobil, rumah, pohon, celengan, koin). dunia, tangga, kasta tetap karena memperagakan mekanisme topiknya.
+  Cuplikan nyata hanya bila nilai kecocokan dengan narasi >= 8/10; tidak ada yang cocok = panggung.
 - KEJELASAN DI ATAS GAYA (pemilik 23 Des 2026 22:29: "gapaham apa maksud videonya"; reel diarsip karena infonya sulit dipahami, bukan karena
   tampilan). Mengalahkan semua aturan gaya naskah di bawah bila bertabrakan:
   1. Tiap naskah ditulis dari KERANGKA (`pipeline/paham.py`): inti, dugaan penonton, satu contoh yang diikuti sampai selesai, sebab, arti. Topik
@@ -167,6 +170,7 @@ Claude dipakai manual untuk mengembangkan visual, audio, template, dan topik (ke
 |---|---|
 | `remotion/` | Template video berbasis data (`src/tpl.tsx`: cerita, hook, angka, banding, daftar, mitos, cta), `src/tokoh.tsx` tokoh dan latar SVG, `src/kit.tsx` area aman dan subtitle |
 | `pipeline/topik.py` | Bank topik + kalkulator angka + rencana adegan; `harga_wajar` membaca data model valu.id |
+| `pipeline/panggung.py` | Sutradara 2D: tema latar, ikon + gerak per kalimat, bentuk data, penilai kecocokan, bunyi benturan |
 | `pipeline/paham.py`, `uji_naskah.py` | Kerangka penjelasan dan penonton uji; uji naskah teks saja (workflow `uji-naskah`) |
 | `pipeline/naskah.py` | Prompt Gemini + validasi (angka, panjang, kata terlarang) |
 | `pipeline/suara.py` | Gemini TTS per kalimat, cek kejelasan ASR (galat huruf <= 12%), mix musik + SFX, -14 LUFS |

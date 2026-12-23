@@ -283,6 +283,12 @@ def main():
         bahan["adegan"].append({"tpl": "outro_app", "data": {}, "n": 1, "warna": "hijau", "arah": ""})
     print("[naskah]", json.dumps(nk["adegan"], ensure_ascii=False), flush=True)
 
+    pg = None
+    if pemb.get("visual") in aturan.VISUAL_TANPA_3D and not bahan.get("tier") and not bahan.get("tangga") and not bahan.get("dunia"):
+        import panggung  # latar 2D bergerak, ikon yang memperagakan kalimat, bentuk data berganti (pemilik 24 Des 2026)
+        pg = panggung.rencana(bahan, nk["adegan"], seed, belajar.riwayat())
+    tahap("panggung")
+
     pub = os.path.join(ROOT, "remotion", "public"); os.makedirs(pub, exist_ok=True)
     vr = bahan.get("variasi") or {}
     suara.TEMPO = vr.get("tempo", 1.08)  # variasi laju bicara (bicara lebih cepat berkaitan dengan lebih banyak share, Xiao dkk. 2024)
@@ -296,7 +302,7 @@ def main():
     import sfx
     tekan = sfx.titik_tekan(timing)  # zoom penekanan: sama untuk gambar (spec.tekan) dan bunyi
     suara.mix(vo, timing, os.path.join(pub, f"{rid}.wav"), musik=mus, tekan=tekan, seed=seed,
-              vokal=(bahan.get("pembawaan") or {}).get("suara") != "musik", peristiwa=peristiwa_tangga(bahan.get("tangga") or bahan.get("dunia")))  # aturan segmen: tanpa suara
+              vokal=(bahan.get("pembawaan") or {}).get("suara") != "musik", peristiwa=panggung.peristiwa(pg, timing) if pg else peristiwa_tangga(bahan.get("tangga") or bahan.get("dunia")))  # aturan segmen: tanpa suara
     print("[suara]", json.dumps([(x["wer"], x["dur"]) for x in log]), flush=True)
     tahap("suara")
     import video_ai  # klip Muse/Seedance/cuplikan nyata (pemilik 23 Des 2026): lapisan tambahan, gagal = reel tetap jadi tanpa klip
@@ -307,8 +313,8 @@ def main():
             bahan["variasi"]["lapis"] = "cuplikan"
     elif bahan.get("variasi"):  # belajar() hanya menilai lapisan yang benar-benar tayang
         bahan["variasi"]["lapis"] = "tanpa"
-    if pemb.get("visual") == "rekaman" and not klip:  # tidak ada cuplikan yang cocok: latar bersih, bukan dunia 3D
-        pemb["visual"] = "bersih"
+    if pemb.get("visual") == "rekaman" and not klip:  # tidak ada cuplikan yang cocok: panggung 2D
+        pemb["visual"] = "panggung"
     tahap("klip")
     sinema = None; foto_pexels = []
     clay = None
@@ -364,6 +370,8 @@ def main():
         spec["klip"] = klip
     if pemb.get("visual") in aturan.VISUAL_TANPA_3D:  # cahaya latar ikut aksen variasi supaya antar reel tidak seragam
         spec.pop("latar", None); spec["glow"] = (bahan.get("variasi") or {}).get("aksen") or spec["glow"]
+        if pg:
+            spec["panggung"] = pg
     if (bahan.get("variasi") or {}).get("papan"):  # papan angka per babak (variasi, 20 Des 2026)
         spec["papan"] = {"warna": bahan["variasi"].get("aksen"), "label": label_papan, "sub": sub_papan, "big": big_papan}
     if pemb.get("visual") in aturan.VISUAL_2D:  # gaya non-3D (20 Des 2026): ponsel/terminal, isi tetap template data
@@ -437,7 +445,7 @@ def main():
         nk["caption"] = nk["caption"].strip() + f"\n\nSumber: {bahan['sumber']}."
     open(os.path.join(od, "caption.txt"), "w").write(nk["caption"].strip() + "\n")
     meta = {"id": rid, "tanggal": tgl.isoformat(), "slot": slot, "topik": bahan["topik"], "topik_dasar": nama, "kode": bahan.get("kode"), "kode_list": bahan.get("kode_list"), **PILIHAN,
-            "gaya": gaya, "suara": suara.suara_dipakai(sv), "visual": kw.get("visual"), "durasi": hasil_qa["durasi"], "naskah": nk["adegan"], "model_naskah": nk.get("model"), "paham": nk.get("paham"), "pola_hook": nk.get("pola_hook"), "pembawaan": bahan.get("pembawaan"), "variasi": bahan.get("variasi"), "seri": bahan.get("seri"), "sfx": list(_sfx.PILIH), "waktu": dict(WAKTU), "hook_skor": nk.get("hook_skor"), "gemini": __import__("gemini").STAT[-40:],  # pilihan SFX dan waktu tahap (20 Des 2026)
+            "gaya": gaya, "suara": suara.suara_dipakai(sv), "visual": kw.get("visual"), "durasi": hasil_qa["durasi"], "naskah": nk["adegan"], "model_naskah": nk.get("model"), "paham": nk.get("paham"), "panggung": panggung.ringkas(pg) if pg else None, "pola_hook": nk.get("pola_hook"), "pembawaan": bahan.get("pembawaan"), "variasi": bahan.get("variasi"), "seri": bahan.get("seri"), "sfx": list(_sfx.PILIH), "waktu": dict(WAKTU), "hook_skor": nk.get("hook_skor"), "gemini": __import__("gemini").STAT[-40:],  # pilihan SFX dan waktu tahap (20 Des 2026)
             "suara_log": log, "qa": hasil_qa, "caption": nk["caption"], "judul_cover": nk.get("judul_cover"), "spec": spec}
     json.dump(meta, open(os.path.join(od, "meta.json"), "w"), ensure_ascii=False, indent=1)
     # Keputusan pemilik 9 Des 2026: posting tidak perlu terlalu ketat. Yang memblokir hanya cacat berat

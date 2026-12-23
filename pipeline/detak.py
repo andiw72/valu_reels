@@ -45,9 +45,10 @@ ANTREAN = [
     ("d4", "biaya_kecil", {}),
     ("r10", "berita_makro", {"berita_link": "https://www.cnbcindonesia.com/news/20261211164840-4-793403/sudah-terserap-98-anggaran-subsidi-bbm-bisa-bengkak-ke-rp800-t"}),
     # 23 Des 2026 malam: draf d6 dan d8 ditarik (naskah lama sulit dipahami, keluhan pemilik), dibuat ulang dengan penulis berkerangka
-    ("d6b", "jebakan_dividen", {}),
+    # 24 Des 2026: d6b dan d8b (latar polos) ditarik juga, dibuat ulang dengan panggung 2D
+    ("d6c", "jebakan_dividen", {}),
     # riset harian 22 Des 2026: pajak_dividen 16.360 views (13x median) -> subjenis daging_pajak, reel pertama lewat antrean, visual nyata
-    ("d8b", "pajak_jual_rugi", {"visual": "bersih"}),
+    ("d8c", "pajak_jual_rugi", {"visual": "panggung"}),
 ]
 ANTREAN_PER_HARI = 1
 # draf untuk direvisi pemilik (tidak diposting): workflow uji-reel suara Gemini, hasil di prerelease uji-*

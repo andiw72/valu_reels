@@ -586,3 +586,8 @@ Data `data/diagnosa.md` (16 Des 21:57 WIB) + `data/riwayat.jsonl`:
 - Penulis naskah baru sempat menolak semua naskah bedah saham (dua uji gagal): hitungan kalimat per adegan dilepas, frasa 5 tahun diizinkan, kerangka
   tulisan tangan `kartu._penjelasan`, durasi kembali sekitar 63 dtk (tadinya 90-98). Bedah saham diterima mulai nilai 5 asal inti dan sebab tertangkap.
   Uji BMRI: lolos dengan 6/10, naskahnya masih padat istilah. Ini kategori yang paling perlu diperbaiki berikutnya.
+
+## 24 Des 2026 dini hari: panggung 2D
+- Koreksi pemilik: "tanpa animasi" bukan latar polos. Gaya `bersih` (beberapa jam umur) diganti `panggung`; 3 aturan pemilik ada di AGENTS.md.
+- Ikon: @iconify-json/fluent-emoji-flat (Microsoft Fluent Emoji, MIT). Grafik hw_* harga wajar ikut diubah ke bentuk data yang berganti.
+- Draf d6b dan d8b (latar polos) ditarik, dibuat ulang sebagai d6c dan d8c.

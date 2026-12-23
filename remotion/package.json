@@ -5,6 +5,7 @@
     "render": "remotion render src/index.ts Reel"
   },
   "dependencies": {
+    "@iconify-json/fluent-emoji-flat": "^1.2.6",
     "@react-three/fiber": "9.8.2",
     "@remotion/cli": "4.0.548",
     "@remotion/fonts": "4.0.548",
