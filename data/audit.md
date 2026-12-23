@@ -1,6 +1,6 @@
 # Audit ideal reel (pipeline/audit.py)
 
-Reel teraudit: 45. Skor rata-rata 20 terakhir (1-5): hook 3.5, pembawaan 4, materi 3.65, tampilan 3.4, kalimat 3.9, alur 3.8
+Reel teraudit: 46. Skor rata-rata 20 terakhir (1-5): hook 3.45, pembawaan 3.9, materi 3.6, tampilan 3.35, kalimat 3.85, alur 3.75
 Prioritas perbaikan: tampilan, hook, materi
 
 ## Keputusan yang dipasang otomatis
@@ -22,18 +22,33 @@ Prioritas perbaikan: tampilan, hook, materi
 ## Variasi
 - kategori: 'simulasi' dipakai 8/14 reel terakhir
 
-## QC dan skor vs views (Spearman, n=36)
-- lufs: 0.06
-- durasi: -0.19
-- avg_watch: 0.49
-- hook: 0.28
+## QC dan skor vs views (Spearman, n=37)
+- lufs: 0.01
+- durasi: -0.17
+- avg_watch: 0.51
+- hook: 0.27
 - pembawaan: 0.39
-- materi: 0.31
-- tampilan: 0.43
-- kalimat: 0.39
-- alur: 0.45
+- materi: 0.32
+- tampilan: 0.4
+- kalimat: 0.41
+- alur: 0.47
 
 ## Temuan per reel (terbaru dulu)
+### 2026-12-21-r10 berita_makro [ponsel] hook:3 pembawaan:3 materi:2 tampilan:3 kalimat:2 alur:2
+- hook: Kalimat pembuka 'Kamu cemas Rp334 triliun habis buat bensin?' kurang kuat menghentikan guliran karena belum langsung memunculkan kontras angka Rp800 triliun atau taruhan konkretnya.
+- hook: Frame 1-2 hanya menampilkan mockup ponsel statis berisi teks angka tanpa elemen visual pemancing rasa penasaran.
+- pembawaan: Penggunaan suara bergaya 'ringan' bertabrakan dengan setelan nada 'serius' dan musik latar 'tegang' pada isu pembengkakan anggaran subsidi.
+- materi: Menyebut banyak angka terpisah (Rp800 triliun, Rp500 triliun, BI-Rate 6%, batu bara USD136/ton, kurs Rp18.400) tanpa menjelaskan mekanisme sebab-akibat bagaimana angka tersebut membengkakkan subsidi BBM.
+- materi: Tidak ada penjelasan dampak nyata pembengkakan beban fiskal tersebut terhadap pasar atau ekonomi bagi penonton yang sudah paham dasar investasi.
+- tampilan: Di Frame 3 bagian atas bingkai ponsel ('07:00' dan 'Notifikasi') terpotong tepi atas, sedangkan Frame 5 menyisakan ruang kosong di bawah ikon kutip saat subtitle 'Rp334 triliun.' sudah muncul.
+- tampilan: Label subteks pada Frame 3 dan 4 sama-sama tertulis 'Realisasi anggaran subsidi BBM' tepat di bawah angka estimasi Rp800 triliun dan simulasi Rp500 triliun sehingga maknanya membingungkan.
+- kalimat: Kalimat 'Di APBN itu mengalokasikan Rp334 triliun.' rancu secara struktur karena mencampurkan keterangan 'Di APBN itu' dengan verba aktif 'mengalokasikan'.
+- kalimat: Kalimat 'Harga batu bara di USD136/ton mempengaruhi energi.' terlalu kabur tanpa menjelaskan dampak spesifiknya ke beban subsidi atau biaya listrik.
+- alur: Setelah menyebut estimasi Rp800 triliun dan Rp500 triliun, narasi kembali mundur mengulang Rp334 triliun di adegan 4 lalu melompat ke BI-Rate, batu bara, dan kurs JISDOR tanpa transisi kausal.
+- alur: Layar 'RANTAI DAMPAKNYA' pada Frame 7-9 menampilkan daftar generik yang tidak sinkron dengan narasi BI-Rate dan kurs, serta penutupnya tidak menjawab hook awal.
+- kalimat: Di APBN itu mengalokasikan Rp334 triliun.
+- kalimat: Harga batu bara di USD136/ton mempengaruhi energi.
+- kalimat: Setuju tidak dengan anggaran ini, tulis di komen.
 ### 2026-12-22-a harga_wajar [clay] hook:2 pembawaan:3 materi:3 tampilan:2 kalimat:3 alur:3
 - hook: Kalimat pembuka 'Rp3.300. Itu harga saham RATU.' hanya menyebut angka datar di atas visual rumah clay generik tanpa konflik atau pertanyaan yang menahan jempol di 3 detik pertama.
 - hook: Taruhan bagi penonton baru disinggung di akhir adegan 6 ('Guncangan di anak usaha bisa menggoyang induknya'), terlalu lambat untuk membangun rasa penasaran awal.
@@ -160,19 +175,3 @@ Prioritas perbaikan: tampilan, hook, materi
 - alur: Penutupan kembali lagi ke wejangan umum ilusi diskon palsu setelah sebelumnya narasi cerita Dinda sudah dianggap selesai.
 - kalimat: Tapi ternyata, Dinda berhasil menahan diri.
 - kalimat: Dia menghapus barang tanpa kebutuhan jelas.
-### 2026-12-11-b tren [None] hook:2 pembawaan:3 materi:2 tampilan:3 kalimat:3 alur:3
-- hook: Kalimat pembuka 'Putri kaget lihat harga emas turun' terlalu kekanak-kanakan dan tidak memberi taruhan finansial yang relevan.
-- hook: Visual frame pertama tidak menyajikan kontras tajam atau elemen visual mengejutkan yang mampu menghentikan jempol.
-- pembawaan: Gaya visual karakter voxel 3D terasa terlalu kartunis dan kurang selaras dengan topik penurunan harga komoditas serius.
-- pembawaan: Monoton secara visual karena 9 frame hanya mengulang sudut pandang ruangan yang sama di depan jendela hujan.
-- materi: Materi hanya menyajikan nasihat normatif DCA (beli rutin, jangka panjang) yang sudah umum diketahui oleh audiens investasi.
-- materi: Tidak menjelaskan mekanisme fundamental mengapa Antam turun Rp45.000 atau harga dunia anjlok 2,80%.
-- tampilan: Subtitle kata per kata di area tengah bawah kerap bertumpuk langsung di atas badan karakter kuning.
-- tampilan: Frame terasa repetitif tanpa adanya grafik harga riil atau data pergerakan pasar yang memperjelas angka.
-- kalimat: Logika kalimat 'Apa ini pertanda dompet kamu aman?' janggal dan membingungkan konteks penonton saat harga komoditas jatuh.
-- kalimat: Kalimat 'Langkah ini jaga kondisi finansial kamu' terasa kaku dan formal tanpa daya persuasi.
-- alur: Alur melompat dari berita penurunan harga harian langsung ke tips dasar menabung tanpa menyajikan konflik atau belokan argumen.
-- alur: Resolusi akhir tidak menjawab pertanyaan di hook awal mengenai apakah dompet penonton aman atau terancam.
-- kalimat: Apa ini pertanda dompet kamu aman?
-- kalimat: Langkah ini jaga kondisi finansial kamu.
-- kalimat: Apakah kamu tertarik beli emas saat turun, tulis di komen.
