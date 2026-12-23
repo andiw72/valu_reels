@@ -5,7 +5,7 @@ Prioritas perbaikan: tampilan, hook, materi
 
 ## Keputusan yang dipasang otomatis
 - Pelajaran naskah (masuk prompt): Hindari pemenggalan kalimat yang menggantung antar frame agar penonton tidak perlu menebak kata sambungnya.; Hindari menutup breakdown valuasi dengan wejangan normatif; tutup dengan rangkuman angka atau katalis spesifik emiten.; Gunakan perumpamaan yang lebih dekat dengan keseharian penonton keuangan agar konsep valuasi langsung masuk dalam satu detik.
-- Dijeda dari pilihan: {"penutup": ["loop"], "nada": ["hangat"], "belokan": ["pelaku_tak_terduga"], "visual": ["clay"]}
+- Dijeda dari pilihan: {"visual": ["clay"]}
 
 ## Backlog visual/audio (dikerjakan riset harian)
 - Pastikan posisi teks subtitle berada di area aman (safe zone) dan tidak terpotong di bagian bawah frame.
@@ -20,19 +20,15 @@ Prioritas perbaikan: tampilan, hook, materi
 - Tampilkan grafik data pasar atau visualisasi perbandingan alih-alih mempertahankan latar karakter statis sepanjang video.
 
 ## Variasi
-- pembuka: 'angka' 3 reel berturut-turut
-- penutup: 'loop' dipakai 5/11 reel terakhir
-- nada: 'hangat' dipakai 5/11 reel terakhir
-- belokan: 'pelaku_tak_terduga' dipakai 5/11 reel terakhir
-- kategori: 'simulasi' dipakai 9/14 reel terakhir
+- kategori: 'simulasi' dipakai 8/14 reel terakhir
 
 ## QC dan skor vs views (Spearman, n=36)
 - lufs: 0.06
 - durasi: -0.19
-- avg_watch: 0.48
+- avg_watch: 0.49
 - hook: 0.28
 - pembawaan: 0.39
-- materi: 0.32
+- materi: 0.31
 - tampilan: 0.43
 - kalimat: 0.39
 - alur: 0.45

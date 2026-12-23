@@ -17,15 +17,6 @@
   "Tampilkan grafik data pasar atau visualisasi perbandingan alih-alih mempertahankan latar karakter statis sepanjang video."
  ],
  "larang": {
-  "penutup": [
-   "loop"
-  ],
-  "nada": [
-   "hangat"
-  ],
-  "belokan": [
-   "pelaku_tak_terduga"
-  ],
   "visual": [
    "clay"
   ]
@@ -47,20 +38,16 @@
   "lufs": 0.06,
   "asr": null,
   "durasi": -0.19,
-  "avg_watch": 0.48,
+  "avg_watch": 0.49,
   "hook": 0.28,
   "pembawaan": 0.39,
-  "materi": 0.32,
+  "materi": 0.31,
   "tampilan": 0.43,
   "kalimat": 0.39,
   "alur": 0.45
  },
  "n_korelasi": 36,
  "variasi": [
-  "pembuka: 'angka' 3 reel berturut-turut",
-  "penutup: 'loop' dipakai 5/11 reel terakhir",
-  "nada: 'hangat' dipakai 5/11 reel terakhir",
-  "belokan: 'pelaku_tak_terduga' dipakai 5/11 reel terakhir",
-  "kategori: 'simulasi' dipakai 9/14 reel terakhir"
+  "kategori: 'simulasi' dipakai 8/14 reel terakhir"
  ]
 }
