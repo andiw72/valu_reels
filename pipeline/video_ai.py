@@ -107,12 +107,12 @@ def tersedia():
 
 
 # ------------------------------------------------------------------ mesin
-def _tunggu(baca, selesai, gagal, menit=12):
-    akhir = time.monotonic() + menit * 60
+def _tunggu(baca, selesai, gagal, menit=9):
+    akhir = time.monotonic() + menit * 60; v = {}
     while time.monotonic() < akhir:
         time.sleep(12)
         try:
-            v = baca()
+            v = baca(); print("[klip] status", v.get("status"), v.get("progress", ""), flush=True)
         except Gagal as e:
             if "HTTP 4" in str(e) and "429" not in str(e):
                 raise
@@ -121,7 +121,7 @@ def _tunggu(baca, selesai, gagal, menit=12):
             return v
         if v.get("status") in gagal:
             raise Gagal(json.dumps(v.get("error") or v.get("status"))[:300])
-    raise Gagal("terlalu lama")
+    raise Gagal(f"terlalu lama (status terakhir {v.get('status')})")
 
 
 def _muse(prompt, detik, mentah, reel):
