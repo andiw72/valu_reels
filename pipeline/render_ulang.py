@@ -17,6 +17,10 @@ subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", "src/video.mp4", "-vn", "-a
 for sc in spec["scenes"]:  # label teks pada benda dihapus (pemilik 16 Des 2026)
     if sc.get("tpl") == "sinema" and isinstance(sc.get("data"), dict):
         sc["data"]["label"] = []
+fu = os.path.join(ROOT, "data", "ubah_spec", f"{rid}.json")  # koreksi isi layar: {"nomor adegan": data baru}
+if os.path.exists(fu):
+    for i, d in json.load(open(fu)).items():
+        spec["scenes"][int(i)]["data"] = d
 if baru:
     import zlib
 

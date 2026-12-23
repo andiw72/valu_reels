@@ -226,12 +226,13 @@ const Mitos2: React.FC<P> = ({d, caps, t, fps, T}) => { const tb = caps[Math.max
 
 const Hook2: React.FC<P & {first: boolean}> = ({d, caps, t, fps, T, a}) => {
   const besar = String(d.big ?? ''); const pj = besar.length > 14; const t2 = caps[1]?.at ?? 1.2; const k = 0.7 + 0.3 * springAt(t, 0, fps, {damping: 9}); const o2 = prog(t, t2, t2 + 0.3);
-  const s = pj ? fit(besar, (VW - 40) * 2.3, 84, 50, 0.6) : fit(besar, VW - 60, 176, 70, 0.6); const y = 735;
+  const s = pj ? fit(besar, (VW - 40) * (besar.length > 28 ? 2.3 : 1.7), 112, 50, 0.62) : fit(besar, VW - 60, 176, 70, 0.6); const y = 725;
+  const baris = pj ? Math.max(1, Math.ceil((besar.length * 0.6 * s) / (VW - 30))) : 1;
   const miring = a.bentuk === 'miring', kata = a.bentuk === 'kata';
   return <>{d.kicker && <Pil y={y - 72} text={d.kicker} T={T} />}
     {miring ? <div style={{position: 'absolute', left: X0 - 10, top: y, width: VW + 20, minHeight: s * 1.2, background: T.ak[0], color: T.ink === '#FFFFFF' ? '#14141C' : '#FFF', border: `${T.tebal > 2 ? 6 : 0}px solid ${T.tepi}`, boxSizing: 'border-box', transform: `rotate(-3deg) scale(${k})`, fontFamily: FONT, fontWeight: 900, fontSize: s, lineHeight: 1.12, textAlign: 'center', padding: '4px 16px'}}>{besar}</div>
       : <Teks x={X0} y={y} w={VW} s={s} c={T.ink === '#FFFFFF' ? T.ak[0] : '#C8102E'} b={900} ex={{transform: kata ? undefined : `scale(${k})`, WebkitTextStroke: T.ink === '#FFFFFF' ? '10px #0B0B16' : '0', paintOrder: 'stroke fill'}}>{kata ? besar.split(' ').map((w, i) => { const p = interpolate(t, [i * 0.12, i * 0.12 + 0.22], [0, 1], {...J, easing: Easing.out(Easing.back(2))}); return <span key={i} style={{display: 'inline-block', transform: `translateY(${60 * (1 - p)}px) scale(${0.5 + 0.5 * p})`, opacity: i ? p : 1, marginRight: '0.24em'}}>{w}</span>; }) : besar}</Teks>}
-    {d.sub && <Teks x={X0} y={y + (pj ? s * 2.5 : s * 1.28) + (miring ? 22 : 0)} w={VW} s={fit(d.sub, VW * 1.7, 54, 34, 0.58)} c={T.ink} b={900} o={o2} ex={{transform: `translateY(${20 * (1 - o2)}px)`, textShadow: T.ink === '#FFFFFF' ? '0 3px 10px rgba(0,0,0,0.7)' : undefined}}>{d.sub}</Teks>}</>;
+    {d.sub && <Teks x={X0} y={y + s * (pj ? 1.16 * baris + 0.14 : 1.28) + (miring ? 22 : 0)} w={VW} s={fit(d.sub, VW * 1.7, 54, 34, 0.58)} c={T.ink} b={900} o={o2} ex={{transform: `translateY(${20 * (1 - o2)}px)`, textShadow: T.ink === '#FFFFFF' ? '0 3px 10px rgba(0,0,0,0.7)' : undefined}}>{d.sub}</Teks>}</>;
 };
 
 const Cta2: React.FC<P> = ({d, t, fps, T}) => { const k = springAt(t, 0.05, fps); const op = String(d.ketik ?? '').split('/').map((x) => x.trim()).filter(Boolean); const dua = op.length === 2; return <>

@@ -439,10 +439,8 @@ def pajak_jual_rugi(rng):
              "n": 2, "warna": "emas", "arah": "Anggapan umum lalu faktanya: dasar pajaknya nilai jual bruto, bukan keuntungan. Sebut nama aturannya sekali."},
             {"tpl": "banding", "data": {"judul": f"beli {rp_singkat(beli)}", "rows": rows}, "n": 3, "warna": "emas",
              "arah": "Dua contoh dari FAKTA: jual rugi tetap dipotong sekian; jual untung dipotong sekian. Sebut nominalnya persis."},
-            {"tpl": "angka", "data": {"label": "pajak dibanding untung", "nilai": efektif, "teks": _p(efektif, 1), "fmt": "num",
-                                      "sub": "sisi lain pajak final"},
-             "n": 2, "warna": "hijau", "arah": ("Belokan: saat untung, pajaknya justru hanya sekian persen dari untung (angka di FAKTA). "
-                                                 "Implikasi: kerugian tidak bisa dikurangkan karena final. Tanpa nasihat.")},
+            {"tpl": "angka", "data": {"label": "tarif pajak jual saham", "nilai": 0.1, "teks": "0,1%", "fmt": "num", "sub": "dari total uang hasil jual"},
+             "n": 2, "warna": "hijau", "arah": "Sebut tarif 0,1% dari total uang hasil jual, dipotong otomatis. Lalu kenapa sistemnya tidak tahu kamu untung atau rugi."},
             _cta("Kamu kira pajak saham dihitung dari apa?", "untung"),
         ],
         "sumber": "PP 41/1994 jo. PP 14/1997, PMK 81/2024 Pasal 244, DJP (pajak.go.id), Kemenkeu (opini.kemenkeu.go.id, 4 Des 2026)",
