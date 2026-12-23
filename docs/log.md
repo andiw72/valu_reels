@@ -562,3 +562,7 @@ Data `data/diagnosa.md` (16 Des 21:57 WIB) + `data/riwayat.jsonl`:
 - Klip gagal tidak menggagalkan reel: jatuh ke cuplikan, lalu dunia 3D.
 - Dasar rancangan: caption referensi pemilik (videonya sendiri tidak bisa ditonton dari sini, hanya teks dan angka).
 - Produksi uji kedua gagal karena Gemini menjawab daftar, bukan objek (sinema.py); sekarang sinema, naskah, dan sutradara menerima kedua bentuk.
+- Naskah dari model kecil (gemini-3.5-flash-lite) terbukti lolos semua cek walau tidak bermakna ("Kamu kena apa? Return Rp100.000.000?"). `naskah._tanya_besar`
+  menunggu model besar sampai 8 menit per reel sebelum memakai model kecil.
+- Temuan belum diperbaiki (untuk riset harian): di `sinema.rencana` variabel `tk` (ticker) tertimpa oleh perulangan tokoh, jadi penanda angka kiri atas tidak
+  pernah tampil di reel 3D. Perbaiki namanya, lalu pastikan tidak bertabrakan dengan `papan` sebelum dinyalakan.

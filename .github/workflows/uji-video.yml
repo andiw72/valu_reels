@@ -35,6 +35,10 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always() && inputs.mesin != 'cek'
         with: { name: "video-${{ inputs.mesin }}", path: "uji-video/*", retention-days: 5, if-no-files-found: ignore }
+      - name: Arsip klip (prerelease, dihapus setelah ditinjau)
+        if: success() && inputs.mesin != 'cek'
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: gh release create "uji-video-${{ github.run_id }}" uji-video/*.mp4 --prerelease --title "uji video" --notes "klip uji, bukan untuk posting" -R "$GITHUB_REPOSITORY"
       - name: Catat biaya
         if: always() && inputs.mesin != 'cek'
         run: |

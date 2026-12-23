@@ -269,11 +269,25 @@ def cek_rehook(ad):
     return salah
 
 
+def _tanya_besar(p, tunggu=[480]):
+    """Naskah hanya dari model besar. Saat 503/429 tunggu 60 detik lalu coba lagi, paling lama 8 menit per reel; sesudah itu baru model
+    kecil (uji 23 Des 2026: naskah gemini-3.5-flash-lite "Kamu kena apa? Return Rp100.000.000?" lolos semua cek padahal tidak bermakna)."""
+    import time
+    besar = [m for m in gemini.MODELS if "lite" not in m]
+    while besar:
+        try:
+            return gemini.tanya(p, as_json=True, temperature=0.8, models=besar)
+        except RuntimeError as e:
+            if "semua model gagal" not in str(e) or tunggu[0] <= 0:
+                break
+            print(f"[naskah] model besar sibuk, tunggu 60 dtk (sisa {tunggu[0]})", flush=True); tunggu[0] -= 60; time.sleep(60)
+    return gemini.tanya(p, as_json=True, temperature=0.8)
+
+
 def tulis(bahan, gaya, playbook="", coba=4):
     p = prompt(bahan, gaya, playbook); catatan = []
     for i in range(coba):
-        model, teks = gemini.tanya(p + ("\n\nPERBAIKI kesalahan sebelumnya:\n- " + "\n- ".join(catatan) if catatan else ""),
-                                   as_json=True, temperature=0.8)
+        model, teks = _tanya_besar(p + ("\n\nPERBAIKI kesalahan sebelumnya:\n- " + "\n- ".join(catatan) if catatan else ""))
         try:
             h = json.loads(teks)
             h = h[0] if isinstance(h, list) and len(h) == 1 else h
