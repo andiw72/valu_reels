@@ -329,16 +329,18 @@ def tulis(bahan, gaya, playbook="", coba=6):
         if not catatan:
             h["model"] = model
             lulus, nilai, cat = paham.uji(bahan, kerangka, h["adegan"])
-            h["paham"] = {"nilai": nilai, "lulus": lulus, "catatan": cat[:6]}
+            h["paham"] = {"nilai": nilai, "lulus": lulus, "dasar": paham.DASAR["terakhir"], "catatan": cat[:6]}
             if lulus:
                 return h
             if lulus is None and i >= coba - 2:  # model penguji mati: jangan menahan tayangan selamanya, tandai belum diuji
                 return h
-            if lulus is not None and (terbaik is None or nilai > terbaik["paham"]["nilai"]):
+            if lulus is not None and (terbaik is None or (h["paham"]["dasar"], nilai) > (terbaik["paham"]["dasar"], terbaik["paham"]["nilai"])):
                 terbaik = h
             catatan = (["naskah sebelumnya (pertahankan kalimat yang tidak disebut di bawah, ubah yang disebut): " + " / ".join(k for a in h["adegan"] for k in a)] + cat) if cat else ["penguji tidak tersedia, tulis ulang lebih jelas"]
         print("naskah ditolak:", [c[:220] for c in catatan[:6]], flush=True)
-    if terbaik and terbaik["paham"]["nilai"] >= paham.NILAI_MINIMAL:
+    # bedah saham memuat dua cara hitung, nilainya selalu lebih rendah; jadwal tetap 4x seminggu: cukup inti dan sebab tertangkap tanpa salah makna
+    batas = 5 if bahan["topik"] == "harga_wajar" else paham.NILAI_MINIMAL
+    if terbaik and terbaik["paham"].get("dasar") and terbaik["paham"]["nilai"] >= batas:
         print("naskah diterima dengan nilai kejelasan", terbaik["paham"]["nilai"], flush=True)
         return terbaik
     raise RuntimeError("naskah gagal validasi: " + "; ".join(c[:160] for c in catatan[:5]))

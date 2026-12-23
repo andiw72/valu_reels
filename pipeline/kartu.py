@@ -260,6 +260,27 @@ def kalimat_lama(n=4):
     return [k.replace("**", "") for r in rows[-n:] for k in r["naskah"]][-80:]
 
 
+def _penjelasan(kode, k, d, c1, c2, pos, gap):
+    """Kerangka penjelasan tulisan tangan untuk bedah saham (24 Des 2026): istilah model diganti urutan sebab-akibat."""
+    roe = float(c1["roe"]); lebih = roe > 15
+    cara1 = (f"Cara 1: modal bersih, yaitu harta perusahaan dikurangi utangnya, kalau dibagi per lembar saham {rp(c1['bvps'])}. Dari tiap Rp100 modal itu "
+             f"perusahaan menghasilkan laba {num(roe, 0)}% setahun. Pemilik modal biasanya minta 15%. Karena hasilnya {'di atas' if lebih else 'di bawah'} itu, "
+             f"sahamnya pantas dihargai {'lebih tinggi' if lebih else 'lebih rendah'} dari modalnya, sekitar {rp(c1['hasil'])}.")
+    if c2.get("per"):
+        cara2 = (f"Cara 2: laba setahun per lembar saham {rp(c2['eps'])}. Usaha seperti ini pantas dihargai sekitar {c2['per']} kali laba setahunnya, "
+                 f"jadi sekitar {rp(c2['hasil'])}.")
+    else:
+        cara2 = (f"Cara 2: hitung uang yang bisa dibagikan bank ke pemegang saham dari tahun ke tahun, setelah menyisihkan modal untuk menyalurkan kredit. "
+                 f"Dijumlahkan ke nilai hari ini, hasilnya sekitar {rp(c2['hasil'])} per saham.")
+    data = "; ".join(f"{j}: {ket}" for j, ket, _ in k["sehat"][:4])
+    return {"inti": f"Harga {kode} sekarang {rp(k['p'])}, sedangkan hitungan dari modal dan labanya sekitar {rp(k['f'])}, jadi harganya {num(gap, 0)}% {pos} harga wajar.",
+            "dugaan": "Harga saham yang tampil di layar sudah pasti sama dengan nilai perusahaannya.",
+            "contoh": cara1 + " " + cara2 + f" Rata-rata keduanya {rp(k['f'])}.",
+            "sebab": f"Harga dibentuk oleh perkiraan orang tentang masa depan perusahaan, sedangkan harga wajar dihitung dari modal dan labanya. Yang membuat orang menawar {pos} "
+                     f"hitungan bisa dilihat dari datanya (pilih maksimal dua yang paling menjelaskan, artikan dengan bahasa awam): {data}.",
+            "arti": "Harga wajar itu hasil hitungan, bukan ramalan. Selisihnya baru berarti kalau laba dan kasnya bertahan."}
+
+
 def bedah_saham(rng, db, kode):
     """Bedah saham bertulang punggung harga wajar (pemilik 13 Des 2026 21:54, belajar dari reel BUVA yang lebih ringan dan langsung
     ditangkap): satu pertanyaan "pantasnya berapa?" dijawab bertahap (cara 1, cara 2, garis ukur), lalu maksimal 2 fakta data valu.id
@@ -277,14 +298,13 @@ def bedah_saham(rng, db, kode):
     bid = f" ({k['bidang'].lower()})" if k["bidang"] else (f" (sektor {k['sektor'].lower()})" if k["sektor"] else "")
     hook["data"]["sub"] = "pantasnya berapa?"
     hook["arah"] = (f"Kalimat 1 (maks 7 kata): harga saham {kode}{bid} sekarang {rp(k['p'])}, dibuat memancing. "
-                    "Kalimat 2: tapi pantasnya berapa? Kita hitung pakai 2 cara gampang. Boleh perumpamaan barang bekas: lihat harga wajarnya "
-                    "dulu biar bisa dijual kembali. JANGAN memakai kata 'kartu'. " + _variasi(rng))
+                    "Kalimat 2: tapi pantasnya berapa? Kita hitung pakai 2 cara. JANGAN memakai kata 'kartu'.")
     gap = k["gap"] or 0; pos = "di bawah" if gap > 0 else "di atas"
-    searah = bool(k["b"]) and ((k["b"] > k["p"]) == (k["f"] > k["p"]))  # rata-rata pasar 5 tahun searah dengan harga wajar
-    if searah:
-        garis["n"] = 3
-        garis["arah"] += (f" Kalimat 3: sebagai pembanding, rata-rata pasar menilai {kode} 5 tahun ke belakang sekitar {rp(k['b'])}, "
-                          "jadi arahnya sama. Pakai istilah 'rata-rata pasar menilai 5 tahun ke belakang'.")
+    # pembanding rata-rata pasar 5 tahun tidak lagi dinarasikan (24 Des 2026): dua dari tiga uji, penonton uji bingung di kalimat itu
+    pj = _penjelasan(kode, k, d, cara1["data"], cara2["data"], pos, abs(gap))
+    cara1["n"] = cara2["n"] = 3
+    cara1["arah"] = "Jelaskan cara 1 sesuai CONTOH di kerangka: modal bersih itu apa, laba dari tiap Rp100 modal, bandingkan dengan 15%, lalu hasilnya."
+    cara2["arah"] = "Jelaskan cara 2 sesuai CONTOH di kerangka, satu langkah per kalimat, lalu hasilnya."
     fakta = {**base["fakta"], **k["fakta"], **{f"berita_{i+1}": x["isi"] for i, x in enumerate(br)}}
     alasan = "; ".join(f"{j}: {ket}" for j, ket, _ in k["sehat"])
     adegan = [hook, cara1, cara2, garis,
@@ -305,7 +325,7 @@ def bedah_saham(rng, db, kode):
                             "Ringkasan analisa: " + k["ringkas"][:400])})
     adegan.append(base["adegan"][-1])  # ajakan komentar
     media = ", ".join(dict.fromkeys(x["media"] for x in br if x.get("media")))
-    return {"topik": "harga_wajar", "kode": kode, "judul": f"Harga wajar {kode}", "fakta": fakta, "adegan": adegan, "tanpa_tokoh": True,
+    return {"topik": "harga_wajar", "kode": kode, "judul": f"Harga wajar {kode}", "fakta": fakta, "penjelasan": pj, "adegan": adegan, "tanpa_tokoh": True,
             **({"sumber": "berita " + media} if media else {}),
             "disclaimer": base["disclaimer"],
             "hashtag": ["#hargawajar", "#saham", f"#{kode.lower()}", "#belajarsaham", "#valuid"], "hindari_kalimat": kalimat_lama()}

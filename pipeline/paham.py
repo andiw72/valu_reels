@@ -21,6 +21,8 @@ import gemini
 NILAI_LULUS = 8     # nilai kejelasan penonton uji (1-10)
 NILAI_MINIMAL = 7   # diterima setelah semua percobaan habis, asal inti dan sebab tertangkap
 
+DASAR = {"terakhir": False}  # inti dan sebab tertangkap, tanpa salah makna, pada uji terakhir
+
 
 def _json(teks):
     d = json.loads(teks)
@@ -98,10 +100,11 @@ JSON: {{"cocok_inti": true, "cocok_sebab": true, "salah_makna": ["..."], "perbai
     bingung = [f"kalimat {x.get('no')} ({x.get('kutip')}): {x.get('kenapa')}" for x in (a.get("bingung") or []) if isinstance(x, dict)
                and len(str(x.get("kutip") or "")) > 2 and str(x["kutip"]).lower().strip(" .?!'\"") in polos][:4]
     dasar = bool(j.get("cocok_inti")) and bool(j.get("cocok_sebab")) and not j.get("salah_makna")
+    DASAR["terakhir"] = dasar
     print(f"[paham] jelas {nilai:g}/10 inti {j.get('cocok_inti')} sebab {j.get('cocok_sebab')} salah {len(j.get('salah_makna') or [])} "
           f"| penonton: {str(a.get('inti'))[:200]} | kenapa: {str(a.get('kenapa'))[:200]}", flush=True)
     cat = [f"penonton belum menangkap inti; yang ia tangkap: {a.get('inti')}"] if not j.get("cocok_inti") else []
     cat += [f"penonton tidak paham sebabnya; jawabannya: {a.get('kenapa')}"] if not j.get("cocok_sebab") else []
     cat += [f"salah makna: {x}" for x in (j.get("salah_makna") or [])[:3]] + bingung + [str(x) for x in (j.get("perbaikan") or [])[:4]]
     # nilai mentah berayun 1-2 poin antar panggilan; 7 dengan paling banyak satu keluhan nyata setara lulus
-    return dasar and (nilai >= NILAI_LULUS or nilai >= NILAI_MINIMAL and len(bingung) <= 1), nilai if dasar else min(nilai, NILAI_MINIMAL - 1), cat
+    return dasar and (nilai >= NILAI_LULUS or nilai >= NILAI_MINIMAL and len(bingung) <= 1), nilai, cat
