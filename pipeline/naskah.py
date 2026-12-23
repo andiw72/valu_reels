@@ -53,7 +53,7 @@ NORMATIF = ["diversifikasi", "dana darurat", "telur di satu keranjang", "satu ke
 # pemilik 13 Des 2026 20:18: wajar band DISEBUT "rata-rata pasar menilai 5 tahun ke belakang" (aturan lama "bukan rata-rata pasar" dicabut)
 ISTILAH_SALAH = []
 # pemilik 13 Des 2026: sebut "harga wajar", bukan "wajar model"; berita tidak dilabeli langsung baik/buruk (ceritakan dampaknya)
-ISTILAH_GANTI = {"wajar model": "harga wajar", "harga wajar model": "harga wajar", "harga wajar valu.id": "harga wajar",
+ISTILAH_GANTI = {"kurs jisdor": "kurs dolar", "wajar model": "harga wajar", "harga wajar model": "harga wajar", "harga wajar valu.id": "harga wajar",
                  "wajar valu.id": "harga wajar", "harga wajar valu titik i de": "harga wajar", "wajar band": "rata-rata pasar 5 tahun",
                  "wajar riwayat 5 tahun": "rata-rata pasar 5 tahun ke belakang"}
 # perumpamaan barang sehari-hari di pembuka (pemilik 13 Des 2026 20:18: "lihat harga wajar biar bisa dijual kembali"); beli/jual SAHAM tetap dilarang
@@ -345,7 +345,7 @@ def tulis(bahan, gaya, playbook="", coba=6):
             catatan = (["naskah sebelumnya (pertahankan kalimat yang tidak disebut di bawah, ubah yang disebut): " + " / ".join(k for a in h["adegan"] for k in a)] + cat) if cat else ["penguji tidak tersedia, tulis ulang lebih jelas"]
         print("naskah ditolak:", [c[:220] for c in catatan[:6]], flush=True)
     # bedah saham memuat dua cara hitung, nilainya selalu lebih rendah; jadwal tetap 4x seminggu: cukup inti dan sebab tertangkap tanpa salah makna
-    batas = 5 if bahan["topik"] == "harga_wajar" else paham.NILAI_MINIMAL
+    batas = 5 if bahan["topik"] == "harga_wajar" else 6 if bahan["topik"].startswith("berita") else paham.NILAI_MINIMAL  # berita: fakta sudah tetap
     if terbaik and terbaik["paham"].get("dasar") and terbaik["paham"]["nilai"] >= batas:
         print("naskah diterima dengan nilai kejelasan", terbaik["paham"]["nilai"], flush=True)
         return terbaik

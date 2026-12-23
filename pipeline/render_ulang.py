@@ -19,8 +19,11 @@ for sc in spec["scenes"]:  # label teks pada benda dihapus (pemilik 16 Des 2026)
         sc["data"]["label"] = []
 fu = os.path.join(ROOT, "data", "ubah_spec", f"{rid}.json")  # koreksi isi layar: {"nomor adegan": data baru}
 if os.path.exists(fu):
-    for i, d in json.load(open(fu)).items():
+    ubah = json.load(open(fu)); arah = ubah.pop("panggung", None)  # panggung: rencana tulisan tangan (tanpa svg)
+    for i, d in ubah.items():
         spec["scenes"][int(i)]["data"] = d
+else:
+    arah = None
 if baru:
     import zlib
 
@@ -28,7 +31,7 @@ if baru:
     import panggung
     riw = [r for r in belajar.riwayat() if r.get("id") != rid]
     bahan = {"judul": meta.get("judul_cover") or meta["topik"], "adegan": spec["scenes"]}
-    pg = panggung.rencana(bahan, meta["naskah"], zlib.crc32(rid.encode()) % 100000, riw)
+    pg = panggung.lengkapi(arah) if arah else panggung.rencana(bahan, meta["naskah"], zlib.crc32(rid.encode()) % 100000, riw)
     for k in ("clay", "sinema", "klip", "papan", "latar", "gaya2d"):
         spec.pop(k, None)
     spec["panggung"] = pg; meta["panggung"] = panggung.ringkas(pg); meta.setdefault("pembawaan", {})["visual"] = "panggung"

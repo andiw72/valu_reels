@@ -124,33 +124,47 @@ Aturan: arah gerak harus benar (turun = jatuh/susut/pecah/terbang, naik = tumbuh
 berbeda dalam satu video, koin/kantong uang paling banyak 3 kali. Ikuti benda di cerita (tambang, bank, trader, kue, toko). Ikon pembuka jangan: {dilarang}.
 "bentuk": pilih yang paling cocok dengan isi datanya dari bentuk_boleh, jangan sama antar adegan sejenis. "ikon_data": satu ikon per baris/poin data di layar, sesuai artinya.
 JSON: {{"adegan": [{{"aksi": [{{"g": "gerak", "a": "ikon", "b": "ikon atau null"}}], "bentuk": "...", "ikon_data": ["..."]}}]}} (jumlah adegan dan aksi sama dengan jumlah adegan dan kalimat)"""
-    r = None
-    for _ in range(3):
-        try:
-            r = _json(gemini.tanya(p, as_json=True, temperature=0.9)[1])
-            if isinstance(r, list) and len(r) >= len(isi):
-                break
-        except (RuntimeError, ValueError, AttributeError) as e:
-            print("[panggung] sutradara:", str(e)[:160], flush=True)
-    r = r if isinstance(r, list) else []
-
     def sah(x, k, i):
         if not isinstance(x, dict) or x.get("g") not in GERAK or x.get("a") not in ada:
             return _cadangan(k, i)
         b = x.get("b") if x.get("b") in ada else None
         return {"g": x["g"], "a": x["a"], "b": b} if b or not GERAK[x["g"]][1] else {"g": "goyang", "a": x["a"], "b": None}
-    out, sudah, n = [], set(), 0
-    for i, ks in enumerate(teks[:len(bahan["adegan"])]):
-        x = r[i] if i < len(r) and isinstance(r[i], dict) else {}; ak = x.get("aksi") if isinstance(x.get("aksi"), list) else []; L = boleh[i]; aksi = []
-        for j, k in enumerate(ks):
-            aksi.append(sah(ak[j] if j < len(ak) else None, k, n)); n += 1
-        sisa = [b for b in L if b not in sudah] or L
-        bt = x.get("bentuk") if x.get("bentuk") in sisa else (sisa[0] if sisa else "")
-        sudah.add(bt); out.append({"aksi": aksi, "bentuk": bt, "ikon": [y if y in ada else aksi[min(j, len(aksi) - 1)]["a"] for j, y in enumerate(x.get("ikon_data") or [])][:6]})
-        dt = bahan["adegan"][i].get("data") or {}; brs = dt.get("rows") or dt.get("items") or []
-        W = {"hijau": "star", "merah": "chart-decreasing", "biru": "money-bag", "emas": "coin", "abu": "abacus"}  # cadangan menurut warna baris, bukan ikon kalimat
-        out[-1]["ikon"] += [W.get(q.get("warna"), "light-bulb") for q in brs[len(out[-1]["ikon"]):]]
-    _nilai(out, teks, ada, sah)
+
+    def susun(r):
+        out, sudah, n = [], set(), 0
+        for i, ks in enumerate(teks[:len(bahan["adegan"])]):
+            x = r[i] if i < len(r) and isinstance(r[i], dict) else {}; ak = x.get("aksi") if isinstance(x.get("aksi"), list) else []; L = boleh[i]; aksi = []
+            for j, k in enumerate(ks):
+                aksi.append(sah(ak[j] if j < len(ak) else None, k, n)); n += 1
+            sisa = [b for b in L if b not in sudah] or L
+            bt = x.get("bentuk") if x.get("bentuk") in sisa else (sisa[0] if sisa else "")
+            sudah.add(bt); out.append({"aksi": aksi, "bentuk": bt, "ikon": [y if y in ada else "light-bulb" for y in x.get("ikon_data") or []][:6]})
+            dt = bahan["adegan"][i].get("data") or {}; brs = dt.get("rows") or dt.get("items") or []
+            W = {"hijau": "star", "merah": "chart-decreasing", "biru": "money-bag", "emas": "coin", "abu": "abacus"}  # cadangan menurut warna baris
+            out[-1]["ikon"] += [W.get(q.get("warna"), "light-bulb") for q in brs[len(out[-1]["ikon"]):]]
+        return out
+    # Beberapa rencana, ambil yang paling nyambung (24 Des 2026: satu rencana dari model kecil bisa 7,1 atau 4,6 untuk naskah yang sama)
+    out, terbaik, catat = None, -1.0, ""
+    for _ in range(4):
+        try:
+            r = _json(gemini.tanya(p + catat, as_json=True, temperature=0.9)[1])
+        except (RuntimeError, ValueError, AttributeError) as e:
+            print("[panggung] sutradara:", str(e)[:160], flush=True); continue
+        if not isinstance(r, list) or len(r) < len(isi):
+            continue
+        c = susun(r); n1, ganti = _nilai(c, teks, ada, sah)
+        if ganti and n1 >= 0:
+            c2 = json.loads(json.dumps(c)); [c2[i]["aksi"].__setitem__(j, g) for i, j, g in ganti]
+            n2, _g = _nilai(c2, teks, ada, sah)
+            if n2 > n1:
+                c, n1 = c2, n2
+        if n1 > terbaik:
+            out, terbaik = c, n1
+        if terbaik >= 8:
+            break
+        catat = "\nRencana sebelumnya dinilai kurang nyambung. Pakai benda yang disebut kalimat, bukan simbol umum."
+    out = out or susun([])
+    print(f"[panggung] dipakai: nyambung {terbaik:.1f}/10", flush=True)
     nama = {z for a in out for x in a["aksi"] for z in (x["a"], x["b"]) if z} | {z for a in out for z in a["ikon"]}
     v = {"tema": tema, "palet": rng.randrange(3), "ikon": {k: ada[k] for k in sorted(nama)}, "adegan": out}
     print("[panggung]", tema, v["palet"], json.dumps([[a["bentuk"]] + [f"{x['g']}:{x['a']}" + (f">{x['b']}" if x["b"] else "") for x in a["aksi"]] for a in out], ensure_ascii=False), flush=True)
@@ -158,24 +172,33 @@ JSON: {{"adegan": [{{"aksi": [{{"g": "gerak", "a": "ikon", "b": "ikon atau null"
 
 
 def _nilai(out, teks, ada, sah):
-    """Penilai terpisah: hanya melihat kalimat dan peragaannya. Di bawah 7/10 diganti usulannya (bila sah)."""
+    """(rata-rata, [(adegan, kalimat, pengganti)]). Penilai terpisah: hanya melihat kalimat dan peragaannya. -1 bila penilai tidak menjawab."""
     L = [(i, j) for i, a in enumerate(out) for j in range(len(a["aksi"]))]
     daftar = [{"no": q, "kalimat": teks[i][j], "terlihat": f"{out[i]['aksi'][j]['a']} {out[i]['aksi'][j]['g']}: {GERAK[out[i]['aksi'][j]['g']][0]}; b = {out[i]['aksi'][j]['b']}"} for q, (i, j) in enumerate(L)]
-    p = f"""Nilai apakah animasi yang TERLIHAT nyambung dengan KALIMAT yang diucapkan (0-10). 10 = tanpa suara pun maksudnya tertebak. 0-4 = hiasan, salah arah
-(kalimat turun tapi gambarnya naik), atau bendanya tidak ada hubungannya. Untuk nilai di bawah 7, usulkan pengganti yang lebih tepat.
+    p = f"""Nilai apakah animasi yang TERLIHAT nyambung dengan KALIMAT yang diucapkan (0-10). 10 = tanpa suara pun maksudnya tertebak. 7 = bendanya disebut atau
+langsung terbayang dari kalimat. 0-4 = hiasan (berlian, roda gigi, pabrik, pohon tanpa alasan), salah arah (kalimat turun tapi gambarnya naik), atau tidak ada
+hubungannya. Untuk nilai di bawah 7, usulkan pengganti yang lebih tepat.
 {json.dumps(daftar, ensure_ascii=False)}
 GERAK: {json.dumps({k: v[0] for k, v in GERAK.items()}, ensure_ascii=False)}
 NAMA IKON YANG ADA: {' '.join(ada)}
 JSON: {{"adegan": [{{"no": 0, "nilai": 8, "ganti": null}}, {{"no": 1, "nilai": 3, "ganti": {{"g": "...", "a": "...", "b": null}}}}]}}"""
     try:
-        r = _json(gemini.tanya(p, as_json=True, temperature=0.2)[1]); ganti = 0; ns = []
+        r = _json(gemini.tanya(p, as_json=True, temperature=0.2)[1]); ganti, ns = [], []
         for x in r:
             q, nl = int(x["no"]), float(x["nilai"]); ns.append(nl); g = x.get("ganti")
             if nl < 7 and 0 <= q < len(L) and isinstance(g, dict) and g.get("g") in GERAK and g.get("a") in ada:
-                i, j = L[q]; out[i]["aksi"][j] = sah(g, teks[i][j], q); ganti += 1
-        print(f"[panggung] nyambung rata-rata {sum(ns) / max(1, len(ns)):.1f}/10, diganti {ganti} dari {len(L)}", flush=True)
+                i, j = L[q]; ganti.append((i, j, sah(g, teks[i][j], q)))
+        n = sum(ns) / max(1, len(ns)); print(f"[panggung] nyambung {n:.1f}/10, usul ganti {len(ganti)} dari {len(L)}", flush=True)
+        return n, ganti
     except (RuntimeError, ValueError, KeyError, TypeError, AttributeError) as e:
         print("[panggung] penilai:", str(e)[:160], flush=True)
+        return -1.0, []
+
+
+def lengkapi(v):
+    """Rencana tulisan tangan: isi svg untuk semua ikon yang disebut."""
+    ada = _ikon(); nama = {z for a in v["adegan"] for x in a["aksi"] for z in (x["a"], x.get("b")) if z} | {z for a in v["adegan"] for z in a.get("ikon", [])}
+    return {**v, "ikon": {k: ada[k] for k in sorted(nama)}}
 
 
 def ringkas(v):
