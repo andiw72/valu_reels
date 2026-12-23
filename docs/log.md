@@ -591,3 +591,8 @@ Data `data/diagnosa.md` (16 Des 21:57 WIB) + `data/riwayat.jsonl`:
 - Koreksi pemilik: "tanpa animasi" bukan latar polos. Gaya `bersih` (beberapa jam umur) diganti `panggung`; 3 aturan pemilik ada di AGENTS.md.
 - Ikon: @iconify-json/fluent-emoji-flat (Microsoft Fluent Emoji, MIT). Grafik hw_* harga wajar ikut diubah ke bentuk data yang berganti.
 - Draf d6b dan d8b (latar polos) ditarik, dibuat ulang sebagai d6c dan d8c.
+- Uji jalur produksi: harga wajar (BMRI, 67 dtk) dan berita makro (40 dtk, cuplikan nyata + panggung) lolos QA. pajak_jual_rugi (d8b) dirender ulang dengan arahan
+  tangan dan jadi reel pertama gaya ini. d6b tidak ditayangkan (satu kalimat keliru soal cum-ex), diganti d6c setelah kuota TTS pulih 15.00 WIB.
+- Penjaga baru: angka besar di layar wajib diucapkan; poin data yang tidak diucapkan dibuang; cuplikan uang asing ditolak untuk topik Indonesia; "Biosolar" tidak
+  lagi dianggap kata terlarang "bio"; rencana ikon dibuat beberapa kali dan diambil yang paling nyambung.
+- Kelemahan: saat model besar Gemini sibuk, pilihan ikon model kecil kadang lemah (nilai 4,6 sampai 7,4 di uji malam ini).

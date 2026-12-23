@@ -81,6 +81,21 @@ def ubah_hw(bahan):
     return bahan
 
 
+def saring_layar(bahan, narasi):
+    """Poin daftar yang membawa angka tetapi tidak satu pun angkanya diucapkan di adegan itu dibuang (uji 24 Des 2026: BI-Rate tampil saat narasi
+    membahas kurs). Minimal satu poin tersisa."""
+    from angka import angka_dalam
+    for a, ks in zip(bahan["adegan"], narasi):
+        it = (a.get("data") or {}).get("items") if a["tpl"] == "daftar" else None
+        if not it or len(it) < 2:
+            continue
+        ucap = {v for k in ks for v in angka_dalam(k)}
+        ada = [x for x in it if not (q := angka_dalam(f"{x.get('t', '')} {x.get('s') or ''}")) or set(q) & ucap]
+        if ada and len(ada) < len(it):
+            print("[panggung] poin tidak diucapkan dibuang:", [x["t"] for x in it if x not in ada], flush=True); a["data"] = {**a["data"], "items": ada}
+    return bahan
+
+
 def _lalu(riwayat, n):
     return [r["panggung"] for r in (riwayat or []) if isinstance(r.get("panggung"), dict)][-n:]
 
@@ -99,7 +114,7 @@ def _cadangan(k, i):
 
 def rencana(bahan, narasi, seed, riwayat=None):
     """{"tema","palet","ikon":{nama: svg},"adegan":[{"aksi","bentuk","ikon"}]} untuk spec.panggung."""
-    rng = random.Random(seed * 17 + zlib.crc32(str(bahan.get("judul")).encode())); ubah_hw(bahan); ada = _ikon(); lalu4, lalu2 = _lalu(riwayat, 4), _lalu(riwayat, 2)
+    rng = random.Random(seed * 17 + zlib.crc32(str(bahan.get("judul")).encode())); ubah_hw(bahan); saring_layar(bahan, narasi); ada = _ikon(); lalu4, lalu2 = _lalu(riwayat, 4), _lalu(riwayat, 2)
     tema = rng.choice([x for x in TEMA if x not in {p.get("tema") for p in lalu4}])
     pakai = {b for p in lalu2 for b in p.get("bentuk", [])}; teks = [[k.replace("**", "") for k in a] for a in narasi]
     boleh = []
