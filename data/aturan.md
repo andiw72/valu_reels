@@ -1,9 +1,9 @@
 # Aturan segmen: belajar dari data
 
-Reel dinilai: 29, median views akun 740.
+Reel dinilai: 30, median views akun 871.
 
 - aksi_korporasi: tidak ada data baru (n 1), maks kalimat 10
-- bedah_tunggal: tidak ada data baru (n 7), maks kalimat None
+- bedah_tunggal: n 8, views median 1610, ditonton 25%, durasi 89.3 dtk
 - daging_aturan: tidak ada data baru (n 1), maks kalimat 12
 - daging_data_pasar: tidak ada data baru (n 1), maks kalimat 12
 - daging_matematika: tidak ada data baru (n 1), maks kalimat 12
@@ -16,12 +16,14 @@ Reel dinilai: 29, median views akun 740.
 - tren_harian: tidak ada data baru (n 1), maks kalimat 9
 
 ## Variasi per dimensi
-- kartu: terbaik 1 (n {'0': 3, '1': 3})
-- potong: terbaik 0 (n {'1': 3, '0': 3})
-- papan: terbaik 0 (n {'1': 3, '0': 3})
+- tempo: terbaik 1.08 (n {'1.08': 3, '1.04': 3})
+- pola: terbaik 0 (n {'0': 3, '2': 3})
+- kartu: terbaik 1 (n {'0': 3, '1': 4})
+- potong: terbaik 0 (n {'1': 3, '0': 4})
+- papan: terbaik 0 (n {'1': 3, '0': 4})
 
 # Efek suara: belajar dari data
-Reel dengan catatan SFX: 6.
+Reel dengan catatan SFX: 7.
 - belum cukup data (minimal 3 reel per kata cari).
 
 # Audit outlier (skill ig-audit)

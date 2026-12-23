@@ -1,6 +1,6 @@
 # Audit ideal reel (pipeline/audit.py)
 
-Reel teraudit: 46. Skor rata-rata 20 terakhir (1-5): hook 3.45, pembawaan 3.9, materi 3.6, tampilan 3.35, kalimat 3.85, alur 3.75
+Reel teraudit: 47. Skor rata-rata 20 terakhir (1-5): hook 3.45, pembawaan 3.85, materi 3.6, tampilan 3.4, kalimat 3.85, alur 3.75
 Prioritas perbaikan: tampilan, hook, materi
 
 ## Keputusan yang dipasang otomatis
@@ -22,18 +22,22 @@ Prioritas perbaikan: tampilan, hook, materi
 ## Variasi
 - kategori: 'simulasi' dipakai 8/14 reel terakhir
 
-## QC dan skor vs views (Spearman, n=37)
-- lufs: 0.01
-- durasi: -0.17
-- avg_watch: 0.51
-- hook: 0.27
-- pembawaan: 0.39
-- materi: 0.32
-- tampilan: 0.4
-- kalimat: 0.41
-- alur: 0.47
+## QC dan skor vs views (Spearman, n=38)
+- lufs: 0.05
+- durasi: -0.11
+- avg_watch: 0.52
+- hook: 0.31
+- pembawaan: 0.41
+- materi: 0.36
+- tampilan: 0.43
+- kalimat: 0.44
+- alur: 0.5
 
 ## Temuan per reel (terbaru dulu)
+### 2026-12-23-a harga_wajar [clay] hook:4 pembawaan:4 materi:5 tampilan:5 kalimat:5 alur:5
+- hook: Pertanyaan 'pantasnya berapa' pada adegan pertama sudah bagus, namun bisa lebih tajam dengan langsung menyebutkan diskon harga untuk memancing rasa penasaran instan.
+- pembawaan: Transisi visual dan efek suara sudah mendukung, tetapi variasi tempo suara pembawa bisa dibuat sedikit lebih dinamis pada bagian penyebutan angka agar tidak monoton.
+- kalimat: Saham telko WIFI Rp745, pantasnya berapa?
 ### 2026-12-21-r10 berita_makro [ponsel] hook:3 pembawaan:3 materi:2 tampilan:3 kalimat:2 alur:2
 - hook: Kalimat pembuka 'Kamu cemas Rp334 triliun habis buat bensin?' kurang kuat menghentikan guliran karena belum langsung memunculkan kontras angka Rp800 triliun atau taruhan konkretnya.
 - hook: Frame 1-2 hanya menampilkan mockup ponsel statis berisi teks angka tanpa elemen visual pemancing rasa penasaran.
@@ -160,18 +164,3 @@ Prioritas perbaikan: tampilan, hook, materi
 - alur: Janji hook 'bedah LHKPN' terputus prematur di frame 6, lalu mendadak berganti topik menjadi tutorial menghitung aset pribadi.
 - alur: Pelajaran di akhir tidak menjawab tuntas rasa penasaran audiens terhadap profil kekayaan tokoh yang diangkat.
 - kalimat: Bentuknya mirip simpanan saham kamu.
-### 2026-12-12-a checklist_checkout_promo [None] hook:2 pembawaan:3 materi:2 tampilan:3 kalimat:3 alur:2
-- hook: Frame 1 tidak memiliki teks headline di bagian atas sehingga layar terlihat kosong dan gagal memicu rasa penasaran dalam 3 detik pertama.
-- hook: Kalimat pembuka 'Dinda, jangan borong belanjaan 12.12' terdengar seperti teguran personal tanpa taruhan atau masalah finansial yang relevan bagi audiens umum.
-- pembawaan: Animasi visual di paruh kedua video (frame 6-9) monoton hanya menampilkan karakter berdiri, kurang menjaga retensi tontonan.
-- pembawaan: Format checklist statis terasa datar tanpa variasi visual yang memperlihatkan contoh riil diskon palsu.
-- materi: Daftar checklist yang disajikan (cek ongkir, tunda sehari) adalah nasihat klise/normatif tanpa bedah mekanisme psikologi marketing atau data yang mengejutkan.
-- materi: Kurang mendalam untuk audiens yang sudah paham dasar investasi, tidak ada perspektif 'opportunity cost' yang berbobot.
-- tampilan: Teks disclaimer 'Informasi umum. Bukan nasihat keuangan' bertabrakan langsung dengan tubuh karakter di frame 6 hingga 9.
-- tampilan: Frame 1 tampak sepi tanpa overlay grafis yang mempertegas topik Harbolnas/diskon.
-- kalimat: Transisi kalimat 'Tapi ternyata, Dinda berhasil menahan diri' mendadak mengubah sudut pandang dari instruksi praktis menjadi cerita fiktif.
-- kalimat: 'Dia menghapus barang tanpa kebutuhan jelas' terasa kaku dan tidak natural sebagai bahasa percakapan harian.
-- alur: Struktur berantakan: checklist teknis nomor 1-5 tiba-tiba diputus oleh dongeng resolusi karakter Dinda di adegan 3.
-- alur: Penutupan kembali lagi ke wejangan umum ilusi diskon palsu setelah sebelumnya narasi cerita Dinda sudah dianggap selesai.
-- kalimat: Tapi ternyata, Dinda berhasil menahan diri.
-- kalimat: Dia menghapus barang tanpa kebutuhan jelas.

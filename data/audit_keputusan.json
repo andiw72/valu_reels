@@ -28,25 +28,25 @@
  ],
  "skor_rata": {
   "hook": 3.45,
-  "pembawaan": 3.9,
+  "pembawaan": 3.85,
   "materi": 3.6,
-  "tampilan": 3.35,
+  "tampilan": 3.4,
   "kalimat": 3.85,
   "alur": 3.75
  },
  "korelasi_views": {
-  "lufs": 0.01,
+  "lufs": 0.05,
   "asr": null,
-  "durasi": -0.17,
-  "avg_watch": 0.51,
-  "hook": 0.27,
-  "pembawaan": 0.39,
-  "materi": 0.32,
-  "tampilan": 0.4,
-  "kalimat": 0.41,
-  "alur": 0.47
+  "durasi": -0.11,
+  "avg_watch": 0.52,
+  "hook": 0.31,
+  "pembawaan": 0.41,
+  "materi": 0.36,
+  "tampilan": 0.43,
+  "kalimat": 0.44,
+  "alur": 0.5
  },
- "n_korelasi": 37,
+ "n_korelasi": 38,
  "variasi": [
   "kategori: 'simulasi' dipakai 8/14 reel terakhir"
  ]
