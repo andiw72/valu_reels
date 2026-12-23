@@ -94,7 +94,7 @@ Claude dipakai manual untuk mengembangkan visual, audio, template, dan topik (ke
   reel bedah saham (harga_wajar, bedah_kilat) ditutup 3-5 dtk `outro_app` (kalimat tetap) ke valu.id; tiap reel yang terbit diberi komentar
   akun sendiri "cek sendiri di bit.ly/valuid-app"; balasan komentar boleh mengarahkan ke bit.ly/valuid-app (satu-satunya alamat). Caption tetap tanpa link.
 - Gagal QA (flicker, klik audio, loudness, spek, suara tidak jelas) = tidak terbit.
-- Rahasia hanya di GitHub Secrets: `GEMINI_API_KEY`, `IG_TOKEN`, `ARSIP_TOKEN`, `TIKTOK_CLIENT_KEY`, `TIKTOK_CLIENT_SECRET`, `GCP_TTS_KEY`, `CF_ACCOUNT_ID`, `CF_AI_TOKEN`, `PEXELS_API_KEY`, `PIXABAY_API`, `POLLINATIONS_API`, `CANVA_CLIENT_ID`, `CANVA_CLIENT_SECRET`, `ELEVENLABS_API`. Repo ini publik.
+- Rahasia hanya di GitHub Secrets: `GEMINI_API_KEY`, `IG_TOKEN`, `ARSIP_TOKEN`, `TIKTOK_CLIENT_KEY`, `TIKTOK_CLIENT_SECRET`, `GCP_TTS_KEY`, `CF_ACCOUNT_ID`, `CF_AI_TOKEN`, `PEXELS_API_KEY`, `PIXABAY_API`, `POLLINATIONS_API`, `CANVA_CLIENT_ID`, `CANVA_CLIENT_SECRET`, `ELEVENLABS_API`, `MUSE_API`, `SEEDANCE_API` (kunci Nereo). Repo ini publik.
   Token yang berganti (token IG diperpanjang, refresh token TikTok dan Canva) disimpan di Supabase IHSG koleksi pribadi, tidak pernah dicetak ke log.
 - TikTok ikut jadwal Instagram (keputusan pemilik 10 Des 2026): tiap reel yang terbit di IG juga diposting ke TikTok. Gagal TikTok tidak menggagalkan IG.
   Jeda: buat file `data/tiktok_jeda` (dinyalakan lagi atas permintaan pemilik 11 Des 2026 11:45 WIB). Selama aplikasi belum lolos audit, video masuk inbox TikTok pemilik.
@@ -111,6 +111,16 @@ Claude dipakai manual untuk mengembangkan visual, audio, template, dan topik (ke
 - INOVASI TANPA HENTI (pemilik 20 Des 2026 11:52): tiap run riset harian wajib memasang minimal satu inovasi (dunia gerak, kategori/subjenis,
   gaya visual/animasi, dimensi variasi/format) bergilir per hari, dicatat di `data/inovasi.md`. Hasil belajar memberi bobot ke pemenang,
   tidak mengunci (gaya lain dan gaya baru tetap bergilir).
+
+- KLIP VIDEO DAN LAPISAN (pemilik 23 Des 2026 20:23: tambah Muse dan Seedance, layering, gaya real, cuplikan): `pipeline/video_ai.py` +
+  `remotion/src/klip.tsx`. Mesin: `muse` (Meta muse-video-2.0, secret `MUSE_API`), `seedance` (lewat Nereo API, secret `SEEDANCE_API`), `cuplikan`
+  (video stok Pexels/Pixabay, gratis, kredit di caption). Alur: jadwal dan kategori -> riset/fakta -> naskah -> suara -> `sutradara()` menulis
+  prompt video dari narasi final -> klip -> Remotion (angka, panel, subtitle selalu dari FAKTA, di atas klip) -> QA. Variasi `lapis`
+  (tanpa, hook, puncak, cuplikan) untuk reel 3D; gaya visual `rekaman` = cuplikan nyata tiap adegan cerita. Batas biaya US$10 per 30 hari
+  untuk Muse + Seedance (variabel repo `VIDEO_AI_BATAS_USD`), US$0,75 per reel, catatan `data/video_ai.jsonl`; menaikkan batas hanya oleh pemilik.
+  Klip AI tidak dipakai untuk berita, tokoh, aksi korporasi, bedah saham; reel yang memuatnya diberi baris caption "Sebagian visual dibuat dengan AI."
+  Status 23 Des 2026: Muse ditolak HTTP 402 (billing akun Meta belum diisi), Seedance `INSUFFICIENT_BALANCE` (saldo Nereo kosong); sampai pemilik
+  mengisi, lapisan memakai cuplikan atau 3D. Uji: workflow `uji-video` (cek tanpa biaya; muse; seedance; cuplikan), `uji-reel` input `lapis`.
 
 ## Autopilot penuh (pemilik 20 Des 2026 02:17)
 - Claude boleh tanpa persetujuan: posting kapan saja dalam jam tayang, menambah/memecah kategori dan subjenis, mengubah jadwal dan kuota

@@ -554,3 +554,10 @@ Data `data/diagnosa.md` (16 Des 21:57 WIB) + `data/riwayat.jsonl`:
   Isi tetap frasa tebal narasi (sudah lolos cek angka). Still lokal 3 frame dicek (area aman, tidak tumpang tindih, teks 2 baris terpotong rapi).
 - Catatan data: harga_wajar 22 Des berdurasi 90 dtk (target ~60, `kartu.bedah_saham`); dipantau, belum diubah (n=1).
 - QC: py_compile ok, tsc ok; uji Actions run 51151817830 (biaya_kecil, visual=kapur, suara=uji) sukses: 1080x1920 h264/aac, 37,1 dtk, -14,0 LUFS, klik 0, flicker 0.
+
+## 23 Des 2026 malam — klip video Muse, Seedance, cuplikan (pemilik 20:23)
+- Baru: `pipeline/video_ai.py`, `remotion/src/klip.tsx`, workflow `uji-video`, variasi `lapis`, gaya visual `rekaman` (7 subjenis), batas biaya US$10/30 hari.
+- Uji: Muse kunci sah tetapi HTTP 402 billing_not_configured; Seedance (Nereo) kunci sah, harga 5 dtk 720p US$0,378 (2.0-fast) dan US$0,189 (2.0-mini),
+  pesanan ditolak INSUFFICIENT_BALANCE; cuplikan Pixabay jalan; PEXELS_API_KEY tidak ada di secret. Biaya terpakai US$0.
+- Klip gagal tidak menggagalkan reel: jatuh ke cuplikan, lalu dunia 3D.
+- Dasar rancangan: caption referensi pemilik (videonya sendiri tidak bisa ditonton dari sini, hanya teks dan angka).
