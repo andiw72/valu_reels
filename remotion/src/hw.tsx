@@ -129,7 +129,7 @@ export const HwBar: React.FC<TplProps> = ({d, caps, t, fps}) => {
     <>
       <Judul t={t} teks={d.judul} sub={d.sub} />
       <Kartu x={Z.x0} y={380} w={VW} h={620} k={springAt(t, t0, fps, {damping: 18})} />
-      <Label x={Z.x0} y={470} w={VW} text={d.ket ?? ''} size={32} />
+      <Label x={Z.x0} y={470} w={VW} text={d.ket ?? ''} size={fit(d.ket ?? '', VW - 80, 32, 24, 0.56)} />
       <div style={{position: 'absolute', left: Z.x0 + 80, top: 600, width: (VW - 160) * g, height: 90, borderRadius: 16, background: `linear-gradient(90deg, ${TEAL}99, ${TEAL})`}} />
       <Label x={Z.x0} y={760} w={VW} text={rp(d.hasil * g)} size={110} weight={900} color={GOLD} o={Math.min(1, g * 2)} />
     </>

@@ -272,12 +272,12 @@ def _penjelasan(kode, k, d, c1, c2, pos, gap):
     else:
         cara2 = (f"Cara 2: hitung uang yang bisa dibagikan bank ke pemegang saham dari tahun ke tahun, setelah menyisihkan modal untuk menyalurkan kredit. "
                  f"Dijumlahkan ke nilai hari ini, hasilnya sekitar {rp(c2['hasil'])} per saham.")
-    data = "; ".join(f"{j}: {ket}" for j, ket, _ in k["sehat"][:4])
+    data = "; ".join(f"{j}: {ket}" for j, ket, _ in k["sehat"][:2])
     return {"inti": f"Harga {kode} sekarang {rp(k['p'])}, sedangkan hitungan dari modal dan labanya sekitar {rp(k['f'])}, jadi harganya {num(gap, 0)}% {pos} harga wajar.",
             "dugaan": "Harga saham yang tampil di layar sudah pasti sama dengan nilai perusahaannya.",
             "contoh": cara1 + " " + cara2 + f" Rata-rata keduanya {rp(k['f'])}.",
             "sebab": f"Harga dibentuk oleh perkiraan orang tentang masa depan perusahaan, sedangkan harga wajar dihitung dari modal dan labanya. Yang membuat orang menawar {pos} "
-                     f"hitungan bisa dilihat dari datanya (pilih maksimal dua yang paling menjelaskan, artikan dengan bahasa awam): {data}.",
+                     f"hitungan bisa dilihat dari datanya (artikan dengan bahasa awam): {data}.",
             "arti": "Harga wajar itu hasil hitungan, bukan ramalan. Selisihnya baru berarti kalau laba dan kasnya bertahan."}
 
 
@@ -306,19 +306,20 @@ def bedah_saham(rng, db, kode):
     cara1["arah"] = "Jelaskan cara 1 sesuai CONTOH di kerangka: modal bersih itu apa, laba dari tiap Rp100 modal, bandingkan dengan 15%, lalu hasilnya."
     cara2["arah"] = "Jelaskan cara 2 sesuai CONTOH di kerangka, satu langkah per kalimat, lalu hasilnya."
     fakta = {**base["fakta"], **k["fakta"], **{f"berita_{i+1}": x["isi"] for i, x in enumerate(br)}}
-    alasan = "; ".join(f"{j}: {ket}" for j, ket, _ in k["sehat"])
+    pilih = k["sehat"][:2]  # yang tampil = yang dinarasikan
+    alasan = "; ".join(f"{j}: {ket}" for j, ket, _ in pilih)
     adegan = [hook, cara1, cara2, garis,
-              {"tpl": "hook", "data": {"kicker": "kenapa bisa begitu", "big": kode, "sub": "dari datanya"}, "n": 2, "warna": "emas",
-               "arah": (f"Jelaskan KENAPA harga {pos} harga wajar dengan memilih maksimal 2 fakta paling menjelaskan dari bahan ini, "
+              {"tpl": "daftar", "data": {"judul": "kenapa bisa begitu", "ikon": "nomor", "items": [{"t": j, "s": ket} for j, ket, _ in pilih]}, "n": 2, "warna": "emas",
+               "arah": (f"Jelaskan KENAPA harga {pos} harga wajar dari bahan ini, urut sesuai layar, "
                         "satu fakta per kalimat, tiap angka lengkap dengan pembandingnya, bahasa awam, sambung dari adegan sebelumnya. "
                         "Tanpa label baik/buruk, tanpa kata 'kartu'. Bahan: " + alasan)}]
     if br:
         x = br[0]
-        adegan.append({"tpl": "hook", "data": {"kicker": "kabar terbaru", "big": kode, "sub": x["ringkas"]}, "n": 2, "warna": "biru",
+        adegan.append({"tpl": "hook", "data": {"kicker": f"kabar terbaru {kode}", "big": x["ringkas"]}, "n": 2, "warna": "biru",
                        "arah": ("Kalimat 1: apa yang terjadi (siapa pelakunya). Kalimat 2: dampaknya ke perusahaan "
                                 f"({x.get('dampak') or 'pendapatan, biaya, kas, utang, atau pemegang saham'}). Tanpa label kabar baik/buruk. "
                                 "Jual-beli saham antar pemegang saham tidak mengubah kas perusahaan. Berita: " + x["isi"])})
-    adegan.append({"tpl": "hook", "data": {"kicker": "jadi", "big": kode, "sub": f"{pct(abs(gap), 0)} {pos} harga wajar" if gap else "harga wajar"},
+    adegan.append({"tpl": "hook", "data": {"kicker": f"jadi, {kode} sekarang", "big": pct(abs(gap), 0) if gap else rp(k["p"]), "sub": f"{pos} harga wajar" if gap else "harga sekarang"},
                    "n": 2, "warna": "hijau",
                    "arah": (f"Kalimat 1: jawab pertanyaan pembuka dengan jelas: harga {kode} sekarang {pos} harga wajarnya. "
                             "Kalimat 2: satu hal yang perlu dipantau ke depan, dari ringkasan analisa. Tanpa saran beli/jual. "
