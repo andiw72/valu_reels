@@ -606,3 +606,4 @@ Data `data/diagnosa.md` (16 Des 21:57 WIB) + `data/riwayat.jsonl`:
   Rp10 juta dijual 10 atau 20 kali setahun, semua angka dari rumus; `penjelasan` tulisan tangan.
 - Gerak panggung baru `pungut` (inovasi Kamis, dunia gerak versi 2D): ikon lewat palang berulang, tiap lewat satu koin jatuh ke tumpukan, bunyi `tuk`.
 - QC: py_compile ok, tsc ok, still lokal 5 frame (props reel d8b, satu aksi diganti `pungut`): tidak menabrak struk atau subtitle. Uji-naskah pajak_kripto dipicu.
+- Uji-naskah pajak_kripto (run 51421648045): lolos, jelas 8/10, inti dan sebab tertangkap (model kecil, model besar sibuk). Tagar dikurangi ke 5 (cek caption gaya).

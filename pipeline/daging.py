@@ -698,7 +698,7 @@ def pajak_kripto(rng):
             _cta(f"Setahun kamu jual kripto berapa kali?", "angka"),
         ],
         "sumber": "PMK 50/2025 Pasal 2, 12, 20 (jdih.kemenkeu.go.id); DJP (pajak.go.id, 1 Agu 2025)",
-        "hashtag": ["#pajakkripto", "#kripto", "#bitcoin"] + HASHTAG,
+        "hashtag": ["#pajakkripto", "#kripto"] + HASHTAG,
     }
 
 
