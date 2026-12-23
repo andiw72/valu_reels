@@ -41,6 +41,7 @@ DIMENSI = {
     "pola": [0, 1, 2],
     "kartu": [0, 1],
     "potong": [0, 1],  # 1 = ganti sudut kamera di tengah adegan 3D (lebih banyak potongan)
+    "lapis": ["tanpa", "hook", "puncak", "cuplikan"],  # klip video di atas dunia 3D (pipeline/video_ai.py, pemilik 23 Des 2026)
     "papan": [0, 1],   # 1 = papan angka besar per babak (referensi cerita segaladuit/ceritaunikmu, 20 Des 2026)
 }
 

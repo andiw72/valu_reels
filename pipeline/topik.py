@@ -1015,7 +1015,7 @@ def buat(nama, seed, visual="cerita", **kw):
         b = dunia.terapkan(nama, b)
         if not b.get("dunia"):
             vis = next((x for x in at["visual"] if x != "dunia"), "clay")
-    at = dict(at, visual=vis, tokoh=at["tokoh"] and vis not in aturan.VISUAL_2D and vis not in ("dunia", "tangga"))
+    at = dict(at, visual=vis, tokoh=at["tokoh"] and vis not in aturan.VISUAL_2D and vis not in ("dunia", "tangga") and vis not in aturan.TANPA_TOKOH_3D)
     b["pembawaan"] = {k: at[k] for k in ("subjenis", "format", "visual", "tokoh", "suara")}
     if b.get("dunia"):  # jenis dunia gerak ikut dicatat supaya belajar() bisa membandingkan antar dunia
         b["pembawaan"]["dunia"] = b["dunia"].get("jenis")

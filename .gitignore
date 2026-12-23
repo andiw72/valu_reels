@@ -4,3 +4,5 @@ remotion/public/*.wav
 __pycache__/
 *.pyc
 .asr/
+remotion/public/klip/
+uji-video/

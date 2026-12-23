@@ -12,9 +12,10 @@ import {TSpec, TierLayer} from './tier';
 import {G2, Gaya2D, Notif, Papan} from './gaya2d';
 import {TgSpec, TanggaLayer} from './tangga';
 import {DuniaLayer, DuniaSpec} from './dunia';
+import {KSpec, KlipLayer} from './klip';
 
 export type Scene = {tpl: string; dur: number; caps: Cap[]; data: any; warna?: string};
-export type Spec = {id: string; fps: number; tekan?: {at: number; tahan: number}[]; scenes: Scene[]; audio: string; disclaimer?: string; glow?: string; latar?: string; voxel?: VSpec; sinema?: SSpec; clay?: CSpec; tier?: TSpec; tangga?: TgSpec; dunia?: DuniaSpec; gaya2d?: G2; papan?: {warna?: string | null}};
+export type Spec = {id: string; fps: number; tekan?: {at: number; tahan: number}[]; scenes: Scene[]; audio: string; disclaimer?: string; glow?: string; latar?: string; voxel?: VSpec; sinema?: SSpec; clay?: CSpec; tier?: TSpec; tangga?: TgSpec; dunia?: DuniaSpec; gaya2d?: G2; klip?: KSpec; papan?: {warna?: string | null}};
 
 const WEIGHTS: [string, string][] = [['500', 'Medium'], ['600', 'SemiBold'], ['700', 'Bold'], ['800', 'ExtraBold'], ['900', 'Black']];
 
@@ -72,6 +73,7 @@ export const Reel: React.FC<{spec: Spec}> = ({spec}) => {
         const redup = prev + (r(idx) - prev) * Math.min(1, Math.max(0, tIn / 0.4));
         return <Latar jenis={spec.latar} t={tAbs} redup={redup} />;
       })() : <Background glow={spec.glow ?? C.hijau} glow2={warna(S[idx].warna)} />}
+      {spec.klip && !spec.dunia && !spec.tangga && !spec.tier && !spec.gaya2d && <KlipLayer v={spec.klip} starts={starts} durs={S.map((x) => x.dur)} />}
       {S.map((sc, i) => {
         const last = i === S.length - 1;
         return (

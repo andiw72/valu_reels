@@ -56,6 +56,9 @@ jobs:
       PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
       PIXABAY_API: ${{ secrets.PIXABAY_API }}
       POLLINATIONS_API: ${{ secrets.POLLINATIONS_API }}
+      MUSE_API: ${{ secrets.MUSE_API || secrets.MUSE_API_KEY }}
+      SEEDANCE_API: ${{ secrets.SEEDANCE_API || secrets.SEEDANCE_API_KEY || secrets.ARK_API_KEY }}
+      VIDEO_AI_BATAS_USD: ${{ vars.VIDEO_AI_BATAS_USD }}
       CANVA_CLIENT_ID: ${{ secrets.CANVA_CLIENT_ID }}
       CANVA_CLIENT_SECRET: ${{ secrets.CANVA_CLIENT_SECRET }}
       GCP_TTS_KEY: ${{ secrets.GCP_TTS_KEY }}
@@ -122,6 +125,13 @@ jobs:
         run: |
           git config user.name valu-reels-bot; git config user.email actions@users.noreply.github.com
           git add data && git commit -q -m "riwayat: ${{ steps.cek.outputs.id }}" || exit 0
+          for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done
+      - name: Catat biaya video AI (walau produksi gagal)
+        if: failure() && steps.cek.outputs.lewat != '1'
+        run: |
+          git config user.name valu-reels-bot; git config user.email actions@users.noreply.github.com
+          git checkout -q -- $(git diff --name-only | grep -v '^data/video_ai.jsonl$') 2>/dev/null || true
+          git add data/video_ai.jsonl 2>/dev/null && git commit -q -m "video ai: biaya ${{ steps.cek.outputs.id }} (produksi gagal)" || exit 0
           for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done
       - name: Simpan hasil (diagnosis)
         if: always() && steps.cek.outputs.lewat != '1'

@@ -4,7 +4,7 @@ Tiga mesin, satu antarmuka `klip()`:
 - muse      Meta Model API, muse-video-2.0 (secret MUSE_API). 4-30 dtk, 720p, US$0,08/dtk. Dok: https://dev.meta.ai/docs/muse-video
 - seedance  BytePlus ModelArk (secret SEEDANCE_API). Bayar per token video, taksiran di HARGA_SD. Dok:
             https://docs.byteplus.com/en/docs/modelark/create-video-generation-task-api
-- cuplikan  video stok Pexels (secret PEXELS_API_KEY, gratis, kredit di caption)
+- cuplikan  video stok Pexels, cadangan Pixabay (PEXELS_API_KEY, PIXABAY_API; gratis, kredit di caption)
 
 Dipakai di dua tempat:
 - lapis: 1 adegan reel 3D diganti klip penuh (variasi `lapis`: hook atau puncak); dunia 3D tetap di adegan lain.
@@ -45,6 +45,7 @@ MODEL_SD = [("dreamina-seedance-2-0-fast-260128", 5.6), ("dreamina-seedance-2-5-
 SD = "https://ark.ap-southeast.bytepluses.com/api/v3/contents/generations/tasks"
 MUSE = "https://api.meta.ai/v1/videos"
 TANPA_AI = {"tokoh_publik", "aksi_korporasi", "makro_dampak", "tren_harian", "bedah_tunggal", "bedah_kilat"}
+TANPA_KLIP = {"tokoh_publik"}  # orang nyata: cuplikan orang lain bisa disangka orangnya
 LARANG = (" No text, no letters, no numbers, no logos, no brand names, no watermark, no currency portraits, no real or famous people, "
           "no dialogue. Vertical 9:16; keep the main subject in the upper half of the frame.")
 
@@ -198,6 +199,38 @@ def _cuplikan(cari, detik, mentah, seed=0):
     return f"pexels:{v['id']}:{(v.get('user') or {}).get('name', '')}"
 
 
+def _pixabay(cari, detik, mentah, seed=0):
+    """Cadangan cuplikan: video Pixabay (lisensi Pixabay, diunduh lalu disimpan sendiri). Potret didahulukan; lanskap dipotong tengah."""
+    k = (os.environ.get("PIXABAY_API") or "").strip()
+    if not k:
+        raise Gagal("PIXABAY_API tidak ada")
+    for q_ in (cari, " ".join(cari.split()[:2])):
+        q = urllib.parse.urlencode({"key": k, "q": q_[:100], "safesearch": "true", "per_page": 30})
+        hs = [h for h in _http("https://pixabay.com/api/videos/?" + q).get("hits", []) if h.get("duration", 0) >= min(detik, 5) and h["id"] not in _PAKAI]
+        calon = []
+        for h in hs:
+            fs = [f for f in h["videos"].values() if f.get("url") and f.get("height", 0) >= 1080]
+            if fs:
+                f = min(fs, key=lambda x: abs(x["height"] - 1920)); calon.append((f["height"] <= f["width"], h, f))
+        calon.sort(key=lambda x: x[0])  # potret dulu, sisanya urutan relevansi
+        if calon:
+            pot = [c for c in calon if not c[0]] or calon
+            _, h, f = pot[random.Random(seed).randrange(min(3, len(pot)))]
+            open(mentah, "wb").write(_http(f["url"], timeout=300, mentah=True)); _PAKAI.add(h["id"])
+            return f"pixabay:{h['id']}:{h.get('user', '')}"
+    raise Gagal(f"pixabay: tidak ada cuplikan untuk {cari!r}")
+
+
+def _stok(cari, detik, mentah, seed=0):
+    try:
+        return _cuplikan(cari, detik, mentah, seed)
+    except Gagal as e:
+        try:
+            return _pixabay(cari, detik, mentah, seed)
+        except Gagal as e2:
+            raise Gagal(f"{e}; {e2}") from None
+
+
 def _siapkan(mentah, keluar, lama):
     """Samakan ke 1080x1920, 30 fps, tanpa suara, tepat `lama` detik: melambat maksimal 1,35x, sisanya tahan frame akhir."""
     d = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", mentah], capture_output=True, text=True, check=True).stdout)
@@ -218,7 +251,7 @@ def klip(mesin, prompt, cari, lama, keluar, reel="", seed=0):
         if u > BATAS_REEL:
             detik = max(4, int(detik * BATAS_REEL / u))
     src = {"muse": lambda: _muse(prompt, detik, mentah, reel), "seedance": lambda: _seedance(prompt, detik, mentah, reel),
-           "cuplikan": lambda: _cuplikan(cari, lama, mentah, seed)}[mesin]()
+           "cuplikan": lambda: _stok(cari, lama, mentah, seed)}[mesin]()
     try:
         _siapkan(mentah, keluar, lama)
     except (subprocess.CalledProcessError, ValueError) as e:
@@ -259,6 +292,8 @@ def pasang(bahan, narasi, timing, pub, rid, seed, jeda=0.25):
         pb = bahan.get("pembawaan") or {}; v = bahan.get("variasi") or {}
         cerita = [i for i, a in enumerate(bahan["adegan"]) if a["tpl"] == "sinema" and i < len(timing)]
         rekaman = pb.get("visual") == "rekaman"; mode = os.environ.get("LAPIS") or v.get("lapis", "tanpa")
+        if pb.get("subjenis") in TANPA_KLIP:
+            return None
         if not cerita or (mode == "tanpa" and not rekaman):
             return None
         ai = [] if pb.get("subjenis") in TANPA_AI or bahan.get("berita_link") else tersedia()
@@ -292,9 +327,10 @@ def kredit(k):
     s = [a["sumber"] for a in (k or {}).get("adegan", [])]; out = []
     if any(x.startswith(("muse", "seedance")) for x in s):
         out.append("Sebagian visual dibuat dengan AI.")
-    p = list(dict.fromkeys(x.split(":", 2)[2] for x in s if x.startswith("pexels:") and x.split(":", 2)[2]))
-    if any(x.startswith("pexels:") for x in s):
-        out.append("Video: Pexels" + (f" ({', '.join(p)})" if p else "") + ".")
+    for situs in ("pexels", "pixabay"):
+        p = list(dict.fromkeys(x.split(":", 2)[2] for x in s if x.startswith(situs + ":") and x.split(":", 2)[2]))
+        if any(x.startswith(situs + ":") for x in s):
+            out.append(f"Video: {situs.capitalize()}" + (f" ({', '.join(p)})" if p else "") + ".")
     return out
 
 

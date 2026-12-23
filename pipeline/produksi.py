@@ -296,6 +296,17 @@ def main():
               vokal=(bahan.get("pembawaan") or {}).get("suara") != "musik", peristiwa=peristiwa_tangga(bahan.get("tangga") or bahan.get("dunia")))  # aturan segmen: tanpa suara
     print("[suara]", json.dumps([(x["wer"], x["dur"]) for x in log]), flush=True)
     tahap("suara")
+    import video_ai  # klip Muse/Seedance/cuplikan nyata (pemilik 23 Des 2026): lapisan tambahan, gagal = reel tetap jadi tanpa klip
+    klip = video_ai.pasang(bahan, nk["adegan"], timing, pub, rid, seed) if bahan.get("sinema") and not bahan.get("tier") else None
+    if klip:
+        bahan["pembawaan"]["klip"] = sorted({a["sumber"].split(":")[0] for a in klip["adegan"]})
+        if bahan.get("variasi") and not {"muse", "seedance"} & set(bahan["pembawaan"]["klip"]):
+            bahan["variasi"]["lapis"] = "cuplikan"
+    elif bahan.get("variasi"):  # belajar() hanya menilai lapisan yang benar-benar tayang
+        bahan["variasi"]["lapis"] = "tanpa"
+    if pemb.get("visual") == "rekaman" and not klip:  # tidak ada cuplikan sama sekali: dunia 3D nyata
+        pemb["visual"] = "nyata"
+    tahap("klip")
     sinema = None; foto_pexels = []
     clay = None
     for ad in bahan["adegan"]:  # label teks pada benda dihapus untuk semua gaya (pemilik 16 Des 2026 23:13: seperti watermark)
@@ -346,6 +357,8 @@ def main():
         spec["sinema"] = sinema; spec.pop("latar", None)
     if clay:
         spec["clay"] = clay; spec.pop("latar", None); spec.pop("sinema", None)
+    if klip:
+        spec["klip"] = klip
     if (bahan.get("variasi") or {}).get("papan"):  # papan angka per babak (variasi, 20 Des 2026)
         spec["papan"] = {"warna": bahan["variasi"].get("aksen")}
     if pemb.get("visual") in aturan.VISUAL_2D:  # gaya non-3D (20 Des 2026): ponsel/terminal, isi tetap template data
@@ -401,6 +414,8 @@ def main():
     def _sisip(cap, baris):  # kredit sebelum baris hashtag
         ls = cap.strip().split("\n"); i = max((k for k, x in enumerate(ls) if x.strip().startswith("#")), default=len(ls))
         return "\n".join(ls[:i] + [baris] + ls[i:])
+    for baris in video_ai.kredit(klip):  # label AI dan kredit cuplikan
+        nk["caption"] = _sisip(nk["caption"], baris)
     if suara.MESIN["aktif"] == "eleven":  # paket gratis ElevenLabs wajib atribusi
         nk["caption"] = _sisip(nk["caption"], "Suara: ElevenLabs.")
     if foto_pexels:  # syarat API Pexels/Pixabay: tampilkan sumber foto

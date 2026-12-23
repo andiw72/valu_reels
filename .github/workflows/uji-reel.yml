@@ -22,6 +22,9 @@ on:
       visual:
         description: "paksa gaya visual (clay, kertas, blueprint, lowpoly, ponsel, terminal); kosong = aturan segmen"
         default: ""
+      lapis:
+        description: "klip video: tanpa (bawaan uji, tanpa biaya), hook, puncak (Muse/Seedance, berbayar), cuplikan (gratis)"
+        default: "tanpa"
 permissions:
   contents: write
 concurrency:
@@ -43,6 +46,10 @@ jobs:
       PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
       PIXABAY_API: ${{ secrets.PIXABAY_API }}
       POLLINATIONS_API: ${{ secrets.POLLINATIONS_API }}
+      MUSE_API: ${{ (inputs.lapis == 'hook' || inputs.lapis == 'puncak') && (secrets.MUSE_API || secrets.MUSE_API_KEY) || '' }}
+      SEEDANCE_API: ${{ (inputs.lapis == 'hook' || inputs.lapis == 'puncak') && (secrets.SEEDANCE_API || secrets.SEEDANCE_API_KEY || secrets.ARK_API_KEY) || '' }}
+      VIDEO_AI_BATAS_USD: ${{ vars.VIDEO_AI_BATAS_USD }}
+      LAPIS: ${{ inputs.lapis }}
       CANVA_CLIENT_ID: ${{ secrets.CANVA_CLIENT_ID }}
       CANVA_CLIENT_SECRET: ${{ secrets.CANVA_CLIENT_SECRET }}
       ARSIP_TOKEN: ${{ secrets.ARSIP_TOKEN }}
@@ -89,3 +96,10 @@ jobs:
         run: |
           D=$(ls -d uji/*/ 2>/dev/null | head -1); [ -z "$D" ] && exit 0
           gh release create "uji-${{ inputs.topik }}-${{ inputs.suara }}-${{ github.run_id }}" "$D"/* --prerelease --title "uji ${{ inputs.topik }}" --notes "uji tanpa TTS, bukan untuk posting" -R "$GITHUB_REPOSITORY"
+      - name: Catat biaya video AI
+        if: always() && (inputs.lapis == 'hook' || inputs.lapis == 'puncak')
+        run: |
+          git config user.name valu-reels-bot; git config user.email actions@users.noreply.github.com
+          git checkout -q -- $(git diff --name-only | grep -v '^data/video_ai.jsonl$') 2>/dev/null || true
+          git add data/video_ai.jsonl 2>/dev/null && git commit -q -m "video ai: biaya uji ${{ inputs.topik }}" || exit 0
+          for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done
