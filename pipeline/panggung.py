@@ -53,7 +53,7 @@ CADANGAN = [(r"rugi|hilang|berkurang|tekor|turun|jatuh|anjlok", ("susut", "money
 
 def _ikon():
     d = json.load(open(IKON))["icons"]
-    return {k: v["body"] for k, v in d.items() if not re.search(r"(light|medium|dark)(-|$)|^flag-|keycap|-oclock|-thirty|button$", k) or k == "flag-indonesia"}
+    return {k: v["body"] for k, v in d.items() if not re.search(r"-(light|medium|dark)(-|$)|^flag-|keycap|-oclock|-thirty|button$", k) or k == "flag-indonesia"}
 
 
 def ubah_hw(bahan):
