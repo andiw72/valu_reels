@@ -1,0 +1,23 @@
+name: uji-naskah
+# Uji kejelasan naskah (teks saja, tanpa TTS dan render). Tidak posting, tidak menulis data.
+on:
+  workflow_dispatch:
+    inputs:
+      topik: { description: "nama topik dipisah koma", required: true }
+permissions:
+  contents: read
+jobs:
+  uji:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      ARSIP_TOKEN: ${{ secrets.ARSIP_TOKEN }}
+      TOPIK: ${{ inputs.topik }}
+      VOXEL: "0"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip, cache-dependency-path: pipeline/requirements.txt }
+      - run: pip install -q -r pipeline/requirements.txt
+      - run: python3 pipeline/uji_naskah.py "$TOPIK"

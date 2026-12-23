@@ -161,9 +161,9 @@ def pilih(seed, riwayat, tetap=None, garam=""):
 
 def arah(v, bedah=False):
     """Teks prompt naskah. Bedah saham punya struktur tetap (kartu.bedah_saham): hanya pembuka, nada, penutup."""
-    k = ["pemicu", "pembuka", "nada", "penutup", "caption"] if bedah else ["struktur", "pemicu", "pembuka", "belokan", "nada", "penutup", "caption"]
+    k = ["pembuka", "nada", "penutup", "caption"] if bedah else ["struktur", "pembuka", "nada", "penutup", "caption"]  # pemicu dan belokan dilepas 23 Des 2026: memutus alur sebab-akibat
     t = " ".join(ARAH[x][v[x]] for x in k if v.get(x) in ARAH[x])
-    return "VARIASI REEL INI (wajib, jangan sama dengan reel lain): " + t if t else ""
+    return "VARIASI REEL INI (kerangka penjelasan tetap didahulukan): " + t if t else ""
 
 
 def belajar(rows):

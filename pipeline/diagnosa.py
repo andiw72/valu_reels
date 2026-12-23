@@ -152,8 +152,8 @@ def analisa():
 
 ARAHAN = {
     "hook": "Pembuka sering dilewati: kalimat pertama lebih pendek, langsung masalah penonton + angka di detik pertama, tokoh muncul sejak frame pertama, hindari salam atau basa-basi.",
-    "retensi": "Penonton pergi di tengah: kalimat lebih pendek dan bertempo, sebut di kalimat 2 apa yang akan terjawab di akhir (open loop), tiap adegan membawa satu hal baru (angka, reaksi tokoh, atau balikan), tanpa pengulangan.",
-    "nilai": "Jarang disimpan/dibagikan: akhiri dengan langkah praktis yang bisa langsung dicoba dan rumus singkat yang layak disimpan.",
+    "retensi": "Penonton pergi di tengah: sebut keanehannya di dua kalimat pertama, lalu tiap adegan menjawab satu langkah sebab-akibat, tanpa pengulangan dan tanpa kalimat pengisi.",
+    "nilai": "Jarang disimpan/dibagikan: penutup merangkum sebabnya dalam satu kalimat yang bisa diceritakan ulang ke teman.",
     "distribusi": "Reach rendah walau isi bertahan: ganti sudut topik dan judul cover yang lebih dekat dengan masalah sehari-hari.",
 }
 
@@ -175,8 +175,8 @@ def tindakan(hasil):
     tj = {
         "diperbarui": now.isoformat(timespec="seconds"),
         "kasus": kasus,
-        "kalimat1_maks_kata": 6 if "hook" in kasus else 8,
-        "kalimat_maks_kata": 10 if "retensi" in kasus else 12,
+        "kalimat1_maks_kata": 10,  # 23 Des 2026: tidak lagi dipersempit (kalimat 6-10 kata membuat naskah sulit dipahami)
+        "kalimat_maks_kata": 16,
         "arahan": [ARAHAN[k] for k in ("hook", "retensi", "nilai", "distribusi") if k in kasus],
         "hindari_topik": {t: (now + dt.timedelta(days=7)).date().isoformat() for t in hindari} | {
             t: d for t, d in lama.get("hindari_topik", {}).items() if d >= now.date().isoformat() and t not in hindari},

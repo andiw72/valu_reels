@@ -261,7 +261,7 @@ def main():
     for k in ("instrumen", "berita_link"):
         if bahan.get(k):
             PILIHAN[k] = bahan[k]
-    if mm and nama in topik.TOPIK and nama not in ("harga_wajar", "tren"):  # kaitkan pembuka dengan momen (Harbolnas, gajian, ...)
+    if mm and nama in topik.TOPIK and nama not in ("harga_wajar", "tren") and not bahan.get("penjelasan"):  # kaitkan pembuka dengan momen (Harbolnas, gajian, ...)
         bahan["adegan"][0]["arah"] = f"Kaitkan pembuka dengan momen {mm['nama']} ({mm['sudut']}). " + bahan["adegan"][0]["arah"]
         bahan["fakta"]["momen"] = mm["nama"]
     print(f"[{rid}] topik {bahan['topik']} | gaya {gaya} | suara {sv}", flush=True)
@@ -432,7 +432,7 @@ def main():
         nk["caption"] = nk["caption"].strip() + f"\n\nSumber: {bahan['sumber']}."
     open(os.path.join(od, "caption.txt"), "w").write(nk["caption"].strip() + "\n")
     meta = {"id": rid, "tanggal": tgl.isoformat(), "slot": slot, "topik": bahan["topik"], "topik_dasar": nama, "kode": bahan.get("kode"), "kode_list": bahan.get("kode_list"), **PILIHAN,
-            "gaya": gaya, "suara": suara.suara_dipakai(sv), "visual": kw.get("visual"), "durasi": hasil_qa["durasi"], "naskah": nk["adegan"], "model_naskah": nk.get("model"), "pola_hook": nk.get("pola_hook"), "pembawaan": bahan.get("pembawaan"), "variasi": bahan.get("variasi"), "seri": bahan.get("seri"), "sfx": list(_sfx.PILIH), "waktu": dict(WAKTU), "hook_skor": nk.get("hook_skor"), "gemini": __import__("gemini").STAT[-40:],  # pilihan SFX dan waktu tahap (20 Des 2026)
+            "gaya": gaya, "suara": suara.suara_dipakai(sv), "visual": kw.get("visual"), "durasi": hasil_qa["durasi"], "naskah": nk["adegan"], "model_naskah": nk.get("model"), "paham": nk.get("paham"), "pola_hook": nk.get("pola_hook"), "pembawaan": bahan.get("pembawaan"), "variasi": bahan.get("variasi"), "seri": bahan.get("seri"), "sfx": list(_sfx.PILIH), "waktu": dict(WAKTU), "hook_skor": nk.get("hook_skor"), "gemini": __import__("gemini").STAT[-40:],  # pilihan SFX dan waktu tahap (20 Des 2026)
             "suara_log": log, "qa": hasil_qa, "caption": nk["caption"], "judul_cover": nk.get("judul_cover"), "spec": spec}
     json.dump(meta, open(os.path.join(od, "meta.json"), "w"), ensure_ascii=False, indent=1)
     # Keputusan pemilik 9 Des 2026: posting tidak perlu terlalu ketat. Yang memblokir hanya cacat berat

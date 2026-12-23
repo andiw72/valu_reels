@@ -40,6 +40,11 @@ def volatility_drag(rng):
         "fakta": {"modal_contoh": rp(m), "turun": _p(t * 100), "setelah_turun": rp(turun), "naik": _p(n * 100), "akhir": rp(akhir),
                   "rugi": rp(rugi), "naik_yang_dibutuhkan_untuk_balik_modal": _p(perlu * 100),
                   "rumus": "nilai akhir = modal x (1 - turun) x (1 + naik)"},
+        "penjelasan": {"inti": "Turun lalu naik dengan persen yang sama tidak mengembalikan uangmu.",
+                       "dugaan": f"Turun {_p(t * 100)} lalu naik {_p(n * 100)} berarti impas.",
+                       "contoh": f"{rp(m)} turun {_p(t * 100)} jadi {rp(turun)}, lalu naik {_p(n * 100)} jadi {rp(akhir)}.",
+                       "sebab": f"Persen naiknya dihitung dari uang yang sudah mengecil ({rp(turun)}), jadi tambahannya lebih kecil daripada yang tadi hilang. Untuk balik modal butuh naik {_p(perlu * 100)}.",
+                       "arti": "Makin dalam jatuhnya, makin tidak seimbang kenaikan yang dibutuhkan untuk pulih."},
         "adegan": [
             {"tpl": "hook", "data": {"kicker": f"turun {_p(t * 100)} lalu naik {_p(n * 100)}", "big": rp(akhir), "sub": f"modal awal {rp_singkat(m)}"},
              "n": 2, "warna": "emas", "arah": "Kalimat 1: kejutan, harga turun lalu naik dengan persen yang sama tapi uangnya tidak kembali. Kalimat 2: pertanyaan kenapa."},
@@ -60,27 +65,50 @@ def volatility_drag(rng):
 
 # ------------------------------------------------------------------ 2. rata-rata semu (aritmetika vs majemuk)
 def rata_rata_semu(rng):
-    m = rng.choice([10e6, 100e6]); a, b = rng.choice([(1.0, -0.5), (0.6, -0.4), (0.8, -0.45)])
-    rata = (a + b) / 2 * 100; akhir = m * (1 + a) * (1 + b); maj = (math.sqrt((1 + a) * (1 + b)) - 1) * 100
-    rows = [{"label": "Tahun 1", "nilai": abs(a) * 100, "teks": "+" + _p(a * 100), "warna": "hijau"},
-            {"label": "Tahun 2", "nilai": abs(b) * 100, "teks": "-" + _p(-b * 100), "warna": "merah"},
-            {"label": "Rata-rata", "nilai": abs(rata), "teks": "+" + _p(rata), "warna": "emas", "sorot": True}]
+    """Naskah tetap tulisan tangan (revisi pemilik 23 Des 2026: versi lama melempar angka tanpa menjelaskan sebabnya)."""
+    m, x, a, b, y = 100e6, 160e6, 60, 40, 96e6
+    hook = [{"label": "Modal awal", "nilai": m, "teks": rp_label(m), "warna": "biru"},
+            {"label": "Naik 60%", "nilai": x, "teks": rp_label(x), "warna": "hijau"},
+            {"label": "Lalu turun 40%", "nilai": y, "teks": "jadi berapa?", "warna": "emas", "sorot": True}]
+    potong = [{"label": "Sebelum turun", "nilai": x, "teks": rp_label(x), "warna": "hijau"},
+              {"label": "Hilang 40%", "nilai": x - y, "teks": "-" + rp_label(x - y), "warna": "merah"},
+              {"label": "Sisa uangmu", "nilai": y, "teks": rp_label(y), "warna": "emas", "sorot": True}]
     return {
-        "topik": "rata_rata_semu", "judul": f"Rata-rata +{_p(rata)}, uangmu tetap segini",
-        "fakta": {"tahun_1": "+" + _p(a * 100), "tahun_2": "-" + _p(-b * 100), "rata_rata_return": "+" + _p(rata), "modal_contoh": rp(m),
-                  "akhir": rp(akhir), "hasil_majemuk_per_tahun": _p(maj, 1)},
+        "topik": "rata_rata_semu", "judul": "Untung rata-rata 10%, uangnya malah berkurang",
+        "fakta": {"modal_contoh": rp(m), "tahun_1": "naik 60%", "setelah_tahun_1": rp(x), "untung_tahun_1": rp(x - m), "tahun_2": "turun 40%",
+                  "hilang_tahun_2": rp(x - y), "akhir": rp(y), "rata_rata_return": "10% per tahun (60 dikurangi 40, dibagi dua)", "tebakan": "naik 50% lalu turun 50%"},
+        "penjelasan": {
+            "inti": "Rata-rata untung 10% setahun bisa berarti uangmu berkurang, jadi yang ditanya hasil akhirnya, bukan rata-ratanya.",
+            "dugaan": "Naik 60% lalu turun 40% pasti masih untung, karena naiknya lebih besar.",
+            "contoh": f"{rp(m)} naik 60% jadi {rp(x)}, lalu turun 40% jadi {rp(y)}.",
+            "sebab": f"40% itu dipotong dari {rp(x)}, bukan dari modal awal, jadi yang hilang {rp(x - y)}, lebih besar dari untung tahun pertama {rp(x - m)}. "
+                     "Rata-rata hanya menghitung persennya, tidak melihat persen itu dari uang sebesar apa.",
+            "arti": "Klaim rata-rata untung belum menjawab apa-apa sebelum tahu uang di awal sekarang jadi berapa."},
+        "naskah_tetap": {
+            "adegan": [
+                ["Investasi ini untung rata-rata **10%** setahun.", "Anehnya, uang yang kamu titipkan malah **berkurang**. Kok bisa?"],
+                ["Misalnya kamu taruh **Rp100.000.000**.", "Tahun pertama naik **60%**, jadi **Rp160.000.000**.",
+                 "Tahun kedua turun **40%**. Kelihatannya masih untung, kan, karena naiknya lebih besar?"],
+                ["Tapi 40% itu dipotong dari uang yang sudah jadi **Rp160.000.000**, bukan dari modal awalmu.",
+                 "Jadi yang hilang **Rp64.000.000**, padahal untungmu tahun pertama cuma **Rp60.000.000**.",
+                 "Makanya uangmu sekarang tinggal **Rp96.000.000**."],
+                ["Terus, **10%** tadi dari mana? Dari 60 dikurangi 40, lalu dibagi dua tahun.",
+                 "Hitungannya benar, tapi cuma melihat **persennya**, bukan **uangnya**.",
+                 "Jadi kalau ada yang pamer rata-rata untung, tanya saja: uang di awal, sekarang **jadi berapa**?"],
+                ["Sekarang coba tebak: naik **50%** lalu turun **50%**, balik modal nggak? **Tulis di komen**."]],
+            "caption": "Untung rata-rata 10% setahun, tapi uangnya malah berkurang 😅\nKuncinya: persen turun dihitung dari uang yang sudah membesar.\n"
+                       "Naik 50% lalu turun 50%, balik modal nggak?\n\n#return #reksadana #keuanganpribadi #investasi #valuid",
+            "judul_cover": "Untung 10%, uang kok **berkurang**?"},
         "adegan": [
-            {"tpl": "hook", "data": {"kicker": "rata-rata return", "big": "+" + _p(rata), "sub": "tapi coba lihat saldonya"}, "n": 2, "warna": "emas",
-             "arah": "Kalimat 1: sebuah produk mengiklankan rata-rata return tinggi. Kalimat 2: tapi saldo nyatanya beda jauh, kok bisa?"},
-            {"tpl": "banding", "data": {"judul": "dua tahun", "rows": rows}, "n": 3, "warna": "emas",
-             "arah": "Tahun pertama naik, tahun kedua turun, rata-ratanya terlihat bagus. Sebut angkanya."},
-            {"tpl": "angka", "data": {"label": f"saldo akhir dari {rp_singkat(m)}", "nilai": akhir, "teks": rp(akhir), "fmt": "rp",
-                                      "sub": f"hasil majemuk {_p(maj, 1)} per tahun"},
-             "n": 3, "warna": "merah", "arah": "Saldo akhir dan hasil majemuk per tahun yang sebenarnya. Jelaskan: rata-rata biasa tidak sama dengan hasil yang kamu terima."},
-            {"tpl": "daftar", "data": {"judul": "yang harus ditanya", "items": [{"t": "Hasil majemuk (CAGR)"}, {"t": "Bukan rata-rata tahunan"},
-                                                                              {"t": "Turun terdalam berapa"}]},
-             "n": 3, "warna": "emas", "arah": "Tiga pertanyaan yang dipakai analis profesional untuk membaca klaim return. Tanpa angka baru, tanpa nasihat umum."},
-            _cta("Pernah lihat iklan return rata-rata tinggi?", "pernah"),
+            {"tpl": "hook", "data": {"kicker": "untung rata-rata", "big": "+10%", "sub": "tapi uangnya berkurang"}, "n": 2, "warna": "emas",
+             "arah": "Investasi yang rata-rata untung, tapi uangnya berkurang. Lalu tanya kok bisa."},
+            {"tpl": "banding", "data": {"judul": "perjalanan uangmu", "rows": hook}, "n": 3, "warna": "emas", "arah": "Modal, naik, lalu turun. Hasil akhirnya belum disebut."},
+            {"tpl": "banding", "data": {"judul": "40% dari yang mana?", "rows": potong}, "n": 3, "warna": "merah",
+             "arah": "Potongan 40% dihitung dari uang yang sudah membesar, jadi lebih besar dari untung tahun pertama."},
+            {"tpl": "daftar", "data": {"judul": "dua cara melihat", "ikon": "nomor", "items": [{"t": "Rata-rata: (60 - 40) / 2 = 10%"}, {"t": "Uang: Rp100 jt jadi Rp96 jt"},
+                                                                                             {"t": "Tanya: jadi berapa?"}]},
+             "n": 3, "warna": "emas", "arah": "Dari mana 10% berasal, kenapa menyesatkan, dan satu pertanyaan untuk membongkarnya."},
+            _cta("Naik 50% lalu turun 50%, balik modal nggak?", "balik / nggak"),
         ],
         "hashtag": ["#return", "#reksadana"] + HASHTAG,
     }
@@ -125,6 +153,11 @@ def jebakan_dividen(rng):
         "fakta": {"dividen_contoh_per_saham": rp(d), "harga_awal": rp(h0), "yield_awal": _p(y0), "harga_setelah_turun": rp(h1), "yield_baru": _p(y1),
                   "rumus": "dividend yield = dividen per saham / harga saham",
                   "catatan": "pada tanggal cum-ex dividen, harga saham biasanya turun kira-kira sebesar dividennya"},
+        "penjelasan": {"inti": "Dividend yield bisa naik bukan karena dividennya besar, tapi karena harga sahamnya jatuh.",
+                       "dugaan": "Yield tinggi berarti perusahaannya royal membagi uang.",
+                       "contoh": f"Saham harga {rp(h0)} membagi dividen {rp(d)}, yield {_p(y0)}. Harganya jatuh ke {rp(h1)}, dividen di hitungan tetap {rp(d)}, yield jadi {_p(y1)}.",
+                       "sebab": "Yield adalah dividen dibagi harga saham. Dividen yang dipakai dividen tahun lalu, jadi saat harga jatuh pembaginya mengecil dan yield membesar sendiri. Harga sering jatuh karena pasar memperkirakan laba turun, padahal dividen dibayar dari laba.",
+                       "arti": "Yield yang mendadak tinggi adalah pertanyaan soal laba tahun ini, bukan jawaban."},
         "adegan": [
             {"tpl": "hook", "data": {"kicker": "dividend yield", "big": _p(y1), "sub": "kenapa bisa setinggi ini?"}, "n": 2, "warna": "emas",
              "arah": "Kalimat 1: ada saham dengan dividend yield sangat tinggi. Kalimat 2: pertanyaan, dari mana angka itu datang?"},
@@ -153,6 +186,11 @@ def pajak_dividen(rng):
                   "syarat_bebas": "diinvestasikan di Indonesia paling lambat akhir Maret tahun berikutnya dan ditahan minimal 3 tahun pajak, lalu dilaporkan",
                   "contoh_bentuk_investasi": "saham, SBN, reksa dana, deposito, tabungan, emas batangan 99,99%",
                   "dasar": "UU PPh jo. UU HPP Pasal 4 ayat 3 dan Pasal 17 ayat 2c, PMK 18/2021"},
+        "penjelasan": {"inti": "Pajak dividen 10% bisa jadi nol kalau dividennya diinvestasikan lagi di Indonesia sesuai syarat.",
+                       "dugaan": "Dividen pasti dipotong pajak 10%.",
+                       "contoh": f"Dividen {rp(dv)}: kalau dipakai belanja, pajaknya {rp(p)} dan sisa {rp(dv - p)}; kalau diinvestasikan lagi sesuai syarat, utuh {rp(dv)}.",
+                       "sebab": "Aturannya mengecualikan dividen yang diputar lagi di dalam negeri: paling lambat akhir Maret tahun berikutnya, ditahan 3 tahun pajak, dan dilaporkan. Dividen tidak dipotong otomatis, jadi yang tidak memenuhi syarat harus menyetor sendiri.",
+                       "arti": "Yang menentukan pajaknya adalah apa yang dilakukan sesudah dividen masuk."},
         "adegan": [
             {"tpl": "hook", "data": {"kicker": "pajak dividen", "big": "10% atau 0%", "sub": "tergantung satu hal"}, "n": 2, "warna": "hijau",
              "arah": "Kalimat 1: dividen saham Indonesia kena pajak 10%. Kalimat 2: tapi banyak yang tidak tahu bisa nol."},
@@ -247,6 +285,11 @@ def urutan_return(rng):
         "_angka": {"m": m, "tarik": tarik, "r": r},
         "fakta": {"modal_contoh": rp(m), "tarik_per_tahun": rp(tarik), "return_5_tahun": "-20%, 0%, +10%, +10%, +20%",
                   "akhir_turun_di_awal": rp(a), "akhir_turun_di_akhir": rp(b), "selisih": rp(b - a)},
+        "penjelasan": {"inti": "Dua orang dengan hasil investasi yang sama bisa punya saldo akhir berbeda, hanya karena urutan naik-turunnya, kalau uangnya ditarik tiap tahun.",
+                       "dugaan": "Return yang sama pasti menghasilkan saldo yang sama.",
+                       "contoh": f"Dua orang mulai dengan {rp(m)} dan menarik {rp(tarik)} tiap tahun. Yang kena tahun jelek di awal berakhir {rp(a)}; yang kena di akhir berakhir {rp(b)}.",
+                       "sebab": "Yang kena turun di awal tetap harus menarik uang saat nilainya sedang jatuh. Uang yang sudah ditarik tidak ada lagi saat pasar naik, jadi tidak ikut pulih. Yang kena turun di akhir sudah sempat tumbuh dulu.",
+                       "arti": "Kalau uangnya dipakai rutin, seperti saat pensiun, tahun-tahun pertama jauh lebih menentukan daripada rata-rata returnnya."},
         "adegan": [
             {"tpl": "hook", "data": {"kicker": "return 5 tahun sama persis", "big": rp_singkat(b - a), "sub": "selisih saldo akhirnya"}, "n": 2, "warna": "emas",
              "arah": "Kalimat 1: dua orang dapat return yang sama persis lima tahun. Kalimat 2: saldo akhirnya beda jauh, kok bisa?"},
@@ -384,6 +427,11 @@ def pajak_jual_rugi(rng):
                   "pemungut": "penyelenggara bursa lewat perusahaan sekuritas saat penyelesaian transaksi, otomatis",
                   "kerugian": "tidak bisa dikompensasikan karena pajaknya final",
                   "dasar": "UU PPh Pasal 4 ayat 2, PP 41/1994 jo. PP 14/1997, Pasal 244 PMK 81/2024"},
+        "penjelasan": {"inti": "Jual saham rugi tetap kena pajak, karena pajaknya dihitung dari nilai jual, bukan dari untung.",
+                       "dugaan": "Pajak hanya diambil kalau untung.",
+                       "contoh": f"Beli {rp(beli)}, dijual {rp(rugi_jual)}, rugi {rp(rugi)}, tetap dipotong {rp(p_rugi)}. Kalau dijual {rp(untung_jual)}, untung {rp(untung)}, potongannya cuma {rp(p_untung)}.",
+                       "sebab": "Tarifnya 0,1% dari total uang hasil jual, dipotong otomatis di setiap penjualan. Sistemnya tidak melihat harga belimu, jadi tidak tahu kamu untung atau rugi.",
+                       "arti": "Sisi baliknya: saat untung besar, pajaknya tetap kecil karena dasarnya tetap nilai jual."},
         "adegan": [
             {"tpl": "hook", "data": {"kicker": "pajak jual saham", "big": "rugi tetap bayar", "sub": "kok bisa?"}, "n": 2, "warna": "merah",
              "arah": "Kalimat 1: jual saham dalam keadaan rugi, tetap dipotong pajak. Kalimat 2: pertanyaan kenapa, tanpa menjawab dulu."},
@@ -417,6 +465,11 @@ def pajak_reksadana(rng):
                   "pajak_bunga_deposito": "20%", "pajak_bunga_obligasi": "10%", "bunga_contoh": _p(kupon * 100, 1),
                   "bersih_deposito": _p(dep * 100, 1), "bersih_obligasi": _p(obl * 100, 1),
                   "lapor": "keuntungan reksa dana dilaporkan di SPT sebagai penghasilan bukan objek pajak"},
+        "penjelasan": {"inti": "Untung reksa dana memang tidak dipajaki saat kamu cairkan, tapi pajak bunganya sudah dibayar di dalam reksa dananya.",
+                       "dugaan": "Reksa dana sama sekali bebas pajak.",
+                       "contoh": f"Bunga contoh {_p(kupon * 100, 1)}: lewat deposito dipotong 20%, sisa {_p(dep * 100, 1)}; obligasi di dalam reksa dana dipotong 10%, sisa {_p(obl * 100, 1)}; saat unit dijual, 0% lagi.",
+                       "sebab": "Reksa dana menerima bunga obligasi yang sudah dipotong pajak, lalu nilai unitnya dihitung dari uang yang tersisa. Jadi yang kamu lihat di nilai unit sudah bersih.",
+                       "arti": "Pertanyaannya bukan bebas pajak atau tidak, tapi pajaknya dipotong di sebelah mana."},
         "adegan": [
             {"tpl": "hook", "data": {"kicker": "pajak reksa dana", "big": "0%?", "sub": "setengah benar"}, "n": 2, "warna": "hijau",
              "arah": "Kalimat 1: untung reksa dana tidak dipotong pajak saat dicairkan. Kalimat 2: tapi pajaknya sudah dibayar di tempat lain."},
@@ -435,6 +488,174 @@ def pajak_reksadana(rng):
     }
 
 
+# ------------------------------------------------------------------ 23 Des 2026: topik tingkat lanjut baru (pemilik: hindari yang cuma pengingat)
+# Semua angka hitungan kode atas contoh yang disebut sebagai contoh; tidak ada data pasar yang diklaim.
+def sering_menang(rng):
+    """Winrate vs besar menang/kalah (expectancy)."""
+    menang, u, r = rng.choice([(8, 500e3, 2.5e6), (9, 200e3, 2e6), (7, 1e6, 3e6)]); kalah = 10 - menang
+    tu, tr = menang * u, kalah * r; h = tu - tr  # 4 jt - 5 jt; 1,8 jt - 2 jt; 7 jt - 9 jt
+    rows = [{"label": f"{menang} kali untung", "nilai": tu, "teks": rp_label(tu), "warna": "hijau"},
+            {"label": f"{kalah} kali rugi", "nilai": tr, "teks": rp_label(tr), "warna": "merah", "sorot": True}]
+    return {
+        "topik": "sering_menang", "judul": f"{menang} dari 10 transaksi untung, tetap tekor",
+        "fakta": {"transaksi": "10 kali", "untung": f"{menang} kali, masing-masing {rp(u)}", "rugi": f"{kalah} kali, masing-masing {rp(r)}",
+                  "total_untung": rp(tu), "total_rugi": rp(tr), "hasil_bersih": "minus " + rp(-h)},
+        "penjelasan": {
+            "inti": "Sering untung tidak berarti menghasilkan, kalau sekali rugi jumlahnya jauh lebih besar daripada sekali untung.",
+            "dugaan": f"Orang yang benar {menang} dari 10 kali pasti cuan.",
+            "contoh": f"Seorang trader transaksi 10 kali. {menang} kali untung {rp(u)}, total {rp(tu)}. {kalah} kali rugi {rp(r)}, total {rp(tr)}. Hasilnya minus {rp(-h)}.",
+            "sebab": "Begitu untung sedikit ia cepat menjual karena takut hilang, tapi saat rugi ia menahan sambil berharap balik, jadi ruginya membesar. "
+                     "Akibatnya beberapa kerugian menghapus banyak kemenangan kecil.",
+            "arti": "Angka seberapa sering menang belum berarti apa-apa sebelum tahu rata-rata untung dan rata-rata ruginya."},
+        "adegan": [
+            {"tpl": "hook", "data": {"kicker": f"untung {menang} dari 10 kali", "big": "-" + rp_label(-h), "sub": "hasil akhirnya"}, "n": 2, "warna": "merah",
+             "arah": "Trader yang hampir selalu benar tapi uangnya berkurang. Tanya kok bisa."},
+            {"tpl": "banding", "data": {"judul": "10 transaksi", "rows": rows}, "n": 4, "warna": "emas",
+             "arah": "Ikuti transaksinya: untung berapa kali dan sebesar apa, rugi berapa kali dan sebesar apa, lalu totalnya."},
+            {"tpl": "daftar", "data": {"judul": "kenapa ruginya besar", "ikon": "nomor", "items": [{"t": "Untung sedikit: cepat dijual"}, {"t": "Rugi: ditahan, berharap balik"},
+                                                                                                  {"t": "Satu rugi hapus banyak untung"}]},
+             "n": 3, "warna": "merah", "arah": "Perilaku yang membuat rugi lebih besar dari untung."},
+            {"tpl": "hook", "data": {"kicker": "yang perlu ditanya", "big": "Rata-rata rugi", "sub": "bukan cuma seberapa sering menang"}, "n": 2, "warna": "emas",
+             "arah": "Cara membaca klaim akurasi: tanya besar untung dan besar rugi rata-ratanya."},
+            _cta("Kamu lebih sering menahan yang rugi atau yang untung?", "rugi / untung"),
+        ],
+        "hashtag": ["#trading", "#saham"] + HASHTAG,
+    }
+
+
+def per_puncak(rng):
+    """PER rendah di puncak laba siklus."""
+    harga, puncak, normal = rng.choice([(1000, 200, 40), (2000, 500, 100), (3000, 600, 150)])
+    p1, p2 = harga / puncak, harga / normal
+    rows = [{"label": "Laba puncak", "nilai": p1, "teks": f"{p1:.0f} kali laba", "warna": "hijau"},
+            {"label": "Laba normal", "nilai": p2, "teks": f"{p2:.0f} kali laba", "warna": "merah", "sorot": True}]
+    return {
+        "topik": "per_puncak", "judul": "Saham kelihatan paling murah justru saat paling mahal",
+        "fakta": {"harga_saham_contoh": rp(harga), "laba_per_saham_saat_puncak": rp(puncak), "harga_dibanding_laba_puncak": f"{p1:.0f} kali",
+                  "laba_per_saham_saat_normal": rp(normal), "harga_dibanding_laba_normal": f"{p2:.0f} kali", "istilah": "PER = harga saham dibagi laba per saham setahun"},
+        "penjelasan": {
+            "inti": "Saham komoditas bisa terlihat paling murah tepat ketika labanya sedang di puncak, karena laba itu tidak bertahan.",
+            "dugaan": "Harga cuma beberapa kali laba berarti sahamnya murah.",
+            "contoh": f"Saham perusahaan tambang contoh harganya {rp(harga)}. Saat harga tambang tinggi labanya {rp(puncak)} per saham, jadi harganya cuma {p1:.0f} kali laba. "
+                      f"Setelah harga tambang kembali normal, labanya {rp(normal)}, dan di harga yang sama jadi {p2:.0f} kali laba.",
+            "sebab": "Ukuran murah ini membagi harga saham dengan laba setahun terakhir. Saat laba sedang luar biasa besar, pembaginya besar, jadi hasilnya kecil dan terlihat murah. "
+                     "Pasar tahu laba itu sementara, makanya harga tidak ikut naik setinggi labanya.",
+            "arti": "Untuk usaha yang labanya naik-turun, bandingkan harga dengan laba di tahun biasa, bukan laba di tahun terbaiknya."},
+        "adegan": [
+            {"tpl": "hook", "data": {"kicker": "harga saham dibanding laba", "big": f"{p1:.0f} kali", "sub": "kelihatan murah banget"}, "n": 2, "warna": "emas",
+             "arah": "Saham yang kelihatan murah sekali, padahal bisa jadi mahal. Tanya kok bisa."},
+            {"tpl": "angka", "data": {"label": f"harga {rp(harga)}, laba per saham", "nilai": puncak, "teks": rp(puncak), "fmt": "rp", "sub": "saat harga tambang tinggi"}, "n": 3, "warna": "hijau",
+             "arah": "Perusahaan tambang contoh saat laba puncak: harga, laba per saham, dan hasil baginya."},
+            {"tpl": "banding", "data": {"judul": "harga sama, laba beda", "rows": rows}, "n": 3, "warna": "merah",
+             "arah": "Laba kembali normal, harga sama, sekarang jadi berapa kali laba. Jelaskan kenapa: pembaginya mengecil."},
+            {"tpl": "hook", "data": {"kicker": "bandingkan dengan", "big": "Laba tahun biasa", "sub": "bukan tahun terbaiknya"}, "n": 3, "warna": "emas",
+             "arah": "Kenapa pasar tidak menaikkan harga setinggi labanya, dan cara membacanya."},
+            _cta("Pernah beli saham karena kelihatan murah?", "pernah"),
+        ],
+        "hashtag": ["#saham", "#valuasi"] + HASHTAG,
+    }
+
+
+def laba_buyback(rng):
+    """Laba per saham naik tanpa laba naik."""
+    laba, n0, n1 = rng.choice([(100e9, 1000e6, 800e6), (60e9, 600e6, 500e6), (90e9, 900e6, 750e6)])
+    e0, e1 = laba / n0, laba / n1; naik = (e1 / e0 - 1) * 100
+    L = lambda v: f"{v / 1e6:.0f} juta lembar" if v < 1e9 else f"{v / 1e9:.0f} miliar lembar"
+    rows = [{"label": "Sebelum", "nilai": e0, "teks": rp(e0), "warna": "biru"}, {"label": "Sesudah", "nilai": e1, "teks": rp(e1), "warna": "emas", "sorot": True}]
+    return {
+        "topik": "laba_buyback", "judul": f"Laba per saham naik {naik:.0f}%, padahal labanya tidak naik",
+        "fakta": {"laba_perusahaan": f"Rp{laba / 1e9:.0f} miliar, tahun ini sama dengan tahun lalu", "jumlah_saham_awal": L(n0), "jumlah_saham_setelah_dibeli_kembali": L(n1),
+                  "laba_per_saham_awal": rp(e0), "laba_per_saham_baru": rp(e1), "kenaikan_laba_per_saham": f"{naik:.0f}%"},
+        "penjelasan": {
+            "inti": "Laba per saham bisa naik walau laba perusahaan tidak bertambah, karena jumlah sahamnya yang berkurang.",
+            "dugaan": "Laba per saham naik berarti usahanya makin untung.",
+            "contoh": f"Perusahaan contoh laba Rp{laba / 1e9:.0f} miliar dibagi {L(n0)}, jadi {rp(e0)} per saham. Lalu ia membeli kembali sahamnya sendiri dari pasar sampai tersisa {L(n1)}. "
+                      f"Labanya tetap, tapi sekarang jadi {rp(e1)} per saham, naik {naik:.0f}%.",
+            "sebab": "Laba per saham adalah laba dibagi jumlah saham. Kue labanya sama besar, orang yang membaginya lebih sedikit, jadi potongan tiap saham lebih besar. "
+                     "Uang untuk membeli saham itu keluar dari kas perusahaan.",
+            "arti": "Saat laba per saham naik, cek juga laba totalnya: ikut naik, atau cuma jumlah sahamnya yang turun."},
+        "adegan": [
+            {"tpl": "hook", "data": {"kicker": "laba per saham", "big": f"+{naik:.0f}%", "sub": "laba perusahaan: tetap"}, "n": 2, "warna": "emas",
+             "arah": "Laba per saham naik padahal perusahaan tidak makin untung. Tanya kok bisa."},
+            {"tpl": "angka", "data": {"label": f"laba dibagi {L(n0)}", "nilai": e0, "teks": rp(e0), "fmt": "rp", "sub": "laba per saham awal"}, "n": 3, "warna": "biru",
+             "arah": "Perusahaan contoh: laba total, jumlah saham, laba per saham."},
+            {"tpl": "banding", "data": {"judul": "laba per saham", "rows": rows}, "n": 4, "warna": "emas",
+             "arah": "Perusahaan membeli kembali sahamnya, jumlah saham berkurang, laba tetap, hasil baginya naik. Pakai perumpamaan kue."},
+            {"tpl": "daftar", "data": {"judul": "cek dua angka", "ikon": "nomor", "items": [{"t": "Laba total ikut naik?"}, {"t": "Atau jumlah saham turun?"}]}, "n": 2, "warna": "emas",
+             "arah": "Dari mana uangnya (kas perusahaan) dan cara membedakan dua sebab itu."},
+            _cta("Kamu biasanya lihat laba total atau laba per saham?", "total / per saham"),
+        ],
+        "hashtag": ["#buyback", "#saham"] + HASHTAG,
+    }
+
+
+def obligasi_turun(rng):
+    """Harga obligasi turun saat bunga pasar naik: nilai kini arus kas."""
+    k, y, n = rng.choice([(6, 8, 10), (6, 7, 10), (5, 7, 10)]); m = 100e6
+    harga = sum(m * k / 100 / (1 + y / 100) ** t for t in range(1, n + 1)) + m / (1 + y / 100) ** n
+    harga = round(harga / 1e6) * 1e6; hilang = m - harga
+    rows = [{"label": "Obligasi lama", "nilai": k, "teks": rp_label(m * k / 100) + "/tahun", "warna": "merah"},
+            {"label": "Obligasi baru", "nilai": y, "teks": rp_label(m * y / 100) + "/tahun", "warna": "hijau", "sorot": True}]
+    return {
+        "topik": "obligasi_turun", "judul": "Obligasi aman, kok nilainya turun?",
+        "fakta": {"obligasi_contoh": f"{rp(m)}, bunga tetap {k}% setahun, sisa {n} tahun", "bunga_diterima_per_tahun": rp(m * k / 100),
+                  "obligasi_baru_yang_terbit": f"bunga {y}% setahun", "bunga_obligasi_baru_per_tahun": rp(m * y / 100), "harga_jual_obligasi_lama": "sekitar " + rp(harga),
+                  "selisih_dari_modal": "sekitar " + rp(hilang), "saat_jatuh_tempo": f"uang pokok kembali {rp(m)}"},
+        "penjelasan": {
+            "inti": "Harga obligasi yang kamu pegang turun saat bunga di pasar naik, karena ada obligasi baru yang membayar lebih besar.",
+            "dugaan": "Bunganya tetap dan pembayarannya lancar, jadi nilainya tidak mungkin turun.",
+            "contoh": f"Kamu punya obligasi {rp(m)} dengan bunga {k}%, dapat {rp(m * k / 100)} setahun. Lalu terbit obligasi baru berbunga {y}%, yang memberi {rp(m * y / 100)} setahun. "
+                      f"Kalau punyamu mau dijual sekarang, harganya sekitar {rp(harga)}.",
+            "sebab": "Obligasi artinya meminjamkan uang dengan bunga tetap. Pembeli tidak mau membayar penuh untuk bunga yang lebih kecil kalau ada yang baru dengan bunga lebih besar, "
+                     "jadi punyamu hanya laku kalau didiskon.",
+            "arti": f"Ruginya nyata hanya kalau dijual sekarang; kalau dipegang sampai jatuh tempo dan penerbitnya membayar, pokok {rp(m)} kembali."},
+        "adegan": [
+            {"tpl": "hook", "data": {"kicker": "obligasi " + rp_singkat(m), "big": rp_label(harga), "sub": "harga kalau dijual sekarang"}, "n": 2, "warna": "merah",
+             "arah": "Obligasi yang bunganya lancar tapi harga jualnya turun. Tanya kok bisa."},
+            {"tpl": "banding", "data": {"judul": "bunga per tahun", "rows": rows}, "n": 4, "warna": "emas",
+             "arah": "Jelaskan obligasi itu meminjamkan uang; bunga punyamu, lalu obligasi baru dengan bunga lebih besar."},
+            {"tpl": "angka", "data": {"label": "harga jual obligasi lama", "nilai": harga, "teks": rp(harga), "fmt": "rp", "sub": "didiskon supaya ada yang mau"}, "n": 3, "warna": "merah",
+             "arah": "Kenapa pembeli minta diskon, lalu harga jualnya."},
+            {"tpl": "hook", "data": {"kicker": "dipegang sampai jatuh tempo", "big": rp_label(m), "sub": "pokoknya kembali"}, "n": 2, "warna": "hijau",
+             "arah": "Bedakan menjual sekarang dengan memegang sampai jatuh tempo."},
+            _cta("Baru tahu harga obligasi bisa turun?", "baru tahu"),
+        ],
+        "hashtag": ["#obligasi", "#sbn"] + HASHTAG,
+    }
+
+
+def rights_issue(rng):
+    """Harga teoretis setelah saham baru murah diterbitkan (1 saham lama dapat hak beli 1 saham baru)."""
+    lama, baru = rng.choice([(1000, 500), (2000, 1000), (800, 400)]); t = (lama + baru) / 2; turun = (1 - t / lama) * 100
+    rows = [{"label": "Saham lama", "nilai": lama, "teks": rp(lama), "warna": "biru"}, {"label": "Saham baru", "nilai": baru, "teks": rp(baru), "warna": "hijau"},
+            {"label": "Harga setelahnya", "nilai": t, "teks": rp(t), "warna": "emas", "sorot": True}]
+    return {
+        "topik": "rights_issue", "judul": f"Harga saham turun {turun:.0f}% padahal tidak ada kabar buruk",
+        "fakta": {"harga_saham_contoh": rp(lama), "hak": "tiap 1 saham lama boleh membeli 1 saham baru", "harga_saham_baru": rp(baru), "harga_teoretis_setelahnya": rp(t),
+                  "penurunan": f"{turun:.0f}%", "istilah": "rights issue = perusahaan menjual saham baru ke pemegang saham lama",
+                  "kalau_ikut": f"modal {rp(lama + baru)} jadi 2 saham senilai {rp(2 * t)}", "kalau_haknya_dibiarkan": f"1 saham {rp(lama)} jadi senilai {rp(t)}"},
+        "penjelasan": {
+            "inti": "Saat perusahaan menjual saham baru dengan harga murah, harga saham lama ikut turun menyesuaikan, dan yang rugi adalah yang membiarkan haknya hangus.",
+            "dugaan": "Harga turun drastis pasti karena perusahaannya bermasalah.",
+            "contoh": f"Harga saham {rp(lama)}. Tiap 1 saham boleh membeli 1 saham baru di harga {rp(baru)}. Setelah itu ada saham seharga {rp(lama)} dan {rp(baru)}, rata-ratanya {rp(t)}.",
+            "sebab": f"Saham lama dan baru haknya sama, jadi harganya harus bertemu di tengah. Yang ikut membeli keluar {rp(lama + baru)} untuk dua saham senilai {rp(2 * t)}, impas. "
+                     f"Yang tidak ikut dan membiarkan haknya hangus tetap punya satu saham, tapi nilainya sekarang {rp(t)}.",
+            "arti": "Hak itu ada nilainya: ditebus atau dijual, jangan disangka cuma pemberitahuan."},
+        "adegan": [
+            {"tpl": "hook", "data": {"kicker": "harga saham", "big": f"-{turun:.0f}%", "sub": "tanpa kabar buruk"}, "n": 2, "warna": "merah",
+             "arah": "Harga turun dalam sehari padahal perusahaannya baik-baik saja. Tanya kok bisa."},
+            {"tpl": "banding", "data": {"judul": "harga bertemu di tengah", "rows": rows}, "n": 4, "warna": "emas",
+             "arah": "Perusahaan menjual saham baru lebih murah ke pemegang lama; harga lama, harga baru, lalu harga setelahnya dan kenapa."},
+            {"tpl": "daftar", "data": {"judul": "dua orang, dua hasil", "ikon": "nomor", "items": [{"t": f"Ikut: {rp(lama + baru)} jadi {rp(2 * t)}"}, {"t": f"Hangus: {rp(lama)} jadi {rp(t)}"}]},
+             "n": 3, "warna": "emas", "arah": "Yang ikut membeli impas, yang membiarkan haknya hangus rugi, dan sebabnya."},
+            {"tpl": "hook", "data": {"kicker": "namanya", "big": "Rights issue", "sub": "haknya punya nilai"}, "n": 2, "warna": "hijau",
+             "arah": "Baru sebut istilahnya, lalu artinya saat dapat pemberitahuan seperti ini."},
+            _cta("Pernah dapat hak seperti ini lalu dibiarkan?", "pernah"),
+        ],
+        "hashtag": ["#rightsissue", "#saham"] + HASHTAG,
+    }
+
+
 def _bungkus(f):
     def g(rng):
         b = f(rng)
@@ -448,5 +669,7 @@ def _bungkus(f):
 _DASAR = {"volatility_drag": volatility_drag, "rata_rata_semu": rata_rata_semu, "biaya_kecil": biaya_kecil, "jebakan_dividen": jebakan_dividen,
            "pajak_dividen": pajak_dividen, "pinjol_setahun": pinjol_setahun, "deposito_riil": deposito_riil, "urutan_return": urutan_return,
            "desember_ihsg": desember_ihsg, "trading_ai": trading_ai,
-           "pajak_jual_rugi": pajak_jual_rugi, "pajak_reksadana": pajak_reksadana}
+           "pajak_jual_rugi": pajak_jual_rugi, "pajak_reksadana": pajak_reksadana,
+           "sering_menang": sering_menang, "per_puncak": per_puncak, "laba_buyback": laba_buyback, "obligasi_turun": obligasi_turun,
+           "rights_issue": rights_issue}
 PEMBUAT = {k: _bungkus(v) for k, v in _DASAR.items()}

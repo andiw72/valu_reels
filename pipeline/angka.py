@@ -177,7 +177,7 @@ def bulatkan_bahan(b):
         if isinstance(x, dict):
             return {k: (v if k in ("tpl", "warna", "kode", "fmt") else jalan(v)) for k, v in x.items()}
         return x
-    for k in ("fakta", "adegan", "judul"):
+    for k in ("fakta", "adegan", "judul", "penjelasan"):
         if k in b:
             b[k] = jalan(b[k])
     return b

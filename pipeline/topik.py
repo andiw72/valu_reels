@@ -796,7 +796,9 @@ TOPIK.update(aturan_main.PEMBUAT)
 KATEGORI_BARU.update(aturan_main.KAT)
 # topik pemula yang tidak lagi diputar otomatis (masih bisa dipaksa lewat antrean/jadwal)
 PEMULA = {"dana_darurat", "checklist", "anggaran_503020", "target_tabungan", "jajan_harian", "gaji_habis", "langganan", "mitos_fakta",
-          "mulai_umur", "inflasi", "harga_waktu", "untung_jualan", "gaji_pertama"}
+          "mulai_umur", "inflasi", "harga_waktu", "untung_jualan", "gaji_pertama",
+          # 23 Des 2026 (pemilik): basic menabung, investasi, cicilan, pinjol = cuma pengingat, bukan pelajaran baru
+          "cicilan_flat", "kpr_tenor", "kartu_kredit", "andai_nabung", "pinjol_setahun", "deposito_riil", "biaya_kecil"}
 
 
 TOKOH = [  # persona cerita (fiktif); kerja dipilih sesuai topik
@@ -931,7 +933,7 @@ def jadikan_cerita(b, rng):
     return b
 
 
-PENJELAS = (" Lalu tambah 1 kalimat penjelas: kenapa ini penting atau contoh sehari-hari yang kebayang, tanpa angka baru.")
+PENJELAS = (" Lalu tambah 1 kalimat sebab-akibat: KENAPA angkanya begitu, tanpa angka baru.")
 
 
 def perpanjang(b):
@@ -940,9 +942,9 @@ def perpanjang(b):
     for a in b["adegan"]:
         if a["tpl"] != "cta" and not a.get("pas"):
             a["n"] += 1; a["arah"] += PENJELAS
-    ins = {"tpl": "hook", "data": {"kicker": "intinya", "big": "Simpan ini."}, "n": 3, "warna": "biru",
-           "arah": ("Tiga kalimat insight penutup tanpa angka baru: 1) kesalahan yang paling sering terjadi soal topik ini, "
-                    "2) satu kebiasaan kecil yang bisa langsung dicoba minggu ini, 3) kenapa ini berpengaruh besar dalam jangka panjang.")}
+    ins = {"tpl": "hook", "data": {"kicker": "intinya", "big": "Jadi begini."}, "n": 2, "warna": "biru",
+           "arah": ("Dua kalimat tanpa angka baru: 1) jawaban atas pertanyaan di awal beserta sebab utamanya, "
+                    "2) satu hal yang kalau berubah akan mengubah jawaban itu. Bukan nasihat umum.")}
     i = next((j for j, a in enumerate(b["adegan"]) if a["tpl"] == "cta"), len(b["adegan"]))
     b["adegan"].insert(i, ins)
     return b
@@ -978,9 +980,9 @@ def buat(nama, seed, visual="cerita", **kw):
     if not b.get("sinema") and not b.get("tier") and not b.get("tangga") and nama in PANJANG:  # adegan sinema/kasta sudah disusun lengkap (jumlah adegan = jumlah gambar)
         b = perpanjang(b)
     import aturan  # aturan per segmen (kategori -> subjenis), belajar sendiri dari data (pipeline/aturan.py)
-    if nama not in PANJANG:
+    if nama not in PANJANG and not b.get("penjelasan"):  # topik berkerangka: jumlah kalimat mengikuti penjelasan (23 Des 2026)
         b = pangkas(b, aturan.kalimat_maks(nama) or MAKS_KALIMAT)
-    b["aturan_segmen"] = aturan.blok(nama)
+    b["aturan_segmen"] = "" if b.get("penjelasan") else aturan.blok(nama)
     at = aturan.jelajah(aturan.aturan(nama), seed)
     b["kata_maks"] = at["kata"]; b["kata1"] = min(8, at["kata"])
     import random as _r
@@ -1008,6 +1010,10 @@ def buat(nama, seed, visual="cerita", **kw):
     if at["subjenis"] == "daging_pajak" and _r.Random(seed * 31 + 7).random() < 0.5:
         _tetap = {"struktur": "mitos_fakta"}
     b["variasi"] = variasi.pilih(seed, _riw, _tetap, garam=nama)
+    if b.get("penjelasan"):  # struktur sudah ditentukan kerangka; resep gaya hanya memutus penjelasan (23 Des 2026)
+        b["variasi"].update({"struktur": "kerangka"})
+        for _k in ("pemicu", "belokan", "pembuka", "penutup"):
+            b["variasi"].pop(_k, None)
     b["aturan_segmen"] += " " + variasi.arah(b["variasi"], bedah=nama in PANJANG or bool(b.get("tangga") or b.get("dunia")))  # tangga: alur babak tetap (ikut gerak layar)
     if os.environ.get("VISUAL") and "kasta" not in at["visual"]:  # uji: paksa gaya (workflow uji-reel input visual)
         vis = os.environ["VISUAL"]

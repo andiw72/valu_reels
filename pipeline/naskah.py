@@ -8,6 +8,7 @@ import re
 import angka
 import gemini
 import hook
+import paham
 
 
 def _diag():
@@ -21,8 +22,10 @@ def _diag():
         return 8, 12
 
 
-_K1, _KN = _diag()
+# 23 Des 2026: batas 10-12 kata membuat kalimat pecah dan sebab-akibat hilang (keluhan pemilik). Diagnosa tidak lagi boleh menyempitkan di bawah ini.
+_K1, _KN = (max(a, b) for a, b in zip(_diag(), (10, 16)))
 K1, KN = _K1, _KN
+MAKS_HURUF = 115   # per kalimat; reel tanpa suara (teks dibaca di layar) tetap 70
 
 GAYA_HOOK = {
     "angka": "Kalimat pertama langsung menyebut angka paling mengejutkan dari fakta.",
@@ -61,103 +64,77 @@ LABEL_KARTU = ["lolos cek", "level biasa", "laba normal ("]  # label kartu yang 
 LARANG_SAHAM = ["beli", "jual", "murah", "mahal", "rekomendasi", "undervalued", "overvalued", "target harga", "saatnya", "borong"]
 
 
-def prompt(bahan, gaya, playbook=""):
-    K1, KN = min(_K1, bahan.get("kata1", _K1)), min(_KN, bahan.get("kata_maks", _KN))  # batas per segmen (aturan.py) tidak melebihi diagnosa
-    rencana = [{"adegan": i + 1, "template": a["tpl"], "jumlah_kalimat": a["n"], "arahan": a["arah"]} for i, a in enumerate(bahan["adegan"])]
-    return f"""Kamu penulis naskah Reels Instagram keuangan pribadi berbahasa Indonesia untuk akun edukasi tanpa wajah.
-Gaya: santai, energik, seperti teman yang jago keuangan bercerita. Pakai "kamu". Kalimat pendek, mudah diucapkan, enak didengar.
-Penonton: semua kalangan Indonesia (pekerja muda sampai orang tua). Tujuan: penonton bertahan sampai akhir, menyimpan, membagikan,
-dan berkomentar. Tiru struktur Reels keuangan yang viral: pembuka yang bikin penasaran atau sedikit mengejutkan, "open loop"
-(janji jawaban), jawaban jelas sebelum detik ke-10, lalu satu insight yang layak disimpan.
-Bahasa ENTENG untuk di-scroll (pemilik 12 Des 2026: jangan seperti kuliah ekonomi): seperti ngobrol dengan teman, satu ide per
-kalimat, pakai contoh sehari-hari (gaji, jajan, cicilan, saldo e-wallet). Hindari istilah teknis; kalau terpaksa, langsung pakai
-padanan sehari-hari. Jangan menumpuk angka: maksimal satu angka per kalimat, sebut angka bulat seperti di FAKTA dengan kata
-"sekitar" bila itu hasil pembulatan.
-Ilmunya tetap berbobot: tiap reel harus meninggalkan satu insight yang berguna dan bisa langsung dipraktikkan.
+def _tanpa_suara(bahan):
+    return (bahan.get("pembawaan") or {}).get("suara") == "musik"
+
+
+def prompt(bahan, gaya, playbook="", kerangka=None):
+    """Ditulis ulang 23 Des 2026: versi lama menumpuk belasan aturan gaya yang saling bertabrakan, sehingga model mengejar gaya dan lupa
+    menjelaskan. Sekarang urutannya: kerangka penjelasan, cara menjelaskan, contoh, baru batasan."""
+    KN = min(_KN, bahan.get("kata_maks", _KN)) if _tanpa_suara(bahan) else _KN
+    rencana = [{"adegan": i + 1, "di_layar": _layar(a), "kira_kira_kalimat": a["n"], "arahan": a["arah"]} for i, a in enumerate(bahan["adegan"])]
+    return f"""Kamu menulis narasi video pendek keuangan berbahasa Indonesia. Tugas utamamu MENJELASKAN: orang yang mendengar sekali, sambil scroll, harus bisa
+menceritakan ulang isinya dan alasannya ke teman. Isinya boleh tingkat lanjut, bahasanya harus seringan obrolan.
 
 TOPIK: {bahan['judul']}
-FAKTA (satu-satunya sumber angka; tulis angka PERSIS seperti di sini, boleh versi singkat yang juga ada di sini):
+
+KERANGKA PENJELASAN (tulang punggung; semua kalimat harus melayani ini):
+{paham.teks(kerangka) if kerangka else '-'}
+
+FAKTA (satu-satunya sumber angka; tidak semua harus dipakai):
 {json.dumps(bahan['fakta'], ensure_ascii=False, indent=1)}
 
-GAYA HOOK: {GAYA_HOOK[gaya]} (Bila arahan adegan 1 menentukan kalimat pembuka atau premis, ikuti arahan itu, bukan gaya hook ini.)
-{hook.blok(gaya=gaya)}
+CARA MENJELASKAN (paling penting):
+1. Satu video, satu gagasan. Fakta yang tidak membantu INTI ditinggalkan.
+2. Kalimat pertama menyebut kejadian yang aneh atau bertentangan dengan dugaan, dan sudah bisa dimengerti tanpa konteks. Kalimat kedua memperjelas keanehannya.
+   Penonton harus tahu ini soal apa dalam dua kalimat.
+3. Pakai SATU contoh dan ikuti dari awal sampai akhir. Tiap angka diperkenalkan dulu itu angka apa, dari mana, baru disebut. Sesudah kejadian, sebut hasilnya.
+4. Jawab "kok bisa?" secara tersurat, dengan kata seperti karena, makanya, akibatnya, jadi. Jangan melompati langkah: kalau A membuat C lewat B, sebut B.
+5. Istilah asing hanya bila perlu, dan artinya disebut lebih dulu ("untung per lembar saham, namanya EPS"). Paling banyak satu istilah baru per video.
+6. Tiap kalimat menyambung dari kalimat sebelumnya. "Ini" dan "itu" harus jelas menunjuk apa. Jangan ada kalimat pengisi ("bagian ini sering kelewat",
+   "masalahnya belum selesai") atau daftar yang muncul tiba-tiba.
+7. Penutup menjawab keanehan di awal dalam satu kalimat, lalu apa artinya saat penonton bertemu kasus serupa. Bukan nasihat umum.
+8. Penonton sudah paham dasar menabung, investasi, cicilan. Jangan ajari itu.
 
-PEMBAWAAN SINEMATIK (standar pemilik 12 Des 2026: draf "nabung sejak lahir"): video menampilkan gambar realistis per adegan.
-Bertutur seperti narator film pendek yang hangat: ajak penonton membayangkan satu orang atau satu tempat ("Coba bayangkan...",
-"Sekarang lihat..."), bangun suasana dengan detail kecil yang bisa dirasakan (suara celengan, struk belanja, antrean SPBU),
-lalu masuk ke angka. Alur seperti cerita: awal yang memancing rasa ingin tahu, tengah yang menanjak, belokan, akhir yang hangat
-dan meninggalkan satu kalimat yang layak disimpan. Bahasa sehari-hari yang enak didengar, bukan bahasa laporan.
-{('NADA: ' + bahan['nada']) if bahan.get('nada') else ''}
-Kalimat pertama maksimal {K1} kata dan harus membuat penasaran dalam 1 detik.
+CONTOH GAYA (topik lain; tiru cara menjelaskannya, JANGAN salin kalimatnya):
+Buruk: "Stok turun 30%. Harga naik 50%. Pendapatan justru naik. Kelangkaan itu menguntungkan. Cek pasokanmu."
+Baik: "Petani cabai ini gagal panen, tapi uangnya malah lebih banyak. Biasanya dia panen 10 karung dan laku satu juta per karung. Tahun ini hujan merusak
+kebunnya, sisanya cuma 7 karung. Masalahnya, kebun orang lain juga rusak, jadi cabai langka dan pembeli berebut. Harganya naik jadi dua juta per karung.
+Makanya 7 karung itu menghasilkan lebih banyak uang daripada 10 karung tahun lalu."
+Bedanya: yang baik punya pelaku, urutan kejadian, dan alasan di setiap perubahan.
 
-STRUKTUR WAJIB (4 langkah retensi, bahan belajar pemilik 11 Des 2026; ikuti rencana adegan, jangan menambah angka):
-1. STAKES: dalam 3 detik pertama jelas siapa/apa yang dipertaruhkan (uang, waktu, atau tenggat) dan kenapa penting.
-2. PERTANYAAN BESAR: satu pertanyaan yang terasa dekat dengan penonton dan baru terjawab di akhir; buat penonton peduli dan penasaran.
-3. BELOKAN: biarkan penonton menebak satu arah, lalu tunjukkan fakta yang tidak terduga atau kontras dengan tebakan itu.
-4. RE-HOOK: kira-kira tiap 20-25 detik (tiap ~{REHOOK_KATA} kata narasi) buka alasan baru untuk terus menonton dengan kalimat
-   pembuka loop seperti "Tapi ternyata...", "Masalahnya belum selesai...", "Nah, bagian ini yang sering kelewat...".
-
-STRUKTUR CORONG (bawaan SEMUA kategori sejak 13 Des 2026, belajar dari reel BUVA; berlaku sampai pemilik merevisi kategori itu):
-- Satu pertanyaan utama di hook. Semua adegan sesudahnya adalah langkah yang menjawab pertanyaan itu, mengerucut ke SATU angka atau
-  kesimpulan inti yang langsung ditangkap penonton.
-- Tiap adegan: satu angka utama dan satu perumpamaan sehari-hari. Fakta pendukung hanya yang menjelaskan kesimpulan inti; sisanya lewati.
-- Bila ada dua angka yang terkesan bertentangan, utamakan angka inti dan jelaskan yang lain sebagai pembanding singkat, atau lewati.
-- Penutup menjawab pertanyaan hook dengan jelas dalam satu kalimat, baru ajakan komentar. Bahasa ringan, langsung ke inti.
-
-DAGING, BUKAN NORMATIF (pemilik 17 Des 2026: konten terlalu sering berakhir di nasihat umum yang semua orang sudah tahu):
-- Penonton sasaran: orang yang sudah paham dasar. Jangan ajari hal pemula (sisihkan tabungan, punya dana darurat, diversifikasi,
-  jangan taruh telur di satu keranjang, investasi jangka panjang, kenali profil risiko, jangan FOMO, kelola keuangan dengan bijak).
-- Tiap naskah wajib punya SATU fakta yang berlawanan dengan intuisi atau jarang diketahui (mekanisme, aturan, angka mengejutkan) yang
-  diambil dari FAKTA, lalu dijelaskan sebab-akibatnya dengan bahasa simpel ("kenapa X, padahal Y").
-- Penutup = implikasi atau temuan yang membuat penonton berpikir ulang (sudut pandang analis), BUKAN nasihat atau tips umum.
-- Istilah lanjutan (yield, CAGR, bunga riil, volatility drag, window dressing, burden sharing, crowding out, dll.) boleh dipakai bila
-  langsung diterjemahkan dengan satu perumpamaan sehari-hari.
-
-RENCANA ADEGAN (ikuti jumlah kalimat per adegan dengan tepat):
+ADEGAN (narasi mengikuti yang tampil di layar; jumlah kalimat boleh beda satu-dua asal jelas; arahan yang bertabrakan dengan kerangka diabaikan):
 {json.dumps(rencana, ensure_ascii=False, indent=1)}
 
-ATURAN KALIMAT:
-- Tiap kalimat 3 sampai {KN} kata, maksimal 65 karakter, satu ide, tata bahasa wajar seperti diucapkan orang Indonesia sehari-hari.
-  Contoh pembuka yang baik: "Fajar jajan online **Rp30 ribu** tiap hari." Contoh buruk: "Jajan online Rp30 ribu Fajar kecil tapi membengkak."
-- Hindari kata yang mudah salah dengar saat diucapkan cepat; pilih kata sederhana.
-- Tandai 1 sampai 3 kata kunci per kalimat dengan **tebal** (misalnya angka penting).
-- Angka hanya dari FAKTA. Jangan membuat angka, persen, tahun, atau nominal baru. Bilangan kecil 1 sampai 12 untuk urutan boleh.
-- Tulis angka dengan format Indonesia seperti di FAKTA (Rp8.124.000, Rp2,1 juta, 16,7 tahun, 6%).
-- Dilarang menyebut merek, aplikasi, situs, link, atau "link di bio". Dilarang menjanjikan hasil.
-- Jangan pakai emoji di kalimat.
-BAHASA MANUSIA (hindari pola khas tulisan AI; ini menambah, tidak mengganti aturan di atas):
-- Sampaikan fakta langsung. Jangan pola "bukan X, tapi Y" atau "tidak hanya X, tapi juga Y" lebih dari sekali per naskah.
-- Jangan pepatah yang terdengar dalam tapi kosong, jangan kalimat penutup dramatis satu-dua kata, jangan tiga hal berderet
-  hanya demi irama.
-- Jangan mulai kalimat berturut-turut dengan kata yang sama. Jangan menumpuk penguat ("sangat", "benar-benar", "luar biasa").
-- Jangan kata klise AI: krusial, esensial, menyelami, lanskap, di era, mari kita, perlu diingat, pada akhirnya, menariknya,
-  tak dapat dipungkiri. Jangan bahasa jualan. Jangan "para ahli bilang" tanpa nama sumber dari FAKTA.
-- Tebal hanya untuk angka atau kata kunci, bukan hiasan.
-- Pembuka loop dan "Coba bayangkan" dari aturan di atas tetap dipakai; itu bukan pola AI.
-BERCERITA, BUKAN MEMBACA KARTU (pemilik 13 Des 2026, evaluasi reel AADI):
-- Rencanakan naskah sebagai satu cerita utuh: HOOK (adegan 1: satu pertanyaan atau kejutan yang membuat penasaran), ISI (tiap adegan
-  menjawab sebagian dan memancing adegan berikutnya, sebab-akibat jelas), PENUTUP (kesimpulan satu kalimat yang menjawab hook, lalu ajakan).
-- Kalimat pertama tiap adegan menyambung dari adegan sebelumnya ("Nah, laba sebesar itu ternyata...", "Uang masuknya pun..."), bukan mulai baru.
-- Kalimat lengkap dengan subjek, predikat, dan imbuhan yang benar (me-, ber-, di-, ter-, -kan, -nya), seperti orang Indonesia bercerita.
-  Contoh buruk: "Laba level biasa." Contoh baik: "Labanya sekarang berada di level biasa, tidak sedang di puncak."
-- JANGAN menyalin label kartu atau data apa adanya ("level biasa", "lolos cek", "0,75x laba normal", "kas operasi 1,1x laba bersih");
-  terjemahkan jadi arti dan akibatnya bagi perusahaan dan pemegang saham. Angkanya boleh tetap disebut ("0,75 kali"), tapi dibungkus
-  penjelasan: "laba tahun ini sekitar 0,75 kali laba normalnya, jadi bisnisnya sedang tidak di puncak".
-ISTILAH TERKUNCI (jangan diganti padanan yang mengubah makna): "harga wajar" (hitungan valu.id; JANGAN sebut "wajar model"),
-"rata-rata pasar menilai 5 tahun ke belakang" (untuk angka wajar band/riwayat 5 tahun; JANGAN sebut "wajar band" atau "wajar riwayat"),
-"laba normal", nama sumber data. JANGAN memakai kata "kartu" di narasi (sebut "harga wajar" atau "datanya").
-Boleh disederhanakan hanya bila maknanya tetap sama.
-{('VARIASI: video ini harus terasa beda dari video bedah saham sebelumnya. JANGAN mengulang kalimat, perumpamaan, atau pola pembuka '
-  'dan penutup berikut (maksud penyampaian tetap sama, susunan kata dan contoh harus baru):' + chr(10) + chr(10).join('- ' + x for x in bahan['hindari_kalimat'][-60:])) if bahan.get('hindari_kalimat') else ''}
+NADA: {bahan.get('nada') or 'santai dan percaya diri, seperti teman yang paham pasar sedang bercerita. Pakai "kamu".'}
+GAYA PEMBUKA: {GAYA_HOOK[gaya]} (Kalau bertabrakan dengan kerangka atau arahan adegan 1, ikuti kerangka.)
 {bahan.get('aturan_segmen', '')}
-{('CATATAN DARI DATA PERFORMA SEBELUMNYA:' + chr(10) + playbook) if playbook else ''}
+{('CATATAN PERFORMA (abaikan bila membuat naskah kurang jelas):' + chr(10) + playbook) if playbook else ''}
+{('JANGAN mengulang kalimat atau perumpamaan dari video sebelumnya ini:' + chr(10) + chr(10).join('- ' + x for x in bahan['hindari_kalimat'][-40:])) if bahan.get('hindari_kalimat') else ''}
 
-CAPTION: 2 sampai 4 baris pendek (boleh 1 sampai 2 emoji), baris terakhir pertanyaan ajakan komentar, lalu hashtag:
-{' '.join(bahan['hashtag'])}. Tanpa disclaimer, catatan sumber data, atau "bukan rekomendasi" (pemilik 13 Des 2026). Angka di caption juga hanya dari FAKTA.
+BATASAN KERAS:
+- Kalimat pertama maksimal {K1} kata. Kalimat lain maksimal {KN} kata, lengkap dengan subjek dan predikat, enak diucapkan. Variasikan panjangnya.
+- Angka hanya dari FAKTA, ditulis persis formatnya. Paling banyak dua angka per kalimat. Bilangan 1 sampai 12 untuk urutan boleh.
+- Tandai 1 sampai 2 kata kunci per kalimat dengan **tebal**.
+- Tanpa emoji, merek, aplikasi, situs, atau link. Tanpa janji hasil, tanpa ajakan transaksi.
+- Tanpa klise: krusial, esensial, di era, mari kita, perlu diingat, pada akhirnya, menariknya, tidak hanya X tapi juga Y.
+- Istilah tetap: "harga wajar" (bukan "wajar model"), "rata-rata pasar menilai 5 tahun ke belakang", "laba normal". Jangan sebut kata "kartu".
 
-JUDUL COVER: 3 sampai 6 kata, bikin penasaran, satu kata kunci boleh **tebal**, angka hanya dari FAKTA.
+CAPTION: 2 sampai 4 baris pendek (boleh 1 emoji). Baris pertama menyebut keanehannya dengan jelas. Baris terakhir satu pertanyaan. Lalu hashtag:
+{' '.join(bahan['hashtag'])}. Tanpa disclaimer atau sumber. Angka hanya dari FAKTA.
+JUDUL COVER: 3 sampai 6 kata yang langsung bisa dimengerti, satu kata kunci boleh **tebal**, angka hanya dari FAKTA.
 
-Jawab JSON saja: {{"adegan": [["kalimat 1", "kalimat 2"], ...], "caption": "...", "judul_cover": "...", "pola_hook": "P.."}}"""
+Jawab JSON saja: {{"adegan": [["kalimat 1", "kalimat 2"], ...], "caption": "...", "judul_cover": "..."}}"""
+
+
+def _layar(a):
+    """Ringkasan isi layar adegan supaya narasi menjelaskan yang sedang terlihat."""
+    d = a.get("data") or {}
+    if d.get("rows"):
+        return f"{d.get('judul', '')}: " + "; ".join(f"{r.get('label')} = {r.get('teks')}" for r in d["rows"])
+    if d.get("items"):
+        return f"{d.get('judul', '')}: " + "; ".join(str(x.get("t")) for x in d["items"])
+    return " ".join(str(d[k]) for k in ("kicker", "label", "big", "teks", "sub", "tanya") if d.get(k)) or "gambar suasana"
 
 
 def izin(bahan):
@@ -182,18 +159,18 @@ def periksa(bahan, hasil):
     # tidak lebih dari jumlah rencana + 2, karena batas kata pendek per segmen membuat Gemini memecah ide (uji berita_makro gagal 4x).
     ketat = bahan["topik"] in ("harga_wajar", "bedah_kilat")
     rencana_n = sum(a["n"] for a in bahan["adegan"])
-    if not ketat and isinstance(ad, list) and all(isinstance(ks, list) for ks in ad) and sum(len(ks) for ks in ad) > rencana_n + 2:
-        salah.append(f"total kalimat maksimal {rencana_n + 2}")
+    if not ketat and isinstance(ad, list) and all(isinstance(ks, list) for ks in ad) and sum(len(ks) for ks in ad) > rencana_n + 3:
+        salah.append(f"total kalimat maksimal {rencana_n + 3}")
     for i, (a, ks) in enumerate(zip(bahan["adegan"], ad)):
-        if not isinstance(ks, list) or (len(ks) != a["n"] if ketat else not (1 <= len(ks) <= a["n"] + 1)):
-            salah.append(f"adegan {i + 1} harus tepat {a['n']} kalimat")
+        if not isinstance(ks, list) or (len(ks) != a["n"] if ketat else not (1 <= len(ks) <= a["n"] + 2)):
+            salah.append(f"adegan {i + 1} harus {a['n']} kalimat" + ("" if ketat else " (boleh lebih satu atau dua)"))
             continue
         for k in ks:
             polos = k.replace("**", "")
             uji = polos
             for w in BOLEH_SAHAM:
                 uji = re.sub(w, " ", uji, flags=re.I)
-            if len(polos) > 70 or len(polos.split()) < 2:
+            if len(polos) > (70 if _tanpa_suara(bahan) else MAKS_HURUF) or len(polos.split()) < 2:
                 salah.append(f"kalimat terlalu panjang/pendek: {polos!r}")
             if k.count("**") % 2:
                 salah.append(f"tanda ** tidak berpasangan: {k!r}")
@@ -205,9 +182,9 @@ def periksa(bahan, hasil):
                 salah.append(f"emoji di kalimat: {polos!r}")
             for v in angka.angka_sah(polos, z):
                 salah.append(f"angka {angka.num(v, 2)} tidak ada di FAKTA: {polos!r}")
-    if ad and ad[0] and len(ad[0][0].replace("**", "").split()) > K1 + 1:
+    if ad and ad[0] and len(ad[0][0].replace("**", "").split()) > K1 + 2:
         salah.append(f"kalimat pertama lebih dari {K1} kata")
-    salah += cek_rehook(ad)
+    # cek_rehook tidak dipakai lagi (23 Des 2026): memaksa kalimat pengisi yang memutus penjelasan
     salah += cek_manusiawi(ad)
     salah += cek_normatif(ad, bahan)
     jc = (hasil.get("judul_cover") or "").replace("**", "")
@@ -284,8 +261,21 @@ def _tanya_besar(p, tunggu=[480]):
     return gemini.tanya(p, as_json=True, temperature=0.8)
 
 
-def tulis(bahan, gaya, playbook="", coba=4):
-    p = prompt(bahan, gaya, playbook); catatan = []
+def tulis(bahan, gaya, playbook="", coba=6):
+    """Tulis, periksa aturan, lalu uji ke penonton yang hanya mendengar narasi (paham.uji). Tidak lulus = ditulis ulang dengan catatannya.
+    Naskah tetap (bahan["naskah_tetap"], tulisan tangan) melewati pemeriksaan yang sama, tanpa penulis."""
+    kerangka = paham.kerangka(bahan, _tanya_besar)
+    print("[paham] inti:", kerangka["inti"][:200], flush=True)
+    p = prompt(bahan, gaya, playbook, kerangka); catatan = []; terbaik = None
+    tetap = bahan.get("naskah_tetap")
+    if tetap:
+        h = json.loads(json.dumps(tetap)); salah = periksa(bahan, h)
+        keras = [c for c in salah if not c.startswith(("re-hook", "manusiawi", "total kalimat"))]
+        if keras:
+            raise RuntimeError("naskah tetap gagal validasi: " + "; ".join(keras[:5]))
+        lulus, nilai, cat = paham.uji(bahan, kerangka, h["adegan"])
+        h.update({"model": "tulisan tangan", "paham": {"nilai": nilai, "lulus": lulus, "catatan": cat[:6]}})
+        return h
     for i in range(coba):
         model, teks = _tanya_besar(p + ("\n\nPERBAIKI kesalahan sebelumnya:\n- " + "\n- ".join(catatan) if catatan else ""))
         try:
@@ -335,6 +325,17 @@ def tulis(bahan, gaya, playbook="", coba=4):
             catatan = []
         if not catatan:
             h["model"] = model
-            return h
-        print("naskah ditolak:", catatan[:5], flush=True)
-    raise RuntimeError("naskah gagal validasi: " + "; ".join(catatan[:5]))
+            lulus, nilai, cat = paham.uji(bahan, kerangka, h["adegan"])
+            h["paham"] = {"nilai": nilai, "lulus": lulus, "catatan": cat[:6]}
+            if lulus:
+                return h
+            if lulus is None and i >= coba - 2:  # model penguji mati: jangan menahan tayangan selamanya, tandai belum diuji
+                return h
+            if lulus is not None and (terbaik is None or nilai > terbaik["paham"]["nilai"]):
+                terbaik = h
+            catatan = (["naskah sebelumnya: " + " / ".join(k for a in h["adegan"] for k in a)] + cat) if cat else ["penguji tidak tersedia, tulis ulang lebih jelas"]
+        print("naskah ditolak:", [c[:220] for c in catatan[:6]], flush=True)
+    if terbaik and terbaik["paham"]["nilai"] >= paham.NILAI_MINIMAL:
+        print("naskah diterima dengan nilai kejelasan", terbaik["paham"]["nilai"], flush=True)
+        return terbaik
+    raise RuntimeError("naskah gagal validasi: " + "; ".join(c[:160] for c in catatan[:5]))
