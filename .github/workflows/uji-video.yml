@@ -29,7 +29,7 @@ jobs:
         env:
           MESIN: ${{ inputs.mesin }}
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          timeout 240 sudo sh -c "apt-get update -qq && apt-get install -y -qq ffmpeg > /dev/null"
           python3 pipeline/video_ai.py uji "$MESIN"
       - uses: actions/upload-artifact@v4
         if: always() && inputs.mesin != 'cek'
