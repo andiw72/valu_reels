@@ -2,8 +2,8 @@
 
 Tiga mesin, satu antarmuka `klip()`:
 - muse      Meta Model API, muse-video-2.0 (secret MUSE_API). 4-30 dtk, 720p, US$0,08/dtk. Dok: https://dev.meta.ai/docs/muse-video
-- seedance  BytePlus ModelArk (secret SEEDANCE_API). Bayar per token video, taksiran di HARGA_SD. Dok:
-            https://docs.byteplus.com/en/docs/modelark/create-video-generation-task-api
+- seedance  Seedance lewat Nereo API (secret SEEDANCE_API, kunci dari api.nereo.io, saldo prabayar). Harga dicek ke
+            endpoint estimate sebelum memesan; permintaan gagal dikembalikan penuh. Dok: https://api.nereo.io/docs
 - cuplikan  video stok Pexels, cadangan Pixabay (PEXELS_API_KEY, PIXABAY_API; gratis, kredit di caption)
 
 Dipakai di dua tempat:
@@ -40,9 +40,9 @@ CATATAN = os.path.join(ROOT, "data", "video_ai.jsonl")
 BATAS_30HARI = float(os.environ.get("VIDEO_AI_BATAS_USD") or 10)  # US$ per 30 hari berjalan, semua mesin berbayar
 BATAS_REEL = 0.75  # US$ per reel
 MUSE_USD = 0.08
-# (model, US$ per juta token pada 720p, tanpa input video) https://ai.byteplus.com/ark/region:ap-southeast-1/docs/model-pricing (dicek 23 Des 2026)
-MODEL_SD = [("dreamina-seedance-2-0-fast-260128", 5.6), ("dreamina-seedance-2-5-flash-261115", 7.0), ("dreamina-seedance-2-6-flash-261215", 7.4)]
-SD = "https://ark.ap-southeast.bytepluses.com/api/v3/contents/generations/tasks"
+# Seedance lewat Nereo (kunci pemilik dari api.nereo.io, 23 Des 2026 20:34). Urutan dicoba; harga pasti dari endpoint estimate.
+NEREO = "https://api.nereo.io/api/v1"
+MODEL_SD = ["byteplus/seedance-2.5-flash/text-to-video", "byteplus/seedance-2.0-fast/text-to-video", "byteplus/seedance-2.0-mini/text-to-video"]
 MUSE = "https://api.meta.ai/v1/videos"
 TANPA_AI = {"tokoh_publik", "aksi_korporasi", "makro_dampak", "tren_harian", "bedah_tunggal", "bedah_kilat"}
 TANPA_KLIP = {"tokoh_publik"}  # orang nyata: cuplikan orang lain bisa disangka orangnya
@@ -93,27 +93,7 @@ def _catat(mesin, model, detik, usd, status, reel):
 def taksir(mesin, detik):
     if mesin == "muse":
         return MUSE_USD * detik
-    if mesin == "seedance":
-        return max(x[1] for x in MODEL_SD) * 720 * 1280 * 24 * detik / 1024 / 1e6
     return 0.0
-
-
-def pola_kunci(k):
-    """Golongan bentuk kunci Seedance (bukan isinya): membantu tahu kunci itu dari penyedia mana tanpa mencetak rahasia."""
-    k = k.strip()
-    if k != k.strip("\"' ") or k.lower().startswith("bearer"):
-        return "ada tanda kutip atau kata Bearer yang ikut tersalin"
-    if re.fullmatch(r"[0-9a-f-]{36}:[0-9a-f]+", k, re.I):
-        return "pola fal.ai"
-    if re.fullmatch(r"[0-9a-f-]{36}", k, re.I) or k.startswith("ark-"):
-        return "pola BytePlus ModelArk"
-    if k.startswith(("AKLT", "AKAP")):
-        return "pola Access Key Volcengine/BytePlus (bukan API key ModelArk)"
-    if k.startswith("r8_"):
-        return "pola Replicate"
-    if k.startswith("sk-"):
-        return "pola sk- (perantara pihak ketiga)"
-    return "pola tidak dikenal"
 
 
 def tersedia():
@@ -156,26 +136,39 @@ def _muse(prompt, detik, mentah, reel):
     return "muse:muse-video-2.0"
 
 
+def _nereo_harga(model, prompt, detik):
+    """Harga pasti dari penyedia sebelum memesan (tanpa biaya)."""
+    k = "Bearer " + os.environ["SEEDANCE_API"].strip()
+    return float(_http(f"{NEREO}/estimate/{model}", _nereo_isi(prompt, detik), k)["cost"])
+
+
+def _nereo_isi(prompt, detik):
+    return {"prompt": prompt, "duration": detik, "resolution": "720p", "aspect_ratio": "9:16", "generate_audio": False}
+
+
 def _seedance(prompt, detik, mentah, reel):
     k = "Bearer " + os.environ["SEEDANCE_API"].strip(); galat = []
-    for model, harga in MODEL_SD:
+    for model in MODEL_SD:
         try:
-            v = _http(SD, {"model": model, "content": [{"type": "text", "text": prompt}], "resolution": "720p", "ratio": "9:16",
-                           "duration": detik, "generate_audio": False, "watermark": False}, k)
-        except Gagal as e:  # model belum diaktifkan di akun: coba model berikutnya
-            galat.append(f"{model}: {str(e)[:160]}")
-            if "HTTP 401" in str(e):
+            usd = _nereo_harga(model, prompt, detik)
+            if usd > BATAS_REEL:
+                raise Gagal(f"harga US${usd:.2f} di atas batas per reel")
+            if terpakai() + usd > BATAS_30HARI:
+                raise Gagal("anggaran 30 hari habis")
+            v = _http(f"{NEREO}/{model}", _nereo_isi(prompt, detik), k)
+        except Gagal as e:
+            galat.append(f"{model.split('/')[1]}: {str(e)[:160]}")
+            if "HTTP 401" in str(e) or "HTTP 402" in str(e) or "HTTP 403" in str(e):
                 break
             continue
-        usd = harga * 720 * 1280 * 24 * detik / 1024 / 1e6
+        url = f"{NEREO}/requests/{urllib.parse.quote(str(v['request_id']), safe='')}/status"  # alamat dibangun sendiri: kunci hanya ke api.nereo.io
         try:
-            r = _tunggu(lambda: _http(f"{SD}/{v['id']}", key=k), {"succeeded"}, {"failed", "cancelled", "expired"})
-        except Gagal:
-            _catat("seedance", model, detik, usd, "gagal", reel); raise
-        tok = (r.get("usage") or {}).get("total_tokens") or (r.get("usage") or {}).get("completion_tokens")
-        _catat("seedance", model, detik, harga * tok / 1e6 if tok else usd, "ok", reel)
-        open(mentah, "wb").write(_http(r["content"]["video_url"], timeout=300, mentah=True))
-        return "seedance:" + model
+            r = _tunggu(lambda: _http(url, key=k), {"completed"}, {"failed", "nsfw"})
+        except Gagal as e:
+            _catat("seedance", model, detik, usd if "terlalu lama" in str(e) else 0, "gagal", reel); raise  # gagal dikembalikan penuh oleh Nereo
+        _catat("seedance", model, detik, usd, "ok", reel)
+        open(mentah, "wb").write(_http(r["outputs"][0]["url"], timeout=300, mentah=True))
+        return "seedance:" + model.split("/")[1]
     raise Gagal(" | ".join(galat))
 
 
@@ -345,11 +338,11 @@ if __name__ == "__main__":
             except Gagal as e:
                 print("muse daftar gagal:", str(e)[:240])
         if "seedance" in tersedia():
-            print("bentuk kunci seedance:", pola_kunci(os.environ["SEEDANCE_API"]))
-            try:
-                print("seedance daftar tugas:", str(_http(SD + "?page_num=1&page_size=1", key="Bearer " + os.environ["SEEDANCE_API"].strip()))[:160])
-            except Gagal as e:
-                print("seedance daftar gagal:", str(e)[:240])
+            for m in MODEL_SD:
+                try:
+                    print("seedance", m.split("/")[1], "5 dtk 720p US$", _nereo_harga(m, "A coin on a table", 5))
+                except Gagal as e:
+                    print("seedance", m.split("/")[1], "gagal:", str(e)[:200])
     elif a[:1] == ["uji"] and len(a) == 2:
         os.makedirs("uji-video", exist_ok=True)
         pr = ("A heavy glass jar full of golden coins stands on a wet wooden market table at dusk. A hairline crack snaps open in the first second and coins "
