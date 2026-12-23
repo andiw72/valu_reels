@@ -23,7 +23,7 @@ export const TEMA: Record<string, Tema[]> = {
     G(['#166534', '#1E8A47', '#0F4A26'], ['#FDE047', '#FCA5A5', '#93C5FD'], 'pop')],
   gelombang: [G(['#0B2A4A', '#125B8C', '#1E88B5'], ['#5EEAD4', '#FDE68A', '#FCA5A5'], 'lembut'), G(['#3B0F3F', '#7A1F5C', '#C2416B'], ['#FDE68A', '#A5F3FC', '#D9F99D'], 'lembut'),
     G(['#12302A', '#1F6B52', '#4FA36C'], ['#FEF08A', '#BAE6FD', '#FDBA74'], 'lembut')],
-  bauhaus: [G(['#22223B', '#3A3A63', '#17172B'], ['#F25F5C', '#FFE066', '#70C1B3'], 'pop'), G(['#7A1E3A', '#9C2C50', '#571227'], ['#F6BD60', '#84D2C5', '#F7EDE2'], 'pop'),
+  bauhaus: [G(['#22223B', '#3A3A63', '#17172B'], ['#FFE066', '#F25F5C', '#70C1B3'], 'pop'), G(['#7A1E3A', '#9C2C50', '#571227'], ['#F6BD60', '#84D2C5', '#F7EDE2'], 'pop'),
     G(['#17455C', '#236480', '#0E2F40'], ['#FF9F1C', '#FFD6A5', '#80ED99'], 'pop')],
   kontur: [G(['#10261F', '#1B4236', '#2A6B55'], ['#A3E635', '#FDBA74', '#7DD3FC'], 'lembut'), G(['#2B1B12', '#5A3420', '#8A5530'], ['#FCD34D', '#86EFAC', '#93C5FD'], 'lembut'),
     G(['#1A1A40', '#2D2D73', '#4B4BB0'], ['#F9A8D4', '#FDE047', '#6EE7B7'], 'lembut')],

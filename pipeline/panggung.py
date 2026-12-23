@@ -66,7 +66,7 @@ def ubah_hw(bahan):
         elif t == "hw_roe":
             a.update(tpl="banding", data={"judul": "cara 1: dari modalnya", "rows": [
                 {"label": "Modal bersih", "nilai": d["bvps"], "teks": rp(d["bvps"]), "warna": "biru"},
-                {"label": "Laba setahun", "nilai": d["bvps"] * d["roe"] / 100, "teks": f"{d['roe']:.0f}%", "warna": "emas"},
+                {"label": f"Laba setahun {d['roe']:.0f}%", "nilai": d["bvps"] * d["roe"] / 100, "teks": rp(round(d["bvps"] * d["roe"] / 100)), "warna": "emas"},
                 {"label": "Harga pantas", "nilai": d["hasil"], "teks": rp(d["hasil"]), "warna": "hijau", "sorot": True}]})
         elif t == "hw_per":
             a.update(tpl="banding", data={"judul": "cara 2: dari labanya", "rows": [
@@ -147,8 +147,9 @@ JSON: {{"adegan": [{{"aksi": [{{"g": "gerak", "a": "ikon", "b": "ikon atau null"
         sisa = [b for b in L if b not in sudah] or L
         bt = x.get("bentuk") if x.get("bentuk") in sisa else (sisa[0] if sisa else "")
         sudah.add(bt); out.append({"aksi": aksi, "bentuk": bt, "ikon": [y if y in ada else aksi[min(j, len(aksi) - 1)]["a"] for j, y in enumerate(x.get("ikon_data") or [])][:6]})
-        m = len((bahan["adegan"][i].get("data") or {}).get("rows") or (bahan["adegan"][i].get("data") or {}).get("items") or [])
-        out[-1]["ikon"] += [aksi[j % len(aksi)]["a"] for j in range(len(out[-1]["ikon"]), m)]
+        dt = bahan["adegan"][i].get("data") or {}; brs = dt.get("rows") or dt.get("items") or []
+        W = {"hijau": "star", "merah": "chart-decreasing", "biru": "money-bag", "emas": "coin", "abu": "abacus"}  # cadangan menurut warna baris, bukan ikon kalimat
+        out[-1]["ikon"] += [W.get(q.get("warna"), "light-bulb") for q in brs[len(out[-1]["ikon"]):]]
     _nilai(out, teks, ada, sah)
     nama = {z for a in out for x in a["aksi"] for z in (x["a"], x["b"]) if z} | {z for a in out for z in a["ikon"]}
     v = {"tema": tema, "palet": rng.randrange(3), "ikon": {k: ada[k] for k in sorted(nama)}, "adegan": out}
