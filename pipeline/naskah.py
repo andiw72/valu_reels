@@ -113,7 +113,7 @@ GAYA PEMBUKA: {GAYA_HOOK[gaya]} (Kalau bertabrakan dengan kerangka atau arahan a
 {('JANGAN mengulang kalimat atau perumpamaan dari video sebelumnya ini:' + chr(10) + chr(10).join('- ' + x for x in bahan['hindari_kalimat'][-40:])) if bahan.get('hindari_kalimat') else ''}
 
 BATASAN KERAS:
-- Total seluruh adegan maksimal {sum(a['n'] for a in bahan['adegan']) + 3} kalimat. Kalimat pertama maksimal {K1} kata. Kalimat lain maksimal {KN} kata, lengkap dengan subjek dan predikat, enak diucapkan. Variasikan panjangnya.
+- Total seluruh adegan maksimal {sum(a['n'] for a in bahan['adegan']) + (1 if bahan['topik'] in ('harga_wajar', 'bedah_kilat') else 3)} kalimat. Kalimat pertama maksimal {K1} kata. Kalimat lain maksimal {KN} kata, lengkap dengan subjek dan predikat, enak diucapkan. Variasikan panjangnya.
 - Angka hanya dari FAKTA, ditulis persis formatnya. Paling banyak dua angka per kalimat. Bilangan 1 sampai 12 untuk urutan boleh.
 - Tandai 1 sampai 2 kata kunci per kalimat dengan **tebal**.
 - Tanpa emoji, merek, aplikasi, situs, atau link. Tanpa janji hasil, tanpa ajakan transaksi.
@@ -143,7 +143,8 @@ def izin(bahan):
         z.update(angka.angka_dalam(str(v)))
     for a in bahan["adegan"]:
         z.update(angka.angka_dalam(json.dumps(a["data"], ensure_ascii=False)))
-    z.update({2025.0, 2026.0, 2027.0, 15.0, 30.0, 50.0, 20.0, 100.0})
+    # 5 = frasa tetap "rata-rata pasar menilai 5 tahun ke belakang"
+    z.update({5.0, 2025.0, 2026.0, 2027.0, 15.0, 30.0, 50.0, 20.0, 100.0})
     return z
 
 
@@ -157,10 +158,11 @@ def periksa(bahan, hasil):
     larang = [w for w in larang if w not in bahan.get("izin_kata", [])]  # mis. "dijamin" untuk topik penjaminan LPS (selingan kasta_instrumen)
     # bedah saham: jumlah kalimat per adegan tepat (struktur kartu). Lainnya (17 Des 2026): boleh n atau n+1 per adegan asal total
     # tidak lebih dari jumlah rencana + 2, karena batas kata pendek per segmen membuat Gemini memecah ide (uji berita_makro gagal 4x).
-    ketat = bahan["topik"] in ("harga_wajar", "bedah_kilat")
+    # 24 Des 2026: hitungan tepat dilepas juga untuk bedah saham (6 dari 6 percobaan gagal di uji); hanya total yang dijaga, lebih ketat.
+    ketat = False; lebih = 1 if bahan["topik"] in ("harga_wajar", "bedah_kilat") else 5
     rencana_n = sum(a["n"] for a in bahan["adegan"])
-    if not ketat and isinstance(ad, list) and all(isinstance(ks, list) for ks in ad) and sum(len(ks) for ks in ad) > rencana_n + 5:
-        salah.append(f"total kalimat maksimal {rencana_n + 5}")
+    if not ketat and isinstance(ad, list) and all(isinstance(ks, list) for ks in ad) and sum(len(ks) for ks in ad) > rencana_n + lebih:
+        salah.append(f"total kalimat maksimal {rencana_n + lebih}")
     for i, (a, ks) in enumerate(zip(bahan["adegan"], ad)):
         if not isinstance(ks, list) or (len(ks) != a["n"] if ketat else not (1 <= len(ks) <= a["n"] + 2)):
             salah.append(f"adegan {i + 1} harus {a['n']} kalimat" + ("" if ketat else " (boleh lebih satu atau dua)"))
