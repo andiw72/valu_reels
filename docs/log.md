@@ -596,3 +596,13 @@ Data `data/diagnosa.md` (16 Des 21:57 WIB) + `data/riwayat.jsonl`:
 - Penjaga baru: angka besar di layar wajib diucapkan; poin data yang tidak diucapkan dibuang; cuplikan uang asing ditolak untuk topik Indonesia; "Biosolar" tidak
   lagi dianggap kata terlarang "bio"; rencana ikon dibuat beberapa kali dan diambil yang paling nyambung.
 - Kelemahan: saat model besar Gemini sibuk, pilihan ikon model kecil kadang lemah (nilai 4,6 sampai 7,4 di uji malam ini).
+
+## 24 Des 2026 02:36 WIB: riset harian
+- Data: pajak_dividen (daging_pajak) 24.701 views, 471 simpan, 129 bagikan (snapshot 23 Des 19:25 UTC), puluhan kali median 7 hari (sekitar 200-500).
+  Follower baru per hari (Windsor IG) 2 -> 27 -> 40 -> 23 pada 19-22 Des, ikut reel itu. Harga wajar 23 Des 1.640 views, 27 simpan dalam 13 jam
+  (98 dtk, sebelum potongan durasi). PostHog proyek 822540: tabel sessions kosong 10 hari terakhir, tidak ada data aplikasi untuk dikaitkan.
+- Topik baru daging_pajak `pajak_kripto`: PPh 22 final 0,21% dari nilai tiap penjualan/pertukaran (PMK 50/2025 Pasal 12), 1% lewat platform luar negeri
+  (Pasal 20), tanpa PPN (Pasal 2), berlaku 1 Agu 2025. Sumber: jdih.kemenkeu.go.id (teks PMK), pajak.go.id (siaran pers 1 Agu 2025). Contoh hitungan:
+  Rp10 juta dijual 10 atau 20 kali setahun, semua angka dari rumus; `penjelasan` tulisan tangan.
+- Gerak panggung baru `pungut` (inovasi Kamis, dunia gerak versi 2D): ikon lewat palang berulang, tiap lewat satu koin jatuh ke tumpukan, bunyi `tuk`.
+- QC: py_compile ok, tsc ok, still lokal 5 frame (props reel d8b, satu aksi diganti `pungut`): tidak menabrak struk atau subtitle. Uji-naskah pajak_kripto dipicu.

@@ -147,6 +147,15 @@ const Lakon: React.FC<{x: Aksi; v: PSpec; t: number; dur: number; w: number; h: 
     case 'bagi': { const p = interpolate(t, [0.45, 1.1], [0, 1], {...J, easing: Easing.out(Easing.back(1.3))}); return <>{Array.from({length: 5}, (_, i) => { const an = Math.PI * (1.08 + 0.21 * i) ; return p > 0 ? T(B, cx + Math.cos(an) * w * 0.4 * p, cy + 40 + Math.sin(an) * h * 0.3 * p, s * 0.36, `rotate(${8 * Math.sin(t * 4 + i)}deg)`, Math.min(1, p * 2), i) : null; })}{T(A, cx, h - s * 0.42, s * (0.95 - 0.2 * p), `scale(${k * napas})`)}</>; }
     case 'masuk': return <>{Array.from({length: 6}, (_, i) => { const u = ((t * 0.7 + i / 6) % 1); const an = Math.PI * (1.05 + 0.18 * i); return T(B, cx + Math.cos(an) * w * 0.44 * (1 - u), cy + Math.sin(an) * h * 0.36 * (1 - u) + s * 0.1 * u, s * 0.34 * (1 - 0.5 * u), `rotate(${u * 180}deg)`, interpolate(u, [0, 0.12, 0.85, 1], [0, 1, 1, 0], J), i); })}{T(A, cx, h - s * 0.46, s * 0.92, `scale(${k * (1 + 0.05 * Math.abs(Math.sin(t * 7)))})`)}</>;
     case 'tutup': { const p = interpolate(t, [0.5, 0.95], [0, 1], {...J, easing: Easing.bounce}); return <>{T(A, cx, cy + 10, s, `scale(${k * (1 - 0.06 * p)})`, 1, 'a')}{t > 0.5 && T(B, cx + s * 0.22, cy - 220 * (1 - p) + s * 0.22, s * 0.62, `rotate(${-10 * (1 - p)}deg)`, 1, 'b')}</>; }
+    case 'pungut': { // a lewat palang berkali-kali; tiap lewat satu b terpotong dan jatuh ke tumpukan (riset harian 24 Des 2026)
+      const per = 0.7, t0 = 0.1, u = t < t0 ? 0 : ((t - t0) % per) / per, c = Math.max(0, Math.min(6, Math.floor((t - t0) / per + 0.5)));
+      const yA = h * 0.34, px = w * (0.08 + 0.84 * u), dekat = Math.max(0, 1 - Math.abs(px - cx) / (s * 0.6));
+      return <>
+        <div style={{position: 'absolute', left: cx - 9, top: yA - s * 0.45, width: 18, height: s * 0.95, borderRadius: 9, background: 'rgba(10,12,24,0.55)', transform: `rotate(${-14 * dekat}deg)`, transformOrigin: '50% 0%'}} />
+        {Array.from({length: c}, (_, i) => { const ti = t0 + (i + 0.5) * per; const p = interpolate(t, [ti, ti + 0.32], [0, 1], {...J, easing: Easing.bounce});
+          const yi = h - s * 0.22 - i * s * 0.15; return T(B, cx + s * 0.55 * p + (i % 2 ? 16 : -16), yA + (yi - yA) * p, s * 0.34, `rotate(${(i % 2 ? 1 : -1) * (12 + 30 * (1 - p))}deg)`, 1, `p${i}`); })}
+        {T(A, px, yA - 10 * Math.abs(Math.sin(t * 9)), s * 0.78, `scale(${k}) rotate(${-6 * dekat}deg)`, interpolate(u, [0, 0.06, 0.94, 1], [0, 1, 1, 0], J), 'a')}
+      </>; }
     default: return T(A, cx, cy, s, `scale(${k * napas}) rotate(${4 * Math.sin(t * 2.4)}deg)`);
   }
 };

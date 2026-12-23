@@ -35,6 +35,7 @@ GERAK = {  # nama: (arti untuk sutradara, butuh ikon b)
     "bagi": ("dari a keluar banyak b ke segala arah: dibagi, dibagikan, disebar", True),
     "masuk": ("banyak b tersedot masuk ke a: disetor, dibeli, dipungut, dikumpulkan", True),
     "tutup": ("b jatuh menempel di a: dikunci, disahkan, dilabeli, diberi syarat", True),
+    "pungut": ("a lewat palang berkali-kali, tiap lewat satu b terpotong jatuh ke tumpukan: dipotong tiap transaksi, makin sering makin banyak", True),
 }
 ANGKA = {
     "tegak": "batang tegak; bandingkan besar 2-4 angka", "lingkar": "lingkaran sesuai besarnya; angka yang jauh berbeda, 2-3 baris",
@@ -228,6 +229,7 @@ def peristiwa(v, timing):
         for j, x in enumerate(a["aksi"][:len(timing[i]["caps"])]):
             t = 0 if j == 0 else timing[i]["caps"][j]["at"] - 0.08
             for dt, b in {"jatuh": [(0.31, "dum")], "pecah": [(0.55, "retak")], "tutup": [(0.67, "dum")], "timbang": [(0.62, "dum")],
-                          "tumpuk": [(0.3 + 0.24 * q, "tuk") for q in range(4)]}.get(x["g"], []):
+                          "tumpuk": [(0.3 + 0.24 * q, "tuk") for q in range(4)],
+                          "pungut": [(0.1 + (q + 0.5) * 0.7 + 0.3, "tuk") for q in range(3)]}.get(x["g"], []):
                 out.append((i, t + dt, b))
     return out

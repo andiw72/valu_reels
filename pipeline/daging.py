@@ -655,6 +655,53 @@ def rights_issue(rng):
     }
 
 
+# riset harian 24 Des 2026: pajak_dividen kini 24.701 views, 471 simpan, 129 bagikan (snapshot 23 Des 19:25 UTC; follower harian Windsor naik
+# 2 -> 27 -> 40 pada 19-21 Des). Topik pajak berlawanan intuisi ditambah satu. Fakta dicek 24 Des 2026: PMK 50/2025 Pasal 12 ayat 1 (0,21%,
+# final, dipungut PPMSE dalam negeri), Pasal 20 ayat 1 (1% lewat PPMSE luar negeri), Pasal 2 ayat 1 (tanpa PPN), berlaku 1 Agustus 2025
+# (jdih.kemenkeu.go.id; pajak.go.id siaran pers 1 Agu 2025 dan artikel "Aspek Pajak Transaksi Kripto Dulu dan Sekarang").
+
+def pajak_kripto(rng):
+    """PPh final kripto 0,21% dari NILAI tiap penjualan (1% lewat platform luar negeri): yang sering bolak-balik membayar berkali-kali."""
+    m = 10e6
+    n = rng.choice([10, 20])
+    dn = m * 0.0021; ln = m * 0.01
+    tot_dn = dn * n; tot_ln = ln * n
+    rows = [{"label": "Platform dalam negeri (0,21%)", "nilai": tot_dn, "teks": rp_label(tot_dn), "warna": "emas"},
+            {"label": "Platform luar negeri (1%)", "nilai": tot_ln, "teks": rp_label(tot_ln), "warna": "merah", "sorot": True}]
+    return {
+        "topik": "pajak_kripto", "judul": f"Jual kripto {n} kali, pajaknya {n} kali",
+        "fakta": {"tarif_dalam_negeri": "0,21% dari nilai transaksi, PPh Pasal 22 final, dipungut platform dalam negeri",
+                  "tarif_luar_negeri": "1% dari nilai transaksi, final, lewat platform luar negeri",
+                  "ppn": "tidak dikenai PPN, kripto dipersamakan dengan surat berharga",
+                  "dasar_pajak": "nilai transaksi penjualan atau pertukaran, bukan keuntungan",
+                  "modal_contoh": rp(m), "jumlah_jual_contoh": f"{n} kali setahun",
+                  "asumsi_contoh": f"tiap kali menjual senilai {rp(m)}",
+                  "pajak_per_jual_dalam_negeri": rp(dn), "pajak_per_jual_luar_negeri": rp(ln),
+                  "total_pajak_dalam_negeri": rp(tot_dn), "total_pajak_luar_negeri": rp(tot_ln),
+                  "total_dalam_negeri_dibanding_modal": _p(tot_dn / m * 100, 1), "total_luar_negeri_dibanding_modal": _p(tot_ln / m * 100),
+                  "berlaku": "1 Agustus 2025", "dasar": "PMK 50/2025 Pasal 12 dan Pasal 20"},
+        "penjelasan": {"inti": f"Pajak kripto dipotong setiap kali kamu menjual, jadi yang menjual {n} kali membayar pajak {n} kali, untung atau rugi.",
+                       "dugaan": "Pajak kripto hanya diambil dari keuntungan, sekali di akhir.",
+                       "contoh": (f"Modal {rp(m)}, dijual {n} kali setahun, tiap kali senilai {rp(m)}. Di platform dalam negeri tiap jual dipotong {rp(dn)}, "
+                                  f"total {rp(tot_dn)}. Di platform luar negeri tiap jual {rp(ln)}, total {rp(tot_ln)}, atau {_p(tot_ln / m * 100)} dari modal."),
+                       "sebab": "Tarifnya dihitung dari nilai transaksi, bukan dari untung. Jadi yang menentukan besar pajak adalah seberapa sering dan seberapa besar kamu menjual.",
+                       "arti": f"Pemegang yang jarang menjual nyaris tidak terasa pajaknya; yang bolak-balik di platform luar negeri bisa kehilangan {_p(tot_ln / m * 100)} modal hanya untuk pajak."},
+        "adegan": [
+            {"tpl": "hook", "data": {"kicker": "pajak kripto", "big": f"jual {n}x = pajak {n}x", "sub": "untung atau rugi"}, "n": 2, "warna": "merah",
+             "arah": "Kalimat 1: tiap kali menjual kripto, pajak dipotong lagi, untung atau rugi. Kalimat 2: tanya berapa totalnya setahun, belum dijawab."},
+            {"tpl": "mitos", "data": {"mitos": "Pajak kripto diambil dari untung", "fakta": "0,21% dari nilai tiap penjualan"},
+             "n": 2, "warna": "emas", "arah": "Anggapan umum lalu faktanya: dasar pajaknya nilai transaksi, bukan keuntungan, berlaku sejak 1 Agustus 2025. Sebut PMK 50/2025 sekali."},
+            {"tpl": "banding", "data": {"judul": f"{rp_singkat(m)}, jual {n}x setahun", "rows": rows}, "n": 3, "warna": "emas",
+             "arah": "Contoh dari FAKTA: tiap jual dipotong sekian; dikali jumlah jual jadi total sekian. Lalu platform luar negeri 1%, totalnya sekian. Sebut asumsi tiap jual senilai modal."},
+            {"tpl": "angka", "data": {"label": "pajak setahun, platform luar negeri", "nilai": round(tot_ln / m * 100), "teks": _p(tot_ln / m * 100), "fmt": "num", "sub": "dari modal, untung atau rugi"},
+             "n": 2, "warna": "merah", "arah": "Sebut persennya dari modal, lalu kenapa: yang dihitung seberapa sering menjual, bukan untungnya."},
+            _cta(f"Setahun kamu jual kripto berapa kali?", "angka"),
+        ],
+        "sumber": "PMK 50/2025 Pasal 2, 12, 20 (jdih.kemenkeu.go.id); DJP (pajak.go.id, 1 Agu 2025)",
+        "hashtag": ["#pajakkripto", "#kripto", "#bitcoin"] + HASHTAG,
+    }
+
+
 def _bungkus(f):
     def g(rng):
         b = f(rng)
@@ -668,7 +715,7 @@ def _bungkus(f):
 _DASAR = {"volatility_drag": volatility_drag, "rata_rata_semu": rata_rata_semu, "biaya_kecil": biaya_kecil, "jebakan_dividen": jebakan_dividen,
            "pajak_dividen": pajak_dividen, "pinjol_setahun": pinjol_setahun, "deposito_riil": deposito_riil, "urutan_return": urutan_return,
            "desember_ihsg": desember_ihsg, "trading_ai": trading_ai,
-           "pajak_jual_rugi": pajak_jual_rugi, "pajak_reksadana": pajak_reksadana,
+           "pajak_jual_rugi": pajak_jual_rugi, "pajak_reksadana": pajak_reksadana, "pajak_kripto": pajak_kripto,
            "sering_menang": sering_menang, "per_puncak": per_puncak, "laba_buyback": laba_buyback, "obligasi_turun": obligasi_turun,
            "rights_issue": rights_issue}
 PEMBUAT = {k: _bungkus(v) for k, v in _DASAR.items()}

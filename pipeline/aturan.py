@@ -28,7 +28,7 @@ DAGING_MAT = {"volatility_drag", "rata_rata_semu", "urutan_return", "biaya_kecil
               "sering_menang", "per_puncak", "laba_buyback", "obligasi_turun", "rights_issue"}
 DAGING_REG = {"pinjol_setahun", "deposito_riil", "jebakan_dividen"}
 # riset harian 22 Des 2026: pajak_dividen 16.360 views (13x median) -> pajak investasi jadi subjenis sendiri
-DAGING_PAJAK = {"pajak_dividen", "pajak_jual_rugi", "pajak_reksadana"}
+DAGING_PAJAK = {"pajak_dividen", "pajak_jual_rugi", "pajak_reksadana", "pajak_kripto"}
 UTANG = {"cicilan_flat", "kpr_tenor", "kartu_kredit"}
 
 
