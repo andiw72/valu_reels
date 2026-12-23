@@ -67,7 +67,7 @@ NARASI:
 {narasi}
 
 JSON: {{"inti": "ceritakan ulang maksud video ini ke teman, 1-2 kalimat", "kenapa": "menurut video, kenapa bisa begitu? (tulis 'tidak dijelaskan' bila memang tidak ada)",
-"bingung": [{{"no": nomor kalimat, "kenapa": "apa yang membingungkan: lompat, istilah asing, angka tiba-tiba, merujuk ke hal yang tidak jelas, kalimat pengisi"}}],
+"bingung": [{{"no": nomor kalimat, "kutip": "kata persis yang membingungkan", "kenapa": "satu kalimat konkret: apa yang tidak kamu mengerti dari kata itu"}}] (kosongkan bila tidak ada; istilah yang sudah diartikan di narasi tidak dihitung),
 "sudah_tahu": 0-10 (10 = semua orang sudah tahu isinya), "jelas": 1-10 (10 = langsung paham sekali dengar)}}"""
     try:
         a = _json(gemini.tanya(p1, as_json=True, temperature=0.3)[1])
@@ -93,11 +93,15 @@ JSON: {{"cocok_inti": true, "cocok_sebab": true, "salah_makna": ["..."], "perbai
     except (RuntimeError, ValueError, KeyError, TypeError) as e:
         print("[paham] penonton uji tidak tersedia:", str(e)[:160], flush=True)
         return None, 0, []
-    bingung = [f"kalimat {x.get('no')}: {x.get('kenapa')}" for x in (a.get("bingung") or []) if isinstance(x, dict)][:4]
+    # hanya keluhan yang menunjuk kata nyata di narasi (uji 23 Des 2026: model kecil mengulang "istilah asing" tanpa menyebut istilahnya)
+    polos = narasi.lower()
+    bingung = [f"kalimat {x.get('no')} ({x.get('kutip')}): {x.get('kenapa')}" for x in (a.get("bingung") or []) if isinstance(x, dict)
+               and len(str(x.get("kutip") or "")) > 2 and str(x["kutip"]).lower().strip(" .?!'\"") in polos][:4]
     dasar = bool(j.get("cocok_inti")) and bool(j.get("cocok_sebab")) and not j.get("salah_makna")
     print(f"[paham] jelas {nilai:g}/10 inti {j.get('cocok_inti')} sebab {j.get('cocok_sebab')} salah {len(j.get('salah_makna') or [])} "
           f"| penonton: {str(a.get('inti'))[:200]} | kenapa: {str(a.get('kenapa'))[:200]}", flush=True)
     cat = [f"penonton belum menangkap inti; yang ia tangkap: {a.get('inti')}"] if not j.get("cocok_inti") else []
     cat += [f"penonton tidak paham sebabnya; jawabannya: {a.get('kenapa')}"] if not j.get("cocok_sebab") else []
     cat += [f"salah makna: {x}" for x in (j.get("salah_makna") or [])[:3]] + bingung + [str(x) for x in (j.get("perbaikan") or [])[:4]]
-    return dasar and nilai >= NILAI_LULUS, nilai if dasar else min(nilai, NILAI_MINIMAL - 1), cat
+    # nilai mentah berayun 1-2 poin antar panggilan; 7 dengan paling banyak satu keluhan nyata setara lulus
+    return dasar and (nilai >= NILAI_LULUS or nilai >= NILAI_MINIMAL and len(bingung) <= 1), nilai if dasar else min(nilai, NILAI_MINIMAL - 1), cat

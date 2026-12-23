@@ -113,7 +113,7 @@ GAYA PEMBUKA: {GAYA_HOOK[gaya]} (Kalau bertabrakan dengan kerangka atau arahan a
 {('JANGAN mengulang kalimat atau perumpamaan dari video sebelumnya ini:' + chr(10) + chr(10).join('- ' + x for x in bahan['hindari_kalimat'][-40:])) if bahan.get('hindari_kalimat') else ''}
 
 BATASAN KERAS:
-- Kalimat pertama maksimal {K1} kata. Kalimat lain maksimal {KN} kata, lengkap dengan subjek dan predikat, enak diucapkan. Variasikan panjangnya.
+- Total seluruh adegan maksimal {sum(a['n'] for a in bahan['adegan']) + 3} kalimat. Kalimat pertama maksimal {K1} kata. Kalimat lain maksimal {KN} kata, lengkap dengan subjek dan predikat, enak diucapkan. Variasikan panjangnya.
 - Angka hanya dari FAKTA, ditulis persis formatnya. Paling banyak dua angka per kalimat. Bilangan 1 sampai 12 untuk urutan boleh.
 - Tandai 1 sampai 2 kata kunci per kalimat dengan **tebal**.
 - Tanpa emoji, merek, aplikasi, situs, atau link. Tanpa janji hasil, tanpa ajakan transaksi.
@@ -176,8 +176,9 @@ def periksa(bahan, hasil):
                 salah.append(f"tanda ** tidak berpasangan: {k!r}")
             if bahan["topik"] in ("harga_wajar", "bedah_kilat") and re.search(r"(?<![\w])kartu", polos.lower()):
                 salah.append(f"istilah: jangan sebut 'kartu', sebut harga wajar atau datanya: {polos!r}")
-            if any(re.search(r"(?<![\w])" + re.escape(w), uji.lower()) for w in larang):
-                salah.append(f"kata terlarang di: {polos!r}")
+            kena = [w for w in larang if re.search(r"(?<![\w])" + re.escape(w), uji.lower())]
+            if kena:
+                salah.append(f"kata terlarang {kena} di: {polos!r}")
             if re.search(r"[\U0001F300-\U0001FAFF]", polos):
                 salah.append(f"emoji di kalimat: {polos!r}")
             for v in angka.angka_sah(polos, z):
@@ -333,7 +334,7 @@ def tulis(bahan, gaya, playbook="", coba=6):
                 return h
             if lulus is not None and (terbaik is None or nilai > terbaik["paham"]["nilai"]):
                 terbaik = h
-            catatan = (["naskah sebelumnya: " + " / ".join(k for a in h["adegan"] for k in a)] + cat) if cat else ["penguji tidak tersedia, tulis ulang lebih jelas"]
+            catatan = (["naskah sebelumnya (pertahankan kalimat yang tidak disebut di bawah, ubah yang disebut): " + " / ".join(k for a in h["adegan"] for k in a)] + cat) if cat else ["penguji tidak tersedia, tulis ulang lebih jelas"]
         print("naskah ditolak:", [c[:220] for c in catatan[:6]], flush=True)
     if terbaik and terbaik["paham"]["nilai"] >= paham.NILAI_MINIMAL:
         print("naskah diterima dengan nilai kejelasan", terbaik["paham"]["nilai"], flush=True)

@@ -630,7 +630,7 @@ def rights_issue(rng):
     rows = [{"label": "Saham lama", "nilai": lama, "teks": rp(lama), "warna": "biru"}, {"label": "Saham baru", "nilai": baru, "teks": rp(baru), "warna": "hijau"},
             {"label": "Harga setelahnya", "nilai": t, "teks": rp(t), "warna": "emas", "sorot": True}]
     return {
-        "topik": "rights_issue", "judul": f"Harga saham turun {turun:.0f}% padahal tidak ada kabar buruk",
+        "topik": "rights_issue", "judul": f"Harga saham turun {turun:.0f}% padahal perusahaannya sehat",
         "fakta": {"harga_saham_contoh": rp(lama), "hak": "tiap 1 saham lama boleh membeli 1 saham baru", "harga_saham_baru": rp(baru), "harga_teoretis_setelahnya": rp(t),
                   "penurunan": f"{turun:.0f}%", "istilah": "rights issue = perusahaan menjual saham baru ke pemegang saham lama",
                   "kalau_ikut": f"modal {rp(lama + baru)} jadi 2 saham senilai {rp(2 * t)}", "kalau_haknya_dibiarkan": f"1 saham {rp(lama)} jadi senilai {rp(t)}"},
@@ -642,7 +642,7 @@ def rights_issue(rng):
                      f"Yang tidak ikut dan membiarkan haknya hangus tetap punya satu saham, tapi nilainya sekarang {rp(t)}.",
             "arti": "Hak itu ada nilainya: ditebus atau dijual, jangan disangka cuma pemberitahuan."},
         "adegan": [
-            {"tpl": "hook", "data": {"kicker": "harga saham", "big": f"-{turun:.0f}%", "sub": "tanpa kabar buruk"}, "n": 2, "warna": "merah",
+            {"tpl": "hook", "data": {"kicker": "harga saham", "big": f"-{turun:.0f}%", "sub": "padahal perusahaannya sehat"}, "n": 2, "warna": "merah",
              "arah": "Harga turun dalam sehari padahal perusahaannya baik-baik saja. Tanya kok bisa."},
             {"tpl": "banding", "data": {"judul": "harga bertemu di tengah", "rows": rows}, "n": 4, "warna": "emas",
              "arah": "Perusahaan menjual saham baru lebih murah ke pemegang lama; harga lama, harga baru, lalu harga setelahnya dan kenapa."},
