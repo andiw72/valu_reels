@@ -583,3 +583,6 @@ Data `data/diagnosa.md` (16 Des 21:57 WIB) + `data/riwayat.jsonl`:
 - Salah hitung diperbaiki di kartu.py, topik.py, hw.tsx: "x% di bawah harga wajar" dulu memakai pembagi harga kini. WIFI (Rp745 vs Rp1.302) tertulis dan
   terucap 75%, yang benar 43%. Reel bedah saham yang sudah tayang memakai rumus lama.
 - Judul "cara 1" di hw.tsx tidak lagi terpotong.
+- Penulis naskah baru sempat menolak semua naskah bedah saham (dua uji gagal): hitungan kalimat per adegan dilepas, frasa 5 tahun diizinkan, kerangka
+  tulisan tangan `kartu._penjelasan`, durasi kembali sekitar 63 dtk (tadinya 90-98). Bedah saham diterima mulai nilai 5 asal inti dan sebab tertangkap.
+  Uji BMRI: lolos dengan 6/10, naskahnya masih padat istilah. Ini kategori yang paling perlu diperbaiki berikutnya.

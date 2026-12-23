@@ -62,7 +62,8 @@ def teks(k):
 def uji(bahan, k, adegan):
     """(lulus, nilai, catatan). Gagal memanggil model = (None, 0, []): pemanggil memutuskan."""
     narasi = "\n".join(f"{i + 1}. {x.replace('**', '')}" for i, x in enumerate(y for a in adegan for y in a))
-    p1 = f"""Kamu karyawan 27 tahun, punya aplikasi saham tapi jarang baca berita keuangan. Kamu sedang scroll dan MENDENGAR video ini sekali, tidak bisa
+    import datetime as dt
+    p1 = f"""Hari ini {dt.date.today().isoformat()}. Kamu karyawan 27 tahun, punya aplikasi saham tapi jarang baca berita keuangan. Kamu sedang scroll dan MENDENGAR video ini sekali, tidak bisa
 diulang, tidak ada penjelasan lain. Jujur: kalau tidak mengerti, bilang tidak mengerti. Jangan melengkapi sendiri hal yang tidak dikatakan.
 
 NARASI:
