@@ -1,6 +1,6 @@
 # Aturan segmen: belajar dari data
 
-Reel dinilai: 29, median views akun 559.
+Reel dinilai: 29, median views akun 579.
 
 - aksi_korporasi: tidak ada data baru (n 1), maks kalimat 10
 - bedah_tunggal: tidak ada data baru (n 7), maks kalimat None
@@ -27,7 +27,7 @@ Reel dengan catatan SFX: 6.
 # Audit outlier (skill ig-audit)
 Median views 30 reel terakhir: 1209.
 ## Meledak (>= 3x median)
-- 2026-12-20-d3 pajak_dividen 18.43x | pemicu penasaran | struktur mitos_fakta | hook: Dividen saham kena pajak 10%.
+- 2026-12-20-d3 pajak_dividen 18.59x | pemicu penasaran | struktur mitos_fakta | hook: Dividen saham kena pajak 10%.
 - 2026-12-11-a harga_wajar 14.3x | pemicu - | struktur - | hook: Kamu tahu BUVA sekarang Rp300?
 ## Sepi (<= 0,5x median)
 - 2026-12-15-b mulai_umur 0.0x | pemicu - | struktur - | hook: Kamu telat mulai investasi, apa bedanya?
