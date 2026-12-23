@@ -566,3 +566,13 @@ Data `data/diagnosa.md` (16 Des 21:57 WIB) + `data/riwayat.jsonl`:
   menunggu model besar sampai 8 menit per reel sebelum memakai model kecil.
 - Temuan belum diperbaiki (untuk riset harian): di `sinema.rencana` variabel `tk` (ticker) tertimpa oleh perulangan tokoh, jadi penanda angka kiri atas tidak
   pernah tampil di reel 3D. Perbaiki namanya, lalu pastikan tidak bertabrakan dengan `papan` sebelum dinyalakan.
+
+## 23 Des 2026 malam: naskah dibuat bisa dipahami (keluhan pemilik)
+- Sebab: aturan gaya menumpuk, kalimat dibatasi 6-12 kata, dan tidak ada yang mengecek apakah isinya bisa dimengerti.
+- Baru: `paham.py` (kerangka penjelasan dan penonton uji), prompt `naskah.py` ditulis ulang, workflow `uji-naskah`. Aturan dan alasannya di AGENTS.md.
+- Keluar rotasi: cicilan_flat, kpr_tenor, kartu_kredit, andai_nabung, pinjol_setahun, deposito_riil, biaya_kecil.
+- Topik baru: sering_menang, per_puncak, laba_buyback, obligasi_turun, rights_issue (semua contoh hitungan, tanpa klaim data pasar).
+- Antrean d6 (jebakan_dividen) dan d8 (pajak_jual_rugi) ditarik sebelum tayang, dibuat ulang sebagai d6b dan d8b.
+- Uji teks: sering_menang 9/10, laba_buyback, volatility_drag, pajak_jual_rugi 8/10, lainnya 7/10. rights_issue gagal dua kali; penjelasannya ditulis ulang.
+- Batas: penonton uji adalah model Gemini, nilainya berayun 1-2 poin; ini saringan, bukan bukti penonton asli paham. Bandingkan dengan rasio tonton.
+- Contoh revisi rata_rata_semu (55,7 dtk, tidak diposting): naskah tulisan tangan, nilai 6 dan 7/10, inti dan sebab tertangkap di dua uji.

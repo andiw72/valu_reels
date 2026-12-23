@@ -638,9 +638,10 @@ def rights_issue(rng):
             "inti": "Saat perusahaan menjual saham baru dengan harga murah, harga saham lama ikut turun menyesuaikan, dan yang rugi adalah yang membiarkan haknya hangus.",
             "dugaan": "Harga turun drastis pasti karena perusahaannya bermasalah.",
             "contoh": f"Harga saham {rp(lama)}. Tiap 1 saham boleh membeli 1 saham baru di harga {rp(baru)}. Setelah itu ada saham seharga {rp(lama)} dan {rp(baru)}, rata-ratanya {rp(t)}.",
-            "sebab": f"Saham lama dan baru haknya sama, jadi harganya harus bertemu di tengah. Yang ikut membeli keluar {rp(lama + baru)} untuk dua saham senilai {rp(2 * t)}, impas. "
-                     f"Yang tidak ikut dan membiarkan haknya hangus tetap punya satu saham, tapi nilainya sekarang {rp(t)}.",
-            "arti": "Hak itu ada nilainya: ditebus atau dijual, jangan disangka cuma pemberitahuan."},
+            "sebab": f"Bayangkan satu saham lama bernilai {rp(lama)}. Lalu masuk uang {rp(baru)} untuk satu saham baru. Total nilainya {rp(lama + baru)}, sekarang dibagi dua saham, "
+                     f"jadi masing-masing {rp(t)}. Yang ikut membeli impas: keluar {rp(lama + baru)}, punya dua saham senilai {rp(2 * t)}. "
+                     f"Yang tidak ikut tetap punya satu saham, tapi nilainya tinggal {rp(t)}.",
+            "arti": "Kesempatan membeli saham baru itu ada nilainya; kalau dibiarkan lewat, sebagian nilai sahammu ikut pindah ke pembeli lain."},
         "adegan": [
             {"tpl": "hook", "data": {"kicker": "harga saham", "big": f"-{turun:.0f}%", "sub": "padahal perusahaannya sehat"}, "n": 2, "warna": "merah",
              "arah": "Harga turun dalam sehari padahal perusahaannya baik-baik saja. Tanya kok bisa."},

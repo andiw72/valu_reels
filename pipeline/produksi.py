@@ -266,6 +266,9 @@ def main():
         bahan["fakta"]["momen"] = mm["nama"]
     print(f"[{rid}] topik {bahan['topik']} | gaya {gaya} | suara {sv}", flush=True)
 
+    label_papan = [(a.get("data") or {}).get("kicker") for a in bahan["adegan"]]  # dicatat sebelum sinema mengganti template
+    sub_papan = [(a.get("data") or {}).get("sub") for a in bahan["adegan"]]
+    big_papan = [(a.get("data") or {}).get("big") for a in bahan["adegan"]]
     pemb = bahan.get("pembawaan") or {}
     if os.environ.get("SINEMA", "1") == "1" and not bahan.get("tier") and not bahan.get("tangga") and not bahan.get("dunia") and pemb.get("visual") not in aturan.VISUAL_2D:  # standar sinematik semua reel (pemilik 12 Des 2026 20:09), pipeline/sinema.py
         import sinema as sinemamod
@@ -360,7 +363,7 @@ def main():
     if klip:
         spec["klip"] = klip
     if (bahan.get("variasi") or {}).get("papan"):  # papan angka per babak (variasi, 20 Des 2026)
-        spec["papan"] = {"warna": bahan["variasi"].get("aksen")}
+        spec["papan"] = {"warna": bahan["variasi"].get("aksen"), "label": label_papan, "sub": sub_papan, "big": big_papan}
     if pemb.get("visual") in aturan.VISUAL_2D:  # gaya non-3D (20 Des 2026): ponsel/terminal, isi tetap template data
         vr = bahan.get("variasi") or {}
         spec["gaya2d"] = {"jenis": pemb["visual"], "judul": aturan.JUDUL_2D.get(pemb.get("subjenis")), "warna": vr.get("aksen"),

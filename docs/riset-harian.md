@@ -84,3 +84,8 @@ dan aturan.belajar memberi bobot lebih ke yang ramai tanpa mengunci. Angka di du
 - Pantau hasil uji Actions: kasta mode tanpa suara, kartu notifikasi ponsel, blueprint, garam variasi, papan, nyata, trading_halt.
 - Catatan BEI: ARB 2027 (simetris atau tidak) diumumkan sebelum 31 Des 2026 (Kompas 16 Des 2026). Setelah ada keputusan resmi, buat topik ARA/ARB
   dengan angka dari pengumuman BEI; sebelum itu jangan menyebut persentase ARB (sumber masih berbeda: idx.co.id 7%, broker 15%).
+
+## Kejelasan naskah (pemilik 23 Des 2026)
+Tiap hari baca `paham` dan `naskah` di meta reel terbaru sebagai orang awam. Bila inti atau sebab tidak jelas, perbaiki `penjelasan` topiknya atau
+`paham.py`, lalu jalankan workflow `uji-naskah` untuk topik itu. Jangan menambah aturan gaya baru ke `naskah.prompt` bila mengganggu penjelasan. Topik
+baru: mekanisme yang membuat orang berkata "oh, ternyata begitu", bukan pengingat menabung, investasi dasar, cicilan, atau pinjol.

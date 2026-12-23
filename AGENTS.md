@@ -19,6 +19,16 @@ Claude dipakai manual untuk mengembangkan visual, audio, template, dan topik (ke
   pelan, warna hangat, label benda (gambar: Cloudflare flux-2-klein-4b, lalu flux-1-schnell, lalu Canva Craft (`pipeline/canva.py`, kredit AI akun Canva pemilik, izin lewat workflow `canva-izin`), lalu Pollinations (`POLLINATIONS_API`, flux tanpa watermark), lalu foto stok Pexels (`PEXELS_API_KEY`) atau Pixabay (`PIXABAY_API`),
   sumber "Foto: Pexels/Pixabay (fotografer)" otomatis di caption; lucid-origin hanya lewat `CF_GAMBAR_MODELS`), penanda angka kiri atas (nilai wajib persis dari fakta), adegan data di panel semi-transparan di atas gambar.
   Bawaan `SINEMA=1`. Tetap dikembangkan dari data peer/konten viral (playbook, diagnosa), tanpa meniru.
+- KEJELASAN DI ATAS GAYA (pemilik 23 Des 2026 22:29: "gapaham apa maksud videonya"; reel diarsip karena infonya sulit dipahami, bukan karena
+  tampilan). Mengalahkan semua aturan gaya naskah di bawah bila bertabrakan:
+  1. Tiap naskah ditulis dari KERANGKA (`pipeline/paham.py`): inti, dugaan penonton, satu contoh yang diikuti sampai selesai, sebab, arti. Topik
+     buatan sendiri membawa `penjelasan` tulisan tangan di `daging.py`; topik lain disusun Gemini dari FAKTA.
+  2. Penonton uji (`paham.uji`) hanya menerima narasi lalu menceritakan ulang inti dan sebabnya. Inti atau sebab tidak tertangkap, atau ada salah
+     makna = ditulis ulang; tetap gagal = tidak diterbitkan. Hasil di `meta.json` kunci `paham`.
+  3. Kalimat boleh sampai 16 kata (reel tanpa suara tetap pendek). `cek_rehook` tidak dipakai. `diagnosa.py` tidak boleh menyempitkan lagi.
+  4. Topik basic (menabung, investasi dasar, cicilan, pinjol) ada di `topik.PEMULA` dan tidak masuk rotasi. Isi boleh tingkat lanjut.
+  5. Label di layar harus berarti bagi penonton (papan "BABAK 1" diganti arti angkanya).
+  Topik baru wajib punya `penjelasan` dan lolos workflow `uji-naskah` sebelum masuk antrean.
 - Struktur corong (pemilik 13 Des 2026 21:56): bawaan semua kategori (prompt `naskah.py`): satu pertanyaan di hook, tiap adegan satu langkah
   menuju satu angka/kesimpulan inti, satu angka + satu perumpamaan per adegan, penutup menjawab hook. Bedah saham: `kartu.bedah_saham`
   (hook, cara 1, cara 2, garis harga wajar, kenapa, 1 berita, penutup, ajakan, outro; sekitar 60 detik). Alur evaluasi: tiap kategori terbit
@@ -57,7 +67,7 @@ Claude dipakai manual untuk mengembangkan visual, audio, template, dan topik (ke
   juga instruksi gaya TTS), laju bicara (1,04/1,08/1,12), suasana musik (tenang, tegang, ceria, minimal), aksen warna, tata/pola/kartu 2D,
   fov/tinggi kamera, potong sudut di tengah adegan 3D. Nilai reel terakhir tidak diulang; bila >= 3 reel per nilai, nilai terbaik (>= 1,2x)
   dipakai 60% (`data/variasi_belajar.json`, dari `aturan.belajar`). Bedah saham: struktur tetap, hanya pembuka/nada/penutup. Dasar riset di docstring variasi.py.
-- Naskah wajib 4 langkah retensi: stakes, pertanyaan besar, belokan, re-hook tiap ~22 detik (`naskah.cek_rehook`).
+- (Diganti 23 Des 2026) 4 langkah retensi dan re-hook tiap ~22 detik tidak lagi diwajibkan: memaksa kalimat pengisi. Lihat KEJELASAN DI ATAS GAYA.
 - Bahasa manusia (13 Des 2026, keputusan pemilik; humanizer github.com/blader/humanizer, MIT, diadaptasi): prompt naskah melarang pola
   khas tulisan AI; `naskah.cek_manusiawi` menolak kata klise AI (> 1 per naskah) dan 3 kalimat berturut-turut berawalan sama (percobaan
   terakhir hanya peringatan), serta istilah yang maknanya bergeser (`ISTILAH_SALAH`, mis. wajar riwayat 5 tahun disebut "rata-rata pasar").
@@ -152,6 +162,7 @@ Claude dipakai manual untuk mengembangkan visual, audio, template, dan topik (ke
 |---|---|
 | `remotion/` | Template video berbasis data (`src/tpl.tsx`: cerita, hook, angka, banding, daftar, mitos, cta), `src/tokoh.tsx` tokoh dan latar SVG, `src/kit.tsx` area aman dan subtitle |
 | `pipeline/topik.py` | Bank topik + kalkulator angka + rencana adegan; `harga_wajar` membaca data model valu.id |
+| `pipeline/paham.py`, `uji_naskah.py` | Kerangka penjelasan dan penonton uji; uji naskah teks saja (workflow `uji-naskah`) |
 | `pipeline/naskah.py` | Prompt Gemini + validasi (angka, panjang, kata terlarang) |
 | `pipeline/suara.py` | Gemini TTS per kalimat, cek kejelasan ASR (galat huruf <= 12%), mix musik + SFX, -14 LUFS |
 | `pipeline/produksi.py` | Orkestrasi satu reel sampai mp4 lolos QA |

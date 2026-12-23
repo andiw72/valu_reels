@@ -154,7 +154,7 @@ export const Notif: React.FC<{caps: {at: number; show?: string; text?: string}[]
 
 // Papan angka per babak (variasi papan=1, referensi cerita bertokoh 20 Des 2026): angka berhuruf tebal pertama di narasi adegan
 // (sudah lolos cek angka FAKTA) tampil besar di papan atas dengan nomor babak. Adegan tanpa angka tebal: tanpa papan.
-export const Papan: React.FC<{caps: {at: number; show?: string}[]; t: number; babak: number; accent: string}> = ({caps, t, babak, accent}) => {
+export const Papan: React.FC<{caps: {at: number; show?: string}[]; t: number; babak: number; accent: string; label?: string | null; sub?: string | null; big?: string | null}> = ({caps, t, accent, label, sub, big}) => {
   let angka = '';
   for (const c of caps) {
     const m = [...String(c.show ?? '').matchAll(/\*\*(.+?)\*\*/g)].map((x) => x[1]).find((x) => /\d/.test(x));
@@ -162,12 +162,18 @@ export const Papan: React.FC<{caps: {at: number; show?: string}[]; t: number; ba
   }
   if (!angka) return null;
   const k = interpolate(t, [0.05, 0.45], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.back(1.5))});
+  // label dan sub hanya tampil bila angka yang diucapkan memang angka milik label itu
+  const digit = (x?: string | null) => String(x ?? '').replace(/[^\d,]/g, '');
+  const cocok = digit(big) !== '' && digit(big) === digit(angka);
+  const s2 = cocok && sub && caps[1] ? interpolate(t, [caps[1].at, caps[1].at + 0.35], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}) : 0;
   const fs = angka.length <= 6 ? 120 : angka.length <= 10 ? 92 : 68;
   return (
     <div style={{position: 'absolute', left: 170, right: 170, top: 270, transform: `translateY(${(1 - k) * -60}px)`, opacity: k, textAlign: 'center',
       background: 'rgba(10,14,24,0.86)', border: `4px solid ${accent}`, borderRadius: 18, padding: '16px 20px 22px', boxShadow: '0 20px 50px rgba(0,0,0,0.45)'}}>
-      <div style={{fontFamily: FONT, fontSize: 30, fontWeight: 800, letterSpacing: 4, color: '#B4BCC6'}}>BABAK {babak}</div>
+      {/* 23 Des 2026: "BABAK n" tidak berarti apa-apa bagi penonton; diganti arti angkanya */}
+      {cocok && label && <div style={{fontFamily: FONT, fontSize: 34, fontWeight: 800, letterSpacing: 1, color: '#D5DAE1'}}>{label}</div>}
       <div style={{fontFamily: FONT, fontSize: fs, fontWeight: 900, lineHeight: 1.05, color: accent, fontVariantNumeric: 'tabular-nums'}}>{angka}</div>
+      {s2 > 0 && <div style={{fontFamily: FONT, fontSize: 38, fontWeight: 800, color: '#FFFFFF', opacity: s2, marginTop: 6}}>{sub}</div>}
     </div>
   );
 };
