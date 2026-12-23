@@ -19,6 +19,11 @@ Claude dipakai manual untuk mengembangkan visual, audio, template, dan topik (ke
   pelan, warna hangat, label benda (gambar: Cloudflare flux-2-klein-4b, lalu flux-1-schnell, lalu Canva Craft (`pipeline/canva.py`, kredit AI akun Canva pemilik, izin lewat workflow `canva-izin`), lalu Pollinations (`POLLINATIONS_API`, flux tanpa watermark), lalu foto stok Pexels (`PEXELS_API_KEY`) atau Pixabay (`PIXABAY_API`),
   sumber "Foto: Pexels/Pixabay (fotografer)" otomatis di caption; lucid-origin hanya lewat `CF_GAMBAR_MODELS`), penanda angka kiri atas (nilai wajib persis dari fakta), adegan data di panel semi-transparan di atas gambar.
   Bawaan `SINEMA=1`. Tetap dikembangkan dari data peer/konten viral (playbook, diagnosa), tanpa meniru.
+- TANPA 3D HIASAN (pemilik 24 Des 2026 00:19: "animasinya itu itu aja ... kadang tidak masuk konteksnya dengan naskah"; versi tanpa animasi lebih
+  bagus). Mengalahkan semua aturan lama yang menyebut dunia 3D clay sebagai standar. Bawaan `bersih`: latar polos, yang bergerak hanya angka dan
+  grafik yang sedang diucapkan. clay, kertas, blueprint, lowpoly, nyata tidak boleh dipilih (`aturan.VISUAL_3D_HIASAN`; uji: env IZIN_3D). Animasi
+  boleh hanya bila memperagakan mekanisme topiknya (dunia, tangga, kasta). Cuplikan nyata hanya bila nilai kecocokan dengan narasi >= 8/10;
+  tidak ada yang cocok = latar bersih. Riset harian tidak boleh mengembalikan 3D hiasan walau satu reel 3D ramai.
 - KEJELASAN DI ATAS GAYA (pemilik 23 Des 2026 22:29: "gapaham apa maksud videonya"; reel diarsip karena infonya sulit dipahami, bukan karena
   tampilan). Mengalahkan semua aturan gaya naskah di bawah bila bertabrakan:
   1. Tiap naskah ditulis dari KERANGKA (`pipeline/paham.py`): inti, dugaan penonton, satu contoh yang diikuti sampai selesai, sebab, arti. Topik

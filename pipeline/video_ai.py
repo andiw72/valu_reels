@@ -204,7 +204,7 @@ def _calon_pixabay(cari):
     return out
 
 
-NILAI_MIN = 7  # cuplikan di bawah ini ditolak: dunia 3D lebih baik daripada gambar yang tidak nyambung (uji 23 Des 2026: cangkir kopi untuk return investasi)
+NILAI_MIN = 8  # cuplikan di bawah ini ditolak: latar bersih lebih baik daripada gambar yang tidak nyambung (24 Des 2026 dinaikkan dari 7) (uji 23 Des 2026: cangkir kopi untuk return investasi)
 
 
 def _stok(cari, detik, mentah, narasi=""):
@@ -309,7 +309,7 @@ def pasang(bahan, narasi, timing, pub, rid, seed, jeda=0.25):
     """Pilih adegan, buat klip, kembalikan {"dir","adegan":[{"i","vid","sumber"}]} atau None. Tidak pernah melempar galat."""
     try:
         pb = bahan.get("pembawaan") or {}; v = bahan.get("variasi") or {}
-        cerita = [i for i, a in enumerate(bahan["adegan"]) if a["tpl"] == "sinema" and i < len(timing)]
+        cerita = [i for i, a in enumerate(bahan["adegan"]) if a["tpl"] in ("sinema", "hook") and i < len(timing)]
         rekaman = pb.get("visual") == "rekaman"; mode = os.environ.get("LAPIS") or v.get("lapis", "tanpa")
         if pb.get("subjenis") in TANPA_KLIP:
             return None

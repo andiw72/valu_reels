@@ -270,7 +270,7 @@ def main():
     sub_papan = [(a.get("data") or {}).get("sub") for a in bahan["adegan"]]
     big_papan = [(a.get("data") or {}).get("big") for a in bahan["adegan"]]
     pemb = bahan.get("pembawaan") or {}
-    if os.environ.get("SINEMA", "1") == "1" and not bahan.get("tier") and not bahan.get("tangga") and not bahan.get("dunia") and pemb.get("visual") not in aturan.VISUAL_2D:  # standar sinematik semua reel (pemilik 12 Des 2026 20:09), pipeline/sinema.py
+    if os.environ.get("SINEMA", "1") == "1" and not bahan.get("tier") and not bahan.get("tangga") and not bahan.get("dunia") and pemb.get("visual") not in aturan.VISUAL_2D | aturan.VISUAL_TANPA_3D:  # standar sinematik semua reel (pemilik 12 Des 2026 20:09), pipeline/sinema.py
         import sinema as sinemamod
         bahan = sinemamod.rencana(bahan)
         print("[sinema] rencana", json.dumps({"ticker": bahan["sinema"].get("ticker"), "tpl": [x["tpl"] for x in bahan["adegan"]]}, ensure_ascii=False), flush=True)
@@ -300,15 +300,15 @@ def main():
     print("[suara]", json.dumps([(x["wer"], x["dur"]) for x in log]), flush=True)
     tahap("suara")
     import video_ai  # klip Muse/Seedance/cuplikan nyata (pemilik 23 Des 2026): lapisan tambahan, gagal = reel tetap jadi tanpa klip
-    klip = video_ai.pasang(bahan, nk["adegan"], timing, pub, rid, seed) if bahan.get("sinema") and not bahan.get("tier") else None
+    klip = video_ai.pasang(bahan, nk["adegan"], timing, pub, rid, seed) if (bahan.get("sinema") or pemb.get("visual") in aturan.VISUAL_TANPA_3D) and not bahan.get("tier") and not bahan.get("dunia") and not bahan.get("tangga") else None
     if klip:
         bahan["pembawaan"]["klip"] = sorted({a["sumber"].split(":")[0] for a in klip["adegan"]})
         if bahan.get("variasi") and not {"muse", "seedance"} & set(bahan["pembawaan"]["klip"]):
             bahan["variasi"]["lapis"] = "cuplikan"
     elif bahan.get("variasi"):  # belajar() hanya menilai lapisan yang benar-benar tayang
         bahan["variasi"]["lapis"] = "tanpa"
-    if pemb.get("visual") == "rekaman" and not klip:  # tidak ada cuplikan sama sekali: dunia 3D nyata
-        pemb["visual"] = "nyata"
+    if pemb.get("visual") == "rekaman" and not klip:  # tidak ada cuplikan yang cocok: latar bersih, bukan dunia 3D
+        pemb["visual"] = "bersih"
     tahap("klip")
     sinema = None; foto_pexels = []
     clay = None
@@ -362,6 +362,8 @@ def main():
         spec["clay"] = clay; spec.pop("latar", None); spec.pop("sinema", None)
     if klip:
         spec["klip"] = klip
+    if pemb.get("visual") in aturan.VISUAL_TANPA_3D:  # cahaya latar ikut aksen variasi supaya antar reel tidak seragam
+        spec.pop("latar", None); spec["glow"] = (bahan.get("variasi") or {}).get("aksen") or spec["glow"]
     if (bahan.get("variasi") or {}).get("papan"):  # papan angka per babak (variasi, 20 Des 2026)
         spec["papan"] = {"warna": bahan["variasi"].get("aksen"), "label": label_papan, "sub": sub_papan, "big": big_papan}
     if pemb.get("visual") in aturan.VISUAL_2D:  # gaya non-3D (20 Des 2026): ponsel/terminal, isi tetap template data

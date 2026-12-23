@@ -24,7 +24,7 @@ export const Hook: React.FC<TplProps> = ({d, caps, t, fps, accent, first}) => {
         opacity={1 - 0.45 * s} strike={d.strike ? s : 0} />
       {has2 && d.kicker2 && <Kicker y={620} text={d.kicker2} color={accent} opacity={Math.min(1, k2 * 1.5)} />}
       {has2 && <Big y={780} text={d.big2} max={230} color={accent} glow scale={Math.max(0.01, k2)} opacity={Math.min(1, k2 * 1.5)} />}
-      {d.sub && <Para y={has2 ? 920 : 790} text={d.sub} size={44} color={C.sub} weight={700} opacity={prog(t, at(caps, has2 ? 2 : 1) - 0.1, at(caps, has2 ? 2 : 1) + 0.3)} />}
+      {d.sub && <Para y={has2 ? 920 : 790} text={d.sub} size={54} color={C.text} weight={800} opacity={prog(t, at(caps, has2 ? 2 : 1) - 0.1, at(caps, has2 ? 2 : 1) + 0.3)} />}
     </>
   );
 };

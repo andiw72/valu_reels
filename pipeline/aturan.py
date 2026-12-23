@@ -128,27 +128,27 @@ BATAS = (8, 16)
 #  D6 SSRN (300 reel edukasi, Okt 2026): di dalam satu akun, tipe hook/durasi tidak konsisten menentukan; lonjakan jarang (9,7%),
 #     jadi tiap segmen diuji terus dan belajar() menggeser aturan dari data akun sendiri.
 # suara: penuh = narasi biasa; ringan = kalimat pendek, satu baris per ketukan (D3); musik = tanpa suara, teks di layar + musik + SFX (D2, D4 loop).
-# visual: clay = diorama 3D clay; kasta = simulasi gabung-naik-tingkat. tokoh = tokoh clay fiktif berperan (D2).
+# visual: bersih = latar polos + grafik; kasta = simulasi gabung-naik-tingkat. tokoh = tokoh clay fiktif berperan (D2).
 PEMBAWAAN = {
-    "bedah_tunggal":        dict(format="reel", visual=['clay'], tokoh=False, suara="penuh",  kata=12, pembuka="pertanyaan harga pantas", penutup="tanya pendapat + outro", dasar="D1"),
+    "bedah_tunggal":        dict(format="reel", visual=['bersih'], tokoh=False, suara="penuh",  kata=12, pembuka="pertanyaan harga pantas", penutup="tanya pendapat + outro", dasar="D1"),
     "bedah_kilat":          dict(format="reel", visual=['terminal'], tokoh=False, suara="penuh",  kata=10, pembuka="tiga kode sekaligus", penutup="tebak emiten berikutnya", dasar="D1"),
     "kasta":                dict(format="reel", visual=['kasta'], tokoh=False, suara="musik", kata=10, pembuka="tantangan tebak puncak", penutup="loop: kalimat akhir menyambung ke awal", dasar="D2 D3 D4, referensi merge viral tanpa narasi"),
     "instrumen_volatil":    dict(format="reel", visual=['terminal', 'kapur'], tokoh=True,  suara="ringan", kata=9, pembuka="pergerakan paling ekstrem", penutup="tebak arah satu kata", dasar="D2 D3"),
-    "instrumen_lindung":    dict(format="reel", visual=['kertas', 'clay', 'nyata', 'rekaman'], tokoh=True,  suara="ringan", kata=9, pembuka="anggapan umum yang keliru", penutup="satu kata", dasar="D2 D3"),
-    "instrumen_pendapatan": dict(format="reel", visual=['ponsel', 'kertas'], tokoh=True,  suara="ringan", kata=9, pembuka="dari mana hasilnya", penutup="satu kata", dasar="D2 D3"),
-    "instrumen_lain":       dict(format="reel", visual=['clay', 'lowpoly'], tokoh=True,  suara="ringan", kata=9, pembuka="kejutan", penutup="satu kata", dasar="D2 D3"),
-    "makro_dampak":         dict(format="reel", visual=['ponsel', 'kertas', 'nyata', 'rekaman'], tokoh=True,  suara="ringan", kata=9, pembuka="dampak ke dompet di detik 1", penutup="setuju/tidak", dasar="D1 (skip 74%) D2 D3 D4"),
+    "instrumen_lindung":    dict(format="reel", visual=['bersih', 'rekaman'], tokoh=True,  suara="ringan", kata=9, pembuka="anggapan umum yang keliru", penutup="satu kata", dasar="D2 D3"),
+    "instrumen_pendapatan": dict(format="reel", visual=['ponsel', 'bersih'], tokoh=True,  suara="ringan", kata=9, pembuka="dari mana hasilnya", penutup="satu kata", dasar="D2 D3"),
+    "instrumen_lain":       dict(format="reel", visual=['bersih'], tokoh=True,  suara="ringan", kata=9, pembuka="kejutan", penutup="satu kata", dasar="D2 D3"),
+    "makro_dampak":         dict(format="reel", visual=['ponsel', 'bersih', 'rekaman'], tokoh=True,  suara="ringan", kata=9, pembuka="dampak ke dompet di detik 1", penutup="setuju/tidak", dasar="D1 (skip 74%) D2 D3 D4"),
     "aksi_korporasi":       dict(format="reel", visual=['terminal'], tokoh=False, suara="ringan", kata=9, pembuka="arti untuk pemegang saham kecil", penutup="pendapat satu kata", dasar="D1 D3; panel emiten, tanpa tokoh"),
-    "tokoh_publik":         dict(format="reel", visual=['kertas', 'kapur'], tokoh=False, suara="ringan", kata=9, pembuka="angka paling mengejutkan", penutup="pendapat satu kata", dasar="D3; tanpa tokoh fiktif agar tidak dikira orang aslinya"),
-    "tren_harian":          dict(format="reel", visual=['lowpoly', 'kertas', 'clay', 'nyata', 'rekaman'], tokoh=True,  suara="ringan", kata=8, pembuka="tren hari ini", penutup="satu kata", dasar="D2 D3"),
-    "daging_matematika":    dict(format="reel", visual=['kapur', 'nyata', 'clay', 'dunia'], tokoh=True,  suara="penuh",  kata=11, pembuka="hasil yang terasa salah", penutup="tebak angka", dasar="D2 D4: penjelasan butuh kata"),
-    "daging_aturan":        dict(format="reel", visual=['ponsel', 'kertas', 'nyata', 'dunia', 'kapur', 'rekaman'], tokoh=True,  suara="penuh",  kata=11, pembuka="aturan yang jarang diketahui", penutup="baru tahu?", dasar="D2 D4"),
-    "daging_pajak":         dict(format="reel", visual=['nyata', 'ponsel', 'kertas', 'rekaman'], tokoh=True,  suara="penuh",  kata=11, pembuka="anggapan pajak yang keliru", penutup="tebak satu kata", dasar="pajak_dividen 22 Des 2026: nyata + mitos_fakta 13x median"),
+    "tokoh_publik":         dict(format="reel", visual=['bersih', 'kapur'], tokoh=False, suara="ringan", kata=9, pembuka="angka paling mengejutkan", penutup="pendapat satu kata", dasar="D3; tanpa tokoh fiktif agar tidak dikira orang aslinya"),
+    "tren_harian":          dict(format="reel", visual=['bersih', 'rekaman'], tokoh=True,  suara="ringan", kata=8, pembuka="tren hari ini", penutup="satu kata", dasar="D2 D3"),
+    "daging_matematika":    dict(format="reel", visual=['kapur', 'bersih', 'dunia'], tokoh=True,  suara="penuh",  kata=11, pembuka="hasil yang terasa salah", penutup="tebak angka", dasar="D2 D4: penjelasan butuh kata"),
+    "daging_aturan":        dict(format="reel", visual=['ponsel', 'bersih', 'dunia', 'kapur', 'rekaman'], tokoh=True,  suara="penuh",  kata=11, pembuka="aturan yang jarang diketahui", penutup="baru tahu?", dasar="D2 D4"),
+    "daging_pajak":         dict(format="reel", visual=['bersih', 'ponsel', 'rekaman'], tokoh=True,  suara="penuh",  kata=11, pembuka="anggapan pajak yang keliru", penutup="tebak satu kata", dasar="pajak_dividen 22 Des 2026: nyata + mitos_fakta 13x median"),
     "daging_data_pasar":    dict(format="reel", visual=['terminal'], tokoh=False, suara="ringan", kata=9, pembuka="pola sebagai pertanyaan", penutup="tebak tahun ini", dasar="D3: grafik yang bicara"),
-    "kenyataan_pahit":      dict(format="reel", visual=['terminal', 'clay', 'nyata', 'rekaman'], tokoh=True,  suara="penuh",  kata=11, pembuka="janji yang beredar", penutup="pernah ditawari?", dasar="D2 D4"),
-    "simulasi_utang":       dict(format="reel", visual=['ponsel', 'clay', 'nyata', 'rekaman'], tokoh=True,  suara="penuh",  kata=11, pembuka="total bayar mengejutkan", penutup="tebak angka", dasar="D2 D4"),
+    "kenyataan_pahit":      dict(format="reel", visual=['terminal', 'bersih', 'rekaman'], tokoh=True,  suara="penuh",  kata=11, pembuka="janji yang beredar", penutup="pernah ditawari?", dasar="D2 D4"),
+    "simulasi_utang":       dict(format="reel", visual=['ponsel', 'bersih', 'rekaman'], tokoh=True,  suara="penuh",  kata=11, pembuka="total bayar mengejutkan", penutup="tebak angka", dasar="D2 D4"),
     "aturan_bursa":         dict(format="reel", visual=['tangga'], tokoh=False, suara="penuh", kata=10, pembuka="angka aturan", penutup="satu kata", dasar="riset 20 Des 2026"),
-    "pemula":               dict(format="reel", visual=['kertas', 'lowpoly', 'clay', 'nyata'], tokoh=True,  suara="ringan", kata=9, pembuka="satu kejutan", penutup="satu kata", dasar="D1 D3"),
+    "pemula":               dict(format="reel", visual=['bersih'], tokoh=True,  suara="ringan", kata=9, pembuka="satu kejutan", penutup="satu kata", dasar="D1 D3"),
 }
 # nyata (20 Des 2026): bahan kasar realistis + kamera setinggi mata (referensi Blender). 
 # visual: daftar pilihan (dipilih per reel dari seed, belajar() bisa mengunci yang paling ramai). 3D: clay, kertas, blueprint, lowpoly
@@ -161,7 +161,12 @@ PEMBAWAAN = {
 # Kode blueprint di clay.tsx tetap ada (bisa dipaksa lewat uji VISUAL=blueprint).
 # rekaman (pemilik 23 Des 2026: "ada yg pakai animasi, 3d, real, slide grafik aja, atau cuplik"): cuplikan nyata per adegan cerita,
 # satu klip AI bila subjenis dan anggaran mengizinkan (pipeline/video_ai.py). Tanpa tokoh clay.
-TANPA_TOKOH_3D = {"rekaman"}
+# bersih (pemilik 24 Des 2026 00:19: "animasinya itu itu aja ... kadang tidak masuk konteksnya dengan naskah"; versi tanpa animasi lebih bagus):
+# latar polos, yang bergerak hanya angka dan grafik yang sedang diucapkan. Semua gaya 3D HIASAN (clay, kertas, blueprint, lowpoly, nyata)
+# keluar dari daftar dan tidak boleh dipilih lagi. Animasi hanya boleh bila memperagakan mekanisme topiknya (dunia, tangga, kasta).
+VISUAL_3D_HIASAN = {"clay", "kertas", "blueprint", "lowpoly", "nyata"}
+VISUAL_TANPA_3D = {"bersih", "rekaman"}
+TANPA_TOKOH_3D = {"rekaman", "bersih"}
 VISUAL_2D = {"ponsel", "terminal", "kapur"}
 JUDUL_2D = {"daging_matematika": "Hitung ulang", "tokoh_publik": "Catatan", "aturan_bursa": "Aturan bursa", "bedah_kilat": "Pindai emiten", "instrumen_volatil": "Pantau harga", "instrumen_pendapatan": "Portofolio", "makro_dampak": "Notifikasi",
             "aksi_korporasi": "Aksi korporasi", "daging_aturan": "Mutasi rekening", "daging_pajak": "Bukti potong", "daging_data_pasar": "Riwayat IHSG", "kenyataan_pahit": "Bot trading",

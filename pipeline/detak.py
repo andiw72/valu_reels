@@ -47,7 +47,7 @@ ANTREAN = [
     # 23 Des 2026 malam: draf d6 dan d8 ditarik (naskah lama sulit dipahami, keluhan pemilik), dibuat ulang dengan penulis berkerangka
     ("d6b", "jebakan_dividen", {}),
     # riset harian 22 Des 2026: pajak_dividen 16.360 views (13x median) -> subjenis daging_pajak, reel pertama lewat antrean, visual nyata
-    ("d8b", "pajak_jual_rugi", {"visual": "nyata"}),
+    ("d8b", "pajak_jual_rugi", {"visual": "bersih"}),
 ]
 ANTREAN_PER_HARI = 1
 # draf untuk direvisi pemilik (tidak diposting): workflow uji-reel suara Gemini, hasil di prerelease uji-*

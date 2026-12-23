@@ -23,7 +23,7 @@ const Label: React.FC<{x: number; y: number; w: number; text: string; size?: num
 
 const Judul: React.FC<{t: number; teks: string; sub?: string}> = ({t, teks, sub}) => (
   <>
-    <Label x={Z.x0} y={268} w={VW} text={teks.toUpperCase()} size={fit(teks, VW, 32, 28, 0.72)} weight={800} spacing={5} color={GOLD} o={prog(t, 0, 0.4)} />
+    <Label x={Z.x0} y={268} w={VW} text={teks.toUpperCase()} size={fit(teks, VW, 32, 22, 0.86)} weight={800} spacing={3} color={GOLD} o={prog(t, 0, 0.4)} />
     {sub && <Label x={Z.x0} y={312} w={VW} text={sub} size={fit(sub, VW, 34, 28, 0.55)} weight={600} color={C.sub} o={prog(t, 0.15, 0.55)} />}
   </>
 );
@@ -156,7 +156,7 @@ export const HwGaris: React.FC<TplProps> = ({d, caps, t, fps}) => {
         align={s === 'kiri' ? 'right' : s === 'kanan' ? 'left' : 'center'} color={col === C.dim ? C.sub : col} />
     </div>
   );
-  const pct = Math.round(Math.abs(d.wajar / d.harga - 1) * 100);
+  const pct = Math.round(Math.abs(1 - d.harga / d.wajar) * 100);
   return (
     <>
       <Judul t={t} teks={d.judul} sub={d.sub} />

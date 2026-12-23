@@ -576,3 +576,10 @@ Data `data/diagnosa.md` (16 Des 21:57 WIB) + `data/riwayat.jsonl`:
 - Uji teks: sering_menang 9/10, laba_buyback, volatility_drag, pajak_jual_rugi 8/10, lainnya 7/10. rights_issue gagal dua kali, lolos (7/10) setelah penjelasannya ditulis ulang.
 - Batas: penonton uji adalah model Gemini, nilainya berayun 1-2 poin; ini saringan, bukan bukti penonton asli paham. Bandingkan dengan rasio tonton.
 - Contoh revisi rata_rata_semu (55,7 dtk, tidak diposting): naskah tulisan tangan, nilai 6 dan 7/10, inti dan sebab tertangkap di dua uji.
+
+## 24 Des 2026: tanpa 3D hiasan, dan salah hitung selisih harga wajar
+- Keputusan pemilik: dunia 3D di belakang panel dilepas dari semua kategori. Gaya baru `bersih`; `rekaman` tidak lagi jatuh ke 3D. Aturan di AGENTS.md.
+- Catatan data: pajak_dividen (sekitar 21 rb views) memakai gaya `nyata`; satu reel tidak cukup membuktikan 3D penyebabnya. Pantau rasio tonton.
+- Salah hitung diperbaiki di kartu.py, topik.py, hw.tsx: "x% di bawah harga wajar" dulu memakai pembagi harga kini. WIFI (Rp745 vs Rp1.302) tertulis dan
+  terucap 75%, yang benar 43%. Reel bedah saham yang sudah tayang memakai rumus lama.
+- Judul "cara 1" di hw.tsx tidak lagi terpotong.

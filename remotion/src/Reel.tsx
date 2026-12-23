@@ -9,7 +9,7 @@ import {KartuVoxel, Panel, VSpec, VoxelAdegan} from './voxel';
 import {SSpec, SinemaLabel, SinemaLayer, Ticker} from './sinema';
 import {CSpec, ClayLayer} from './clay';
 import {TSpec, TierLayer} from './tier';
-import {G2, Gaya2D, Notif, Papan} from './gaya2d';
+import {G2, Gaya2D, Notif, Papan, PapanHook} from './gaya2d';
 import {TgSpec, TanggaLayer} from './tangga';
 import {DuniaLayer, DuniaSpec} from './dunia';
 import {KSpec, KlipLayer} from './klip';
@@ -24,11 +24,15 @@ const PapanSeq: React.FC<{sc: Scene; babak: number; warna?: string | null; label
   return <Papan caps={sc.caps as any} t={f / fps} babak={babak} accent={warna ?? '#F2B544'} label={label} sub={sub} big={big} />;
 };
 
-const Body: React.FC<{sc: Scene; first: boolean; voxel?: boolean; g2?: G2}> = ({sc, first, voxel, g2}) => {
+// adegan i ditutup cuplikan nyata (tanpa dunia 3D di bawahnya): isi memakai panel, pembuka memakai papan ringkas supaya cuplikan terlihat
+const adaKlip = (spec: Spec, i: number) => !spec.clay && !spec.sinema && !spec.gaya2d && !!spec.klip?.adegan.some((a) => a.i === i);
+
+const Body: React.FC<{sc: Scene; first: boolean; voxel?: boolean; g2?: G2; klip?: boolean}> = ({sc, first, voxel, g2, klip}) => {
   const f = useCurrentFrame(); const {fps} = useVideoConfig(); const T = TPL[sc.tpl];
   if (sc.tpl === 'tier' || sc.tpl === 'tangga' || sc.tpl === 'dunia') return null;  // tangga: dunia gerak utuh di TanggaLayer  // selingan kasta: semua gambar di TierLayer
   if (g2 && (sc.tpl === 'cerita' || sc.tpl === 'sinema')) return <Notif caps={sc.caps as any} t={f / fps} jenis={g2.jenis} accent={g2.warna ?? warna(sc.warna)} kartu={g2.kartu} />;
   if (sc.tpl === 'sinema') return <SinemaLabel d={sc.data} t={f / fps} fps={fps} caps={sc.caps} />;
+  if (klip && sc.tpl === 'hook') return <PapanHook d={sc.data} caps={sc.caps as any} t={f / fps} accent={warna(sc.warna)} />;
   if (!T) throw new Error('template tidak dikenal: ' + sc.tpl);
   const t = f / fps;
   if (voxel && sc.tpl === 'cerita') return <KartuVoxel d={sc.data} t={t} fps={fps} caps={sc.caps} accent={warna(sc.warna)} />;
@@ -78,7 +82,7 @@ export const Reel: React.FC<{spec: Spec}> = ({spec}) => {
         const last = i === S.length - 1;
         return (
           <Sequence key={i} from={Math.round(starts[i] * fps)} durationInFrames={Math.round(sc.dur * fps) + (last ? 0 : Math.round(XFADE * fps))} name={`${i}-${sc.tpl}`}>
-            <SceneShell dur={sc.dur} last={last} first={i === 0}><Body sc={sc} first={i === 0} voxel={!!spec.voxel || !!spec.sinema || !!spec.clay} g2={spec.gaya2d} /></SceneShell>
+            <SceneShell dur={sc.dur} last={last} first={i === 0}><Body sc={sc} first={i === 0} klip={adaKlip(spec, i)} voxel={!!spec.voxel || !!spec.sinema || !!spec.clay || adaKlip(spec, i)} g2={spec.gaya2d} /></SceneShell>
             {spec.papan && !spec.tier && !spec.tangga && !spec.dunia && (sc.tpl === 'sinema' || sc.tpl === 'cerita') && <PapanSeq sc={sc} babak={i + 1} warna={spec.papan.warna} label={spec.papan.label?.[i]} sub={spec.papan.sub?.[i]} big={spec.papan.big?.[i]} />}
           </Sequence>
         );

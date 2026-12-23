@@ -158,7 +158,7 @@ def kartu(kode, d):
     fakta = {f"{kode}_harga": rp(p), f"{kode}_harga_wajar": rp(f), f"{kode}_data_per": asof}
     if b:
         fakta[f"{kode}_rata_rata_pasar_menilai_5_tahun"] = rp(b)
-    gap = (f / p - 1) * 100 if p and f else None
+    gap = (1 - p / f) * 100 if p and f else None
     if gap is not None:
         fakta[f"{kode}_selisih_harga_wajar"] = f"{num(abs(gap), 0)}% {'di bawah' if gap > 0 else 'di atas'} harga wajar"
     sehat = []  # (judul, keterangan, nada)

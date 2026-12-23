@@ -178,6 +178,21 @@ export const Papan: React.FC<{caps: {at: number; show?: string}[]; t: number; ba
   );
 };
 
+// Papan pembuka di atas cuplikan nyata (24 Des 2026): label, angka/kata besar, lalu kalimat kedua. Cuplikan tetap terlihat di bawahnya.
+export const PapanHook: React.FC<{d: any; caps: {at: number}[]; t: number; accent: string}> = ({d, caps, t, accent}) => {
+  const k = interpolate(t, [0, 0.35], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.back(1.4))});
+  const t2 = caps[1]?.at ?? 1; const s2 = interpolate(t, [t2, t2 + 0.35], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  const besar = String(d.big ?? ''); const fs = besar.length <= 6 ? 130 : besar.length <= 12 ? 92 : 64;
+  return (
+    <div style={{position: 'absolute', left: 130, right: 130, top: 270, transform: `scale(${0.9 + 0.1 * k})`, textAlign: 'center',
+      background: 'rgba(10,14,24,0.88)', borderRadius: 18, padding: '20px 24px 26px', boxShadow: '0 20px 50px rgba(0,0,0,0.45)'}}>
+      {d.kicker && <div style={{fontFamily: FONT, fontSize: 36, fontWeight: 800, color: '#D5DAE1'}}>{d.kicker}</div>}
+      <div style={{fontFamily: FONT, fontSize: fs, fontWeight: 900, lineHeight: 1.08, color: accent, fontVariantNumeric: 'tabular-nums'}}>{besar}</div>
+      {d.sub && <div style={{fontFamily: FONT, fontSize: 42, fontWeight: 800, color: '#FFFFFF', opacity: s2, marginTop: 8}}>{d.sub}</div>}
+    </div>
+  );
+};
+
 // Tulisan kapur: tiap baris terbuka dari kiri ke kanan selama ~0,6 dtk (seperti ditulis), nomor langkah di kiri, baris terakhir
 // digaris bawahi kapur aksen. Lebar baris dibatasi 760 px dan maksimal 2 baris per kalimat supaya tidak mepet bingkai (cacat blueprint).
 const TulisKapur: React.FC<{list: {at: number; show?: string; text?: string}[]; t: number; accent: string}> = ({list, t, accent}) => (

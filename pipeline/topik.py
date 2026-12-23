@@ -386,7 +386,7 @@ def harga_wajar(rng, db=None, hindari=(), kode=None, gaya_lama=False):
     kedua = float(d["fcfe"] if bank else d["fper"])
     eps_n = rn * bvps / 100
     per = None if bank else max(1, round(kedua / eps_n))
-    gap = (f / p - 1) * 100
+    gap = (1 - p / f) * 100  # "x% di bawah harga wajar" = pembagi harga wajar, bukan harga kini (salah sampai 23 Des 2026: 745 vs 1.302 tertulis 75%, benar 43%)
     posisi = "di bawah" if gap > 0 else "di atas"
     asof = str(d.get("asof") or "").split(" ")[0]
     kx = _kurs(d)
@@ -507,7 +507,7 @@ def bedah_kilat(rng, db=None, kode=(), hindari=()):
         d = db[k]
         p, f, froe = (float(d[x]) for x in ("p", "f", "froe"))
         bank = d.get("fam") == "A"; kedua = float(d["fcfe"] if bank else d["fper"])
-        gap = (f / p - 1) * 100; posisi = "di bawah" if gap > 0 else "di atas"; asof = str(d.get("asof") or "").split(" ")[0]
+        gap = (1 - p / f) * 100; posisi = "di bawah" if gap > 0 else "di atas"; asof = str(d.get("asof") or "").split(" ")[0]
         fakta.update({f"{k}_harga": rp(p), f"{k}_cara1": rp(froe), f"{k}_cara2": rp(kedua), f"{k}_wajar": rp(f),
                       f"{k}_selisih": f"{num(abs(gap), 0)}% {posisi} harga wajar", f"{k}_data_per": asof})
         adegan.append({"tpl": "hw_garis", "data": {"judul": f"{k}, data {asof}", "sub": "cara 1: modal x laba · cara 2: " + ("arus kas" if bank else "laba x pengali"),
@@ -1017,10 +1017,12 @@ def buat(nama, seed, visual="cerita", **kw):
     b["aturan_segmen"] += " " + variasi.arah(b["variasi"], bedah=nama in PANJANG or bool(b.get("tangga") or b.get("dunia")))  # tangga: alur babak tetap (ikut gerak layar)
     if os.environ.get("VISUAL") and "kasta" not in at["visual"]:  # uji: paksa gaya (workflow uji-reel input visual)
         vis = os.environ["VISUAL"]
+    if vis in aturan.VISUAL_3D_HIASAN and not os.environ.get("IZIN_3D"):  # pemilik 24 Des 2026: tanpa dunia 3D hiasan
+        vis = "bersih"
     if vis == "dunia":
         b = dunia.terapkan(nama, b)
         if not b.get("dunia"):
-            vis = next((x for x in at["visual"] if x != "dunia"), "clay")
+            vis = next((x for x in at["visual"] if x != "dunia"), "bersih")
     at = dict(at, visual=vis, tokoh=at["tokoh"] and vis not in aturan.VISUAL_2D and vis not in ("dunia", "tangga") and vis not in aturan.TANPA_TOKOH_3D)
     b["pembawaan"] = {k: at[k] for k in ("subjenis", "format", "visual", "tokoh", "suara")}
     if b.get("dunia"):  # jenis dunia gerak ikut dicatat supaya belajar() bisa membandingkan antar dunia
