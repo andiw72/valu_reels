@@ -126,7 +126,8 @@ def fraksi_harga(rng):
 def ara_arb_2027(rng):
     """Batas harian tidak simetris (ARA 25% lawan ARB 7% untuk Rp200-Rp5.000) dan 7% per hari yang menumpuk. Semua angka contoh dari rumus:
     1.000 x 1,25 = 1.250; 1.000 x 0,93 = 930; turun 7% berturut-turut dari harga hari sebelumnya: 1 - 0,93^3 = 19,6%, 1 - 0,93^5 = 30,4%
-    (sebelum pembulatan fraksi harga). Alur `tebakan` (belum pernah dipakai, segar.terlama)."""
+    (sebelum pembulatan fraksi harga). Persen dibulatkan di layar dan narasi (angka.bulatkan_bahan), jadi diucapkan
+    "hampir 20%" dan "lebih dari 30%". Alur `tebakan` (belum pernah dipakai, segar.terlama)."""
     h = [round((1 - 0.93 ** k) * 100, 1) for k in (1, 3, 5)]  # 7.0, 19.6, 30.4
     f = lambda v: pct(v, 1).replace(",0%", "%")
     tangga = [{"label": "Hari 1", "nilai": h[0], "teks": "-" + f(h[0]), "warna": "emas"},
@@ -139,13 +140,13 @@ def ara_arb_2027(rng):
         "fakta": {"aturan": "Kep-00186/BEI/12-2026, berlaku 1 Januari 2027 sampai 30 Juni 2027",
                   "arb": "turun paling jauh 7% per hari untuk saham berharga Rp15 ke atas", "ara_rp200_sampai_rp5000": "naik paling jauh 25% per hari",
                   "contoh_harga": "Rp1.000", "naik_paling_jauh_sehari": "Rp1.250", "turun_paling_jauh_sehari": "Rp930",
-                  "turun_7_persen_berturut_turut": f"hari 1: {f(h[0])}, hari 3 total {f(h[1])}, hari 5 total {f(h[2])} (dihitung dari harga hari sebelumnya, sebelum pembulatan fraksi harga)",
+                  "turun_7_persen_berturut_turut": f"hari 1: {f(h[0])}, hari 3 total hampir 20% ({f(h[1])}), hari 5 total lebih dari 30% ({f(h[2])}) (dihitung dari harga hari sebelumnya, sebelum pembulatan fraksi harga)",
                   "auto_rejection": "pesanan di bawah batas ditolak otomatis oleh sistem bursa",
                   "sebelumnya": "ARB 15%, diturunkan ke 7% sejak 19 Oktober 2026"},
         "penjelasan": {
-            "inti": "Batas turun 7% sehari tidak menghentikan kejatuhan, hanya mencicilnya: turun 7% lima hari berturut-turut sudah 30,4%.",
+            "inti": "Batas turun 7% sehari tidak menghentikan kejatuhan, hanya mencicilnya: turun 7% lima hari berturut-turut sudah lebih dari 30%.",
             "dugaan": "Kalau turunnya dibatasi 7% sehari, rugi pemegang saham juga ikut kecil.",
-            "contoh": "Saham Rp1.000 sehari paling jauh turun ke Rp930, padahal naiknya boleh sampai Rp1.250. Kalau turun 7% tiap hari, hari kelima totalnya 30,4%.",
+            "contoh": "Saham Rp1.000 sehari paling jauh turun ke Rp930, padahal naiknya boleh sampai Rp1.250. Kalau turun 7% tiap hari, hari kelima totalnya lebih dari 30%.",
             "sebab": "Tiap hari batasnya dihitung lagi dari harga kemarin, jadi turunnya menumpuk. Selama itu pesanan jual di bawah batas ditolak sistem, "
                      "sehingga semua penjual antre di harga yang sama dan hanya sebagian yang kebagian pembeli.",
             "arti": "Batas 7% membatasi kecepatan turunnya per hari, bukan besar ruginya."},
@@ -157,11 +158,11 @@ def ara_arb_2027(rng):
                  "Mulai **1 Januari 2027**, sehari paling jauh turun **7%**, jadi **Rp930**.",
                  "Padahal naiknya boleh sampai **25%**, jadi **Rp1.250**."],
                 ["Tapi batas itu bukan rem, cuma **anak tangga**.", "Kalau besok penjualnya masih banyak, turun **7%** lagi dari harga kemarin.",
-                 "Hari ketiga totalnya **19,6%**, hari kelima sudah **30,4%**."],
+                 "Hari ketiga totalnya hampir **20%**, hari kelima sudah lebih dari **30%**."],
                 ["Selama itu, pesanan jual di bawah batas **ditolak sistem**.", "Semua penjual antre di harga yang sama, dan yang kebagian cuma sebanyak pembelinya.",
                  "Jadi batas 7% membatasi turunnya **per hari**, bukan **ruginya**."],
                 ["Batas ini melindungi atau malah bikin **terjebak**? **Tulis di komen**."]],
-            "caption": "Mulai 1 Januari 2027 saham sehari paling jauh turun 7%, tapi naiknya boleh 25% 📉\nTurun 7% lima hari berturut-turut tetap jadi 30,4%.\n"
+            "caption": "Mulai 1 Januari 2027 saham sehari paling jauh turun 7%, tapi naiknya boleh 25% 📉\nTurun 7% lima hari berturut-turut tetap jadi lebih dari 30%.\n"
                        "Sumber: Keputusan Direksi BEI Kep-00186/BEI/12-2026.\n\n#arb #saham #bursaefekindonesia #investasi #valuid",
             "judul_cover": "Turun cuma **7%** sehari, aman?"},
         "adegan": [
