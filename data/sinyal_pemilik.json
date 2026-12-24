@@ -223,11 +223,16 @@
    "visual": "panggung",
    "kategori": "simulasi",
    "media_id": "18099713666173966"
+  },
+  "2026-12-22-a": {
+   "tanggal": "2026-12-24",
+   "topik": "harga_wajar",
+   "visual": "clay",
+   "kategori": "harga_wajar",
+   "media_id": "18354173386249017"
   }
  },
- "curiga": {
-  "2026-12-22-a": 1
- },
+ "curiga": {},
  "balasan_dihapus": [
   {
    "reply_id": "18116046791352036",
