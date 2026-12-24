@@ -310,6 +310,9 @@ def tulis(bahan, gaya, playbook="", coba=6):
                 a[:] = [igskill.bersihkan(k) if isinstance(k, str) else k for k in a]
         if isinstance(h.get("caption"), str):
             h["caption"] = igskill.bersihkan(h["caption"])
+            tagar = re.findall(r"#\w+", h["caption"])
+            for x in tagar[4:-1] if len(tagar) > 5 else []:  # paling banyak 5 tagar: potong sendiri (tagar terakhir = #valuid), jangan membuang percobaan
+                h["caption"] = re.sub(re.escape(x) + r"\b ?", "", h["caption"], count=1)
         if bahan.get("disclaimer") and h.get("caption"):  # caption tanpa disclaimer (pemilik 13 Des 2026 21:36)
             h["caption"] = "\n".join(x for x in h["caption"].split("\n") if bahan["disclaimer"][:40] not in x
                                      and not re.search(r"bukan rekomendasi|data kartu emiten|hitungan (model )?sederhana", x, re.I))

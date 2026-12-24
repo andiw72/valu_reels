@@ -12,7 +12,7 @@ import {RoomEnvironment} from 'three/examples/jsm/environments/RoomEnvironment.j
 import {Cap, FONT, VW, Z, fit, prog, revealAt} from './kit';
 
 export type DSuasana = 'ruang' | 'brankas' | 'bursa' | 'kota' | 'pilar' | 'kilang';
-export type DBentuk = 'menara' | 'potong' | 'garis' | 'timbangan' | 'panah' | 'runtuh' | 'lempeng' | 'panel';
+export type DBentuk = 'menara' | 'potong' | 'garis' | 'timbangan' | 'panah' | 'runtuh' | 'lempeng' | 'panel' | 'kereta' | 'dua_arah';
 export type DBahan = 'balok' | 'uang' | 'emas' | 'drum' | 'kaca';
 export type DAdegan = {suasana: DSuasana; bentuk: DBentuk; bahan: DBahan; arah?: 1 | -1; kamera?: number};
 export type DSpec = {adegan: DAdegan[]};
@@ -90,6 +90,9 @@ const Menara: React.FC<{x: number; z?: number; y0?: number; h: number; w: number
 };
 
 const SK = 0.62;
+// rel roller coaster: naik pelan ke puncak lalu terjun (bentuk 'kereta')
+const REL = new THREE.CatmullRomCurve3([[-1.75, 0.3], [-1.3, 0.34], [-0.75, 0.75], [-0.3, 1.25], [0.05, 1.5], [0.35, 1.42], [0.62, 0.95], [0.85, 0.45], [1.15, 0.2], [1.8, 0.18]].map(([x, y]) => new THREE.Vector3(x, y, 0)));
+const RELG = [-0.17, 0.17].map((z) => new THREE.TubeGeometry(new THREE.CatmullRomCurve3(REL.points.map((p) => new THREE.Vector3(p.x, p.y, z))), 90, 0.028, 8));
 const HMAX = 1.72, LEBAR = 2.9;
 const kolom = (n: number) => ({cw: LEBAR / n, w: Math.min(0.62, (LEBAR / n) * 0.62), x: (i: number) => -LEBAR / 2 + (LEBAR / n) * (i + 0.5)});
 type Lab = {p: V3; teks: string; sub?: string; c: string; o: number; besar?: boolean; lebar?: number};
@@ -121,6 +124,25 @@ const bangun = (a: DAdegan, d: any, caps: Cap[], t: number, dur: number): Hasil 
     const isi2 = R.map((q, i) => { const ta = revealAt(caps, i, n); const sx = i ? 1 : -1; const y = yp + sx * lb * Math.sin(r) - 0.92; const hh = 0.12 + 0.62 * (q.nilai / max); const dr = 1.3 * (1 - prog(t, ta, ta + 0.35, Easing.in(Easing.quad))); L.push({p: [sx * lb, y + hh + dr + 0.2, 0], teks: q.teks, sub: q.label, c: wr(q.warna), o: prog(t, ta + 0.1, ta + 0.35), lebar: 400});
       return <group key={i}>{[-0.3, 0.3].map((k) => <mesh key={k} position={[sx * lb * Math.cos(r) + k * 0.5, y + 0.46, 0]} rotation={[0, 0, k * 1.05]}><cylinderGeometry args={[0.011, 0.011, 0.96, 6]} /><Mat c="#E5C988" r={0.3} m={1} /></mesh>)}<mesh position={[sx * lb * Math.cos(r), y, 0]} castShadow receiveShadow><cylinderGeometry args={[0.46, 0.36, 0.07, 32]} /><Mat c="#D9A94C" r={0.25} m={1} /></mesh>{t > ta && <Menara x={sx * lb * Math.cos(r)} y0={y + 0.04 + dr} h={hh} w={0.5} c={wr(q.warna)} b={a.bahan} />}</group>; });
     return {isi: <group><mesh position={[0, 0.72, -0.1]} castShadow><cylinderGeometry args={[0.05, 0.07, 1.5, 16]} /><Mat c="#C9983F" r={0.25} m={1} /></mesh><mesh position={[0, 0.05, -0.1]} castShadow><cylinderGeometry args={[0.42, 0.5, 0.1, 32]} /><Mat c="#B5852F" r={0.3} m={1} /></mesh><group position={[0, yp, 0]} rotation={[0, 0, r]}><Kotak p={[0, 0, 0]} s={[lb * 2.05, 0.06, 0.08]} c="#E0B257" r={0.25} m={1} /></group>{isi2}</group>, label: L};
+  }
+  if (a.bentuk === 'kereta' && n >= 3) { // uang sedikit ikut naik; uang banyak naik di puncak; semuanya ikut terjun
+    const t1 = caps[1]?.at ?? 2, t2 = caps[2]?.at ?? 4; const uP = 0.5; const naik = prog(t, 0.2, Math.max(1.2, t1 - 0.25), Easing.inOut(Easing.sin)); const terjun = prog(t, t2 + 0.35, t2 + 1.55, Easing.in(Easing.cubic));
+    const u = 0.09 + (uP - 0.09) * naik + (0.93 - uP) * terjun; const p = REL.getPointAt(u), g = REL.getTangentAt(u); const rot = Math.atan2(g.y, g.x); const goyang = terjun > 0 && terjun < 1 ? 0.03 * Math.sin(t * 70) : 0;
+    const pel = t - (t2 + 1.55); const masuk = (i: number) => t1 + 0.1 + i * 0.13;
+    const bungkus = Array.from({length: 13}, (_, i) => { const awal = i < 2; if (!awal && t < masuk(i - 2)) return null; const k = awal ? 1 : prog(t, masuk(i - 2), masuk(i - 2) + 0.4, Easing.in(Easing.quad)); const bx = (i % 2 ? 0.13 : -0.13), by = 0.29 + Math.floor(i / 2) * 0.093 + 1.5 * (1 - k);
+      if (pel > 0 && i > 4) { const v = 0.5 + 0.8 * acak(i), q = Math.min(pel, 0.6); return <Kotak key={i} p={[bx - v * q * 1.5, Math.max(-0.02 - 0.07 + 0.045, by + 0.9 * q - 3.6 * q * q), 0.2 + (acak(i + 5) - 0.3) * q * 1.6]} s={[0.25, 0.08, 0.17]} rot={[0, i + q * 3, 0]} c="#E5372B" r={0.6} m={0} e={0.12} />; }
+      return <Kotak key={i} p={[bx, by, 0]} s={[0.25, 0.085, 0.2]} c={awal ? '#12B76A' : terjun > 0.25 ? '#E5372B' : '#F0A020'} r={0.6} m={0} e={0.1} />; });
+    const ta = [Math.max(0.9, t1 - 0.9), t1 + 0.35, t2 + 0.7]; const pos: V3[] = [[-0.95, 1.55, 0], [1.02, 1.98, 0], [1.4, 1.2, 0]]; R.slice(0, 3).forEach((r, i) => { L.push({p: pos[i], teks: r.teks, sub: r.label, c: wr(r.warna), o: prog(t, ta[i], ta[i] + 0.35), lebar: 360}); });
+    return {isi: <group>{RELG.map((q, i) => <mesh key={i} geometry={q} castShadow><Mat c="#D64533" r={0.3} m={0.6} e={0.08} /></mesh>)}
+      {Array.from({length: 30}, (_, i) => { const q = REL.getPointAt((i + 0.5) / 30), h = REL.getTangentAt((i + 0.5) / 30); return <group key={i}><Kotak p={[q.x, q.y - 0.02, 0]} s={[0.035, 0.03, 0.4]} rot={[0, 0, Math.atan2(h.y, h.x)]} c="#C9D2E0" r={0.35} m={0.8} />{i % 3 === 1 && q.y > 0.25 && [-0.17, 0.17].map((z) => <mesh key={z} position={[q.x, (q.y - 0.03) / 2, z]} castShadow><cylinderGeometry args={[0.017, 0.022, q.y - 0.03, 8]} /><Mat c="#8FA0B8" r={0.35} m={0.85} /></mesh>)}</group>; })}
+      <group position={[p.x, p.y + goyang, 0]} rotation={[0, 0, rot]}><Kotak p={[0, 0.1, 0]} s={[0.62, 0.1, 0.36]} c="#2F6BFF" r={0.25} m={0.5} e={0.12} />{[-1, 1].map((z) => <Kotak key={z} p={[0, 0.19, z * 0.17]} s={[0.62, 0.14, 0.03]} c="#2F6BFF" r={0.25} m={0.5} e={0.12} />)}{[-1, 1].map((x) => <Kotak key={x} p={[x * 0.3, 0.19, 0]} s={[0.03, 0.14, 0.36]} c="#2F6BFF" r={0.25} m={0.5} e={0.12} />)}
+        {[-0.2, 0.2].map((x) => [-0.17, 0.17].map((z) => <mesh key={`${x}${z}`} position={[x, 0.035, z]} rotation={[Math.PI / 2, 0, 0]}><cylinderGeometry args={[0.055, 0.055, 0.05, 16]} /><Mat c="#E6EBF3" r={0.25} m={0.9} /></mesh>))}{bungkus}</group>
+      {terjun > 0.2 && <pointLight position={[0.9, 0.9, 1]} intensity={3} distance={3} color="#FF4433" />}</group>, label: L};
+  }
+  if (a.bentuk === 'dua_arah') { // satu naik ke atas, satu amblas ke bawah: dua hasil dari hal yang sama
+    const tb = caps[1]?.at ?? dur * 0.5; const k1 = pantul(t, 0.1), k2 = prog(t, tb, tb + 0.7, Easing.in(Easing.quad)); const ap = 0.05 * Math.sin(t * 2.2);
+    const Pn = (x: number, y: number, s: number, c: string, turun: boolean, o: number) => <group position={[x, y, 0]} scale={s} rotation={[0, 0.22 * Math.sin(t * 0.8 + x), turun ? 0 : Math.PI]}><Kotak p={[0, 0.42, 0]} s={[0.4, 0.84, 0.3]} c={c} r={0.22} m={0.2} e={0.4 * o} /><mesh position={[0, -0.26, 0]} rotation={[Math.PI, Math.PI / 4, 0]} castShadow><coneGeometry args={[0.6, 0.64, 4]} /><Mat c={c} r={0.22} m={0.2} e={0.4 * o} /></mesh></group>;
+    return {isi: <group>{Pn(-0.72, 0.2 + 0.62 * k1 + ap, 0.95 * k1, '#12B76A', false, 1)}{k2 > 0.01 && Pn(0.72, 1.75 - 1.17 * k2 - ap, 0.95, '#E5372B', true, 1)}<pointLight position={[0.8, 1, 1.2]} intensity={2.5 * k2} distance={3} color="#FF4433" /></group>, label: L};
   }
   if (a.bentuk === 'panah') { // tiga panah raksasa menembus kisi peta, arah sesuai isi
     const s = a.arah ?? -1; return {isi: <group>{[0, 1, 2].map((i) => { const u = ((t * 0.34 + i / 3) % 1); const y = s < 0 ? 2.9 - 3.3 * u : -0.3 + 3.3 * u; const o = interpolate(u, [0, 0.15, 0.8, 1], [0, 1, 1, 0], J); const c = s < 0 ? '#E5372B' : '#12B76A'; const z = -0.4 - i * 0.8, x = (i - 1) * 0.92;
@@ -176,7 +198,7 @@ export const Data3DLayer: React.FC<{v: DSpec; scenes: {tpl: string; data: any; c
     return <AbsoluteFill key={i} style={{opacity: o}}><AdeganD a={a} d={scenes[i]?.data} caps={(scenes[i]?.caps ?? []) as Cap[]} t={Math.max(0, tl)} dur={durs[i]} i={i} /></AbsoluteFill>; })}</AbsoluteFill>);
 
 /** true = data sudah digambar sebagai benda 3D, panel tidak perlu */
-export const DATA3D_PENUH = new Set<DBentuk>(['menara', 'potong', 'garis', 'timbangan']);
+export const DATA3D_PENUH = new Set<DBentuk>(['menara', 'potong', 'garis', 'timbangan', 'kereta']);
 
 /** Poin daftar sebagai lempeng kaca yang berdiri di ruang, bukan daftar centang. */
 export const Lempeng: React.FC<{d: any; caps: Cap[]; t: number; accent: string}> = ({d, caps, t, accent}) => { const I = (d.items ?? []) as any[]; const n = I.length; const rh = Math.min(200, 640 / Math.max(1, n)); return <AbsoluteFill style={{perspective: 1500}}>

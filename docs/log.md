@@ -616,3 +616,11 @@ Data `data/diagnosa.md` (16 Des 21:57 WIB) + `data/riwayat.jsonl`:
   0,62x lalu dibesarkan karena 60 detik video butuh 34 menit.
 - 13:38 WIB: pemilik menyetujui rasa sinema 3D dari data dan minta lebih bervariasi ke depan. Riset harian kini menambah satu variasi tiap hari (tadinya dua
   kali seminggu).
+- 24 Des 2026 13:39 WIB (pemilik): gaya sinema 3D disetujui, contoh `rata_rata_semu` boleh tayang setelah idenya diganti karena terlalu biasa.
+  Topik baru `investor_rugi` (naskah tetap): reksa dana saham terbaik di Amerika 2000-2009 (+18% per tahun), investor tipikalnya rugi 11% per tahun.
+  Sumber: Wall Street Journal 31 Des 2009 memakai data Morningstar (CGM Focus Fund; +80% di 2007, arus masuk US$2,6 miliar di 2008, -48% di 2008).
+  Contoh rupiah hitungan sendiri: 48% x Rp118 juta = Rp56,64 juta. `rata_rata_semu` keluar dari rotasi. Antrean `x1`, sebelum `d6c`.
+- Bentuk 3D baru: `kereta` (roller coaster, uang naik gerbong di puncak lalu terjun) dan `dua_arah` (panah naik dan panah jatuh). Topik bisa mengarahkan
+  adegannya sendiri lewat kunci `s3d` di adegan (suasana, bentuk, bahan, kamera).
+- Produksi 13:21 WIB gagal karena naskah `fraksi_harga` tidak lulus uji kejelasan dan percobaan terakhir salah jumlah adegan. Dua percobaan terbuang karena
+  6 tagar, jadi kelebihan tagar sekarang dipotong sendiri.

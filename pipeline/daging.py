@@ -114,6 +114,56 @@ def rata_rata_semu(rng):
     }
 
 
+def investor_rugi(rng):
+    """Selisih hasil dana dan hasil investor (dollar-weighted). Fakta: WSJ 31 Des 2009 memakai data Morningstar (CGM Focus Fund): +18% per tahun
+    10 tahun, investor tipikal -11% per tahun (sampai 30 Nov 2009), +80% di 2007, arus masuk US$2,6 miliar di 2008, -48% di 2008.
+    Pengganti rata_rata_semu (pemilik 24 Des 2026: idenya terlalu biasa). Contoh rupiah = hitungan sendiri: 118 juta x 48% = 56,64 juta."""
+    naik = [{"label": "2007", "nilai": 80, "teks": "+80%", "warna": "hijau"}, {"label": "Uang baru masuk", "nilai": 260, "teks": "$2,6 miliar", "warna": "emas"},
+            {"label": "2008", "nilai": 48, "teks": "-48%", "warna": "merah", "sorot": True}]
+    contoh = [{"label": "Untung dari Rp10 jt", "nilai": 8e6, "teks": "Rp8 jt", "warna": "hijau"},
+              {"label": "Rugi dari Rp118 jt", "nilai": 57e6, "teks": "Rp57 jt", "warna": "merah", "sorot": True}]
+    return {
+        "topik": "investor_rugi", "judul": "Reksa dana terbaik satu dekade, investornya malah rugi",
+        "fakta": {"periode": "2000 sampai 2009", "hasil_reksa_dana": "18% per tahun selama 10 tahun, reksa dana saham terbaik di Amerika", "hasil_rata_rata_investor": "rugi 11% per tahun", "tahun_2007": "naik 80%",
+                  "uang_masuk_tahun_berikutnya": "2,6 miliar dolar", "tahun_2008": "turun 48%", "contoh_awal": "Rp10.000.000 naik 80%, untung Rp8.000.000",
+                  "contoh_tambah": "Rp100.000.000", "contoh_rugi": "sekitar Rp57.000.000 (48% dari Rp118.000.000)"},
+        "penjelasan": {
+            "inti": "Reksa dana terbaik pun bisa membuat investornya rugi, karena kebanyakan uang baru masuk sesudah harganya naik tinggi.",
+            "dugaan": "Kalau reksa dananya untung 18% setahun, investornya pasti ikut untung.",
+            "contoh": "Tahun 2007 naik 80%. Investor ramai masuk 2,6 miliar dolar di tahun berikutnya. Tahun itu juga dananya turun 48%.",
+            "sebab": "Kenaikan 80% dinikmati uang yang sedikit, penurunan 48% menimpa uang yang jauh lebih banyak. Untung Rp10.000.000 naik 80% cuma Rp8.000.000, "
+                     "rugi 48% dari Rp118.000.000 sekitar Rp57.000.000.",
+            "arti": "Hasil di brosur adalah hasil reksa dananya. Hasil di kantong ditentukan kapan uangmu masuk."},
+        "naskah_tetap": {
+            "adegan": [
+                ["Reksa dana ini untung **18%** setahun, terbaik di Amerika selama satu dekade.", "Anehnya, rata-rata investornya malah **rugi 11%** setahun. Kok bisa?"],
+                ["Tahun **2007**, reksa dana ini melonjak **80%**.", "Beritanya di mana-mana, lalu investor ramai-ramai memasukkan **2,6 miliar dolar**.",
+                 "Tapi di tahun mereka masuk itu, harganya malah anjlok **48%**.", "Jadi uang yang baru masuk tidak menikmati naiknya, cuma kebagian **jatuhnya**."],
+                ["Bayangkan kamu punya **Rp10.000.000**, naik 80%, untungnya **Rp8.000.000**.",
+                 "Karena percaya diri, kamu tambah **Rp100.000.000**. Lalu turun 48%, hilang sekitar **Rp57.000.000**.",
+                 "Persen naiknya lebih besar, tapi waktu turun, uangmu sudah **jauh lebih banyak**."],
+                ["Jadi ada dua angka: hasil **reksa dananya**, dan hasil **uang investornya**.", "Yang dipamerkan biasanya angka yang **pertama**.",
+                 "Isi kantongmu ditentukan yang kedua, yaitu **kapan** uangmu masuk."],
+                ["Kamu pernah beli sesuatu justru setelah **naiknya tinggi**? **Tulis di komen**."]],
+            "caption": "Reksa dana terbaik di Amerika satu dekade, tapi rata-rata investornya rugi 🎢\nNamanya CGM Focus, 2000 sampai 2009. Data: Morningstar, dimuat Wall Street Journal.\n"
+                       "Kamu pernah beli justru setelah naiknya tinggi?\n\n#reksadana #investasi #saham #keuanganpribadi #valuid",
+            "judul_cover": "Dana terbaik, investornya **rugi**"},
+        "adegan": [
+            {"tpl": "hook", "data": {"kicker": "reksa dananya", "big": "+18%", "sub": "investornya: rugi 11%"}, "n": 2, "warna": "hijau", "s3d": {"suasana": "kota", "bentuk": "dua_arah"},
+             "arah": "Reksa dana terbaik satu dekade, tapi rata-rata investornya rugi. Tanya kok bisa."},
+            {"tpl": "banding", "data": {"judul": "uang masuk di puncak", "rows": naik}, "n": 4, "warna": "merah", "s3d": {"suasana": "bursa", "bentuk": "kereta", "bahan": "uang", "kamera": 2},
+             "arah": "Naik 80%, uang baru ramai masuk, lalu anjlok 48%."},
+            {"tpl": "banding", "data": {"judul": "80% lawan 48%", "rows": contoh}, "n": 3, "warna": "merah", "s3d": {"suasana": "brankas", "bentuk": "timbangan", "bahan": "uang"},
+             "arah": "Untung dari uang sedikit lawan rugi dari uang banyak."},
+            {"tpl": "daftar", "data": {"judul": "dua angka yang beda", "ikon": "nomor", "items": [{"t": "Hasil reksa dananya: +18%"}, {"t": "Yang dipamerkan: angka pertama"},
+                                                                                                {"t": "Isi kantongmu: kapan uangmu masuk"}]},
+             "n": 3, "warna": "emas", "s3d": {"suasana": "pilar"}, "arah": "Beda hasil dana dan hasil uang investornya."},
+            _cta("Pernah beli setelah naiknya tinggi?", "pernah / nggak"),
+        ],
+        "hashtag": ["#reksadana", "#saham"] + HASHTAG,
+    }
+
+
 # ------------------------------------------------------------------ 3. biaya kecil jangka panjang
 def biaya_kecil(rng):
     m = rng.choice([100e6, 50e6]); r = rng.choice([0.08, 0.10]); th = rng.choice([20, 25, 30]); f1, f2 = rng.choice([(0.005, 0.02), (0.003, 0.025)])
@@ -712,7 +762,7 @@ def _bungkus(f):
     return g
 
 
-_DASAR = {"volatility_drag": volatility_drag, "rata_rata_semu": rata_rata_semu, "biaya_kecil": biaya_kecil, "jebakan_dividen": jebakan_dividen,
+_DASAR = {"volatility_drag": volatility_drag, "investor_rugi": investor_rugi, "biaya_kecil": biaya_kecil, "jebakan_dividen": jebakan_dividen,
            "pajak_dividen": pajak_dividen, "pinjol_setahun": pinjol_setahun, "deposito_riil": deposito_riil, "urutan_return": urutan_return,
            "desember_ihsg": desember_ihsg, "trading_ai": trading_ai,
            "pajak_jual_rugi": pajak_jual_rugi, "pajak_reksadana": pajak_reksadana, "pajak_kripto": pajak_kripto,

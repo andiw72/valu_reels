@@ -48,6 +48,8 @@ ANTREAN = [
     # 24 Des 2026: d6b dan d8b (latar polos) ditarik juga, dibuat ulang dengan panggung 2D
     # d8b: suara dan naskah baru, gambar dirender ulang ke panggung 2D. d6b tidak ditayangkan: satu kalimatnya mencampur cum-ex dengan perkiraan laba.
     ("d8b", "pajak_jual_rugi", {"visual": "sinema3d"}),
+    # 24 Des 2026 13:39: contoh rata_rata_semu boleh tayang tetapi idenya diganti; rata_rata_semu keluar rotasi
+    ("x1", "investor_rugi", {"visual": "sinema3d"}),
     ("d6c", "jebakan_dividen", {}),
 ]
 ANTREAN_PER_HARI = 1

@@ -19,7 +19,7 @@ SUASANA = {
 URUT_WAKTU = r"tahun|bulan|awal|akhir|naik|turun|setelah|sesudah|sebelum|lalu|kini|sekarang|modal|20\d\d"
 TURUN = r"turun|rugi|hilang|jatuh|anjlok|berkurang|minus|tekor|potong|jebak|pajak|susut|lemah|merosot"
 NAIK = r"naik|untung|tumbuh|laba|melonjak|rekor|menguat|cuan"
-PENUH = {"menara", "potong", "garis", "timbangan"}
+PENUH = {"menara", "potong", "garis", "timbangan", "kereta"}
 
 
 def _teks(ks):
@@ -94,7 +94,8 @@ def rencana(bahan, narasi, seed, riwayat=None):
             x["bentuk"] = "runtuh" if ("panah" in sudah or ("panah" in terakhir and tu)) and tu >= na else "panah"
             if x["bentuk"] in sudah:
                 x["bentuk"] = "panel"  # ruang saja, papan yang bicara
-        sudah.append(x["bentuk"]); out.append(x)
+        x.update(a.get("s3d") or {})  # arahan tulisan tangan dari topik (bentuk khusus cerita itu)
+        lalu = x["suasana"]; sudah.append(x["bentuk"]); out.append(x)
     v = {"adegan": out}
     print("[sinema3d]", " | ".join(f"{x['suasana']}/{x['bentuk']}/{x['bahan']}" for x in out), flush=True)
     return v
@@ -120,6 +121,10 @@ def peristiwa(v, bahan, timing):
             out += [(i, _buka(c, q, n) + 0.34, "dum") for q in range(n)]
         elif x["bentuk"] == "menara":
             out += [(i, _buka(c, q, n) + 0.3, "tuk") for q in range(n)]
+        elif x["bentuk"] == "kereta" and len(c) > 2:
+            out += [(i, c[1]["at"] + 0.5 + q * 0.26, "tuk") for q in range(5)] + [(i, c[2]["at"] + 1.55, "dum"), (i, c[2]["at"] + 1.7, "retak")]
+        elif x["bentuk"] == "dua_arah" and len(c) > 1:
+            out += [(i, c[1]["at"] + 0.68, "dum")]
         elif x["bentuk"] == "runtuh":
             t = (c[1]["at"] if len(c) > 1 else timing[i]["dur"] * 0.5) + 0.1; out += [(i, t + 0.55, "dum"), (i, t + 0.75, "tuk")]
     return out
