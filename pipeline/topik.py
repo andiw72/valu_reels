@@ -975,7 +975,7 @@ def buat(nama, seed, visual="cerita", **kw):
     """visual: 'cerita' (tokoh di latar hangat) atau 'angka' (pembuka angka besar, latar gelap). Dipilih bobot belajar."""
     rng = random.Random(seed)
     b = (TOPIK.get(nama) or SINEMA.get(nama) or BERITA[nama])(rng, **kw)
-    if visual == "cerita" and not b.get("tanpa_tokoh") and os.environ.get("VOXEL", "0") != "0":  # VOXEL=0: grafik saja, tanpa tokoh  # tanpa_tokoh: berita tentang orang nyata, tidak ada tokoh fiktif
+    if visual == "cerita" and not b.get("naskah_tetap") and not b.get("tanpa_tokoh") and os.environ.get("VOXEL", "0") != "0":  # VOXEL=0: grafik saja, tanpa tokoh  # tanpa_tokoh: berita tentang orang nyata, tidak ada tokoh fiktif
         b = jadikan_cerita(b, rng)
     if not b.get("sinema") and not b.get("tier") and not b.get("tangga") and nama in PANJANG and not b.get("penjelasan"):  # berkerangka: panjang mengikuti penjelasan  # adegan sinema/kasta sudah disusun lengkap (jumlah adegan = jumlah gambar)
         b = perpanjang(b)
