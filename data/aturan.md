@@ -1,6 +1,6 @@
 # Aturan segmen: belajar dari data
 
-Reel dinilai: 30, median views akun 882.
+Reel dinilai: 30, median views akun 501.
 
 - aksi_korporasi: tidak ada data baru (n 1), maks kalimat 10
 - bedah_tunggal: tidak ada data baru (n 8), maks kalimat None
@@ -32,8 +32,8 @@ Median views 30 reel terakhir: 1209.
 - 2026-12-20-d3 pajak_dividen 19.76x | pemicu penasaran | struktur mitos_fakta | hook: Dividen saham kena pajak 10%.
 - 2026-12-11-a harga_wajar 14.3x | pemicu - | struktur - | hook: Kamu tahu BUVA sekarang Rp300?
 ## Sepi (<= 0,5x median)
-- 2026-12-15-b mulai_umur 0.0x | pemicu - | struktur - | hook: Kamu telat mulai investasi, apa bedanya?
 - 2026-12-17-a inst_crypto 0.0x | pemicu - | struktur - | hook: Satu bitcoin sekarang sekitar Rp832 juta.
 - 2026-12-18-d5 desember_ihsg 0.0x | pemicu - | struktur - | hook: IHSG naik 7 kali di Desember.
 - 2026-12-18-d7 trading_ai 0.0x | pemicu - | struktur - | hook: Coba bayangkan bot untung ribuan dolar.
 - 2026-12-20-r8 wapres_lhkpn 0.0x | pemicu cerita | struktur tanya_jawab | hook: Andi Amran punya harta Rp1,7 triliun.
+- 2026-12-22-a harga_wajar 0.0x | pemicu angka | struktur tanya_jawab | hook: Rp3.300. Itu harga saham RATU.

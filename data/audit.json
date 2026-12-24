@@ -36,12 +36,6 @@
  ],
  "sepi": [
   {
-   "id": "2026-12-15-b",
-   "kali": 0.0,
-   "topik": "mulai_umur",
-   "hook": "Kamu telat mulai investasi, apa bedanya?"
-  },
-  {
    "id": "2026-12-17-a",
    "kali": 0.0,
    "topik": "inst_crypto",
@@ -64,6 +58,12 @@
    "kali": 0.0,
    "topik": "wapres_lhkpn",
    "hook": "Andi Amran punya harta Rp1,7 triliun."
+  },
+  {
+   "id": "2026-12-22-a",
+   "kali": 0.0,
+   "topik": "harga_wajar",
+   "hook": "Rp3.300. Itu harga saham RATU."
   }
  ]
 }
