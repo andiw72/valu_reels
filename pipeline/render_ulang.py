@@ -1,5 +1,5 @@
-"""Render ulang reel yang sudah punya suara (tanpa TTS). python3 pipeline/render_ulang.py <id> [panggung]
-Berkas masuk: src/meta.json dan src/video.mp4 (dari rilis). Keluar: video.mp4, dan bila `panggung`: meta.json, cover.jpg, serta kunci `panggung`
+"""Render ulang reel yang sudah punya suara (tanpa TTS). python3 pipeline/render_ulang.py <id> [sinema3d]
+Berkas masuk: src/meta.json dan src/video.mp4 (dari rilis). Keluar: video.mp4, dan bila `sinema3d`: meta.json, cover.jpg, serta kunci `sinema3d`
 di data/riwayat.jsonl supaya reel berikutnya tidak memakai tema dan bentuk yang sama."""
 import base64
 import json
@@ -11,7 +11,7 @@ import produksi
 import qa
 
 ROOT = produksi.ROOT
-rid, baru = sys.argv[1], len(sys.argv) > 2 and sys.argv[2] == "panggung"
+rid, baru = sys.argv[1], len(sys.argv) > 2 and sys.argv[2] == "sinema3d"
 meta = json.load(open("src/meta.json")); spec = meta["spec"]
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", "src/video.mp4", "-vn", "-ac", "2", "-ar", "48000", os.path.join("remotion", "public", spec["audio"])], check=True)
 for sc in spec["scenes"]:  # label teks pada benda dihapus (pemilik 16 Des 2026)
@@ -28,13 +28,13 @@ if baru:
     import zlib
 
     import belajar
-    import panggung
+    import sinema3d
     riw = [r for r in belajar.riwayat() if r.get("id") != rid]
     bahan = {"judul": meta.get("judul_cover") or meta["topik"], "adegan": spec["scenes"]}
-    pg = panggung.lengkapi(arah) if arah else panggung.rencana(bahan, meta["naskah"], zlib.crc32(rid.encode()) % 100000, riw)
-    for k in ("clay", "sinema", "klip", "papan", "latar", "gaya2d"):
+    pg = arah if arah else sinema3d.rencana(bahan, meta["naskah"], zlib.crc32(rid.encode()) % 100000, riw)
+    for k in ("clay", "sinema", "klip", "papan", "latar", "gaya2d", "panggung"):
         spec.pop(k, None)
-    spec["panggung"] = pg; meta["panggung"] = panggung.ringkas(pg); meta.setdefault("pembawaan", {})["visual"] = "panggung"
+    spec["data3d"] = pg; meta["sinema3d"] = sinema3d.ringkas(pg); meta.setdefault("pembawaan", {})["visual"] = "sinema3d"
 produksi.render(spec, "ulang", os.path.abspath("video.mp4"))
 h = qa.periksa("video.mp4"); print("[qa]", json.dumps(h), flush=True)
 if h.get("salah"):
@@ -51,5 +51,5 @@ if baru:
     for i, l in enumerate(L):
         r = json.loads(l) if l.strip() else {}
         if r.get("id") == rid:
-            r["panggung"] = meta["panggung"]; r.setdefault("pembawaan", {})["visual"] = "panggung"; L[i] = json.dumps(r, ensure_ascii=False)
+            r["sinema3d"] = meta["sinema3d"]; r.setdefault("pembawaan", {})["visual"] = "sinema3d"; L[i] = json.dumps(r, ensure_ascii=False)
     open(f, "w").write("\n".join(L) + "\n")

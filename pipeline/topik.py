@@ -1018,11 +1018,11 @@ def buat(nama, seed, visual="cerita", **kw):
     if os.environ.get("VISUAL") and "kasta" not in at["visual"]:  # uji: paksa gaya (workflow uji-reel input visual)
         vis = os.environ["VISUAL"]
     if vis in aturan.VISUAL_3D_HIASAN and not os.environ.get("IZIN_3D"):  # pemilik 24 Des 2026: tanpa dunia 3D hiasan
-        vis = "panggung"
+        vis = "sinema3d"
     if vis == "dunia":
         b = dunia.terapkan(nama, b)
         if not b.get("dunia"):
-            vis = next((x for x in at["visual"] if x != "dunia"), "panggung")
+            vis = next((x for x in at["visual"] if x != "dunia"), "sinema3d")
     at = dict(at, visual=vis, tokoh=at["tokoh"] and vis not in aturan.VISUAL_2D and vis not in ("dunia", "tangga") and vis not in aturan.TANPA_TOKOH_3D)
     b["pembawaan"] = {k: at[k] for k in ("subjenis", "format", "visual", "tokoh", "suara")}
     if b.get("dunia"):  # jenis dunia gerak ikut dicatat supaya belajar() bisa membandingkan antar dunia

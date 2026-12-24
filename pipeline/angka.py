@@ -96,6 +96,15 @@ def ucap(show):
 
 
 # ------------------------------------------------------------------ validasi angka di naskah
+def angka_nilai(teks):
+    """Seperti angka_dalam, tetapi singkatan layar disamakan dengan ucapan: "Rp100 jt" = 100000000. Nilai tanpa satuan ikut disertakan."""
+    out = set(angka_dalam(teks)); K = {"rb": 1e3, "ribu": 1e3, "jt": 1e6, "juta": 1e6, "m": 1e9, "miliar": 1e9, "t": 1e12, "triliun": 1e12}
+    for a, k in re.findall(r"(\d[\d.,]*)\s?(rb|ribu|jt|juta|miliar|triliun|M|T)\b", teks.replace("**", "")):
+        for v in angka_dalam(a.rstrip(".,")):
+            out.add(round(v * K[k.lower()], 2))
+    return out
+
+
 def angka_dalam(teks):
     """Semua angka di teks sebagai float (format Indonesia: titik ribuan, koma desimal)."""
     out = []

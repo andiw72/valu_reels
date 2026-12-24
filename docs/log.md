@@ -607,3 +607,8 @@ Data `data/diagnosa.md` (16 Des 21:57 WIB) + `data/riwayat.jsonl`:
 - Gerak panggung baru `pungut` (inovasi Kamis, dunia gerak versi 2D): ikon lewat palang berulang, tiap lewat satu koin jatuh ke tumpukan, bunyi `tuk`.
 - QC: py_compile ok, tsc ok, still lokal 5 frame (props reel d8b, satu aksi diganti `pungut`): tidak menabrak struk atau subtitle. Uji-naskah pajak_kripto dipicu.
 - Uji-naskah pajak_kripto (run 51421648045): lolos, jelas 8/10, inti dan sebab tertangkap (model kecil, model besar sibuk). Tagar dikurangi ke 5 (cek caption gaya).
+
+## 24 Des 2026 siang: sinema 3D dari data
+- Pemilik menilai panggung ikon 2D downgrade dan memilih rasa contoh_reel_rata-rata_semu. Gaya bawaan baru `sinema3d`; panggung, ponsel, terminal, kapur
+  tidak dipilih lagi. pajak_jual_rugi (d8b) terlanjur tayang pagi ini dengan panggung.
+- Angka layar "Rp100 jt" kini disamakan dengan ucapan "Rp100.000.000" saat dicek.

@@ -189,8 +189,8 @@ def periksa(bahan, hasil):
         salah.append(f"kalimat pertama lebih dari {K1} kata")
     # 24 Des 2026: angka besar di layar harus diucapkan di adegan itu (layar 0,6% dengan narasi 0,1% membingungkan)
     for i, (a, ks) in enumerate(zip(bahan["adegan"], ad)):
-        layar = angka.angka_dalam(str((a.get("data") or {}).get("teks") or "")) if a["tpl"] == "angka" else []
-        ucap = {v for k in ks if isinstance(k, str) for v in angka.angka_dalam(k)} if isinstance(ks, list) else set()
+        layar = angka.angka_nilai(str((a.get("data") or {}).get("teks") or "")) if a["tpl"] == "angka" else []
+        ucap = {v for k in ks if isinstance(k, str) for v in angka.angka_nilai(k)} if isinstance(ks, list) else set()
         if layar and not set(layar) & ucap:
             salah.append(f"adegan {i + 1} harus menyebut angka yang tampil di layar: {a['data']['teks']}")
     # cek_rehook tidak dipakai lagi (23 Des 2026): memaksa kalimat pengisi yang memutus penjelasan

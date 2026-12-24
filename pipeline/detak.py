@@ -47,7 +47,7 @@ ANTREAN = [
     # 23 Des 2026 malam: draf d6 dan d8 ditarik (naskah lama sulit dipahami, keluhan pemilik), dibuat ulang dengan penulis berkerangka
     # 24 Des 2026: d6b dan d8b (latar polos) ditarik juga, dibuat ulang dengan panggung 2D
     # d8b: suara dan naskah baru, gambar dirender ulang ke panggung 2D. d6b tidak ditayangkan: satu kalimatnya mencampur cum-ex dengan perkiraan laba.
-    ("d8b", "pajak_jual_rugi", {"visual": "panggung"}),
+    ("d8b", "pajak_jual_rugi", {"visual": "sinema3d"}),
     ("d6c", "jebakan_dividen", {}),
 ]
 ANTREAN_PER_HARI = 1

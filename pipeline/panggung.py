@@ -85,12 +85,12 @@ def ubah_hw(bahan):
 def saring_layar(bahan, narasi):
     """Poin daftar yang membawa angka tetapi tidak satu pun angkanya diucapkan di adegan itu dibuang (uji 24 Des 2026: BI-Rate tampil saat narasi
     membahas kurs). Minimal satu poin tersisa."""
-    from angka import angka_dalam
+    from angka import angka_nilai as angka_dalam
     for a, ks in zip(bahan["adegan"], narasi):
         it = (a.get("data") or {}).get("items") if a["tpl"] == "daftar" else None
         if not it or len(it) < 2:
             continue
-        ucap = {v for k in ks for v in angka_dalam(k)}
+        ucap = {v for q in narasi for k in q for v in angka_dalam(k)}  # diucapkan di mana pun di video
         ada = [x for x in it if not (q := angka_dalam(f"{x.get('t', '')} {x.get('s') or ''}")) or set(q) & ucap]
         if ada and len(ada) < len(it):
             print("[panggung] poin tidak diucapkan dibuang:", [x["t"] for x in it if x not in ada], flush=True); a["data"] = {**a["data"], "items": ada}

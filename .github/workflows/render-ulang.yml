@@ -8,7 +8,7 @@ on:
         description: "ID reel, contoh 2026-12-17-r1"
         required: true
       gaya:
-        description: "kosong = gambar sama; panggung = ganti ke panggung 2D (suara tetap)"
+        description: "kosong = gambar sama; sinema3d = ganti ke sinema 3D dari data (suara tetap)"
         default: ""
 permissions:
   contents: write
@@ -38,8 +38,8 @@ jobs:
           F="video.mp4"; [ -f cover.jpg ] && F="video.mp4 cover.jpg meta.json"
           gh release upload "reel-$ID" $F --clobber -R "$GITHUB_REPOSITORY"
       - name: Catat gaya di riwayat
-        if: inputs.gaya == 'panggung'
+        if: inputs.gaya == 'sinema3d'
         run: |
           git config user.name valu-reels-bot; git config user.email actions@users.noreply.github.com
-          git add data/riwayat.jsonl && git commit -q -m "riwayat: panggung ${{ inputs.id }}" || exit 0
+          git add data/riwayat.jsonl && git commit -q -m "riwayat: sinema3d ${{ inputs.id }}" || exit 0
           for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done
