@@ -216,11 +216,16 @@
    "visual": "ponsel",
    "kategori": "makro",
    "media_id": "18094793993277228"
+  },
+  "2026-12-24-d8b": {
+   "tanggal": "2026-12-24",
+   "topik": "pajak_jual_rugi",
+   "visual": "panggung",
+   "kategori": "simulasi",
+   "media_id": "18099713666173966"
   }
  },
- "curiga": {
-  "2026-12-24-d8b": 1
- },
+ "curiga": {},
  "balasan_dihapus": [
   {
    "reply_id": "18116046791352036",
