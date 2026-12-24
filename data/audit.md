@@ -20,7 +20,7 @@ Prioritas perbaikan: tampilan, hook, materi
 - Tampilkan grafik data pasar atau visualisasi perbandingan alih-alih mempertahankan latar karakter statis sepanjang video.
 
 ## Variasi
-- kategori: 'simulasi' dipakai 8/14 reel terakhir
+- kategori: 'simulasi' dipakai 7/14 reel terakhir
 
 ## QC dan skor vs views (Spearman, n=38)
 - lufs: 0.05
