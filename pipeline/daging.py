@@ -203,8 +203,7 @@ def jebakan_dividen(rng):
     return {
         "topik": "jebakan_dividen", "judul": f"Dividen yield {_p(y1)}? Hati-hati",
         "fakta": {"dividen_contoh_per_saham": rp(d), "harga_awal": rp(h0), "yield_awal": _p(y0), "harga_setelah_turun": rp(h1), "yield_baru": _p(y1),
-                  "rumus": "dividend yield = dividen per saham / harga saham",
-                  "catatan": "pada tanggal cum-ex dividen, harga saham biasanya turun kira-kira sebesar dividennya"},
+                  "rumus": "dividend yield = dividen per saham / harga saham"},
         "penjelasan": {"inti": "Dividend yield bisa naik bukan karena dividennya besar, tapi karena harga sahamnya jatuh.",
                        "dugaan": "Yield tinggi berarti perusahaannya royal membagi uang.",
                        "contoh": f"Saham harga {rp(h0)} membagi dividen {rp(d)}, yield {_p(y0)}. Harganya jatuh ke {rp(h1)}, dividen di hitungan tetap {rp(d)}, yield jadi {_p(y1)}.",
@@ -216,9 +215,9 @@ def jebakan_dividen(rng):
             {"tpl": "banding", "data": {"judul": f"dividen sama, {rp(d)} per saham", "rows": rows}, "n": 3, "warna": "emas",
              "arah": "Rumusnya dividen dibagi harga. Dividen tidak berubah, harganya yang jatuh setengah, yield jadi dua kali lipat. Sebut angkanya."},
             {"tpl": "daftar", "data": {"judul": "kenapa bisa setinggi itu", "items": [{"t": "Yield naik karena harga jatuh"}, {"t": "Dividen tahun lalu, bukan janji"},
-                                                                       {"t": "Harga turun saat cum-ex"}]},
+                                                                       {"t": "Dividen dibayar dari laba"}]},
              "n": 3, "warna": "merah", "arah": ("Mekanisme: yield memakai dividen tahun lalu, padahal pasar menjatuhkan harga karena memperkirakan laba turun. "
-                                                 "Pada tanggal cum-ex harga biasanya turun kira-kira sebesar dividen. Tanpa angka baru.")},
+                                                 "Dividen dibayar dari laba, jadi laba yang turun bisa membuat dividen berikutnya ikut turun. Tanpa angka baru.")},
             {"tpl": "angka", "data": {"label": "yang dicek analis", "nilai": y1, "teks": "Laba vs dividen", "fmt": "num"}, "n": 2, "warna": "emas",
              "arah": "Yang dicek: apakah laba tahun ini masih cukup membayar dividen sebesar itu. Implikasi, bukan nasihat beli/jual."},
             _cta("Pernah tergiur dividen yield tinggi?", "pernah"),
