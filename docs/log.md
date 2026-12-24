@@ -614,3 +614,5 @@ Data `data/diagnosa.md` (16 Des 21:57 WIB) + `data/riwayat.jsonl`:
 - Angka layar "Rp100 jt" kini disamakan dengan ucapan "Rp100.000.000" saat dicek.
 - Uji produksi pertama memilih cuplikan layar hijau mentah (dinilai 8/10): kini ditolak lewat tag dan warna (`video_ai._layar_hijau`). Render 3D diperkecil
   0,62x lalu dibesarkan karena 60 detik video butuh 34 menit.
+- 13:38 WIB: pemilik menyetujui rasa sinema 3D dari data dan minta lebih bervariasi ke depan. Riset harian kini menambah satu variasi tiap hari (tadinya dua
+  kali seminggu).

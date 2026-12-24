@@ -92,5 +92,7 @@ baru: mekanisme yang membuat orang berkata "oh, ternyata begitu", bukan penginga
 
 ## Sinema 3D dari data (pemilik 24 Des 2026 10:55)
 Gaya bawaan `sinema3d`, aturan di AGENTS.md. Tiap hari lihat frame reel terbaru: apakah bendanya memperagakan kalimat, ruangnya sesuai topik, label tidak
-bertabrakan. Minimal dua kali seminggu tambah satu ruang, bahan, atau bentuk data baru di `data3d.tsx` + `sinema3d.py` dengan rasa yang sama (gelap,
+bertabrakan. SETIAP hari tambah satu ruang, bahan, bentuk data, gerak kamera, atau pembuka baru di `data3d.tsx` + `sinema3d.py` dengan rasa yang sama (gelap,
 sinematik, bercahaya). Jangan kembali ke panggung ikon 2D, latar polos, atau set umum clay.
+Gaya dasarnya disetujui pemilik 24 Des 2026 13:38 ("something new and fresh, kedepannya lebih variasi lagi"). Dahulukan variasi untuk hal yang paling sering
+berulang di 7 reel terakhir (riwayat kunci `sinema3d`). Render still-nya dan lihat dulu sebelum push.
