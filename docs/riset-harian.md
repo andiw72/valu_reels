@@ -96,3 +96,13 @@ bertabrakan. SETIAP hari tambah satu ruang, bahan, bentuk data, gerak kamera, at
 sinematik, bercahaya). Jangan kembali ke panggung ikon 2D, latar polos, atau set umum clay.
 Gaya dasarnya disetujui pemilik 24 Des 2026 13:38 ("something new and fresh, kedepannya lebih variasi lagi"). Dahulukan variasi untuk hal yang paling sering
 berulang di 7 reel terakhir (riwayat kunci `sinema3d`). Render still-nya dan lihat dulu sebelum push.
+
+## Patokan cerita: `investor_rugi` (pemilik 24 Des 2026 14:32: "aku suka secara visual dan pembawaan cerita/ide/naskah")
+Contoh lengkap ada di `investor_rugi` (`pipeline/daging.py`). Tiap run tulis satu topik baru setara itu, dengan `penjelasan`, `naskah_tetap`, dan `s3d`:
+1. Ide: kisah atau data nyata yang hasilnya berlawanan dengan dugaan. Bukan rumus buku teks dan bukan pengingat. Fakta dicek di minimal dua sumber,
+   nama sumber masuk caption. Bila tidak ada ide yang layak hari itu, tulis alasannya di docs/log.md; jangan memaksakan ide biasa.
+2. Alur: dua fakta yang bertabrakan, kejadian berurutan, sebabnya, satu contoh rupiah yang diikuti sampai selesai, lalu artinya untuk penonton.
+3. Visual: satu adegan utama yang memperagakan sebabnya dan dibuat khusus untuk cerita itu (roller coaster = uang masuk di puncak lalu ikut jatuh).
+   Yang ditiru adalah caranya. Jangan mengulang roller coaster, kisah dana ini, atau kalimat pembukanya di topik lain.
+4. Daftarkan di `_DASAR` dan `aturan.py`, lihat still-nya, lalu jalankan `uji-reel` dengan `suara=uji`. Kejelasan minimal 8/10 dan QA tanpa kesalahan.
+Adegan khusus ini boleh dihitung sebagai variasi sinema 3D dan inovasi hari itu.

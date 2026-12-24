@@ -624,3 +624,4 @@ Data `data/diagnosa.md` (16 Des 21:57 WIB) + `data/riwayat.jsonl`:
   adegannya sendiri lewat kunci `s3d` di adegan (suasana, bentuk, bahan, kamera).
 - Produksi 13:21 WIB gagal karena naskah `fraksi_harga` tidak lulus uji kejelasan dan percobaan terakhir salah jumlah adegan. Dua percobaan terbuang karena
   6 tagar, jadi kelebihan tagar sekarang dipotong sendiri.
+- 24 Des 2026 14:32 WIB: pemilik menyukai `investor_rugi` (visual, cerita, ide, naskah). Dijadikan patokan mutu di AGENTS.md dan riset harian.

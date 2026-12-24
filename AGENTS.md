@@ -28,6 +28,8 @@ Claude dipakai manual untuk mengembangkan visual, audio, template, dan topik (ke
      Adegan berurutan berganti ruang. Tidak memakai Gemini, jadi mutu tidak turun saat model besar sibuk.
   3. Penyajian data berganti (menara, potong, garis, timbangan, lempeng, panel); pembuka selalu mencoba cuplikan sinematik dengan kecocokan >= 8/10.
   Riset harian menambah ruang, bahan, dan bentuk baru di mesin ini, dengan rasa yang sama; jangan mengganti gaya dasarnya tanpa keputusan pemilik.
+- PATOKAN MUTU (pemilik 24 Des 2026 14:32): `investor_rugi` disukai dari visual, cerita, ide, dan naskahnya. Kisah nyata yang berlawanan dengan dugaan,
+  sebab yang jelas, dan adegan utama yang dibuat khusus untuk cerita itu. Cara membuat yang setara ada di `docs/riset-harian.md`. Tiru caranya, bukan adegannya.
 - KEJELASAN DI ATAS GAYA (pemilik 23 Des 2026 22:29: "gapaham apa maksud videonya"; reel diarsip karena infonya sulit dipahami, bukan karena
   tampilan). Mengalahkan semua aturan gaya naskah di bawah bila bertabrakan:
   1. Tiap naskah ditulis dari KERANGKA (`pipeline/paham.py`): inti, dugaan penonton, satu contoh yang diikuti sampai selesai, sebab, arti. Topik
