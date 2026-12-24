@@ -7,6 +7,14 @@
   "durasi_median": 73.0,
   "kalimat": 10
  },
+ "aturan_bursa": {
+  "basis": 11,
+  "n": 1,
+  "views_median": 1419,
+  "tonton_median": 0.441,
+  "durasi_median": 37.6,
+  "kalimat": 11
+ },
  "bedah_tunggal": {
   "basis": null,
   "n": 8,

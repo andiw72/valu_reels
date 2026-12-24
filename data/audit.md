@@ -1,6 +1,6 @@
 # Audit ideal reel (pipeline/audit.py)
 
-Reel teraudit: 48. Skor rata-rata 20 terakhir (1-5): hook 3.5, pembawaan 3.9, materi 3.7, tampilan 3.35, kalimat 3.9, alur 3.85
+Reel teraudit: 49. Skor rata-rata 20 terakhir (1-5): hook 3.5, pembawaan 3.85, materi 3.75, tampilan 3.4, kalimat 3.9, alur 3.85
 Prioritas perbaikan: tampilan, hook, materi
 
 ## Keputusan yang dipasang otomatis
@@ -8,7 +8,7 @@ Prioritas perbaikan: tampilan, hook, materi
 - Dijeda dari pilihan: {"visual": ["clay"]}
 
 ## Backlog visual/audio (dikerjakan riset harian)
-- Pastikan posisi teks subtitle berada di area aman (safe zone) dan tidak terpotong di bagian bawah frame.
+- Pastikan posisi subtitle berada di area aman (safe area) bagian tengah bawah dan tidak tertutup elemen UI platform.
 - Selaraskan jenis musik latar dengan tingkat serius topik investasi agar tidak terkesan terlalu santai.
 - Gunakan frame penutup untuk merangkum perbandingan angka akhir (harga kini vs harga wajar), bukan kartu kosong bertuliskan 'Simpan ini'.
 - Pastikan seluruh teks metadata kartu diperiksa agar tidak meloloskan tanggal template/placeholder di masa depan.
@@ -22,18 +22,23 @@ Prioritas perbaikan: tampilan, hook, materi
 ## Variasi
 - kategori: 'simulasi' dipakai 7/14 reel terakhir
 
-## QC dan skor vs views (Spearman, n=39)
-- lufs: 0.06
-- durasi: -0.11
+## QC dan skor vs views (Spearman, n=40)
+- lufs: 0.08
+- durasi: -0.13
 - avg_watch: 0.52
-- hook: 0.26
-- pembawaan: 0.37
-- materi: 0.31
-- tampilan: 0.44
-- kalimat: 0.41
-- alur: 0.44
+- hook: 0.27
+- pembawaan: 0.38
+- materi: 0.32
+- tampilan: 0.46
+- kalimat: 0.42
+- alur: 0.45
 
 ## Temuan per reel (terbaru dulu)
+### 2026-12-24-a trading_halt [tangga] hook:4 pembawaan:4 materi:5 tampilan:4 kalimat:5 alur:5
+- hook: Tanggal 16 Oktober 2026 di masa depan sedikit membingungkan sebagai hook, sebaiknya gunakan kejadian masa lalu atau pertanyaan yang lebih tajam.
+- pembawaan: Transisi visual antar frame terasa agak monoton karena hanya mengandalkan pergerakan objek tangga yang serupa.
+- tampilan: Teks subtitle di bagian bawah terkadang terlalu rapat dengan batas aman bawah layar.
+- heuristik: terlalu padat angka (3): Lebih dari **15 persen** berhenti **30 menit lagi**, lalu lebih dari **20 persen** terkena **suspensi**.
 ### 2026-12-24-d8b pajak_jual_rugi [panggung] hook:5 pembawaan:4 materi:5 tampilan:2 kalimat:4 alur:5
 - pembawaan: Musik latar tegang mendukung suasana, namun variasi visual statis pada beberapa frame membuat dinamika kurang maksimal.
 - tampilan: Terjadi tumpang tindih teks yang cukup parah pada frame akhir di bagian bawah (kata 'untung' menimpa kotak dan teks 'dasarnya tetap').
@@ -158,7 +163,3 @@ Prioritas perbaikan: tampilan, hook, materi
 - heuristik: terlalu padat angka (3): Modal **Rp100.000.000** turun **20%**, lalu naik **20%**.
 ### 2026-12-20-d1 pinjol_setahun [dunia] hook:5 pembawaan:5 materi:5 tampilan:5 kalimat:5 alur:5
 - heuristik: terlalu padat angka (3): Pinjam **Rp1.000.000** selama 90 hari, biayanya **Rp270.000**.
-### 2026-12-20-d2 volatility_drag [dunia] hook:5 pembawaan:5 materi:5 tampilan:4 kalimat:5 alur:5
-- tampilan: Terdapat teks latar belakang transparan yang agak bertumpuk dengan teks utama di beberapa frame.
-- tampilan: Elemen visual bola emas berada terlalu dekat dengan garis batas atas area aman.
-- heuristik: terlalu padat angka (3): Modal **Rp100.000.000** turun **20%**, lalu naik **20%**.

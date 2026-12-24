@@ -5,7 +5,7 @@
   "Gunakan perumpamaan yang lebih dekat dengan keseharian penonton keuangan agar konsep valuasi langsung masuk dalam satu detik."
  ],
  "backlog_visual_audio": [
-  "Pastikan posisi teks subtitle berada di area aman (safe zone) dan tidak terpotong di bagian bawah frame.",
+  "Pastikan posisi subtitle berada di area aman (safe area) bagian tengah bawah dan tidak tertutup elemen UI platform.",
   "Selaraskan jenis musik latar dengan tingkat serius topik investasi agar tidak terkesan terlalu santai.",
   "Gunakan frame penutup untuk merangkum perbandingan angka akhir (harga kini vs harga wajar), bukan kartu kosong bertuliskan 'Simpan ini'.",
   "Pastikan seluruh teks metadata kartu diperiksa agar tidak meloloskan tanggal template/placeholder di masa depan.",
@@ -28,25 +28,25 @@
  ],
  "skor_rata": {
   "hook": 3.5,
-  "pembawaan": 3.9,
-  "materi": 3.7,
-  "tampilan": 3.35,
+  "pembawaan": 3.85,
+  "materi": 3.75,
+  "tampilan": 3.4,
   "kalimat": 3.9,
   "alur": 3.85
  },
  "korelasi_views": {
-  "lufs": 0.06,
+  "lufs": 0.08,
   "asr": null,
-  "durasi": -0.11,
+  "durasi": -0.13,
   "avg_watch": 0.52,
-  "hook": 0.26,
-  "pembawaan": 0.37,
-  "materi": 0.31,
-  "tampilan": 0.44,
-  "kalimat": 0.41,
-  "alur": 0.44
+  "hook": 0.27,
+  "pembawaan": 0.38,
+  "materi": 0.32,
+  "tampilan": 0.46,
+  "kalimat": 0.42,
+  "alur": 0.45
  },
- "n_korelasi": 39,
+ "n_korelasi": 40,
  "variasi": [
   "kategori: 'simulasi' dipakai 7/14 reel terakhir"
  ]
