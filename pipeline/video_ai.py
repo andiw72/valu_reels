@@ -339,7 +339,13 @@ def pasang(bahan, narasi, timing, pub, rid, seed, jeda=0.25):
         utama = cerita[0] if mode != "puncak" or len(cerita) < 2 else cerita[len(cerita) // 2]
         nomor = cerita if rekaman else [utama]
         teks = [" ".join(re.sub(r"\*\*", "", k) for k in a) for a in narasi]
-        arah = sutradara(bahan, teks, nomor)
+        for k in range(3):  # JSON model kadang rusak (uji 24 Des 2026)
+            try:
+                arah = sutradara(bahan, teks, nomor); break
+            except (ValueError, RuntimeError) as e:
+                print("[klip] arahan gagal:", str(e)[:120], flush=True)
+                if k == 2:
+                    raise
         sd = os.path.join(pub, "klip", rid); os.makedirs(sd, exist_ok=True); out = []
         for i in nomor:
             if i not in arah:

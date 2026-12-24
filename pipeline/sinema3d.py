@@ -62,6 +62,10 @@ def _potong(rows):
 def rencana(bahan, narasi, seed, riwayat=None):
     """{"adegan": [{"suasana","bentuk","bahan","arah","kamera"}]} untuk spec.data3d. Data adegan bisa ikut dirapikan (hw_*, poin tak diucapkan)."""
     import panggung
+    for a in bahan["adegan"]:  # "angka" tanpa angka = kata kunci; penghitung akan menampilkan bilangan sisipan
+        d = a.get("data") or {}
+        if a["tpl"] == "angka" and not re.search(r"\d", str(d.get("teks") or "")):
+            a.update(tpl="hook", data={"kicker": d.get("label"), "big": d.get("teks"), "sub": d.get("sub")})
     panggung.ubah_hw(bahan); panggung.saring_layar(bahan, narasi)
     judul = (str(bahan.get("judul") or "") + " " + str(bahan.get("topik") or "")).lower().replace("_", " ")
     rng = random.Random(seed * 17 + zlib.crc32(judul.encode()))

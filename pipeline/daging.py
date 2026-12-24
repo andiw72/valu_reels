@@ -163,7 +163,7 @@ def jebakan_dividen(rng):
              "arah": "Kalimat 1: ada saham dengan dividend yield sangat tinggi. Kalimat 2: pertanyaan, dari mana angka itu datang?"},
             {"tpl": "banding", "data": {"judul": f"dividen sama, {rp(d)} per saham", "rows": rows}, "n": 3, "warna": "emas",
              "arah": "Rumusnya dividen dibagi harga. Dividen tidak berubah, harganya yang jatuh setengah, yield jadi dua kali lipat. Sebut angkanya."},
-            {"tpl": "daftar", "data": {"judul": "dua jebakan", "items": [{"t": "Yield naik karena harga jatuh"}, {"t": "Dividen tahun lalu, bukan janji"},
+            {"tpl": "daftar", "data": {"judul": "kenapa bisa setinggi itu", "items": [{"t": "Yield naik karena harga jatuh"}, {"t": "Dividen tahun lalu, bukan janji"},
                                                                        {"t": "Harga turun saat cum-ex"}]},
              "n": 3, "warna": "merah", "arah": ("Mekanisme: yield memakai dividen tahun lalu, padahal pasar menjatuhkan harga karena memperkirakan laba turun. "
                                                  "Pada tanggal cum-ex harga biasanya turun kira-kira sebesar dividen. Tanpa angka baru.")},
