@@ -19,7 +19,8 @@ SUASANA = {
 URUT_WAKTU = r"tahun|bulan|awal|akhir|naik|turun|setelah|sesudah|sebelum|lalu|kini|sekarang|modal|20\d\d"
 TURUN = r"turun|rugi|hilang|jatuh|anjlok|berkurang|minus|tekor|potong|jebak|pajak|susut|lemah|merosot"
 NAIK = r"naik|untung|tumbuh|laba|melonjak|rekor|menguat|cuan"
-PENUH = {"menara", "potong", "garis", "timbangan", "kereta"}
+PENUH = {"menara", "potong", "garis", "timbangan", "kereta", "undakan"}
+LANGKAH = r"hari|minggu ke|bulan ke|tahap|langkah|putaran"  # baris berurutan per langkah: anak tangga (undakan, 25 Des 2026)
 
 
 def _teks(ks):
@@ -83,6 +84,8 @@ def rencana(bahan, narasi, seed, riwayat=None):
                 calon = ["potong"]
             elif n == 2:
                 calon = ["timbangan", "menara"]
+            elif 3 <= n <= 5 and sum(bool(re.search(LANGKAH, str(r.get("label", "")).lower())) for r in rows) >= n - 1:
+                calon = ["undakan", "garis", "menara"]
             elif 3 <= n <= 4:
                 calon = (["garis"] if sum(bool(re.search(URUT_WAKTU, str(r.get("label", "")).lower())) for r in rows) >= n - 1 and "cara" not in label else []) + ["menara"]
             baru = [c for c in calon if c not in sudah and c not in terakhir] or [c for c in calon if c not in sudah] or calon
@@ -127,6 +130,8 @@ def peristiwa(v, bahan, timing):
             out += [(i, _buka(c, q, n) + 0.3, "tuk") for q in range(n)]
         elif x["bentuk"] == "kereta" and len(c) > 2:
             out += [(i, c[1]["at"] + 0.5 + q * 0.26, "tuk") for q in range(5)] + [(i, c[2]["at"] + 1.55, "dum"), (i, c[2]["at"] + 1.7, "retak")]
+        elif x["bentuk"] == "undakan":
+            out += [(i, _buka(c, q, n) + 0.62, "tuk") for q in range(n)]
         elif x["bentuk"] == "dua_arah" and len(c) > 1:
             out += [(i, c[1]["at"] + 0.68, "dum")]
         elif x["bentuk"] == "runtuh":

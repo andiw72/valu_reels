@@ -12,7 +12,7 @@ import {RoomEnvironment} from 'three/examples/jsm/environments/RoomEnvironment.j
 import {Cap, FONT, VW, Z, fit, prog, revealAt} from './kit';
 
 export type DSuasana = 'ruang' | 'brankas' | 'bursa' | 'kota' | 'pilar' | 'kilang';
-export type DBentuk = 'menara' | 'potong' | 'garis' | 'timbangan' | 'panah' | 'runtuh' | 'lempeng' | 'panel' | 'kereta' | 'dua_arah';
+export type DBentuk = 'menara' | 'potong' | 'garis' | 'timbangan' | 'panah' | 'runtuh' | 'lempeng' | 'panel' | 'kereta' | 'dua_arah' | 'undakan';
 export type DBahan = 'balok' | 'uang' | 'emas' | 'drum' | 'kaca';
 export type DAdegan = {suasana: DSuasana; bentuk: DBentuk; bahan: DBahan; arah?: 1 | -1; kamera?: number};
 export type DSpec = {adegan: DAdegan[]};
@@ -139,6 +139,20 @@ const bangun = (a: DAdegan, d: any, caps: Cap[], t: number, dur: number): Hasil 
         {[-0.2, 0.2].map((x) => [-0.17, 0.17].map((z) => <mesh key={`${x}${z}`} position={[x, 0.035, z]} rotation={[Math.PI / 2, 0, 0]}><cylinderGeometry args={[0.055, 0.055, 0.05, 16]} /><Mat c="#E6EBF3" r={0.25} m={0.9} /></mesh>))}{bungkus}</group>
       {terjun > 0.2 && <pointLight position={[0.9, 0.9, 1]} intensity={3} distance={3} color="#FF4433" />}</group>, label: L};
   }
+  if (a.bentuk === 'undakan' && n >= 2) { // anak tangga dari data (riset harian 25 Des 2026): tiap baris satu anak tangga, bola turun satu anak tangga per baris
+    const turun = R.every((r) => String(r.teks).trim().startsWith('-')); const tinggi = (r: any) => turun ? HMAX * Math.max(0.05, 100 - Math.abs(r.nilai)) / 100 : Math.max(0.08, (HMAX * Math.abs(r.nilai)) / max);
+    const H = [turun ? HMAX : tinggi(R[0]) * 1.08, ...R.map(tinggi)]; const m = H.length; const cw = LEBAR / m; const X = (i: number) => -LEBAR / 2 + cw * (i + 0.5);
+    const tA = R.map((_, i) => revealAt(caps, i, n)); let bi = 0; for (let i = 0; i < n; i++) if (t >= tA[i]) bi = i + 1;
+    const ta = bi ? tA[bi - 1] : 0; const u = bi ? prog(t, ta + 0.12, ta + 0.62, Easing.inOut(Easing.quad)) : 0; const mundur = bi ? 0.06 * Math.sin(Math.PI * prog(t, ta, ta + 0.12)) : 0; // mundur sedikit sebelum melompat
+    const x0 = bi ? X(bi - 1) : X(0), x1 = X(bi), y0 = bi ? H[bi - 1] : H[0], y1 = H[bi]; const bx = x0 - mundur + (x1 - x0) * u; const by = y0 + (y1 - y0) * u + 0.42 * Math.sin(Math.PI * u) + 0.16;
+    const tekan = bi ? Math.max(0, 1 - prog(t, ta + 0.62, ta + 0.9)) * prog(t, ta + 0.55, ta + 0.62) : 0; const rb = 0.16;
+    const anak = H.map((h, i) => { const k = i === 0 ? pantul(t, 0.05) : t < tA[i - 1] - 0.4 ? 0 : pantul(t, tA[i - 1] - 0.4); if (k <= 0) return null; const r = i ? R[i - 1] : null; const c = r ? wr(r.warna) : wr('abu');
+      if (r) L.push({p: [X(i), h + 0.12, 0.2], teks: r.teks, sub: r.label, c, o: prog(t, tA[i - 1] + 0.55, tA[i - 1] + 0.85), lebar: Math.min(300, VW / m + 30)});
+      return <group key={i}><Kotak p={[X(i), (h * k) / 2, 0]} s={[cw * 0.98, h * k, 0.95]} c={i ? c : '#5A6A86'} r={a.bahan === 'kaca' ? 0.1 : 0.35} m={0.25} e={i && i === bi ? 0.22 : 0.06} o={a.bahan === 'kaca' ? 0.82 : 1} />
+        {i > 0 && <mesh position={[X(i) - cw * 0.49, h * k + 0.012, 0.02]}><boxGeometry args={[0.03, 0.02, 0.97]} /><meshBasicMaterial color="#FF5A48" /></mesh>}</group>; });
+    return {isi: <group>{anak}<mesh position={[bx, by, 0.05]} scale={[1 + 0.25 * tekan, 1 - 0.3 * tekan, 1 + 0.25 * tekan]} castShadow><sphereGeometry args={[rb, 32, 32]} /><Mat c="#F4F1EA" r={0.2} m={0.6} e={0.1} /></mesh>
+      <pointLight position={[bx, by + 0.9, 0.9]} intensity={2.6} distance={2.6} color={bi >= n ? '#FF5A48' : '#FFE2B0'} /></group>, label: L};
+  }
   if (a.bentuk === 'dua_arah') { // satu naik ke atas, satu amblas ke bawah: dua hasil dari hal yang sama
     const tb = caps[1]?.at ?? dur * 0.5; const k1 = pantul(t, 0.1), k2 = prog(t, tb, tb + 0.7, Easing.in(Easing.quad)); const ap = 0.05 * Math.sin(t * 2.2);
     const Pn = (x: number, y: number, s: number, c: string, turun: boolean, o: number) => <group position={[x, y, 0]} scale={s} rotation={[0, 0.22 * Math.sin(t * 0.8 + x), turun ? 0 : Math.PI]}><Kotak p={[0, 0.42, 0]} s={[0.4, 0.84, 0.3]} c={c} r={0.22} m={0.2} e={0.4 * o} /><mesh position={[0, -0.26, 0]} rotation={[Math.PI, Math.PI / 4, 0]} castShadow><coneGeometry args={[0.6, 0.64, 4]} /><Mat c={c} r={0.22} m={0.2} e={0.4 * o} /></mesh></group>;
@@ -198,7 +212,7 @@ export const Data3DLayer: React.FC<{v: DSpec; scenes: {tpl: string; data: any; c
     return <AbsoluteFill key={i} style={{opacity: o}}><AdeganD a={a} d={scenes[i]?.data} caps={(scenes[i]?.caps ?? []) as Cap[]} t={Math.max(0, tl)} dur={durs[i]} i={i} /></AbsoluteFill>; })}</AbsoluteFill>);
 
 /** true = data sudah digambar sebagai benda 3D, panel tidak perlu */
-export const DATA3D_PENUH = new Set<DBentuk>(['menara', 'potong', 'garis', 'timbangan', 'kereta']);
+export const DATA3D_PENUH = new Set<DBentuk>(['menara', 'potong', 'garis', 'timbangan', 'kereta', 'undakan']);
 
 /** Poin daftar sebagai lempeng kaca yang berdiri di ruang, bukan daftar centang. */
 export const Lempeng: React.FC<{d: any; caps: Cap[]; t: number; accent: string}> = ({d, caps, t, accent}) => { const I = (d.items ?? []) as any[]; const n = I.length; const rh = Math.min(200, 640 / Math.max(1, n)); return <AbsoluteFill style={{perspective: 1500}}>

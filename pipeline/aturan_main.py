@@ -6,9 +6,13 @@
   28 September 2026; modal minimal 1 lot dari Rp5.000 jadi Rp100.
 - Kep-00002/BEI/04-2025 + siaran pers BEI PR 093/BEI.SPR/10-2026: trading halt 30 menit bila IHSG turun lebih dari 8%, halt lagi
   bila lebih dari 15%, suspensi bila lebih dari 20%; terjadi 16 Oktober 2026 pukul 08:58 JATS, dilanjutkan 09:28.
-Persentase ARB sengaja TIDAK dipakai: sumber 20 Des 2026 berbeda (7% di idx.co.id, 15% di broker) dan BEI baru mengumumkan aturan
-2027 sebelum 31 Des 2026 (Kompas 16 Des 2026).
+Persentase ARB sengaja TIDAK dipakai sampai ada keputusan resmi (sumber 20 Des 2026 berbeda). Keputusan resmi keluar 23 Des 2026:
+- Kep-00186/BEI/12-2026 (siaran pers BEI PR No 0125/BEI.SPR/12-2026; dimuat CNBC Indonesia 23 Des 2026, Katadata, detikFinance, SWA 24 Des 2026):
+  1 Januari sampai 30 Juni 2027, Papan Utama/Pengembangan/Ekonomi Baru: ARB 7% untuk harga Rp15 ke atas; ARA 35% (Rp15-Rp200),
+  25% (di atas Rp200 sampai Rp5.000), 20% (di atas Rp5.000); Rp1-Rp10 naik/turun Rp1. Menggantikan Kep-00158/BEI/10-2026.
+  Katadata: ARB diturunkan dari 15% ke 7% sejak 19 Oktober 2026 (Kep-00157/BEI/10-2026). Topik `ara_arb_2027` (riset harian 25 Des 2026).
 """
+from angka import pct
 from daging import HASHTAG, _cta
 
 TAG = ["#bursaefekindonesia", "#saham"] + HASHTAG
@@ -119,6 +123,63 @@ def fraksi_harga(rng):
     }
 
 
+def ara_arb_2027(rng):
+    """Batas harian tidak simetris (ARA 25% lawan ARB 7% untuk Rp200-Rp5.000) dan 7% per hari yang menumpuk. Semua angka contoh dari rumus:
+    1.000 x 1,25 = 1.250; 1.000 x 0,93 = 930; turun 7% berturut-turut dari harga hari sebelumnya: 1 - 0,93^3 = 19,6%, 1 - 0,93^5 = 30,4%
+    (sebelum pembulatan fraksi harga). Alur `tebakan` (belum pernah dipakai, segar.terlama)."""
+    h = [round((1 - 0.93 ** k) * 100, 1) for k in (1, 3, 5)]  # 7.0, 19.6, 30.4
+    f = lambda v: pct(v, 1).replace(",0%", "%")
+    tangga = [{"label": "Hari 1", "nilai": h[0], "teks": "-" + f(h[0]), "warna": "emas"},
+              {"label": "Hari 3", "nilai": h[1], "teks": "-" + f(h[1]), "warna": "merah"},
+              {"label": "Hari 5", "nilai": h[2], "teks": "-" + f(h[2]), "warna": "merah", "sorot": True}]
+    batas = [{"label": "Naik paling jauh", "nilai": 1250, "teks": "Rp1.250", "warna": "hijau"},
+             {"label": "Turun paling jauh", "nilai": 930, "teks": "Rp930", "warna": "merah", "sorot": True}]
+    return {
+        "topik": "ara_arb_2027", "judul": "Saham boleh naik 25% sehari, turunnya cuma 7%",
+        "fakta": {"aturan": "Kep-00186/BEI/12-2026, berlaku 1 Januari 2027 sampai 30 Juni 2027",
+                  "arb": "turun paling jauh 7% per hari untuk saham berharga Rp15 ke atas", "ara_rp200_sampai_rp5000": "naik paling jauh 25% per hari",
+                  "contoh_harga": "Rp1.000", "naik_paling_jauh_sehari": "Rp1.250", "turun_paling_jauh_sehari": "Rp930",
+                  "turun_7_persen_berturut_turut": f"hari 1: {f(h[0])}, hari 3 total {f(h[1])}, hari 5 total {f(h[2])} (dihitung dari harga hari sebelumnya, sebelum pembulatan fraksi harga)",
+                  "auto_rejection": "pesanan di bawah batas ditolak otomatis oleh sistem bursa",
+                  "sebelumnya": "ARB 15%, diturunkan ke 7% sejak 19 Oktober 2026"},
+        "penjelasan": {
+            "inti": "Batas turun 7% sehari tidak menghentikan kejatuhan, hanya mencicilnya: turun 7% lima hari berturut-turut sudah 30,4%.",
+            "dugaan": "Kalau turunnya dibatasi 7% sehari, rugi pemegang saham juga ikut kecil.",
+            "contoh": "Saham Rp1.000 sehari paling jauh turun ke Rp930, padahal naiknya boleh sampai Rp1.250. Kalau turun 7% tiap hari, hari kelima totalnya 30,4%.",
+            "sebab": "Tiap hari batasnya dihitung lagi dari harga kemarin, jadi turunnya menumpuk. Selama itu pesanan jual di bawah batas ditolak sistem, "
+                     "sehingga semua penjual antre di harga yang sama dan hanya sebagian yang kebagian pembeli.",
+            "arti": "Batas 7% membatasi kecepatan turunnya per hari, bukan besar ruginya."},
+        "naskah_tetap": {
+            "alur": "tebakan",
+            "adegan": [
+                ["Sahammu **Rp1.000**, lalu muncul berita yang membuat semua orang ingin keluar.", "Menurutmu, hari ini harganya bisa jatuh **sampai mana**?"],
+                ["Kebanyakan orang menebak bisa terjun bebas.",
+                 "Mulai **1 Januari 2027**, sehari paling jauh turun **7%**, jadi **Rp930**.",
+                 "Padahal naiknya boleh sampai **25%**, jadi **Rp1.250**."],
+                ["Tapi batas itu bukan rem, cuma **anak tangga**.", "Kalau besok penjualnya masih banyak, turun **7%** lagi dari harga kemarin.",
+                 "Hari ketiga totalnya **19,6%**, hari kelima sudah **30,4%**."],
+                ["Selama itu, pesanan jual di bawah batas **ditolak sistem**.", "Semua penjual antre di harga yang sama, dan yang kebagian cuma sebanyak pembelinya.",
+                 "Jadi batas 7% membatasi turunnya **per hari**, bukan **ruginya**."],
+                ["Batas ini melindungi atau malah bikin **terjebak**? **Tulis di komen**."]],
+            "caption": "Mulai 1 Januari 2027 saham sehari paling jauh turun 7%, tapi naiknya boleh 25% 📉\nTurun 7% lima hari berturut-turut tetap jadi 30,4%.\n"
+                       "Sumber: Keputusan Direksi BEI Kep-00186/BEI/12-2026.\n\n#arb #saham #bursaefekindonesia #investasi #valuid",
+            "judul_cover": "Turun cuma **7%** sehari, aman?"},
+        "adegan": [
+            {"tpl": "hook", "data": {"kicker": "saham Rp1.000", "big": "jatuh ke mana?", "sub": "semua orang ingin keluar"}, "n": 2, "warna": "merah",
+             "s3d": {"suasana": "bursa"}, "arah": "Situasi dan tanya tebakan. Hasil belum disebut."},
+            {"tpl": "banding", "data": {"judul": "batas sehari, mulai 2027", "rows": batas}, "n": 3, "warna": "merah", "s3d": {"suasana": "pilar", "bentuk": "timbangan", "bahan": "kaca"},
+             "arah": "Tebakan umum lalu batas sebenarnya: turun 7% ke Rp930, naik 25% ke Rp1.250."},
+            {"tpl": "banding", "data": {"judul": "turun 7% tiap hari", "rows": tangga}, "n": 3, "warna": "merah", "s3d": {"suasana": "bursa", "bentuk": "undakan", "bahan": "kaca", "kamera": 1},
+             "arah": "Bola menuruni anak tangga, satu hari satu anak tangga, totalnya menumpuk."},
+            {"tpl": "daftar", "data": {"judul": "saat kena batas bawah", "ikon": "nomor", "items": [{"t": "Jual di bawah batas: ditolak"}, {"t": "Penjual antre di satu harga"},
+                                                                                                   {"t": "Yang dibatasi: turun per hari"}]},
+             "n": 3, "warna": "emas", "s3d": {"suasana": "brankas"}, "arah": "Antrean penjual dan arti batasnya."},
+            _cta("Batas 7% melindungi atau menjebak?", "melindungi / menjebak"),
+        ],
+        "sumber": "Keputusan Direksi BEI Kep-00186/BEI/12-2026 (siaran pers BEI 23 Des 2026; CNBC Indonesia, Katadata)", "hashtag": ["#arb", "#ara", "#ihsg"] + TAG,
+    }
+
+
 def _bungkus(f):
     def g(rng):
         b = f(rng); b.setdefault("disclaimer", "Edukasi mekanisme bursa, bukan nasihat keuangan."); b.setdefault("tanpa_tokoh", True)  # mekanisme bursa: tanpa persona cerita (pembawaan tokoh=False)
@@ -127,5 +188,5 @@ def _bungkus(f):
     return g
 
 
-PEMBUAT = {k: _bungkus(v) for k, v in {"gocap_hilang": gocap_hilang, "trading_halt": trading_halt, "fraksi_harga": fraksi_harga}.items()}
+PEMBUAT = {k: _bungkus(v) for k, v in {"gocap_hilang": gocap_hilang, "trading_halt": trading_halt, "fraksi_harga": fraksi_harga, "ara_arb_2027": ara_arb_2027}.items()}
 KAT = {k: "aturan_main" for k in PEMBUAT}

@@ -29,6 +29,8 @@ DAGING_MAT = {"volatility_drag", "rata_rata_semu", "investor_rugi", "urutan_retu
 DAGING_REG = {"pinjol_setahun", "deposito_riil", "jebakan_dividen"}
 # riset harian 22 Des 2026: pajak_dividen 16.360 views (13x median) -> pajak investasi jadi subjenis sendiri
 DAGING_PAJAK = {"pajak_dividen", "pajak_jual_rugi", "pajak_reksadana", "pajak_kripto"}
+# riset harian 25 Des 2026: aturan bursa berkerangka (penjelasan + naskah tetap + sinema 3D), bukan dunia tangga. Pertama: ara_arb_2027.
+ATURAN_SEBAB = {"ara_arb_2027"}
 UTANG = {"cicilan_flat", "kpr_tenor", "kartu_kredit"}
 
 
@@ -42,6 +44,8 @@ def segmen(nama):
         return "selingan", "kasta"
     if nama in ("gocap_hilang", "trading_halt", "fraksi_harga"):
         return "aturan_main", "aturan_bursa"
+    if nama in ATURAN_SEBAB:
+        return "aturan_main", "aturan_sebab"
     if nama.startswith("inst_"):
         x = nama[5:]
         return "instrumen", {"crypto": "instrumen_volatil", "komoditas": "instrumen_volatil", "emas": "instrumen_lindung",
@@ -110,6 +114,9 @@ ATURAN = {
     "aturan_bursa": {"kalimat": 11, "jawab": 8,
                      "arah": ("Aturan bursa yang baru berubah atau jarang dipahami: angka aturan di kalimat pertama, mekanisme dengan contoh "
                               "sehari-hari, lalu implikasi. Nomor aturan cukup di caption, jangan diucapkan. Kalimat pendek. Ajakan komentar satu kata.")},
+    "aturan_sebab": {"kalimat": 11, "jawab": 8,
+                     "arah": ("Aturan bursa yang baru diputuskan, diceritakan lewat akibatnya: satu contoh harga diikuti sampai selesai, sebab mekanisme, "
+                              "lalu arti. Nomor aturan di caption saja. Ajakan komentar satu kata.")},
     "pemula": {"kalimat": 10, "jawab": 8, "arah": "Pendek, satu kejutan, tanpa nasihat normatif."},
 }
 BATAS = (8, 16)
@@ -147,6 +154,7 @@ PEMBAWAAN = {
     "daging_data_pasar":    dict(format="reel", visual=['sinema3d'], tokoh=False, suara="ringan", kata=9, pembuka="pola sebagai pertanyaan", penutup="tebak tahun ini", dasar="D3: grafik yang bicara"),
     "kenyataan_pahit":      dict(format="reel", visual=['sinema3d', 'rekaman'], tokoh=True,  suara="penuh",  kata=11, pembuka="janji yang beredar", penutup="pernah ditawari?", dasar="D2 D4"),
     "simulasi_utang":       dict(format="reel", visual=['sinema3d', 'rekaman'], tokoh=True,  suara="penuh",  kata=11, pembuka="total bayar mengejutkan", penutup="tebak angka", dasar="D2 D4"),
+    "aturan_sebab":         dict(format="reel", visual=['sinema3d'], tokoh=False, suara="penuh", kata=12, pembuka="tebakan akibat aturan", penutup="satu kata", dasar="riset 25 Des 2026: aturan baru BEI 2027"),
     "aturan_bursa":         dict(format="reel", visual=['tangga'], tokoh=False, suara="penuh", kata=10, pembuka="angka aturan", penutup="satu kata", dasar="riset 20 Des 2026"),
     "pemula":               dict(format="reel", visual=['sinema3d'], tokoh=True,  suara="ringan", kata=9, pembuka="satu kejutan", penutup="satu kata", dasar="D1 D3"),
 }
