@@ -88,7 +88,7 @@ def main(od):
     if str(meta.get("suara", "")).startswith("chirp") and os.environ.get("IZINKAN_CHIRP", "0") != "1":
         print(f"{meta.get('id')}: suara Chirp, tidak diterbitkan (pemilik 12 Des 2026 20:09: hanya suara Orus)")
         sys.exit(0)
-    rec = {k: meta.get(k) for k in ("id", "tanggal", "slot", "topik", "topik_dasar", "kode", "gaya", "suara", "visual", "durasi", "pembawaan", "pola_hook", "sfx", "variasi", "seri", "waktu", "hook_skor")}
+    rec = {k: meta.get(k) for k in ("id", "tanggal", "slot", "topik", "topik_dasar", "kode", "gaya", "suara", "visual", "durasi", "pembawaan", "pola_hook", "sfx", "variasi", "seri", "waktu", "hook_skor", "sinema3d")}
     if meta.get("naskah"):  # kalimat pembuka untuk audit outlier (skill ig-audit)
         rec["hook"] = re.sub(r"\*\*", "", str((meta["naskah"][0] or [""])[0]))[:140]
     rec.update({k: meta[k] for k in ("kategori", "skor_rotasi", "pengisi", "instrumen", "kode_list", "dari_permintaan", "berita_link") if meta.get(k) is not None})  # rotasi mingguan

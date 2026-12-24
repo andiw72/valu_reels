@@ -97,12 +97,16 @@ sinematik, bercahaya). Jangan kembali ke panggung ikon 2D, latar polos, atau set
 Gaya dasarnya disetujui pemilik 24 Des 2026 13:38 ("something new and fresh, kedepannya lebih variasi lagi"). Dahulukan variasi untuk hal yang paling sering
 berulang di 7 reel terakhir (riwayat kunci `sinema3d`). Render still-nya dan lihat dulu sebelum push.
 
-## Patokan cerita: `investor_rugi` (pemilik 24 Des 2026 14:32: "aku suka secara visual dan pembawaan cerita/ide/naskah")
-Contoh lengkap ada di `investor_rugi` (`pipeline/daging.py`). Tiap run tulis satu topik baru setara itu, dengan `penjelasan`, `naskah_tetap`, dan `s3d`:
-1. Ide: kisah atau data nyata yang hasilnya berlawanan dengan dugaan. Bukan rumus buku teks dan bukan pengingat. Fakta dicek di minimal dua sumber,
-   nama sumber masuk caption. Bila tidak ada ide yang layak hari itu, tulis alasannya di docs/log.md; jangan memaksakan ide biasa.
-2. Alur: dua fakta yang bertabrakan, kejadian berurutan, sebabnya, satu contoh rupiah yang diikuti sampai selesai, lalu artinya untuk penonton.
-3. Visual: satu adegan utama yang memperagakan sebabnya dan dibuat khusus untuk cerita itu (roller coaster = uang masuk di puncak lalu ikut jatuh).
-   Yang ditiru adalah caranya. Jangan mengulang roller coaster, kisah dana ini, atau kalimat pembukanya di topik lain.
-4. Daftarkan di `_DASAR` dan `aturan.py`, lihat still-nya, lalu jalankan `uji-reel` dengan `suara=uji`. Kejelasan minimal 8/10 dan QA tanpa kesalahan.
-Adegan khusus ini boleh dihitung sebagai variasi sinema 3D dan inovasi hari itu.
+## Pujian bukan template (pemilik 24 Des 2026 15:04)
+Pemilik menyukai `investor_rugi`, dan khawatir pujiannya dijadikan template sampai ia harus meminta variasi lagi. Aturannya:
+1. Yang dipertahankan dari reel yang dipuji hanya prinsip: kisah atau data nyata yang mengejutkan, sebab yang jelas, fakta bersumber, benda 3D yang
+   memperagakan sebab itu. Wujudnya (alur, pembuka, adegan utama, ruang, jenis cerita) justru dijeda, bukan diperbanyak.
+2. Pujian tidak pernah menaikkan bobot, kuota, atau frekuensi. Keluhan boleh langsung menghapus atau menjeda.
+3. Tiap run jalankan `python3 pipeline/segar.py` lebih dulu. Tiap baris "Jenuh" wajib dijawab dengan satu pilihan baru di dimensi itu. Naskah kembar
+   wajib ditulis ulang sebelum push.
+4. Tulis satu topik baru yang ceritanya kuat bila ada ide yang layak, dengan `penjelasan`, `naskah_tetap` (sebut `alur`), dan `s3d`. Pilih alur yang paling
+   lama tidak dipakai. Fakta dicek di minimal dua sumber, nama sumber masuk caption. Tidak ada ide layak = catat alasannya, jangan memaksakan.
+5. Adegan utama yang dibuat khusus satu cerita didaftarkan di `segar.KHUSUS` supaya topik lain tidak bisa memakainya.
+6. Seminggu sekali (Minggu) tantang gaya dasarnya sendiri: buat satu still dengan arah yang benar-benar berbeda, simpan di data/inovasi.md sebagai calon.
+   Calon boleh diuji dengan `uji-reel suara=uji`, tetapi mengganti gaya dasar tetap keputusan pemilik.
+Uji sebelum push: `uji-reel` dengan `suara=uji`, kejelasan minimal 8/10, QA tanpa kesalahan.

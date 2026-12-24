@@ -86,17 +86,17 @@ FAKTA (satu-satunya sumber angka; tidak semua harus dipakai):
 
 CARA MENJELASKAN (paling penting):
 1. Satu video, satu gagasan. Fakta yang tidak membantu INTI ditinggalkan.
-2. Kalimat pertama menyebut kejadian yang aneh atau bertentangan dengan dugaan, dan sudah bisa dimengerti tanpa konteks. Kalimat kedua memperjelas keanehannya.
-   Penonton harus tahu ini soal apa dalam dua kalimat.
+2. Kalimat pertama mengikuti ALUR CERITA dan sudah bisa dimengerti tanpa konteks. Kalimat kedua memperjelasnya. Penonton harus tahu ini soal apa dalam dua kalimat.
 3. Pakai SATU contoh dan ikuti dari awal sampai akhir. Tiap angka diperkenalkan dulu itu angka apa, dari mana, baru disebut. Sesudah kejadian, sebut hasilnya.
 4. Jawab "kok bisa?" secara tersurat, dengan kata seperti karena, makanya, akibatnya, jadi. Jangan melompati langkah: kalau A membuat C lewat B, sebut B.
 5. Istilah asing hanya bila perlu, dan artinya disebut lebih dulu ("untung per lembar saham, namanya EPS"). Paling banyak satu istilah baru per video.
 6. Tiap kalimat menyambung dari kalimat sebelumnya. "Ini" dan "itu" harus jelas menunjuk apa. Jangan ada kalimat pengisi ("bagian ini sering kelewat",
    "masalahnya belum selesai") atau daftar yang muncul tiba-tiba.
-7. Penutup menjawab keanehan di awal dalam satu kalimat, lalu apa artinya saat penonton bertemu kasus serupa. Bukan nasihat umum.
+7. Penutup menutup apa yang dibuka di awal dalam satu kalimat, lalu apa artinya saat penonton bertemu kasus serupa. Bukan nasihat umum.
 8. Penonton sudah paham dasar menabung, investasi, cicilan. Jangan ajari itu.
 
-CONTOH GAYA (topik lain; tiru cara menjelaskannya, JANGAN salin kalimatnya):
+{_alur(bahan)}
+CONTOH GAYA (topik lain; tiru kejelasannya, JANGAN salin kalimat atau urutan ceritanya):
 Buruk: "Stok turun 30%. Harga naik 50%. Pendapatan justru naik. Kelangkaan itu menguntungkan. Cek pasokanmu."
 Baik: "Petani cabai ini gagal panen, tapi uangnya malah lebih banyak. Biasanya dia panen 10 karung dan laku satu juta per karung. Tahun ini hujan merusak
 kebunnya, sisanya cuma 7 karung. Masalahnya, kebun orang lain juga rusak, jadi cabai langka dan pembeli berebut. Harganya naik jadi dua juta per karung.
@@ -125,6 +125,13 @@ CAPTION: 2 sampai 4 baris pendek (boleh 1 emoji). Baris pertama menyebut keaneha
 JUDUL COVER: 3 sampai 6 kata yang langsung bisa dimengerti, satu kata kunci boleh **tebal**, angka hanya dari FAKTA.
 
 Jawab JSON saja: {{"adegan": [["kalimat 1", "kalimat 2"], ...], "caption": "...", "judul_cover": "..."}}"""
+
+
+def _alur(bahan):
+    import segar
+    a = (bahan.get("variasi") or {}).get("alur")
+    return (f"ALUR CERITA REEL INI (berganti tiap reel): {segar.ALUR[a]} Urutan layar tetap diikuti; bila alur ini membuat sebabnya tidak jelas, "
+            "kejelasan didahulukan. Orang contoh tidak diberi angka di luar FAKTA.\n") if a in segar.ALUR else ""
 
 
 def _layar(a):

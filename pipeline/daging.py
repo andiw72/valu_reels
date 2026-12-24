@@ -85,6 +85,7 @@ def rata_rata_semu(rng):
                      "Rata-rata hanya menghitung persennya, tidak melihat persen itu dari uang sebesar apa.",
             "arti": "Klaim rata-rata untung belum menjawab apa-apa sebelum tahu uang di awal sekarang jadi berapa."},
         "naskah_tetap": {
+            "alur": "tabrakan",
             "adegan": [
                 ["Investasi ini untung rata-rata **10%** setahun.", "Anehnya, uang yang kamu titipkan malah **berkurang**. Kok bisa?"],
                 ["Misalnya kamu taruh **Rp100.000.000**.", "Tahun pertama naik **60%**, jadi **Rp160.000.000**.",
@@ -135,6 +136,7 @@ def investor_rugi(rng):
                      "rugi 48% dari Rp118.000.000 sekitar Rp57.000.000.",
             "arti": "Hasil di brosur adalah hasil reksa dananya. Hasil di kantong ditentukan kapan uangmu masuk."},
         "naskah_tetap": {
+            "alur": "tabrakan",
             "adegan": [
                 ["Reksa dana ini untung **18%** setahun, terbaik di Amerika selama satu dekade.", "Anehnya, rata-rata investornya malah **rugi 11%** setahun. Kok bisa?"],
                 ["Tahun **2007**, reksa dana ini melonjak **80%**.", "Beritanya di mana-mana, lalu investor ramai-ramai memasukkan **2,6 miliar dolar**.",

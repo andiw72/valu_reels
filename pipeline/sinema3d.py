@@ -62,6 +62,7 @@ def _potong(rows):
 def rencana(bahan, narasi, seed, riwayat=None):
     """{"adegan": [{"suasana","bentuk","bahan","arah","kamera"}]} untuk spec.data3d. Data adegan bisa ikut dirapikan (hw_*, poin tak diucapkan)."""
     import panggung
+    import segar
     for a in bahan["adegan"]:  # "angka" tanpa angka = kata kunci; penghitung akan menampilkan bilangan sisipan
         d = a.get("data") or {}
         if a["tpl"] == "angka" and not re.search(r"\d", str(d.get("teks") or "")):
@@ -70,7 +71,7 @@ def rencana(bahan, narasi, seed, riwayat=None):
     judul = (str(bahan.get("judul") or "") + " " + str(bahan.get("topik") or "")).lower().replace("_", " ")
     rng = random.Random(seed * 17 + zlib.crc32(judul.encode()))
     lama = [r["sinema3d"] for r in (riwayat or []) if isinstance(r.get("sinema3d"), dict)][-3:]
-    awal = {x.get("awal") for x in lama[-2:]}; terakhir = set((lama[-1].get("bentuk") if lama else None) or [])
+    awal = {x.get("awal") for x in lama[-2:]}; terakhir = set((lama[-1].get("bentuk") if lama else None) or []); pakai = segar.bentuk_terpakai(riwayat)
     out, sudah, lalu = [], [], None; kam = rng.randrange(4)
     for i, a in enumerate(bahan["adegan"][:len(narasi)]):
         d = a.get("data") or {}; t = _teks(narasi[i]); s = _suasana(i, narasi, judul, lalu, awal, rng, [q["suasana"] for q in out]); lalu = s
@@ -85,7 +86,7 @@ def rencana(bahan, narasi, seed, riwayat=None):
             elif 3 <= n <= 4:
                 calon = (["garis"] if sum(bool(re.search(URUT_WAKTU, str(r.get("label", "")).lower())) for r in rows) >= n - 1 and "cara" not in label else []) + ["menara"]
             baru = [c for c in calon if c not in sudah and c not in terakhir] or [c for c in calon if c not in sudah] or calon
-            x["bentuk"] = baru[0] if baru else "panel"
+            x["bentuk"] = segar.terlama(baru, pakai) if baru else "panel"  # yang paling lama tidak tayang
         elif a["tpl"] == "daftar":
             x["bentuk"] = "lempeng"
         elif a["tpl"] == "hook":
@@ -94,7 +95,10 @@ def rencana(bahan, narasi, seed, riwayat=None):
             x["bentuk"] = "runtuh" if ("panah" in sudah or ("panah" in terakhir and tu)) and tu >= na else "panah"
             if x["bentuk"] in sudah:
                 x["bentuk"] = "panel"  # ruang saja, papan yang bicara
-        x.update(a.get("s3d") or {})  # arahan tulisan tangan dari topik (bentuk khusus cerita itu)
+        arahan = dict(a.get("s3d") or {})
+        if segar.khusus_dilarang(arahan.get("bentuk"), bahan.get("topik"), riwayat):
+            arahan.pop("bentuk")  # adegan khusus cerita lain: jangan jadi template
+        x.update(arahan)  # arahan tulisan tangan dari topik (bentuk khusus cerita itu)
         lalu = x["suasana"]; sudah.append(x["bentuk"]); out.append(x)
     v = {"adegan": out}
     print("[sinema3d]", " | ".join(f"{x['suasana']}/{x['bentuk']}/{x['bahan']}" for x in out), flush=True)

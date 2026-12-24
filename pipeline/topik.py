@@ -1014,6 +1014,12 @@ def buat(nama, seed, visual="cerita", **kw):
         b["variasi"].update({"struktur": "kerangka"})
         for _k in ("pemicu", "belokan", "pembuka", "penutup"):
             b["variasi"].pop(_k, None)
+    if not (b.get("tier") or b.get("tangga") or b.get("dunia") or _tetap):  # yang alurnya terikat gerak layar atau dikunci segmen dilewati
+        import zlib
+        import segar  # alur cerita berganti tiap reel, tanpa bobot dari views atau pujian (24 Des 2026)
+        b["variasi"]["struktur"] = "kerangka"
+        b["variasi"]["alur"] = segar.pilih_alur(_riw, _r.Random(seed * 11 + zlib.crc32(nama.encode())), "bedah" if nama in PANJANG else "berita" if nama.startswith("berita") else "",
+                                                (b.get("naskah_tetap") or {}).get("alur"))
     b["aturan_segmen"] += " " + variasi.arah(b["variasi"], bedah=nama in PANJANG or bool(b.get("tangga") or b.get("dunia")))  # tangga: alur babak tetap (ikut gerak layar)
     if os.environ.get("VISUAL") and "kasta" not in at["visual"]:  # uji: paksa gaya (workflow uji-reel input visual)
         vis = os.environ["VISUAL"]

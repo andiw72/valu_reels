@@ -625,3 +625,7 @@ Data `data/diagnosa.md` (16 Des 21:57 WIB) + `data/riwayat.jsonl`:
 - Produksi 13:21 WIB gagal karena naskah `fraksi_harga` tidak lulus uji kejelasan dan percobaan terakhir salah jumlah adegan. Dua percobaan terbuang karena
   6 tagar, jadi kelebihan tagar sekarang dipotong sendiri.
 - 24 Des 2026 14:32 WIB: pemilik menyukai `investor_rugi` (visual, cerita, ide, naskah). Dijadikan patokan mutu di AGENTS.md dan riset harian.
+- 24 Des 2026 15:04 WIB (pemilik): pujian jangan berubah jadi template. `pipeline/segar.py`: tujuh alur cerita bergiliran (yang paling lama tidak dipakai
+  didahulukan, tanpa bobot views), bentuk 3D memakai urutan yang sama, adegan khusus tidak boleh dipakai cerita lain selama 40 reel, laporan jenuh ke
+  `data/segar.md`. Temuan: riwayat tayang tidak pernah menyimpan kunci `sinema3d`, jadi pencegah pengulangan 3D belum pernah bekerja; `terbit.py` kini
+  menyimpannya. Semua topik ber-`penjelasan` sejak 23 Des memakai satu alur yang sama; sekarang bergilir.
