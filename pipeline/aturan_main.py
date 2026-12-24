@@ -157,9 +157,9 @@ def ara_arb_2027(rng):
                 ["Kebanyakan orang menebak bisa terjun bebas.", "Mulai **1 Januari 2027**, sehari paling jauh turun **7%**, jadi **Rp930**.",
                  "Pesanan jual di bawah **Rp930** langsung **ditolak sistem**."],
                 ["Tapi batas itu tidak menghentikan turunnya, hanya membaginya per hari.",
-                 "Besok 7% dihitung dari harga yang sudah turun itu, jadi turunnya bertumpuk.",
+                 "Besok batasnya dihitung dari harga kemarin yang sudah turun, jadi turunnya bertumpuk.",
                  "Hari ketiga totalnya hampir **20%**, hari kelima sudah lebih dari **30%**."],
-                ["Selama itu, semua penjual antre di harga batas.", "Mereka baru terjual kalau ada pembeli di harga itu.",
+                ["Karena jual lebih murah ditolak, semua penjual antre di harga batas.", "Mereka baru terjual kalau ada pembeli di harga itu.",
                  "Jadi batas 7% membatasi turunnya **per hari**, bukan **ruginya**."],
                 ["Batas ini melindungi atau malah bikin **terjebak**? **Tulis di komen**."]],
             "caption": "Mulai 1 Januari 2027 saham sehari paling jauh turun 7%, tapi naiknya boleh 25% 📉\nTurun 7% lima hari berturut-turut tetap jadi lebih dari 30%.\n"
