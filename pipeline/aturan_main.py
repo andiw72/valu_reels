@@ -148,7 +148,7 @@ def ara_arb_2027(rng):
             "dugaan": "Kalau turunnya dibatasi 7% sehari, rugi pemegang saham juga ikut kecil.",
             "contoh": "Saham Rp1.000 sehari paling jauh turun ke Rp930, padahal naiknya boleh sampai Rp1.250. Kalau turun 7% tiap hari, hari kelima totalnya lebih dari 30%.",
             "sebab": "Tiap hari batasnya dihitung lagi dari harga kemarin, jadi turunnya menumpuk. Selama itu pesanan jual di bawah batas ditolak sistem, "
-                     "sehingga semua penjual antre di harga yang sama dan hanya sebagian yang kebagian pembeli.",
+                     "sehingga semua penjual antre di harga batas dan baru terjual kalau ada pembeli di harga itu.",
             "arti": "Batas 7% membatasi kecepatan turunnya per hari, bukan besar ruginya."},
         "naskah_tetap": {
             "alur": "tebakan",
@@ -156,10 +156,10 @@ def ara_arb_2027(rng):
                 ["Sahammu **Rp1.000**, lalu muncul berita yang membuat semua orang ingin keluar.", "Menurutmu, hari ini harganya bisa jatuh **sampai mana**?"],
                 ["Kebanyakan orang menebak bisa terjun bebas.",
                  "Mulai **1 Januari 2027**, sehari paling jauh turun **7%**, jadi **Rp930**.",
-                 "Padahal naiknya boleh sampai **25%**, jadi **Rp1.250**."],
+                 "Padahal kalau naik, sehari boleh sampai **25%**, jadi **Rp1.250**."],
                 ["Tapi batas itu bukan rem, cuma **anak tangga**.", "Kalau besok penjualnya masih banyak, turun **7%** lagi dari harga kemarin.",
                  "Hari ketiga totalnya hampir **20%**, hari kelima sudah lebih dari **30%**."],
-                ["Selama itu, pesanan jual di bawah batas **ditolak sistem**.", "Semua penjual antre di harga yang sama, dan yang kebagian cuma sebanyak pembelinya.",
+                ["Selama itu, pesanan jual di bawah batas **ditolak sistem**.", "Semua penjual antre di harga batas, dan baru terjual kalau ada pembeli di harga itu.",
                  "Jadi batas 7% membatasi turunnya **per hari**, bukan **ruginya**."],
                 ["Batas ini melindungi atau malah bikin **terjebak**? **Tulis di komen**."]],
             "caption": "Mulai 1 Januari 2027 saham sehari paling jauh turun 7%, tapi naiknya boleh 25% 📉\nTurun 7% lima hari berturut-turut tetap jadi lebih dari 30%.\n"
