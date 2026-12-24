@@ -22,6 +22,16 @@ ALUR = {
     "sisi_lain": "Ceritakan dari sudut pihak yang membuat keputusan atau yang diuntungkan. Jelaskan alasannya hanya bila ada di FAKTA, lalu akibatnya ke penonton.",
     "jejak_uang": "Ikuti satu jumlah uang dari titik awal, berpindah tangan atau berubah nilai di tiap adegan, sampai titik akhir. Sebabnya muncul di titik perubahannya.",
 }
+# Wujud nyata alur di dua kalimat pertama dan sesudahnya. Uji 24 Des 2026: tanpa ini penulis mengikuti arahan adegan 1 dan alurnya kembali seragam.
+WUJUD = {
+    "tabrakan": "Adegan 1: fakta pertama, lalu fakta kedua yang bertentangan.",
+    "tebakan": "Adegan 1: situasi, lalu kalimat tanya yang meminta tebakan ('Menurutmu ...?'). Hasil sebenarnya BELUM disebut di adegan 1. Sesudahnya sebut 'Kebanyakan orang menebak ...'.",
+    "mundur": "Adegan 1: akibat akhirnya. Adegan 2 dan 3 memakai penanda mundur seperti 'Sebelum itu', 'Pemicunya', 'Awalnya'.",
+    "dua_orang": "Adegan 1: 'Misalnya ada dua orang', lalu hasil mereka berbeda. Tiap langkah sesudahnya membandingkan orang pertama dan orang kedua.",
+    "penyelidikan": "Adegan 1: kejanggalannya. Adegan 2 mengajukan dugaan ('Dugaan pertama ...'), lalu dugaan itu gugur, baru penyebab yang benar.",
+    "sisi_lain": "Adegan 1: subjek kalimat pertama adalah pihak lain itu (perusahaan, bank, manajer, negara), bukan 'kamu'. Penonton baru muncul saat akibatnya.",
+    "jejak_uang": "Adegan 1: sebut satu jumlah uang di titik awal dan ajak mengikutinya ('Kita ikuti ...'). Hasil akhirnya BELUM disebut. Tiap adegan menyebut uang itu sekarang jadi berapa atau di mana.",
+}
 ALUR_JENIS = {"bedah": ("tabrakan", "tebakan", "penyelidikan"),   # urutan kartunya tetap
               "berita": ("tabrakan", "tebakan", "mundur")}        # tanpa tokoh contoh atau motif yang bisa dikarang
 KHUSUS = {"kereta"}     # adegan buatan khusus satu cerita: topik lain tidak memakainya lagi

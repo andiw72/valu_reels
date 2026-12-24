@@ -73,6 +73,8 @@ def prompt(bahan, gaya, playbook="", kerangka=None):
     menjelaskan. Sekarang urutannya: kerangka penjelasan, cara menjelaskan, contoh, baru batasan."""
     KN = min(_KN, bahan.get("kata_maks", _KN)) if _tanpa_suara(bahan) else _KN
     rencana = [{"adegan": i + 1, "di_layar": _layar(a), "kira_kira_kalimat": a["n"], "arahan": a["arah"]} for i, a in enumerate(bahan["adegan"])]
+    if rencana and _alur(bahan):  # arahan pembuka lama selalu "fakta aneh dulu": biarkan alur yang menentukan
+        rencana[0]["arahan"] = "Pembuka mengikuti ALUR CERITA. Bahan yang boleh dipakai: " + rencana[0]["arahan"]
     return f"""Kamu menulis narasi video pendek keuangan berbahasa Indonesia. Tugas utamamu MENJELASKAN: orang yang mendengar sekali, sambil scroll, harus bisa
 menceritakan ulang isinya dan alasannya ke teman. Isinya boleh tingkat lanjut, bahasanya harus seringan obrolan.
 
@@ -107,7 +109,7 @@ ADEGAN (narasi mengikuti yang tampil di layar; jumlah kalimat boleh beda satu-du
 {json.dumps(rencana, ensure_ascii=False, indent=1)}
 
 NADA: {bahan.get('nada') or 'santai dan percaya diri, seperti teman yang paham pasar sedang bercerita. Pakai "kamu".'}
-GAYA PEMBUKA: {GAYA_HOOK[gaya]} (Kalau bertabrakan dengan kerangka atau arahan adegan 1, ikuti kerangka.)
+{"" if _alur(bahan) else "GAYA PEMBUKA: " + GAYA_HOOK[gaya] + " (Kalau bertabrakan dengan kerangka atau arahan adegan 1, ikuti kerangka.)"}
 {bahan.get('aturan_segmen', '')}
 {('CATATAN PERFORMA (abaikan bila membuat naskah kurang jelas):' + chr(10) + playbook) if playbook else ''}
 {('JANGAN mengulang kalimat atau perumpamaan dari video sebelumnya ini:' + chr(10) + chr(10).join('- ' + x for x in bahan['hindari_kalimat'][-40:])) if bahan.get('hindari_kalimat') else ''}
@@ -130,7 +132,7 @@ Jawab JSON saja: {{"adegan": [["kalimat 1", "kalimat 2"], ...], "caption": "..."
 def _alur(bahan):
     import segar
     a = (bahan.get("variasi") or {}).get("alur")
-    return (f"ALUR CERITA REEL INI (berganti tiap reel): {segar.ALUR[a]} Urutan layar tetap diikuti; bila alur ini membuat sebabnya tidak jelas, "
+    return (f"ALUR CERITA REEL INI (berganti tiap reel): {segar.ALUR[a]}\nWUJUDNYA (wajib terlihat): {segar.WUJUD[a]} Urutan layar tetap diikuti; bila alur ini membuat sebabnya tidak jelas, "
             "kejelasan didahulukan. Orang contoh tidak diberi angka di luar FAKTA.\n") if a in segar.ALUR else ""
 
 
