@@ -1,6 +1,6 @@
 # Aturan segmen: belajar dari data
 
-Reel dinilai: 30, median views akun 880.
+Reel dinilai: 30, median views akun 882.
 
 - aksi_korporasi: tidak ada data baru (n 1), maks kalimat 10
 - bedah_tunggal: tidak ada data baru (n 8), maks kalimat None

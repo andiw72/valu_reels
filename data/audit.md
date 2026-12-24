@@ -1,6 +1,6 @@
 # Audit ideal reel (pipeline/audit.py)
 
-Reel teraudit: 47. Skor rata-rata 20 terakhir (1-5): hook 3.45, pembawaan 3.85, materi 3.6, tampilan 3.4, kalimat 3.85, alur 3.75
+Reel teraudit: 48. Skor rata-rata 20 terakhir (1-5): hook 3.5, pembawaan 3.9, materi 3.7, tampilan 3.35, kalimat 3.9, alur 3.85
 Prioritas perbaikan: tampilan, hook, materi
 
 ## Keputusan yang dipasang otomatis
@@ -22,18 +22,27 @@ Prioritas perbaikan: tampilan, hook, materi
 ## Variasi
 - kategori: 'simulasi' dipakai 7/14 reel terakhir
 
-## QC dan skor vs views (Spearman, n=38)
-- lufs: 0.05
+## QC dan skor vs views (Spearman, n=39)
+- lufs: 0.06
 - durasi: -0.11
-- avg_watch: 0.52
-- hook: 0.31
-- pembawaan: 0.41
-- materi: 0.36
-- tampilan: 0.43
-- kalimat: 0.44
-- alur: 0.5
+- avg_watch: 0.53
+- hook: 0.26
+- pembawaan: 0.37
+- materi: 0.31
+- tampilan: 0.44
+- kalimat: 0.41
+- alur: 0.44
 
 ## Temuan per reel (terbaru dulu)
+### 2026-12-24-d8b pajak_jual_rugi [panggung] hook:5 pembawaan:4 materi:5 tampilan:2 kalimat:4 alur:5
+- pembawaan: Musik latar tegang mendukung suasana, namun variasi visual statis pada beberapa frame membuat dinamika kurang maksimal.
+- tampilan: Terjadi tumpang tindih teks yang cukup parah pada frame akhir di bagian bawah (kata 'untung' menimpa kotak dan teks 'dasarnya tetap').
+- tampilan: Terdapat teks terpotong atau penempatan elemen teks yang terlalu dekat dengan batas bawah frame sehingga mengganggu kenyamanan membaca.
+- kalimat: Penggunaan kata sambung 'lalu' yang berdiri sendiri di frame ketiga terasa menggantung dan kurang efektif secara visual.
+- kalimat: Kamu kira pajak saham dihitung dari apa, tulis di komen.
+- heuristik: terlalu padat angka (4): Kamu beli **Rp10.000.000**, lalu **jual** **Rp8.000.000** dan **rugi** **Rp2.000.000**, tapi tetap **dipotong** **Rp8.000**.
+- heuristik: terlalu padat angka (3): Kalau kamu **jual** **Rp12.000.000** dan **untung** **Rp2.000.000**, potongannya cuma **Rp12.000**.
+- CACAT TAMPILAN BERAT
 ### 2026-12-23-a harga_wajar [clay] hook:4 pembawaan:4 materi:5 tampilan:5 kalimat:5 alur:5
 - hook: Pertanyaan 'pantasnya berapa' pada adegan pertama sudah bagus, namun bisa lebih tajam dengan langsung menyebutkan diskon harga untuk memancing rasa penasaran instan.
 - pembawaan: Transisi visual dan efek suara sudah mendukung, tetapi variasi tempo suara pembawa bisa dibuat sedikit lebih dinamis pada bagian penyebutan angka agar tidak monoton.
@@ -153,14 +162,3 @@ Prioritas perbaikan: tampilan, hook, materi
 - tampilan: Terdapat teks latar belakang transparan yang agak bertumpuk dengan teks utama di beberapa frame.
 - tampilan: Elemen visual bola emas berada terlalu dekat dengan garis batas atas area aman.
 - heuristik: terlalu padat angka (3): Modal **Rp100.000.000** turun **20%**, lalu naik **20%**.
-### 2026-12-20-r8 wapres_lhkpn [blueprint] hook:3 pembawaan:4 materi:3 tampilan:4 kalimat:4 alur:3
-- hook: Hanya menyebut nominal dan ajakan bedah LHKPN standar tanpa ada misteri, anomali, atau taruhan yang menghentikan jempol.
-- hook: Visual frame pembuka terasa hampa karena hanya menampilkan kartu kecil bertuliskan 'Babak 1'.
-- pembawaan: Tempo dan visual cenderung datar tanpa aksen grafis penekan pada titik balik angka utang/aset.
-- materi: Bagi penonton yang paham investasi, kesimpulan 'kekayaan bersih = aset - utang' terlalu mendasar dan normatif.
-- materi: Tidak ada bedah mekanisme mendalam mengapa porsi surat berharga begitu dominan dibanding aset lainnya.
-- tampilan: Frame 1 dan 2 menyisakan terlalu banyak ruang kosong di tengah layar sebelum kartu rincian muncul.
-- kalimat: Pernyataan 'Bentuknya mirip simpanan saham kamu' terlalu menyederhanakan aset kepemilikan bisnis pada LHKPN pejabat.
-- alur: Janji hook 'bedah LHKPN' terputus prematur di frame 6, lalu mendadak berganti topik menjadi tutorial menghitung aset pribadi.
-- alur: Pelajaran di akhir tidak menjawab tuntas rasa penasaran audiens terhadap profil kekayaan tokoh yang diangkat.
-- kalimat: Bentuknya mirip simpanan saham kamu.
