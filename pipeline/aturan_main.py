@@ -133,10 +133,10 @@ def ara_arb_2027(rng):
     tangga = [{"label": "Hari 1", "nilai": h[0], "teks": "-" + f(h[0]), "warna": "emas"},
               {"label": "Hari 3", "nilai": h[1], "teks": "-" + f(h[1]), "warna": "merah"},
               {"label": "Hari 5", "nilai": h[2], "teks": "-" + f(h[2]), "warna": "merah", "sorot": True}]
-    batas = [{"label": "Naik paling jauh", "nilai": 1250, "teks": "Rp1.250", "warna": "hijau"},
-             {"label": "Turun paling jauh", "nilai": 930, "teks": "Rp930", "warna": "merah", "sorot": True}]
+    batas = [{"label": "Harga kemarin", "nilai": 1000, "teks": "Rp1.000", "warna": "biru"},
+             {"label": "Paling rendah hari ini", "nilai": 930, "teks": "Rp930", "warna": "merah", "sorot": True}]
     return {
-        "topik": "ara_arb_2027", "judul": "Saham boleh naik 25% sehari, turunnya cuma 7%",
+        "topik": "ara_arb_2027", "judul": "Turun cuma 7% sehari, ruginya tetap bisa 30%",
         "fakta": {"aturan": "Kep-00186/BEI/12-2026, berlaku 1 Januari 2027 sampai 30 Juni 2027",
                   "arb": "turun paling jauh 7% per hari untuk saham berharga Rp15 ke atas", "ara_rp200_sampai_rp5000": "naik paling jauh 25% per hari",
                   "contoh_harga": "Rp1.000", "naik_paling_jauh_sehari": "Rp1.250", "turun_paling_jauh_sehari": "Rp930",
@@ -146,7 +146,7 @@ def ara_arb_2027(rng):
         "penjelasan": {
             "inti": "Batas turun 7% sehari tidak menghentikan kejatuhan, hanya mencicilnya: turun 7% lima hari berturut-turut sudah lebih dari 30%.",
             "dugaan": "Kalau turunnya dibatasi 7% sehari, rugi pemegang saham juga ikut kecil.",
-            "contoh": "Saham Rp1.000 sehari paling jauh turun ke Rp930, padahal naiknya boleh sampai Rp1.250. Kalau turun 7% tiap hari, hari kelima totalnya lebih dari 30%.",
+            "contoh": "Saham Rp1.000 sehari paling jauh turun ke Rp930. Kalau turun 7% tiap hari, hari kelima totalnya lebih dari 30%.",
             "sebab": "Tiap hari batasnya dihitung lagi dari harga kemarin, jadi turunnya menumpuk. Selama itu pesanan jual di bawah batas ditolak sistem, "
                      "sehingga semua penjual antre di harga batas dan baru terjual kalau ada pembeli di harga itu.",
             "arti": "Batas 7% membatasi kecepatan turunnya per hari, bukan besar ruginya."},
@@ -154,12 +154,12 @@ def ara_arb_2027(rng):
             "alur": "tebakan",
             "adegan": [
                 ["Sahammu **Rp1.000**, lalu muncul berita yang membuat semua orang ingin keluar.", "Menurutmu, hari ini harganya bisa jatuh **sampai mana**?"],
-                ["Kebanyakan orang menebak bisa terjun bebas.",
-                 "Mulai **1 Januari 2027**, sehari paling jauh turun **7%**, jadi **Rp930**.",
-                 "Padahal kalau naik, sehari boleh sampai **25%**, jadi **Rp1.250**."],
-                ["Tapi batas itu bukan rem, cuma **anak tangga**.", "Kalau besok penjualnya masih banyak, turun **7%** lagi dari harga kemarin.",
+                ["Kebanyakan orang menebak bisa terjun bebas.", "Mulai **1 Januari 2027**, sehari paling jauh turun **7%**, jadi **Rp930**.",
+                 "Pesanan jual di bawah **Rp930** langsung **ditolak sistem**."],
+                ["Tapi batas itu tidak menghentikan turunnya, hanya membaginya per hari.",
+                 "Besok batasnya dihitung lagi dari harga kemarin, jadi bisa turun **7%** lagi.",
                  "Hari ketiga totalnya hampir **20%**, hari kelima sudah lebih dari **30%**."],
-                ["Selama itu, pesanan jual di bawah batas **ditolak sistem**.", "Semua penjual antre di harga batas, dan baru terjual kalau ada pembeli di harga itu.",
+                ["Selama itu, semua penjual antre di harga batas.", "Mereka baru terjual kalau ada pembeli di harga itu.",
                  "Jadi batas 7% membatasi turunnya **per hari**, bukan **ruginya**."],
                 ["Batas ini melindungi atau malah bikin **terjebak**? **Tulis di komen**."]],
             "caption": "Mulai 1 Januari 2027 saham sehari paling jauh turun 7%, tapi naiknya boleh 25% 📉\nTurun 7% lima hari berturut-turut tetap jadi lebih dari 30%.\n"
@@ -169,10 +169,10 @@ def ara_arb_2027(rng):
             {"tpl": "hook", "data": {"kicker": "saham Rp1.000", "big": "jatuh ke mana?", "sub": "semua orang ingin keluar"}, "n": 2, "warna": "merah",
              "s3d": {"suasana": "bursa"}, "arah": "Situasi dan tanya tebakan. Hasil belum disebut."},
             {"tpl": "banding", "data": {"judul": "batas sehari, mulai 2027", "rows": batas}, "n": 3, "warna": "merah", "s3d": {"suasana": "pilar", "bentuk": "timbangan", "bahan": "kaca"},
-             "arah": "Tebakan umum lalu batas sebenarnya: turun 7% ke Rp930, naik 25% ke Rp1.250."},
+             "arah": "Tebakan umum lalu batas sebenarnya: turun paling jauh 7% ke Rp930; di bawahnya ditolak."},
             {"tpl": "banding", "data": {"judul": "turun 7% tiap hari", "rows": tangga}, "n": 3, "warna": "merah", "s3d": {"suasana": "bursa", "bentuk": "undakan", "bahan": "kaca", "kamera": 1},
              "arah": "Bola menuruni anak tangga, satu hari satu anak tangga, totalnya menumpuk."},
-            {"tpl": "daftar", "data": {"judul": "saat kena batas bawah", "ikon": "nomor", "items": [{"t": "Jual di bawah batas: ditolak"}, {"t": "Penjual antre di satu harga"},
+            {"tpl": "daftar", "data": {"judul": "saat kena batas bawah", "ikon": "nomor", "items": [{"t": "Penjual antre di harga batas"}, {"t": "Terjual kalau ada pembeli"},
                                                                                                    {"t": "Yang dibatasi: turun per hari"}]},
              "n": 3, "warna": "emas", "s3d": {"suasana": "brankas"}, "arah": "Antrean penjual dan arti batasnya."},
             _cta("Batas 7% melindungi atau menjebak?", "melindungi / menjebak"),
