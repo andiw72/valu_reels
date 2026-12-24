@@ -34,7 +34,7 @@ def _suasana(i, narasi, judul, lalu, awal_lalu, rng, pakai=()):
         if not cocok:
             nilai[s] -= {"kilang": 10, "pilar": 3}.get(s, 0)  # ruang khusus hanya bila naskahnya menyebut
         if s == lalu:
-            nilai[s] -= 5      # adegan berurutan berganti ruang
+            nilai[s] -= 50     # adegan berurutan berganti ruang
         nilai[s] -= 1.6 * list(pakai).count(s)  # satu reel sebaiknya melewati beberapa ruang
         if i == 0 and s in awal_lalu:
             nilai[s] -= 3      # pembuka reel berurutan tidak kembar

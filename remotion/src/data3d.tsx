@@ -89,6 +89,7 @@ const Menara: React.FC<{x: number; z?: number; y0?: number; h: number; w: number
     <mesh position={[x, y0 + h + 0.006, z]}><boxGeometry args={[w * 1.01, 0.014, w * 0.81]} /><meshBasicMaterial color={new THREE.Color(c).lerp(new THREE.Color('#FFFFFF'), 0.55)} /></mesh></group>;
 };
 
+const SK = 0.62;
 const HMAX = 1.72, LEBAR = 2.9;
 const kolom = (n: number) => ({cw: LEBAR / n, w: Math.min(0.62, (LEBAR / n) * 0.62), x: (i: number) => -LEBAR / 2 + (LEBAR / n) * (i + 0.5)});
 type Lab = {p: V3; teks: string; sub?: string; c: string; o: number; besar?: boolean; lebar?: number};
@@ -145,7 +146,9 @@ const kePiksel = (c: THREE.PerspectiveCamera, p: V3) => { const v = new THREE.Ve
 const AdeganD: React.FC<{a: DAdegan; d: any; caps: Cap[]; t: number; dur: number; i: number}> = ({a, d, caps, t, dur, i}) => {
   const {width, height} = useVideoConfig(); const s = S[a.suasana]; const cam = kamera(a, t, dur); const H = bangun(a, d, caps, t, dur); const cermin = s.kilap < 0.4;
   return (<AbsoluteFill style={{background: s.bg}}>
-    <ThreeCanvas width={width} height={height} shadows camera={{fov: 34, position: [0, 1.5, 11], near: 0.1, far: 60}} gl={{antialias: true}}>
+    {/* 3D digambar 0,62x lalu dibesarkan: render ~2x lebih cepat, label tetap tajam karena HTML */}
+    <div style={{position: 'absolute', left: 0, top: 0, width: Math.round(width * SK), height: Math.round(height * SK), transform: `scale(${width / Math.round(width * SK)}, ${height / Math.round(height * SK)})`, transformOrigin: '0 0'}}>
+    <ThreeCanvas width={Math.round(width * SK)} height={Math.round(height * SK)} shadows camera={{fov: 34, position: [0, 1.5, 11], near: 0.1, far: 60}} gl={{antialias: true}}>
       <Kam c={cam} /><Lingkungan /><color attach="background" args={[s.bg]} /><fog attach="fog" args={[s.bg, 10.5, 20]} />
       <ambientLight intensity={0.22} color={s.kunci} />
       <spotLight position={[3.4, 6.2, 4.2]} angle={0.5} penumbra={0.9} intensity={118 * s.terang} color={s.kunci} castShadow shadow-mapSize-width={1024} shadow-mapSize-height={1024} shadow-bias={-0.0006} target-position={[0, 0.5, 0]} />
@@ -156,7 +159,7 @@ const AdeganD: React.FC<{a: DAdegan; d: any; caps: Cap[]; t: number; dur: number
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.002, 0]} receiveShadow><planeGeometry args={[40, 40]} /><meshStandardMaterial color={s.lantai} roughness={s.kilap + 0.25} metalness={0.25} roughnessMap={noise()} transparent={cermin} opacity={cermin ? 0.86 : 1} /></mesh>
       {H.isi}
       {Array.from({length: 26}, (_, k) => <mesh key={k} position={[-2.4 + 4.8 * acak(k), 0.2 + ((acak(k + 30) * 3.4 + t * 0.07 * (0.5 + acak(k + 8))) % 3.4), -2 + 5 * acak(k + 60)]}><sphereGeometry args={[0.008 + 0.012 * acak(k + 3), 6, 6]} /><meshBasicMaterial color={s.kunci} transparent opacity={0.45} /></mesh>)}
-    </ThreeCanvas>
+    </ThreeCanvas></div>
     {/* berkas cahaya */}
     <AbsoluteFill style={{background: `linear-gradient(118deg, rgba(0,0,0,0) 34%, ${s.kunci}22 44%, rgba(0,0,0,0) 56%)`, mixBlendMode: 'screen', transform: `translateX(${-40 + 80 * (t / Math.max(1, dur))}px)`}} />
     <AbsoluteFill style={{background: 'radial-gradient(ellipse 78% 58% at 50% 40%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.55) 100%)'}} />

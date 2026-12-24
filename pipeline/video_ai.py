@@ -223,7 +223,7 @@ def _stok(cari, detik, mentah, narasi=""):
             g = _http(c["gbr"], timeout=30, mentah=True)
         except Gagal:
             continue
-        if g[:2] == b"\xff\xd8":
+        if g[:2] == b"\xff\xd8" and not _layar_hijau(g, c["tag"]):
             gbr.append(g); layak.append(c)
     if not layak:
         raise Gagal(f"tidak ada calon cuplikan untuk {cari!r}")
@@ -234,6 +234,7 @@ tagihan, kaget melihat angka, benda jatuh/pecah/bocor sebagai kiasan yang jelas)
 Di antara yang sama-sama nyambung, utamakan yang gelap, sinematik, atau motion graphic (grafik jatuh, panah, layar bursa).
 0-3 bila hanya hiasan (kopi, bunga, pemandangan, orang mengetik generik). Paling tinggi 5 bila yang terlihat jelas uang asing (dolar, euro, rupee) atau tulisan dan satuan luar negeri padahal topiknya Indonesia. Kurangi bila ada merek, tulisan besar, atau wajah tokoh terkenal.
 JSON: {{"nilai": [angka per calon], "alasan": "satu kalimat untuk yang terbaik"}}"""
+    p += "\nBeri 0 untuk latar hijau atau biru polos (bahan mentah), dan paling tinggi 6 untuk koin atau uang melayang tanpa kejadian."
     _, t = gemini.tanya(p, as_json=True, gambar=gbr)
     d = json.loads(t); n = [float(x) for x in d.get("nilai", [])][:len(layak)]
     if not n:
@@ -244,6 +245,18 @@ JSON: {{"nilai": [angka per calon], "alasan": "satu kalimat untuk yang terbaik"}
         raise Gagal(f"cuplikan terbaik hanya {n[i]}/10, ditolak")
     open(mentah, "wb").write(_http(layak[i]["url"], timeout=300, mentah=True)); _PAKAI.add(layak[i]["id"])
     return layak[i]["id"]
+
+
+def _layar_hijau(jpg, tag=""):
+    """Bahan mentah layar hijau/biru untuk penyunting, bukan cuplikan jadi (uji 24 Des 2026: koin di atas hijau polos dinilai 8/10)."""
+    if re.search(r"green ?screen|chroma|blue ?screen|alpha channel|transparent background", tag.lower()):
+        return True
+    import numpy as np
+    r = subprocess.run(["ffmpeg", "-v", "error", "-i", "-", "-vf", "scale=48:48", "-frames:v", "1", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], input=jpg, capture_output=True)
+    if len(r.stdout) != 48 * 48 * 3:
+        return False
+    a = np.frombuffer(r.stdout, np.uint8).reshape(-1, 3).astype(int); R, G, B = a[:, 0], a[:, 1], a[:, 2]
+    return float(((G > 110) & (G > 1.7 * R) & (G > 1.7 * B)).mean()) > 0.2 or float(((B > 140) & (B > 2.2 * R) & (B > 1.8 * G)).mean()) > 0.45
 
 
 def _siapkan(mentah, keluar, lama):
