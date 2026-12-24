@@ -1014,7 +1014,7 @@ def buat(nama, seed, visual="cerita", **kw):
         b["variasi"].update({"struktur": "kerangka"})
         for _k in ("pemicu", "belokan", "pembuka", "penutup"):
             b["variasi"].pop(_k, None)
-    if not (b.get("tier") or b.get("tangga") or b.get("dunia") or _tetap):  # yang alurnya terikat gerak layar atau dikunci segmen dilewati
+    if not (b.get("tier") or b.get("tangga") or b.get("dunia") or (_tetap and not b.get("penjelasan"))):  # yang alurnya terikat gerak layar atau dikunci segmen dilewati
         import zlib
         import segar  # alur cerita berganti tiap reel, tanpa bobot dari views atau pujian (24 Des 2026)
         b["variasi"]["struktur"] = "kerangka"
