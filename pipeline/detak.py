@@ -51,6 +51,8 @@ ANTREAN = [
     # 24 Des 2026 13:39: contoh rata_rata_semu boleh tayang tetapi idenya diganti; rata_rata_semu keluar rotasi
     ("x1", "investor_rugi", {"visual": "sinema3d"}),
     ("d6c", "jebakan_dividen", {}),
+    # riset harian 25 Des 2026: aturan ARB 2027 resmi 23 Des (Kep-00186/BEI/12-2026), tayang sebelum berlaku 1 Januari 2027
+    ("a1", "ara_arb_2027", {"visual": "sinema3d"}),
 ]
 ANTREAN_PER_HARI = 1
 # draf untuk direvisi pemilik (tidak diposting): workflow uji-reel suara Gemini, hasil di prerelease uji-*

@@ -629,3 +629,20 @@ Data `data/diagnosa.md` (16 Des 21:57 WIB) + `data/riwayat.jsonl`:
   didahulukan, tanpa bobot views), bentuk 3D memakai urutan yang sama, adegan khusus tidak boleh dipakai cerita lain selama 40 reel, laporan jenuh ke
   `data/segar.md`. Temuan: riwayat tayang tidak pernah menyimpan kunci `sinema3d`, jadi pencegah pengulangan 3D belum pernah bekerja; `terbit.py` kini
   menyimpannya. Semua topik ber-`penjelasan` sejak 23 Des memakai satu alur yang sama; sekarang bergilir.
+
+## 25 Des 2026 02:36 WIB: riset harian
+- Data (snapshot 24 Des 19:22 UTC): pajak_dividen tetap teratas 27.119 views, 524 simpan, 141 bagikan; trading_halt (aturan_main) 1.381 views dalam 8 jam,
+  harga wajar 23 Des 1.898 views/30 simpan. pajak_jual_rugi 185 views di jam ke-3. `segar.py`: tidak ada yang jenuh, alur yang terpakai baru jejak_uang dan tabrakan.
+- Riset: BEI resmi memperpanjang ARB 7% untuk 1 Januari-30 Juni 2027 (Kep-00186/BEI/12-2026, siaran pers PR No 0125/BEI.SPR/12-2026, 23 Des 2026;
+  dimuat CNBC Indonesia, Katadata, detikFinance, SWA). ARA tetap 35%/25%/20% per rentang harga. Katadata: ARB turun dari 15% ke 7% sejak 19 Okt 2026.
+  Backlog "ARB 2027" ditutup, ide 22 Des yang ditahan dipakai.
+- Subjenis baru `aturan_sebab` (inovasi Jumat): aturan bursa berkerangka dengan sinema 3D, bukan dunia tangga. Topik `ara_arb_2027`, alur `tebakan`
+  (belum pernah dipakai): batas 7% sehari hanya mencicil kejatuhan (turun 7% bertumpuk: hari ketiga hampir 20%, hari kelima lebih dari 30%, rumus 1-0,93^n)
+  dan pesanan di bawah batas ditolak sehingga penjual antre. Persen ikut `bulatkan_bahan` (percobaan pertama 19,6%/30,4% ditolak validator).
+  Masuk antrean `a1` setelah d6c supaya tayang sebelum 1 Januari 2027.
+- Bentuk 3D baru `undakan` (data3d.tsx + sinema3d.py): anak tangga setinggi sisa nilai tiap baris hari/tahap, bola mundur sedikit lalu melompat turun, garis
+  batas merah di tiap tepi, bunyi tuk saat mendarat. Dipilih otomatis untuk 3-5 baris berlabel hari/tahap.
+- QC: py_compile ok, tsc ok, still lokal 6 frame (Chromium Playwright, label tidak bertabrakan). Uji-naskah 4 putaran: catatan penonton uji (25% membingungkan,
+  metafora anak tangga, sebab tidak eksplisit) diperbaiki; versi akhir lulus (run 51655799759: inti dan sebab tertangkap, tanpa catatan, nilai 7).
+  Uji-reel suara=uji (run 51655132383, naskah versi awal): QA lolos 49 dtk, flicker 0, klik 0, -14 LUFS; cuplikan pembuka ditolak (6/10), pembuka 3D dipakai.
+  Prerelease uji tidak bisa dihapus dari sesi ini (izin rilis ditolak).
