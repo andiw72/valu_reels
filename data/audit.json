@@ -1,9 +1,9 @@
 {
- "median": 1209,
+ "median": 1241.0,
  "meledak": [
   {
    "id": "2026-12-20-d3",
-   "kali": 19.76,
+   "kali": 19.25,
    "topik": "pajak_dividen",
    "hook": "Dividen saham kena pajak 10%.",
    "variasi": {
@@ -28,7 +28,7 @@
   },
   {
    "id": "2026-12-11-a",
-   "kali": 14.3,
+   "kali": 13.93,
    "topik": "harga_wajar",
    "hook": "Kamu tahu BUVA sekarang Rp300?",
    "variasi": {}
