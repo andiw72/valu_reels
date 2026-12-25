@@ -650,3 +650,21 @@ Data `data/diagnosa.md` (16 Des 21:57 WIB) + `data/riwayat.jsonl`:
 - 25 Des 2026 17:09 WIB (pemilik): caption tanpa sumber data, foto, audio, visual. Aset wajib atribusi (CC BY, Pexels, ElevenLabs gratis) berhenti dipakai.
 - 25 Des 2026 17:11 WIB (pemilik): caption lebih manusiawi, sesekali kata gaul dan emoji (`igskill.suara_caption`). Gaya caption daftar bernomor diganti gaya reaksi. Caption draf d6c dan a1 ditulis ulang di `data/ubah_caption/`.
 - 26 Des 2026 00:26 WIB (pemilik): draf inbox TikTok BMRI, WIFI, dan reksa dana terpotong dan rusak di tengah. Berkas yang dikirim utuh (durasi, gambar, suara dicek ulang; satu potongan unggah). Penyebab di sisi TikTok belum terbukti. Versi TikTok kini lebih ringan: keyframe tiap 1 detik, tanpa B-frame, maksimal 3 Mbps. Pantau draf berikutnya.
+
+## 26 Des 2026 02:36 WIB: riset harian
+- Data (Windsor IG, cache 25 Des): pajak_dividen 31.490 views, 597 simpan; harga wajar BMRI 25 Des (sinema3d, 74 dtk) 9.648 views, 95 simpan, 40 bagikan,
+  rata-rata tonton 28 dtk dalam ~22 jam, kedua terbaik akun. investor_rugi 256 views, trading_halt 1.520. Pemilik mengarsip pajak_jual_rugi (panggung 2D) dan
+  harga wajar 22 Des (clay 90 dtk). Follower baru 35 dan 54 pada 23-24 Des. PostHog 822540: hanya event pipeline (reel_snapshot, jadwal), tidak ada sesi aplikasi.
+- Audit reel BMRI: penonton uji bingung di "pemilik minta 15%" dan "dikurangi modal kredit", adegan "kenapa" menjawab dengan kabar bagus, berita tidak tersambung
+  ke hitungan, judul berita biru sulit terbaca. Perbaikan: `kartu._penjelasan` dan arahan cara 1/cara 2/kenapa/berita ditulis ulang (investor mengharapkan 15%,
+  laba ditahan sebagai modal supaya bank boleh menambah kredit, "padahal ...", sambungkan berita ke laba/kas/dividen). `PapanHook`: kalimat panjang putih
+  bergaris aksen; sub poin lempeng lebih besar dan terang.
+- Ruang 3D baru `pelabuhan` (inovasi Sabtu; menjawab jenuh visual sinema3d 40%): dermaga malam, kontainer, derek gantri dengan kait berayun, air dan lampu
+  natrium. Dipilih untuk kurs, ekspor-impor, dana asing.
+- Topik baru `asing_jual` (daging_mat, alur `sisi_lain` pertama kali, antrean x2): net sell asing Rp106 T dari sisi pembeli. Ide dari reel MNC Sekuritas
+  20 Des 2026. Fakta: riset Phintraco data 2 Jan-11 Des 2026 (Warta Ekonomi, EmitenNews, Herald 13 Des: beli Rp1.495,81 T, jual Rp1.601,47 T, net
+  Rp105,66 T, IHSG -39,93%), BEI siaran pers 24 Des (Suara.com: Rp106,66 T s.d. 23 Des). Per Rp100 jual: Rp93 dibeli asing lagi, Rp7 lokal (hitungan sendiri).
+  Percobaan pertama gagal validasi (Rp1.496 T dibulatkan `angka.bulatkan` jadi Rp1.500 T); angka disesuaikan.
+- QC: py_compile ok, tsc ok, still lokal 6 frame (props reel 25-a, ruang diganti pelabuhan), periksa naskah tetap lolos lokal.
+- Uji-naskah asing_jual (run 51838914470): lulus, jelas 9/10, inti dan sebab tertangkap, tanpa salah makna. Uji-reel suara=uji (run 51838916440): QA lolos
+  58 dtk, flicker 0, klik 0, -14 LUFS; cuplikan pembuka ditolak (6/10), pembuka 3D pelabuhan dipakai; frame dicek: ruang pelabuhan, dua_arah, potong Rp93+Rp7, tanpa tabrakan label.
