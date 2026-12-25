@@ -183,7 +183,10 @@ def video_bercover(path, cover, keluar=None):
                     "-filter_complex", "[0:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,setsar=1,format=yuv420p[c];"
                     "[1:v]scale=1080:1920,setsar=1,format=yuv420p[v];[1:a]aresample=48000,aformat=channel_layouts=stereo[a];"
                     "[c][2:a][v][a]concat=n=2:v=1:a=1[ov][oa]",
-                    "-map", "[ov]", "-map", "[oa]", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-r", fps,
+                    "-map", "[ov]", "-map", "[oa]", "-c:v", "libx264", "-preset", "medium", "-crf", "21", "-maxrate", "4500k", "-bufsize", "4500k", "-r", fps,
+                    # 26 Des 2026: draf inbox terpotong dan rusak di tengah pada reel berat (WIFI, BMRI, reksa dana) padahal berkasnya utuh. Dugaan: editor
+                    # aplikasi TikTok tersendat pada keyframe jarang (8,3 dtk). Keyframe tiap 1 detik, tanpa B-frame, laju dibatasi.
+                    "-g", str(round(n / d)), "-keyint_min", str(round(n / d)), "-sc_threshold", "0", "-bf", "0",
                     "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", keluar], check=True)
     return keluar
 
@@ -219,6 +222,8 @@ def posting_video(path, caption, cover=None):
         ids = s.get("publicaly_available_post_id") or []
         if ids:
             post = str(ids[0])
+        if s.get("uploaded_bytes") and int(s["uploaded_bytes"]) != ukuran:
+            print(f"TikTok: diterima {s['uploaded_bytes']} dari {ukuran} byte")
         if status == "FAILED":
             raise RuntimeError(f"TikTok gagal terbit: {s.get('fail_reason')}")
         if status == "PUBLISH_COMPLETE" or (privasi == "INBOX" and status == "SEND_TO_USER_INBOX"):
