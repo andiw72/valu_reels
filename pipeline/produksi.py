@@ -424,29 +424,16 @@ def main():
             kredit = f"Request dari {', '.join('@' + u for u in orang)}, makasih! 🙌"
             cap = nk["caption"].strip(); dis = bahan.get("disclaimer", "")
             nk["caption"] = cap.replace(dis, kredit + "\n" + dis, 1) if dis and dis in cap else cap + "\n\n" + kredit
-    def _sisip(cap, baris):  # kredit sebelum baris hashtag
-        ls = cap.strip().split("\n"); i = max((k for k, x in enumerate(ls) if x.strip().startswith("#")), default=len(ls))
-        return "\n".join(ls[:i] + [baris] + ls[i:])
-    for baris in video_ai.kredit(klip):  # label AI dan kredit cuplikan
-        nk["caption"] = _sisip(nk["caption"], baris)
-    if suara.MESIN["aktif"] == "eleven":  # paket gratis ElevenLabs wajib atribusi
-        nk["caption"] = _sisip(nk["caption"], "Suara: ElevenLabs.")
-    if foto_pexels:  # syarat API Pexels/Pixabay: tampilkan sumber foto
-        sumber_f = []
-        for situs in ("pexels", "pixabay", "openverse"):
-            nama_f = ", ".join(dict.fromkeys(m.split(":", 2)[2] for m in foto_pexels if m.startswith(situs + ":") and m.split(":", 2)[2]))
-            if any(m.startswith(situs + ":") for m in foto_pexels):
-                sumber_f.append(situs.capitalize() + (f" ({nama_f})" if nama_f else ""))
-        nk["caption"] = _sisip(nk["caption"], f"Foto: {', '.join(sumber_f)}.")
+    # Caption tanpa sumber data, foto, audio, visual (pemilik 25 Des 2026 17:09). Sumber disimpan di meta.json. Aset yang lisensinya mewajibkan
+    # atribusi (CC BY, Pexels API, ElevenLabs gratis) tidak dipakai lagi, jadi tidak ada kredit wajib yang hilang.
+    import igskill
     import sfx as _sfx
-    if _sfx.KREDIT:  # efek suara Openverse berlisensi CC BY: atribusi wajib di caption
-        nk["caption"] = _sisip(nk["caption"], "Efek suara (Openverse): " + "; ".join(dict.fromkeys(_sfx.KREDIT)) + ".")
-    if bahan.get("sumber"):  # topik berita: kredit sumber di caption (tidak disebut di video)
-        nk["caption"] = nk["caption"].strip() + f"\n\nSumber: {bahan['sumber']}."
+    nk["caption"] = igskill.tanpa_sumber(nk["caption"])
+    asal = {"data": bahan.get("sumber"), "foto": sorted(set(foto_pexels or [])), "klip": [a["sumber"] for a in (klip or {}).get("adegan", [])]}
     open(os.path.join(od, "caption.txt"), "w").write(nk["caption"].strip() + "\n")
     meta = {"id": rid, "tanggal": tgl.isoformat(), "slot": slot, "topik": bahan["topik"], "topik_dasar": nama, "kode": bahan.get("kode"), "kode_list": bahan.get("kode_list"), **PILIHAN,
             "gaya": gaya, "suara": suara.suara_dipakai(sv), "visual": kw.get("visual"), "durasi": hasil_qa["durasi"], "naskah": nk["adegan"], "model_naskah": nk.get("model"), "paham": nk.get("paham"), "sinema3d": sinema3d.ringkas(pg) if pg else None, "pola_hook": nk.get("pola_hook"), "pembawaan": bahan.get("pembawaan"), "variasi": bahan.get("variasi"), "seri": bahan.get("seri"), "sfx": list(_sfx.PILIH), "waktu": dict(WAKTU), "hook_skor": nk.get("hook_skor"), "gemini": __import__("gemini").STAT[-40:],  # pilihan SFX dan waktu tahap (20 Des 2026)
-            "suara_log": log, "qa": hasil_qa, "caption": nk["caption"], "judul_cover": nk.get("judul_cover"), "spec": spec}
+            "suara_log": log, "qa": hasil_qa, "caption": nk["caption"], "sumber": asal, "judul_cover": nk.get("judul_cover"), "spec": spec}
     json.dump(meta, open(os.path.join(od, "meta.json"), "w"), ensure_ascii=False, indent=1)
     # Keputusan pemilik 9 Des 2026: posting tidak perlu terlalu ketat. Yang memblokir hanya cacat berat
     # (spek salah, durasi di luar batas, flicker > 2 frame, klik > 5); cacat ringan dicatat di meta.

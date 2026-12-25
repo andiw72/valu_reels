@@ -212,7 +212,7 @@ def _stok(cari, detik, mentah, narasi=""):
     """Kumpulkan calon dari beberapa kata kunci, lalu Gemini MELIHAT gambar kecilnya dan menilai kecocokan dengan narasi."""
     calon, ada = [], set()
     for q in (cari if isinstance(cari, list) else [cari])[:4]:
-        for sumber in (_calon_pexels, _calon_pixabay):
+        for sumber in (_calon_pixabay,):  # Pexels dilepas 25 Des 2026: API-nya meminta sumber ditampilkan, caption tanpa kredit
             try:
                 L = [c for c in sumber(q) if c["dur"] >= min(detik, 5) and c["id"] not in _PAKAI and c["id"] not in ada and c["gbr"]]
             except Gagal as e:

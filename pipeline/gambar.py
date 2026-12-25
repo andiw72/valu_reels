@@ -204,7 +204,7 @@ def _pixabay(cari, path):
 
 
 def _openverse(cari, path):
-    """Foto Openverse (pemilik 20 Des 2026): hanya CC0, Public Domain Mark, CC BY (bebas komersial, tanpa SA/NC/ND), potret,
+    """Foto Openverse (pemilik 20 Des 2026): hanya CC0 dan Public Domain Mark (tanpa kewajiban atribusi), potret,
     besar. Hasil 'openverse:<id>:<pencipta (CC BY x)>' untuk kredit caption. Token dari sfx._ov_token (kredensial pribadi)."""
     if not cari:
         raise RuntimeError("openverse: tidak ada kata kunci")
@@ -214,11 +214,11 @@ def _openverse(cari, path):
     tok = sfx._ov_token()
     if tok:
         hd["Authorization"] = f"Bearer {tok}"
-    q = urllib.parse.urlencode({"q": cari[:100], "license": "cc0,pdm,by", "aspect_ratio": "tall", "size": "large",
+    q = urllib.parse.urlencode({"q": cari[:100], "license": "cc0,pdm", "aspect_ratio": "tall", "size": "large",
                                 "mature": "false", "page_size": 20})
     with urllib.request.urlopen(urllib.request.Request(f"{sfx.OV}/images/?{q}", headers=hd), timeout=60) as f:
         foto = [x for x in json.load(f).get("results", []) if x.get("url") and ("openverse", x["id"]) not in _PEXELS_DIPAKAI
-                and str(x.get("license", "")).lower() in ("cc0", "pdm", "by")]
+                and str(x.get("license", "")).lower() in ("cc0", "pdm")]
     mulai = int(hashlib.md5(path.encode()).hexdigest(), 16) % max(1, min(5, len(foto)))
     for x in (foto[mulai:] + foto[:mulai])[:4]:
         _PEXELS_DIPAKAI.add(("openverse", x["id"]))
@@ -235,8 +235,9 @@ def _openverse(cari, path):
 
 
 def _stok(cari, path):
+    # Pexels dilepas 25 Des 2026: API-nya meminta sumber ditampilkan, sedangkan caption tanpa kredit (pemilik)
     galat = []
-    for fn, ada in ((_pexels, bool(os.environ.get("PEXELS_API_KEY"))), (_pixabay, bool(_pixabay_key())),
+    for fn, ada in ((_pixabay, bool(_pixabay_key())),
                     (_openverse, os.environ.get("FOTO_OPENVERSE", "1") != "0")):
         if ada:
             try:

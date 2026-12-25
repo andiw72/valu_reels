@@ -168,7 +168,7 @@ def _eleven_key():
 
 
 def eleven_ada():
-    return os.environ.get("ELEVENLABS_AKTIF", "0") == "1" and bool(_eleven_key())
+    return False  # 25 Des 2026: paket gratis wajib atribusi, sedangkan caption tanpa sumber (pemilik). Kuota Orus habis = reel menunggu
 
 
 def eleven_suara():

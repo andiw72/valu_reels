@@ -63,6 +63,18 @@ def skor_hook(h):
 JENDELA = 125
 
 
+_SUMBER = re.compile(r"(?:^|(?<=[.!?)] )|(?<=\()|(?<=\n))[ \t]*(?:sumber|data|foto|gambar|ilustrasi|visual|video|audio|musik|suara|efek suara|kredit)"
+                     r"(?: (?:data|foto|gambar|video|audio|musik|visual|berita))?(?: \([^)\n]*\))?[ \t]*:[^\n]*", re.I | re.M)
+
+
+def tanpa_sumber(c):
+    """Caption tanpa sumber data, foto, audio, dan visual (pemilik 25 Des 2026 17:09). Sumber tetap tersimpan di meta.json untuk pengecekan.
+    Tagar yang sebaris dengan kredit dipertahankan."""
+    c = _SUMBER.sub(lambda m: " ".join(re.findall(r"#\w+", m.group(0))), c or "")
+    c = "\n".join(x.rstrip() for x in c.replace("()", "").split("\n"))
+    return re.sub(r"\n{3,}", "\n\n", c).strip()
+
+
 def cek_caption(c):
     """Daftar masalah gaya caption (peringatan, bukan penolakan keras)."""
     c = c or ""; m = []

@@ -135,6 +135,9 @@ Claude dipakai manual untuk mengembangkan visual, audio, template, dan topik (ke
   gaya visual/animasi, dimensi variasi/format) bergilir per hari, dicatat di `data/inovasi.md`. Hasil belajar memberi bobot ke pemenang,
   tidak mengunci (gaya lain dan gaya baru tetap bergilir).
 
+- CAPTION TANPA SUMBER (pemilik 25 Des 2026 17:09): tidak ada sumber data, foto, audio, atau visual di caption, termasuk berita. `igskill.tanpa_sumber()` membersihkan
+  saat produksi dan saat terbit; sumber tersimpan di `meta.json` (`sumber`). Karena itu aset yang mewajibkan atribusi tidak dipakai: Openverse hanya CC0/PDM,
+  Pexels dan ElevenLabs gratis dimatikan. Butir lama di file ini yang menyuruh menulis kredit di caption tidak berlaku lagi.
 - VIDEO AI BERBAYAR DIMATIKAN (pemilik 25 Des 2026 14:01: tidak mau bayar). `BERBAYAR = False` di `pipeline/video_ai.py`; Muse dan Seedance tidak dipanggil.
   Klip hanya dari cuplikan gratis (Pexels, Pixabay) dan 3D sendiri. Jangan menyalakan, menambah saldo, atau mengusulkan mesin berbayar lain. Butir di bawah ini
   yang menyebut Muse atau Seedance tinggal riwayat.

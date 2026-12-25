@@ -32,7 +32,7 @@ PERAN = {
 CARI = {"transisi": ["whoosh", "swoosh", "swish transition", "air whoosh"],
         "zoom": ["whoosh short", "swish fast", "swoosh quick"],
         "kata": ["pop", "click soft", "tap"]}
-LISENSI = "cc0,pdm,by"
+LISENSI = "cc0,pdm"  # tanpa CC BY: caption tidak memuat kredit (pemilik 25 Des 2026)
 KREDIT = []  # atribusi CC BY untuk caption reel ini: "judul oleh pencipta (CC BY 4.0)"
 PILIH = []   # pilihan reel ini [{peran, sumber, q}] -> meta/riwayat "sfx" -> aturan.belajar menilai views per pilihan
 BELAJAR = os.path.join(os.path.dirname(__file__), "..", "data", "sfx_belajar.json")
@@ -100,7 +100,7 @@ def _openverse(peran, r, sr, folder):
     hasil = json.load(urllib.request.urlopen(req, timeout=20)).get("results", [])
     maks = {"kata": 800, "zoom": 1600, "transisi": 2500}[peran]
     calon = [x for x in hasil if x.get("url") and (x.get("duration") or 99999) <= maks * 2 and
-             str(x.get("license", "")).lower() in ("cc0", "pdm", "by")]
+             str(x.get("license", "")).lower() in ("cc0", "pdm")]
     r.shuffle(calon)
     for x in calon[:6]:
         try:

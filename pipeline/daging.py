@@ -147,7 +147,7 @@ def investor_rugi(rng):
                 ["Jadi ada dua angka: hasil **reksa dananya**, dan hasil **uang investornya**.", "Yang dipamerkan biasanya angka yang **pertama**.",
                  "Isi kantongmu ditentukan yang kedua, yaitu **kapan** uangmu masuk."],
                 ["Kamu pernah beli sesuatu justru setelah **naiknya tinggi**? **Tulis di komen**."]],
-            "caption": "Reksa dana terbaik di Amerika satu dekade, tapi rata-rata investornya rugi 🎢\nNamanya CGM Focus, 2000 sampai 2009. Data: Morningstar, dimuat Wall Street Journal.\n"
+            "caption": "Reksa dana terbaik di Amerika satu dekade, tapi rata-rata investornya rugi 🎢\nNamanya CGM Focus, 2000 sampai 2009.\n"
                        "Kamu pernah beli justru setelah naiknya tinggi?\n\n#reksadana #investasi #saham #keuanganpribadi #valuid",
             "judul_cover": "Dana terbaik, investornya **rugi**"},
         "adegan": [

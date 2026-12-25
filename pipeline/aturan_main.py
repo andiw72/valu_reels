@@ -163,7 +163,7 @@ def ara_arb_2027(rng):
                  "Jadi batas 7% membatasi turunnya **per hari**, bukan **ruginya**."],
                 ["Batas ini melindungi atau malah bikin **terjebak**? **Tulis di komen**."]],
             "caption": "Mulai 1 Januari 2027 saham sehari paling jauh turun 7%, tapi naiknya boleh 25% 📉\nTurun 7% lima hari berturut-turut tetap jadi lebih dari 30%.\n"
-                       "Sumber: Keputusan Direksi BEI Kep-00186/BEI/12-2026.\n\n#arb #saham #bursaefekindonesia #investasi #valuid",
+                       "\n#arb #saham #bursaefekindonesia #investasi #valuid",
             "judul_cover": "Turun cuma **7%** sehari, aman?"},
         "adegan": [
             {"tpl": "hook", "data": {"kicker": "saham Rp1.000", "big": "jatuh ke mana?", "sub": "semua orang ingin keluar"}, "n": 2, "warna": "merah",

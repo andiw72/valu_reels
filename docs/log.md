@@ -647,3 +647,4 @@ Data `data/diagnosa.md` (16 Des 21:57 WIB) + `data/riwayat.jsonl`:
   Uji-reel suara=uji (run 51655132383, naskah versi awal): QA lolos 49 dtk, flicker 0, klik 0, -14 LUFS; cuplikan pembuka ditolak (6/10), pembuka 3D dipakai.
   Prerelease uji tidak bisa dihapus dari sesi ini (izin rilis ditolak).
 - 25 Des 2026 14:01 WIB (pemilik): tidak mau bayar video AI. Muse dan Seedance dimatikan di kode; klip hanya cuplikan gratis dan 3D. Posting TikTok lewat inbox diterima pemilik.
+- 25 Des 2026 17:09 WIB (pemilik): caption tanpa sumber data, foto, audio, visual. Aset wajib atribusi (CC BY, Pexels, ElevenLabs gratis) berhenti dipakai.

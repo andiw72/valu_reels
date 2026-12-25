@@ -95,6 +95,9 @@ def main(od):
     if meta.get("topik_dasar") in ("harga_wajar", "bedah_kilat") and meta.get("naskah"):  # bahan variasi naskah bedah berikutnya (13 Des 2026)
         rec["naskah"] = [k for a in meta["naskah"] for k in a][:40]
     rec["hook"] = meta["naskah"][0][0].replace("**", "")
+    import igskill  # draf lama ikut dibersihkan sebelum rilis, Instagram, dan TikTok
+    fc = os.path.join(od, "caption.txt"); bersih = igskill.tanpa_sumber(open(fc).read())
+    open(fc, "w").write(bersih + "\n")
     rec["rilis"] = rilis(od, meta)
     print("rilis:", rec["rilis"])
     if ig.aktif():

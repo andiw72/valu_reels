@@ -105,7 +105,7 @@ Pemilik menyukai `investor_rugi`, dan khawatir pujiannya dijadikan template samp
 3. Tiap run jalankan `python3 pipeline/segar.py` lebih dulu. Tiap baris "Jenuh" wajib dijawab dengan satu pilihan baru di dimensi itu. Naskah kembar
    wajib ditulis ulang sebelum push.
 4. Tulis satu topik baru yang ceritanya kuat bila ada ide yang layak, dengan `penjelasan`, `naskah_tetap` (sebut `alur`), dan `s3d`. Pilih alur yang paling
-   lama tidak dipakai. Fakta dicek di minimal dua sumber, nama sumber masuk caption. Tidak ada ide layak = catat alasannya, jangan memaksakan.
+   lama tidak dipakai. Fakta dicek di minimal dua sumber, sumber dicatat di `bahan["sumber"]` dan docs/log.md, BUKAN di caption. Tidak ada ide layak = catat alasannya, jangan memaksakan.
 5. Adegan utama yang dibuat khusus satu cerita didaftarkan di `segar.KHUSUS` supaya topik lain tidak bisa memakainya.
 6. Seminggu sekali (Minggu) tantang gaya dasarnya sendiri: buat satu still dengan arah yang benar-benar berbeda, simpan di data/inovasi.md sebagai calon.
    Calon boleh diuji dengan `uji-reel suara=uji`, tetapi mengganti gaya dasar tetap keputusan pemilik.
