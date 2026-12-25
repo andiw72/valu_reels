@@ -23,8 +23,8 @@
  },
  "nada": {
   "median": {
-   "lugas": 1391.5,
-   "hangat": 1094.5
+   "lugas": 1397.0,
+   "hangat": 1096.5
   },
   "n": {
    "lugas": 4,
@@ -34,8 +34,8 @@
  },
  "caption": {
   "median": {
-   "daftar": 1987,
-   "satu_cerita": 250
+   "daftar": 1991,
+   "satu_cerita": 254
   },
   "n": {
    "daftar": 3,
@@ -56,8 +56,8 @@
  },
  "musik": {
   "median": {
-   "tegang": 125.0,
-   "tenang": 1507
+   "tegang": 127.0,
+   "tenang": 1518
   },
   "n": {
    "tegang": 4,
@@ -67,8 +67,8 @@
  },
  "tata": {
   "median": {
-   "2": 1391.5,
-   "1": 125.0
+   "2": 1397.0,
+   "1": 127.0
   },
   "n": {
    "2": 4,
@@ -78,7 +78,7 @@
  },
  "pola": {
   "median": {
-   "0": 1963.0,
+   "0": 1965.0,
    "2": 0.0
   },
   "n": {
