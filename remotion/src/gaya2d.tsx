@@ -187,7 +187,8 @@ export const PapanHook: React.FC<{d: any; caps: {at: number}[]; t: number; accen
     <div style={{position: 'absolute', left: 130, right: 130, top: 270, transform: `scale(${0.9 + 0.1 * k})`, textAlign: 'center',
       background: 'rgba(10,14,24,0.88)', borderRadius: 18, padding: '20px 24px 26px', boxShadow: '0 20px 50px rgba(0,0,0,0.45)'}}>
       {d.kicker && <div style={{fontFamily: FONT, fontSize: 36, fontWeight: 800, color: '#D5DAE1'}}>{d.kicker}</div>}
-      <div style={{fontFamily: FONT, fontSize: fs, fontWeight: 900, lineHeight: 1.08, color: accent, fontVariantNumeric: 'tabular-nums'}}>{besar}</div>
+      {/* kalimat panjang (mis. judul berita) putih dengan garis aksen: biru di latar gelap sulit terbaca (audit reel BMRI 25 Des 2026) */}
+      <div style={{fontFamily: FONT, fontSize: fs, fontWeight: 900, lineHeight: 1.08, color: besar.length > 12 ? '#FFFFFF' : accent, fontVariantNumeric: 'tabular-nums', ...(besar.length > 12 ? {borderBottom: `5px solid ${accent}`, paddingBottom: 6, display: 'inline-block'} : {})}}>{besar}</div>
       {d.sub && <div style={{fontFamily: FONT, fontSize: 42, fontWeight: 800, color: '#FFFFFF', opacity: s2, marginTop: 8}}>{d.sub}</div>}
     </div>
   );

@@ -753,6 +753,70 @@ def pajak_kripto(rng):
     }
 
 
+# ------------------------------------------------------------------ asing "kabur" (riset harian 26 Des 2026)
+def asing_jual(rng):
+    """Net sell asing bukan uang yang lenyap dari bursa: tiap lembar yang dijual asing ada pembelinya, jadi jual bersih asing sama persis
+    dengan beli bersih investor dalam negeri. Fakta (riset Phintraco Sekuritas, data 2 Jan-11 Des 2026, dimuat Warta Ekonomi, EmitenNews,
+    Herald 13 Des 2026): seluruh pasar beli asing Rp1.495,81 triliun, jual Rp1.601,47 triliun, net sell Rp105,66 triliun; IHSG -39,93%
+    dari awal tahun. BEI (siaran pers 24 Des 2026) mencatat Rp106,66 triliun sampai 23 Des 2026. Hitungan sendiri: 1.495,81 / 1.601,47 = 93,4%,
+    jadi tiap Rp100 yang dijual asing, nilai belinya sekitar Rp93. Ide dari reel MNC Sekuritas 20 Des 2026 ("apakah investor global sudah
+    kabur?"); sudutnya diganti: dari sisi pembeli. Alur `sisi_lain` (belum pernah dipakai)."""
+    potong = [{"label": "Dijual asing", "nilai": 1601.47, "teks": "Rp1.601 T", "warna": "merah"},
+              {"label": "Dibeli asing juga", "nilai": 1495.81, "teks": "Rp1.496 T", "warna": "biru"},
+              {"label": "Sisanya, dibeli investor lokal", "nilai": 105.66, "teks": "Rp106 T", "warna": "emas", "sorot": True}]
+    seratus = [{"label": "Dijual asing", "nilai": 100, "teks": "Rp100", "warna": "merah"},
+               {"label": "Dibeli asing lagi", "nilai": 93, "teks": "Rp93", "warna": "biru", "sorot": True}]
+    return {
+        "topik": "asing_jual", "judul": "Asing jual Rp106 triliun, terus siapa yang beli?",
+        "fakta": {"periode": "2 Januari sampai 11 Desember 2026, seluruh pasar (riset Phintraco Sekuritas)",
+                  "jual_bersih_asing": "Rp105,66 triliun, dibulatkan Rp106 triliun",
+                  "jual_asing": "Rp1.601,47 triliun, sekitar Rp1.601 triliun", "beli_asing": "Rp1.495,81 triliun, sekitar Rp1.496 triliun",
+                  "beli_asing_per_Rp100_jual": "sekitar Rp93 dari tiap Rp100 (1.495,81 dibagi 1.601,47 = 93,4%)",
+                  "beli_bersih_investor_dalam_negeri": "sama dengan jual bersih asing, sekitar Rp106 triliun (tiap transaksi punya penjual dan pembeli)",
+                  "ihsg": "turun 39,93% (sekitar 40%) dari awal tahun sampai 11 Desember 2026",
+                  "bei_23_des": "jual bersih asing Rp106,66 triliun sepanjang 2026 sampai 23 Desember (siaran pers BEI 24 Desember 2026)"},
+        "penjelasan": {
+            "inti": "Jual bersih asing Rp106 triliun bukan uang yang hilang dari bursa: semua saham itu dibeli investor dalam negeri, jadi yang berpindah adalah pemiliknya.",
+            "dugaan": "Asing kabur Rp106 triliun artinya uang sebanyak itu lenyap dari pasar saham.",
+            "contoh": "Sepanjang 2026 asing menjual Rp1.601 triliun dan membeli Rp1.496 triliun. Selisihnya Rp106 triliun dibeli investor lokal. "
+                      "Dari tiap Rp100 yang dijual asing, mereka sendiri membeli sekitar Rp93.",
+            "sebab": "Setiap transaksi saham butuh penjual dan pembeli, jadi lembar yang dijual asing pasti masuk ke rekening orang lain. "
+                     "Harga turun karena penjual lebih terburu-buru daripada pembeli, sehingga transaksi terjadi di harga yang lebih rendah.",
+            "arti": "Net sell asing menunjukkan saham berpindah ke tangan lokal di harga yang lebih rendah, bukan jumlah uang yang menguap."},
+        "naskah_tetap": {
+            "alur": "sisi_lain",
+            "adegan": [
+                ["Asing jual bersih saham Indonesia **Rp106 triliun** tahun ini.", "Pertanyaannya: lembar saham sebanyak itu dibeli **siapa**?"],
+                ["Jawabannya: **investor dalam negeri**, persis senilai itu.", "Tiap transaksi butuh penjual dan pembeli, jadi saham yang dijual tidak hilang.",
+                 "Uangnya pindah ke asing, sahamnya pindah ke **pemilik lokal**."],
+                ["Asing juga tidak berhenti membeli.", "Mereka menjual **Rp1.601 triliun**, tapi membeli **Rp1.496 triliun**.",
+                 "Dari tiap **Rp100** yang dijual, sekitar **Rp93** dibeli lagi oleh asing."],
+                ["Lalu kenapa IHSG tetap turun sekitar **40%**?", "Karena yang ingin keluar lebih terburu-buru daripada yang ingin masuk.",
+                 "Pembeli lokal cuma mau mengambil di harga yang **lebih rendah**."],
+                ["Jadi net sell asing bukan uang yang menguap.", "Itu saham yang **pindah tangan** ke lokal, di harga yang lebih rendah dari awal tahun."],
+                ["Kalau asing jual, kamu ikut keluar atau jadi **pembelinya**? **Tulis di komen**."]],
+            "caption": "Asing jual bersih Rp106 triliun tahun ini, tapi tiap lembarnya ada yang beli 👀\nPembelinya investor lokal, nilainya persis sama.\n"
+                       "Kamu di pihak penjual atau pembeli?\n\n#ihsg #investorasing #saham #investasi #valuid",
+            "judul_cover": "Asing jual **Rp106 T**, siapa yang beli?"},
+        "adegan": [
+            {"tpl": "hook", "data": {"kicker": "jual bersih asing 2026", "big": "Rp106 T", "sub": "dibeli siapa?"}, "n": 2, "warna": "merah",
+             "s3d": {"suasana": "pelabuhan", "bentuk": "panah"}, "arah": "Angka jual bersih asing lalu pertanyaan siapa pembelinya."},
+            {"tpl": "hook", "data": {"kicker": "pembelinya", "big": "investor lokal", "sub": "senilai yang sama"}, "n": 3, "warna": "emas",
+             "s3d": {"suasana": "bursa", "bentuk": "dua_arah"}, "arah": "Tiap transaksi punya penjual dan pembeli; uang ke asing, saham ke pemilik lokal."},
+            {"tpl": "banding", "data": {"judul": "jual dan beli asing 2026", "rows": potong}, "n": 3, "warna": "merah",
+             "s3d": {"suasana": "pelabuhan", "bentuk": "potong", "bahan": "kaca", "kamera": 1}, "arah": "Jual asing dipotong jadi beli asing dan sisa yang dibeli lokal."},
+            {"tpl": "banding", "data": {"judul": "kenapa harga tetap turun", "rows": seratus}, "n": 3, "warna": "biru",
+             "s3d": {"suasana": "kota", "bentuk": "timbangan", "bahan": "uang"}, "arah": "Rp100 dijual, Rp93 dibeli asing lagi; yang keluar lebih terburu-buru."},
+            {"tpl": "daftar", "data": {"judul": "arti net sell asing", "ikon": "nomor", "items": [{"t": "Bukan uang yang menguap"}, {"t": "Saham pindah ke tangan lokal"},
+                                                                                                {"t": "Di harga yang lebih rendah"}]},
+             "n": 2, "warna": "emas", "s3d": {"suasana": "pilar"}, "arah": "Rangkum arti net sell."},
+            _cta("Asing jual, kamu ikut keluar atau beli?", "keluar / beli"),
+        ],
+        "sumber": "Riset Phintraco Sekuritas data 2 Jan-11 Des 2026 (Warta Ekonomi, EmitenNews, Herald 13 Des 2026); siaran pers BEI 24 Des 2026 (Suara.com)",
+        "hashtag": ["#ihsg", "#investorasing", "#saham"] + HASHTAG,
+    }
+
+
 def _bungkus(f):
     def g(rng):
         b = f(rng)
@@ -768,5 +832,5 @@ _DASAR = {"volatility_drag": volatility_drag, "investor_rugi": investor_rugi, "b
            "desember_ihsg": desember_ihsg, "trading_ai": trading_ai,
            "pajak_jual_rugi": pajak_jual_rugi, "pajak_reksadana": pajak_reksadana, "pajak_kripto": pajak_kripto,
            "sering_menang": sering_menang, "per_puncak": per_puncak, "laba_buyback": laba_buyback, "obligasi_turun": obligasi_turun,
-           "rights_issue": rights_issue}
+           "rights_issue": rights_issue, "asing_jual": asing_jual}
 PEMBUAT = {k: _bungkus(v) for k, v in _DASAR.items()}

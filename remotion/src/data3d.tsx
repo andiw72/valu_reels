@@ -11,7 +11,7 @@ import * as THREE from 'three';
 import {RoomEnvironment} from 'three/examples/jsm/environments/RoomEnvironment.js';
 import {Cap, FONT, VW, Z, fit, prog, revealAt} from './kit';
 
-export type DSuasana = 'ruang' | 'brankas' | 'bursa' | 'kota' | 'pilar' | 'kilang';
+export type DSuasana = 'ruang' | 'brankas' | 'bursa' | 'kota' | 'pilar' | 'kilang' | 'pelabuhan';
 export type DBentuk = 'menara' | 'potong' | 'garis' | 'timbangan' | 'panah' | 'runtuh' | 'lempeng' | 'panel' | 'kereta' | 'dua_arah' | 'undakan';
 export type DBahan = 'balok' | 'uang' | 'emas' | 'drum' | 'kaca';
 export type DAdegan = {suasana: DSuasana; bentuk: DBentuk; bahan: DBahan; arah?: 1 | -1; kamera?: number};
@@ -32,6 +32,8 @@ const S: Record<DSuasana, {bg: string; kunci: string; tepi: string; lantai: stri
   kota: {bg: '#0D1430', kunci: '#FFC9A3', tepi: '#8C5BFF', lantai: '#111731', kilap: 0.18, terang: 0.9},
   pilar: {bg: '#241F1B', kunci: '#FFE9C7', tepi: '#C9D7FF', lantai: '#3A332C', kilap: 0.25, terang: 1},
   kilang: {bg: '#1D1210', kunci: '#FF9F5A', tepi: '#FF5A1F', lantai: '#1B1614', kilap: 0.3, terang: 0.95},
+  // dermaga malam (26 Des 2026): kurs, ekspor-impor, dana asing. Lampu natrium jingga + kabut laut biru kehijauan
+  pelabuhan: {bg: '#081A22', kunci: '#FFC27A', tepi: '#3FC7C9', lantai: '#2A2D2E', kilap: 0.35, terang: 0.92},
 };
 
 let _noise: THREE.CanvasTexture | null = null;
@@ -71,6 +73,21 @@ const Latar: React.FC<{n: DSuasana; t: number; seed: number}> = ({n, t, seed}) =
     {Array.from({length: 7}, (_, i) => <mesh key={i} position={[0, 0.7 + i * 0.62, -0.15]}><boxGeometry args={[14, 0.012, 0.01]} /><meshBasicMaterial color="#234A8C" /></mesh>)}</group>;
   if (n === 'kota') return <group position={[0, 0, -5]}>{Array.from({length: 15}, (_, i) => { const w = 0.55 + 0.35 * acak(i + seed), h = 1.6 + 4.2 * acak(i * 2 + seed), x = -5 + i * 0.72, z = -1.6 * acak(i * 7); return <group key={i} position={[x, h / 2, z]}><Kotak p={[0, 0, 0]} s={[w, h, 0.6]} c="#1B2347" r={0.5} m={0.3} bayang={false} />{Array.from({length: 22}, (_, j) => acak(i * 40 + j + seed) > 0.45 ? <mesh key={j} position={[(-0.32 + (j % 3) * 0.32) * w, -h / 2 + 0.3 + Math.floor(j / 3) * (h / 8), 0.31]}><planeGeometry args={[w * 0.18, h / 20]} /><meshBasicMaterial color={['#FFD28A', '#FFB45E', '#9CC4FF'][j % 3]} /></mesh> : null)}</group>; })}</group>;
   if (n === 'pilar') return <group position={[0, 0, -3.4]}><Kotak p={[0, 3, -1.6]} s={[14, 9, 0.2]} c="#7E6F5E" r={0.9} m={0} />{Array.from({length: 6}, (_, i) => <group key={i} position={[-3.6 + i * 1.45, 0, 0]}><mesh position={[0, 2.8, 0]} castShadow receiveShadow><cylinderGeometry args={[0.31, 0.37, 5.6, 20]} /><Mat c="#D8C7AC" r={0.75} m={0} /></mesh>{Array.from({length: 10}, (_, j) => <mesh key={j} position={[Math.cos(j * 0.628) * 0.345, 2.8, Math.sin(j * 0.628) * 0.345]}><cylinderGeometry args={[0.028, 0.032, 5.5, 6]} /><Mat c="#BBA98C" r={0.8} m={0} /></mesh>)}<Kotak p={[0, 0.14, 0]} s={[0.95, 0.28, 0.95]} c="#CDBB9E" r={0.8} m={0} /></group>)}</group>;
+  if (n === 'pelabuhan') return <group position={[0, 0, -3.6]}>
+    {/* air gelap di belakang dermaga, pantulan lampu bergoyang pelan */}
+    <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.05, -3]}><planeGeometry args={[30, 8]} /><meshStandardMaterial color="#06141B" roughness={0.12} metalness={0.6} /></mesh>
+    {Array.from({length: 9}, (_, i) => <mesh key={`p${i}`} rotation={[-Math.PI / 2, 0, 0]} position={[-4 + i + 0.25 * Math.sin(t * 0.8 + i), -0.03, -1.4 - 1.6 * acak(i + seed)]}><planeGeometry args={[0.05 + 0.04 * acak(i), 0.9 + 0.5 * Math.sin(t * 1.3 + i * 2)]} /><meshBasicMaterial color="#FFB45E" transparent opacity={0.35 + 0.15 * Math.sin(t * 2 + i)} /></mesh>)}
+    {/* tumpukan kontainer: bentuk dulu, warna kusam, alur bergelombang */}
+    {Array.from({length: 7}, (_, i) => { const tg = 1 + Math.floor(acak(i * 3 + seed) * 3); const x = -3.9 + i * 1.3; return <group key={i} position={[x, 0, -0.2 - 0.6 * acak(i + 11)]}>{Array.from({length: tg}, (_, j) => { const c = ['#7A3B2E', '#2F5D6B', '#8A6A2E', '#4A5560', '#6B2F3A'][Math.floor(acak(i * 7 + j + seed) * 5)];
+      return <group key={j} position={[0, 0.3 + j * 0.62, 0]}><Kotak p={[0, 0, 0]} s={[1.2, 0.6, 0.62]} c={c} r={0.75} m={0.45} />{Array.from({length: 8}, (_, k) => <Kotak key={k} p={[-0.52 + k * 0.15, 0, 0.315]} s={[0.035, 0.52, 0.02]} c={c} r={0.6} m={0.5} bayang={false} />)}</group>; })}</group>; })}
+    {/* derek gantri: siluet tinggi, kait masih berayun setelah berhenti */}
+    <group position={[1.6, 0, -1.6]}>{[-1.1, 1.1].map((q) => <Kotak key={q} p={[q, 2.6, 0]} s={[0.16, 5.2, 0.16]} c="#C2A23A" r={0.55} m={0.6} />)}
+      <Kotak p={[-0.6, 5.1, 0]} s={[4.6, 0.22, 0.26]} c="#C2A23A" r={0.55} m={0.6} />
+      <group position={[-0.4 + 0.6 * Math.sin(t * 0.25), 5.0, 0]} rotation={[0, 0, 0.06 * Math.sin(t * 1.7) * Math.exp(-0.05 * t)]}><mesh position={[0, -0.9, 0]}><cylinderGeometry args={[0.012, 0.012, 1.8, 6]} /><Mat c="#9AA4AA" r={0.3} m={1} /></mesh><Kotak p={[0, -1.85, 0]} s={[0.3, 0.12, 0.3]} c="#E0B640" r={0.4} m={0.7} /></group>
+      <mesh position={[-2.6, 5.35, 0]}><sphereGeometry args={[0.06, 10, 10]} /><meshBasicMaterial color={Math.sin(t * 3) > 0 ? '#FF4A3A' : '#5A1A14'} /></mesh></group>
+    {/* tiang lampu natrium */}
+    {[-3.2, 3.4].map((x, i) => <group key={i} position={[x, 0, 0.6]}><mesh position={[0, 1.6, 0]}><cylinderGeometry args={[0.04, 0.05, 3.2, 8]} /><Mat c="#3A3F42" r={0.5} m={0.8} /></mesh><mesh position={[0, 3.22, 0]}><sphereGeometry args={[0.13, 14, 14]} /><meshBasicMaterial color="#FFB45E" /></mesh><pointLight position={[0, 3.1, 0.2]} color="#FFAA55" intensity={2.4} distance={5} decay={2} /></group>)}
+  </group>;
   return <group position={[0, 0, -4.4]}>{Array.from({length: 6}, (_, i) => { const x = -3.8 + i * 1.5, h = 1.8 + 2.6 * acak(i + seed); return <group key={i} position={[x, 0, -acak(i) * 1.2]}><mesh position={[0, h / 2, 0]} castShadow><cylinderGeometry args={[0.42, 0.42, h, 24]} /><Mat c="#6B5548" r={0.45} m={0.8} /></mesh>{[0.3, 0.6, 0.9].map((q) => <mesh key={q} position={[0, h * q, 0]} rotation={[Math.PI / 2, 0, 0]}><torusGeometry args={[0.44, 0.03, 8, 28]} /><Mat c="#A5836B" r={0.4} m={0.9} /></mesh>)}{i % 2 === 0 && <mesh position={[0, h + 0.28 + 0.05 * Math.sin(t * 9 + i), 0]} scale={[1, 1.5 + 0.3 * Math.sin(t * 11 + i), 1]}><sphereGeometry args={[0.17, 14, 14]} /><meshBasicMaterial color="#FF9B3D" /></mesh>}</group>; })}{[1.1, 1.8].map((y) => <mesh key={y} position={[0, y, 0.55]} rotation={[0, 0, Math.PI / 2]}><cylinderGeometry args={[0.08, 0.08, 12, 12]} /><Mat c="#8C6D5A" r={0.4} m={0.9} /></mesh>)}</group>;
 };
 
@@ -218,4 +235,4 @@ export const DATA3D_PENUH = new Set<DBentuk>(['menara', 'potong', 'garis', 'timb
 export const Lempeng: React.FC<{d: any; caps: Cap[]; t: number; accent: string}> = ({d, caps, t, accent}) => { const I = (d.items ?? []) as any[]; const n = I.length; const rh = Math.min(200, 640 / Math.max(1, n)); return <AbsoluteFill style={{perspective: 1500}}>
   <div style={{position: 'absolute', left: Z.x0, width: VW, top: 236, textAlign: 'center', fontFamily: FONT, fontWeight: 900, fontSize: fit(d.judul ?? '', VW, 54, 34, 0.58), color: '#FFF'}}><span style={{background: 'rgba(8,13,26,0.74)', borderRadius: 14, padding: '10px 26px'}}>{d.judul}</span></div>
   {I.map((it, i) => { const ta = revealAt(caps, i, n); if (t < ta) return null; const k = pantul(t, ta); const aktif = i === n - 1 || t < revealAt(caps, i + 1, n); return <div key={i} style={{position: 'absolute', left: Z.x0, width: VW, top: 350 + i * (rh + 14), height: rh, borderRadius: 18, boxSizing: 'border-box', background: aktif ? 'rgba(12,19,38,0.86)' : 'rgba(12,19,38,0.80)', border: `2px solid ${aktif ? accent : 'rgba(255,255,255,0.18)'}`, boxShadow: aktif ? `0 24px 60px rgba(0,0,0,0.55), 0 0 40px ${accent}33` : '0 14px 34px rgba(0,0,0,0.4)', transform: `translateZ(${aktif ? 30 : -40}px) rotateY(${(i % 2 ? -1 : 1) * (26 * (1 - k) + (aktif ? 5 : 2))}deg) translateX(${(i % 2 ? 1 : -1) * 260 * (1 - k)}px)`, opacity: Math.min(1, k * 1.6), display: 'flex', alignItems: 'center', gap: 26, padding: '0 34px', fontFamily: FONT, color: '#FFF'}}>
-    <div style={{fontSize: 84, fontWeight: 900, color: accent, lineHeight: 1, opacity: aktif ? 1 : 0.6}}>{i + 1}</div><div style={{minWidth: 0}}><div style={{fontSize: fit(it.t, (VW - 190) * 1.75, 46, 30, 0.58), fontWeight: 900, lineHeight: 1.12}}>{it.t}</div>{it.s && <div style={{fontSize: 30, fontWeight: 600, color: '#C7D0DE', marginTop: 4}}>{it.s}</div>}</div></div>; })}</AbsoluteFill>; };
+    <div style={{fontSize: 84, fontWeight: 900, color: accent, lineHeight: 1, opacity: aktif ? 1 : 0.6}}>{i + 1}</div><div style={{minWidth: 0}}><div style={{fontSize: fit(it.t, (VW - 190) * 1.75, 46, 30, 0.58), fontWeight: 900, lineHeight: 1.12}}>{it.t}</div>{it.s && <div style={{fontSize: fit(it.s, (VW - 190) * 1.9, 36, 30, 0.55), fontWeight: 700, color: '#DCE3EE', marginTop: 4}}>{it.s}</div>}</div></div>; })}</AbsoluteFill>; };

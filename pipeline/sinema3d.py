@@ -13,7 +13,9 @@ SUASANA = {
     "brankas": r"\bbank|simpan|tabung|deposito|\bemas\b|\bkas\b|modal|dividen|dana|cadangan|kredit|bunga|uangmu|uang",
     "bursa": r"saham|bursa|ihsg|investor|trader|transaksi|indeks|emiten|harga wajar|laba per|lembar|kripto|bitcoin|pasar|return|yield|rata-rata",
     "kilang": r"minyak|bbm|solar|pertalite|batu ?bara|tambang|energi|listrik|nikel|tembaga|\bgas\b|pabrik|produksi|komoditas|sawit|\bhba\b|\bicp\b",
-    "kota": r"ekonomi|perusahaan|properti|gaji|rupiah|kurs|dolar|obligasi|inflasi|impor|ekspor|pertumbuhan|suku bunga|global|karyawan|bisnis",
+    "kota": r"ekonomi|perusahaan|properti|gaji|obligasi|inflasi|pertumbuhan|suku bunga|karyawan|bisnis",
+    # dermaga malam (26 Des 2026): uang dan barang lintas negara
+    "pelabuhan": r"rupiah|kurs|dolar|valas|impor|ekspor|asing|global|dagang|neraca|kapal|pelabuhan|kontainer|tarif impor|devisa",
     "ruang": r"\bkamu\b|rumah|belanja|dapur|warung|sehari|keluarga|dompet|teman|misal|bayangkan",
 }
 URUT_WAKTU = r"tahun|bulan|awal|akhir|naik|turun|setelah|sesudah|sebelum|lalu|kini|sekarang|modal|20\d\d"
@@ -33,7 +35,7 @@ def _suasana(i, narasi, judul, lalu, awal_lalu, rng, pakai=()):
         nilai[s] = 2.0 * len(re.findall(pola, a)) + 1.0 * len(re.findall(pola, judul)) + rng.random() * 0.6
         cocok = nilai[s] >= 1
         if not cocok:
-            nilai[s] -= {"kilang": 10, "pilar": 3}.get(s, 0)  # ruang khusus hanya bila naskahnya menyebut
+            nilai[s] -= {"kilang": 10, "pilar": 3, "pelabuhan": 6}.get(s, 0)  # ruang khusus hanya bila naskahnya menyebut
         if s == lalu:
             nilai[s] -= 50     # adegan berurutan berganti ruang
         nilai[s] -= 1.6 * list(pakai).count(s)  # satu reel sebaiknya melewati beberapa ruang

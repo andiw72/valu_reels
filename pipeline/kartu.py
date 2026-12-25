@@ -264,13 +264,13 @@ def _penjelasan(kode, k, d, c1, c2, pos, gap):
     """Kerangka penjelasan tulisan tangan untuk bedah saham (24 Des 2026): istilah model diganti urutan sebab-akibat."""
     roe = float(c1["roe"]); lebih = roe > 15
     cara1 = (f"Cara 1: modal bersih, yaitu harta perusahaan dikurangi utangnya, kalau dibagi per lembar saham {rp(c1['bvps'])}. Dari tiap Rp100 modal itu "
-             f"perusahaan menghasilkan laba {num(roe, 0)}% setahun. Pemilik modal biasanya minta 15%. Karena hasilnya {'di atas' if lebih else 'di bawah'} itu, "
+             f"perusahaan menghasilkan laba {num(roe, 0)}% setahun. Investor saham biasanya baru mau menanam uang kalau untungnya minimal 15% setahun. Karena hasilnya {'di atas' if lebih else 'di bawah'} itu, "
              f"sahamnya pantas dihargai {'lebih tinggi' if lebih else 'lebih rendah'} dari modalnya, sekitar {rp(c1['hasil'])}.")
     if c2.get("per"):
         cara2 = (f"Cara 2: laba setahun per lembar saham {rp(c2['eps'])}. Usaha seperti ini pantas dihargai sekitar {c2['per']} kali laba setahunnya, "
                  f"jadi sekitar {rp(c2['hasil'])}.")
     else:
-        cara2 = (f"Cara 2: hitung uang yang bisa dibagikan bank ke pemegang saham dari tahun ke tahun, setelah menyisihkan modal untuk menyalurkan kredit. "
+        cara2 = (f"Cara 2: hitung uang yang bisa dibagikan bank ke pemegang saham dari tahun ke tahun. Sebagian laba wajib ditahan sebagai modal supaya bank boleh terus menambah kredit, jadi yang dihitung hanya sisanya. "
                  f"Dijumlahkan ke nilai hari ini, hasilnya sekitar {rp(c2['hasil'])} per saham.")
     data = "; ".join(f"{j}: {ket}" for j, ket, _ in k["sehat"][:2])
     return {"inti": f"Harga {kode} sekarang {rp(k['p'])}, sedangkan hitungan dari modal dan labanya sekitar {rp(k['f'])}, jadi harganya {num(gap, 0)}% {pos} harga wajar.",
@@ -303,7 +303,7 @@ def bedah_saham(rng, db, kode):
     # pembanding rata-rata pasar 5 tahun tidak lagi dinarasikan (24 Des 2026): dua dari tiga uji, penonton uji bingung di kalimat itu
     pj = _penjelasan(kode, k, d, cara1["data"], cara2["data"], pos, abs(gap))
     cara1["n"] = cara2["n"] = 3
-    cara1["arah"] = "Jelaskan cara 1 sesuai CONTOH di kerangka: modal bersih itu apa, laba dari tiap Rp100 modal, bandingkan dengan 15%, lalu hasilnya."
+    cara1["arah"] = "Jelaskan cara 1 sesuai CONTOH di kerangka: modal bersih itu apa, laba dari tiap Rp100 modal, bandingkan dengan 15% yang biasanya diharapkan investor (sebut 'investor', JANGAN 'pemilik minta'), lalu hasilnya."
     cara2["arah"] = "Jelaskan cara 2 sesuai CONTOH di kerangka, satu langkah per kalimat, lalu hasilnya."
     fakta = {**base["fakta"], **k["fakta"], **{f"berita_{i+1}": x["isi"] for i, x in enumerate(br)}}
     pilih = k["sehat"][:2]  # yang tampil = yang dinarasikan
@@ -312,13 +312,16 @@ def bedah_saham(rng, db, kode):
               {"tpl": "daftar", "data": {"judul": "kenapa bisa begitu", "ikon": "nomor", "items": [{"t": j, "s": ket} for j, ket, _ in pilih]}, "n": 2, "warna": "emas",
                "arah": (f"Jelaskan KENAPA harga {pos} harga wajar dari bahan ini, urut sesuai layar, "
                         "satu fakta per kalimat, tiap angka lengkap dengan pembandingnya, bahasa awam, sambung dari adegan sebelumnya. "
+                        "Bila faktanya justru mendukung nilai lebih tinggi padahal harga di bawah hitungan, sampaikan sebagai 'padahal ...' "
+                        "lalu jelaskan bahwa harga ikut perkiraan orang soal laba ke depan; jangan menyajikannya sebagai penyebab harga turun. "
                         "Tanpa label baik/buruk, tanpa kata 'kartu'. Bahan: " + alasan)}]
     if br:
         x = br[0]
         adegan.append({"tpl": "hook", "data": {"kicker": f"kabar terbaru {kode}", "big": x["ringkas"]}, "n": 2, "warna": "biru",
                        "arah": ("Kalimat 1: apa yang terjadi (siapa pelakunya). Kalimat 2: dampaknya ke perusahaan "
                                 f"({x.get('dampak') or 'pendapatan, biaya, kas, utang, atau pemegang saham'}). Tanpa label kabar baik/buruk. "
-                                "Jual-beli saham antar pemegang saham tidak mengubah kas perusahaan. Berita: " + x["isi"])})
+                                "Jual-beli saham antar pemegang saham tidak mengubah kas perusahaan. Sambungkan ke hitungan tadi: apakah kabar ini menyentuh laba, "
+                                "kas, atau dividen yang dipakai menghitung harga wajar. Berita: " + x["isi"])})
     adegan.append({"tpl": "hook", "data": {"kicker": f"jadi, {kode} sekarang", "big": pct(abs(gap), 0) if gap else rp(k["p"]), "sub": f"{pos} harga wajar" if gap else "harga sekarang"},
                    "n": 2, "warna": "hijau",
                    "arah": (f"Kalimat 1: jawab pertanyaan pembuka dengan jelas: harga {kode} sekarang {pos} harga wajarnya. "
