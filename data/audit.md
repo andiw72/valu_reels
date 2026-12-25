@@ -1,14 +1,13 @@
 # Audit ideal reel (pipeline/audit.py)
 
-Reel teraudit: 50. Skor rata-rata 20 terakhir (1-5): hook 3.55, pembawaan 3.85, materi 3.75, tampilan 3.4, kalimat 3.9, alur 3.85
-Prioritas perbaikan: tampilan, hook, materi
+Reel teraudit: 51. Skor rata-rata 20 terakhir (1-5): hook 3.6, pembawaan 3.9, materi 3.8, tampilan 3.4, kalimat 3.9, alur 3.85
+Prioritas perbaikan: tampilan, hook, alur
 
 ## Keputusan yang dipasang otomatis
 - Pelajaran naskah (masuk prompt): Hindari menutup breakdown valuasi dengan wejangan normatif; tutup dengan rangkuman angka atau katalis spesifik emiten.; Gunakan perumpamaan yang lebih dekat dengan keseharian penonton keuangan agar konsep valuasi langsung masuk dalam satu detik.
 - Dijeda dari pilihan: {"pembuka": ["klaim"], "penutup": ["rekap"], "tempo": [1.04], "visual": ["clay"]}
 
 ## Backlog visual/audio (dikerjakan riset harian)
-- Selaraskan jenis musik latar dengan tingkat serius topik investasi agar tidak terkesan terlalu santai.
 - Gunakan frame penutup untuk merangkum perbandingan angka akhir (harga kini vs harga wajar), bukan kartu kosong bertuliskan 'Simpan ini'.
 - Pastikan seluruh teks metadata kartu diperiksa agar tidak meloloskan tanggal template/placeholder di masa depan.
 - Pastikan ukuran font pada angka-angka penting di grafik lebih besar agar nyaman dibaca tanpa harus menjeda video.
@@ -18,6 +17,7 @@ Prioritas perbaikan: tampilan, hook, materi
 - Hindari menampilkan kartu grafis angka yang sama di beberapa frame berurutan agar alur visual terasa terus bergerak maju.
 - Pastikan posisi teks subtitle selalu berada di area aman (safe zone) dan kontras dengan latar belakang agar tidak terpotong.
 - Tampilkan grafik data pasar atau visualisasi perbandingan alih-alih mempertahankan latar karakter statis sepanjang video.
+- Pastikan frame pertama memuat teks hook/headline utama di area atas yang langsung terbaca saat video mulai berputar.
 
 ## Variasi
 - pembuka: 'klaim' dipakai 5/11 reel terakhir
@@ -25,18 +25,33 @@ Prioritas perbaikan: tampilan, hook, materi
 - tempo: '1.04' dipakai 7/14 reel terakhir
 - kategori: 'simulasi' dipakai 7/14 reel terakhir
 
-## QC dan skor vs views (Spearman, n=41)
-- lufs: 0.08
-- durasi: -0.12
-- avg_watch: 0.52
-- hook: 0.27
-- pembawaan: 0.36
-- materi: 0.32
+## QC dan skor vs views (Spearman, n=42)
+- lufs: 0.05
+- durasi: -0.08
+- avg_watch: 0.54
+- hook: 0.26
+- pembawaan: 0.38
+- materi: 0.3
 - tampilan: 0.44
-- kalimat: 0.41
-- alur: 0.44
+- kalimat: 0.39
+- alur: 0.41
 
 ## Temuan per reel (terbaru dulu)
+### 2026-12-25-a harga_wajar [sinema3d] hook:3 pembawaan:4 materi:3 tampilan:3 kalimat:3 alur:3
+- hook: Kalimat pembuka 'Tapi hitungan harga wajarnya berapa?' di adegan 1 terlalu datar dan kurang memunculkan taruhan atau kontradiksi untuk menghentikan guliran.
+- hook: Visual frame 1 dengan panah merah turun sudah cukup jelas, tetapi tidak dipasangkan dengan ketegangan yang membuat penonton penasaran apakah harga Rp3.950 ini diskon atau jebakan.
+- pembawaan: Musik 'tenang' dan efek suara yang hanya berupa whoosh lembut serta click di durasi 73,58 detik membuat ritme terasa datar tanpa penekanan saat masuk ke angka puncak atau belokan.
+- materi: Adegan 5 bertanya 'Kenapa bisa di bawah hitungan?' namun justru menjawab dengan 'laba stabil dan dividen Rp495', yang merupakan alasan harga seharusnya tinggi, bukan penjelasan penyebab harga pasar terdiskon.
+- materi: Adegan 6 hanya menempelkan kabar 'pembagi dividen akhir tahun' tanpa menjelaskan dampaknya terhadap hitungan valuasi yang sudah dibangun.
+- tampilan: Pada frame 8, teks biru tua 'Mandiri bagikan dividen akhir tahun' di atas latar brankas gelap memiliki kontras rendah sehingga agak sulit terbaca sekilas.
+- tampilan: Pada frame 5 (transisi) judul 'harga dan hitungannya' bertumpuk dengan kartu 'CARA 2: UANG YANG BISA DIBAGIKAN', dan pada frame 7 teks isi poin 1-2 ('laba stabil', 'Rp495 per saham setahun') berukuran terlalu kecil.
+- kalimat: Frasa 'Karena pemilik minta 15%' di adegan 2 membingungkan karena mengesankan pemilik perusahaan meminta setoran, padahal maksudnya tingkat imbal hasil wajar yang diminta investor.
+- kalimat: Istilah 'dikurangi modal kredit' pada adegan 3 terasa kabur dan teknis tanpa penjelasan singkat bagaimana pos itu mengurangi uang yang bisa dibagikan.
+- alur: Alur penyelidikan terputus di tengah: adegan 5 menanyakan penyebab diskon tetapi tidak terjawab, lalu adegan 6 melompat ke kabar dividen akhir tahun yang kurang terhubung ke kesimpulan 'kelanjutan laba' di adegan 7.
+- alur: Penutup terasa panjang karena ada dua CTA terpisah di akhir (adegan 8 ajakan komentar dan adegan 9 ajakan ke valu.id) dalam video berdurasi 73,58 detik.
+- kalimat: Karena pemilik minta 15%, harganya pantas di Rp4.457.
+- kalimat: Hasilnya sekitar Rp5.131 per saham setelah dikurangi modal kredit.
+- kalimat: Kabar terbarunya, Bank Mandiri masuk daftar pembagi dividen akhir tahun.
 ### 2026-12-24-x1 investor_rugi [sinema3d] hook:5 pembawaan:5 materi:5 tampilan:4 kalimat:5 alur:5
 - tampilan: Pada frame pertama, terdapat teks latar belakang tabel angka yang agak bertumpuk dengan teks utama "Reksa dana ini", sedikit mengganggu kenyamanan baca sekilas.
 - heuristik: terlalu padat angka (3): Bayangkan kamu punya **Rp10.000.000**, naik 80%, untungnya **Rp8.000.000**.
@@ -164,7 +179,3 @@ Prioritas perbaikan: tampilan, hook, materi
 - tampilan: Ada sedikit potensi penumpukan elemen teks kecil di bagian bawah card grafik pada frame penutup yang agak padat dibaca dalam waktu singkat.
 - kalimat: Kalimat 'Harga sekarang 97% di atas harga wajar model' agak kaku untuk ditangkap secara lisan dalam sekali tonton.
 - kalimat: Harga sekarang 97% di atas harga wajar model.
-### 2026-12-20-d2 volatility_drag [dunia] hook:5 pembawaan:4 materi:5 tampilan:4 kalimat:5 alur:5
-- pembawaan: Musik ceria kurang pas dengan narasi yang membahas kerugian dan jebakan investasi.
-- tampilan: Terdapat teks latar belakang transparan yang agak bertumpuk dengan teks utama di beberapa frame sehingga sedikit menurunkan kenyamanan baca.
-- heuristik: terlalu padat angka (3): Modal **Rp100.000.000** turun **20%**, lalu naik **20%**.

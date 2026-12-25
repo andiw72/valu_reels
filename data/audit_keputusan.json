@@ -4,7 +4,6 @@
   "Gunakan perumpamaan yang lebih dekat dengan keseharian penonton keuangan agar konsep valuasi langsung masuk dalam satu detik."
  ],
  "backlog_visual_audio": [
-  "Selaraskan jenis musik latar dengan tingkat serius topik investasi agar tidak terkesan terlalu santai.",
   "Gunakan frame penutup untuk merangkum perbandingan angka akhir (harga kini vs harga wajar), bukan kartu kosong bertuliskan 'Simpan ini'.",
   "Pastikan seluruh teks metadata kartu diperiksa agar tidak meloloskan tanggal template/placeholder di masa depan.",
   "Pastikan ukuran font pada angka-angka penting di grafik lebih besar agar nyaman dibaca tanpa harus menjeda video.",
@@ -13,7 +12,8 @@
   "Hindari pengulangan frame atau teks yang sama persis di akhir video agar tetap memberikan nilai tambah.",
   "Hindari menampilkan kartu grafis angka yang sama di beberapa frame berurutan agar alur visual terasa terus bergerak maju.",
   "Pastikan posisi teks subtitle selalu berada di area aman (safe zone) dan kontras dengan latar belakang agar tidak terpotong.",
-  "Tampilkan grafik data pasar atau visualisasi perbandingan alih-alih mempertahankan latar karakter statis sepanjang video."
+  "Tampilkan grafik data pasar atau visualisasi perbandingan alih-alih mempertahankan latar karakter statis sepanjang video.",
+  "Pastikan frame pertama memuat teks hook/headline utama di area atas yang langsung terbaca saat video mulai berputar."
  ],
  "larang": {
   "pembuka": [
@@ -32,29 +32,29 @@
  "prioritas": [
   "tampilan",
   "hook",
-  "materi"
+  "alur"
  ],
  "skor_rata": {
-  "hook": 3.55,
-  "pembawaan": 3.85,
-  "materi": 3.75,
+  "hook": 3.6,
+  "pembawaan": 3.9,
+  "materi": 3.8,
   "tampilan": 3.4,
   "kalimat": 3.9,
   "alur": 3.85
  },
  "korelasi_views": {
-  "lufs": 0.08,
+  "lufs": 0.05,
   "asr": null,
-  "durasi": -0.12,
-  "avg_watch": 0.52,
-  "hook": 0.27,
-  "pembawaan": 0.36,
-  "materi": 0.32,
+  "durasi": -0.08,
+  "avg_watch": 0.54,
+  "hook": 0.26,
+  "pembawaan": 0.38,
+  "materi": 0.3,
   "tampilan": 0.44,
-  "kalimat": 0.41,
-  "alur": 0.44
+  "kalimat": 0.39,
+  "alur": 0.41
  },
- "n_korelasi": 41,
+ "n_korelasi": 42,
  "variasi": [
   "pembuka: 'klaim' dipakai 5/11 reel terakhir",
   "penutup: 'rekap' dipakai 5/11 reel terakhir",
