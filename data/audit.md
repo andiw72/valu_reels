@@ -29,9 +29,9 @@ Prioritas perbaikan: tampilan, hook, materi
 - lufs: 0.08
 - durasi: -0.13
 - avg_watch: 0.53
-- hook: 0.27
+- hook: 0.28
 - pembawaan: 0.38
-- materi: 0.32
+- materi: 0.33
 - tampilan: 0.46
 - kalimat: 0.42
 - alur: 0.45
