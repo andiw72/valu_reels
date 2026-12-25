@@ -183,7 +183,7 @@ def video_bercover(path, cover, keluar=None):
                     "-filter_complex", "[0:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,setsar=1,format=yuv420p[c];"
                     "[1:v]scale=1080:1920,setsar=1,format=yuv420p[v];[1:a]aresample=48000,aformat=channel_layouts=stereo[a];"
                     "[c][2:a][v][a]concat=n=2:v=1:a=1[ov][oa]",
-                    "-map", "[ov]", "-map", "[oa]", "-c:v", "libx264", "-preset", "medium", "-crf", "21", "-maxrate", "4500k", "-bufsize", "4500k", "-r", fps,
+                    "-map", "[ov]", "-map", "[oa]", "-c:v", "libx264", "-preset", "medium", "-crf", "23", "-maxrate", "3000k", "-bufsize", "3000k", "-r", fps,
                     # 26 Des 2026: draf inbox terpotong dan rusak di tengah pada reel berat (WIFI, BMRI, reksa dana) padahal berkasnya utuh. Dugaan: editor
                     # aplikasi TikTok tersendat pada keyframe jarang (8,3 dtk). Keyframe tiap 1 detik, tanpa B-frame, laju dibatasi.
                     "-g", str(round(n / d)), "-keyint_min", str(round(n / d)), "-sc_threshold", "0", "-bf", "0",
