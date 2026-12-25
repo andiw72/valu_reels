@@ -36,6 +36,7 @@ import gemini
 
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 CATATAN = os.path.join(ROOT, "data", "video_ai.jsonl")
+BERBAYAR = False  # pemilik 25 Des 2026 14:01: tidak mau bayar video AI. Muse dan Seedance mati walau kuncinya ada; hanya pemilik yang boleh menyalakan
 BATAS_30HARI = float(os.environ.get("VIDEO_AI_BATAS_USD") or 10)  # US$ per 30 hari berjalan, semua mesin berbayar
 BATAS_REEL = 0.75  # US$ per reel
 MUSE_USD = 0.08
@@ -98,9 +99,9 @@ def taksir(mesin, detik):
 
 def tersedia():
     out = []
-    if (os.environ.get("MUSE_API") or "").strip():
+    if BERBAYAR and (os.environ.get("MUSE_API") or "").strip():
         out.append("muse")
-    if (os.environ.get("SEEDANCE_API") or "").strip():
+    if BERBAYAR and (os.environ.get("SEEDANCE_API") or "").strip():
         out.append("seedance")
     return out
 
@@ -273,6 +274,8 @@ def klip(mesin, prompt, cari, lama, keluar, reel="", narasi=""):
     """Buat satu klip `lama` detik. Kembalikan sumber ("muse:...", "seedance:...", "pexels:id:nama"). Gagal -> Gagal."""
     detik = min(8, max(4, math.ceil(lama / 1.35))); mentah = keluar + ".src.mp4"
     if mesin in ("muse", "seedance"):
+        if not BERBAYAR:
+            raise Gagal("video AI berbayar dimatikan pemilik")
         u = taksir(mesin, detik); n = terpakai()
         if n + u > BATAS_30HARI:
             raise Gagal(f"anggaran habis (terpakai ~US${n} dari US${BATAS_30HARI} per 30 hari)")

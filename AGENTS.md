@@ -135,6 +135,9 @@ Claude dipakai manual untuk mengembangkan visual, audio, template, dan topik (ke
   gaya visual/animasi, dimensi variasi/format) bergilir per hari, dicatat di `data/inovasi.md`. Hasil belajar memberi bobot ke pemenang,
   tidak mengunci (gaya lain dan gaya baru tetap bergilir).
 
+- VIDEO AI BERBAYAR DIMATIKAN (pemilik 25 Des 2026 14:01: tidak mau bayar). `BERBAYAR = False` di `pipeline/video_ai.py`; Muse dan Seedance tidak dipanggil.
+  Klip hanya dari cuplikan gratis (Pexels, Pixabay) dan 3D sendiri. Jangan menyalakan, menambah saldo, atau mengusulkan mesin berbayar lain. Butir di bawah ini
+  yang menyebut Muse atau Seedance tinggal riwayat.
 - KLIP VIDEO DAN LAPISAN (pemilik 23 Des 2026 20:23: tambah Muse dan Seedance, layering, gaya real, cuplikan): `pipeline/video_ai.py` +
   `remotion/src/klip.tsx`. Mesin: `muse` (Meta muse-video-2.0, secret `MUSE_API`), `seedance` (lewat Nereo API, secret `SEEDANCE_API`), `cuplikan`
   (video stok Pexels/Pixabay, gratis, kredit di caption). Alur: jadwal dan kategori -> riset/fakta -> naskah -> suara -> `sutradara()` menulis
