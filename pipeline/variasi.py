@@ -30,7 +30,7 @@ DIMENSI = {
     "penutup": ["rekap", "loop", "tanya"],
     "nada": ["lugas", "penasaran", "hangat", "serius"],
     "belokan": ["angka_berbalik", "anggapan_terbalik", "biaya_tersembunyi", "pelaku_tak_terduga"],
-    "caption": ["tanya", "angka", "satu_cerita", "daftar"],
+    "caption": ["tanya", "angka", "satu_cerita", "reaksi"],
     "pemicu": ["penasaran", "kontra", "bukti", "emosi", "daftar", "tanya", "cerita", "mitos", "angka"],  # skill viral-hooks (20 Des 2026)
     # audio
     "tempo": [1.04, 1.08, 1.12],
@@ -83,7 +83,7 @@ ARAH["caption"] = {
     "tanya": "CAPTION: baris pertama pertanyaan pendek yang memancing jawaban satu kata.",
     "angka": "CAPTION: baris pertama satu angka paling mengejutkan dari FAKTA.",
     "satu_cerita": "CAPTION: baris pertama satu kalimat cerita/situasi sehari-hari penonton.",
-    "daftar": "CAPTION: 2-3 baris berawalan nomor yang merangkum inti, lalu ajakan komentar.",
+    "reaksi": "CAPTION: baris pertama reaksi jujur orang biasa saat tahu fakta ini, lalu faktanya.",
 }
 GAYA_SUARA = {
     "lugas": "Crisp, fast, matter-of-fact delivery.",

@@ -97,6 +97,9 @@ def main(od):
     rec["hook"] = meta["naskah"][0][0].replace("**", "")
     import igskill  # draf lama ikut dibersihkan sebelum rilis, Instagram, dan TikTok
     fc = os.path.join(od, "caption.txt"); bersih = igskill.tanpa_sumber(open(fc).read())
+    ubah = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "ubah_caption", meta["id"] + ".txt")
+    if os.path.exists(ubah):  # caption draf yang ditulis ulang (25 Des 2026)
+        bersih = igskill.tanpa_sumber(open(ubah).read()); meta["caption"] = bersih
     open(fc, "w").write(bersih + "\n")
     rec["rilis"] = rilis(od, meta)
     print("rilis:", rec["rilis"])

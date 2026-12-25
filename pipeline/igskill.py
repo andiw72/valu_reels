@@ -75,6 +75,26 @@ def tanpa_sumber(c):
     return re.sub(r"\n{3,}", "\n\n", c).strip()
 
 
+# Suara caption (pemilik 25 Des 2026 17:11: lebih manusiawi, sesekali kata gaul dan emoji supaya santai). Kode yang mengundi supaya "sesekali" benar-benar
+# sesekali dan kata yang sama tidak jadi ciri khas. Berita dan aturan resmi tidak memakai kata gaul.
+GAUL = ["gokil", "boncos", "nyesek", "zonk", "plot twist", "kok bisa ya", "auto mikir", "ketampar", "FOMO", "ngeselin", "receh", "lah kok", "jujurly", "relate nggak"]
+
+
+def suara_caption(topik, seed):
+    """Arahan gaya caption untuk prompt penulis."""
+    import random
+    import zlib
+    r = random.Random(zlib.crc32(f"{topik}{seed}".encode())); serius = topik.startswith(("berita", "ara_arb", "trading_halt")); x = r.random()
+    t = ("Tulis seperti chat ke teman yang lagi kamu ceritain sesuatu: kalimat pendek, boleh tidak baku ('nggak', 'udah', 'ternyata', 'padahal'), ada reaksi manusiawi. "
+         "Jangan meringkas video, jangan daftar bernomor, jangan bahasa laporan ('saat ini', 'tersebut', 'merupakan', 'berada di'). ")
+    if not serius and x < 0.4:
+        t += f"Boleh SATU kata gaul bila pas, misalnya: {', '.join(r.sample(GAUL, 3))}. Tidak pas = jangan dipaksa. "
+    else:
+        t += "Kali ini tanpa kata gaul. "
+    y = r.random()
+    return t + ("Tanpa emoji." if y < 0.2 else "Satu emoji yang sesuai isi, di akhir baris pertama atau kedua." if y < 0.75 or serius else "Dua emoji di baris yang berbeda.")
+
+
 def cek_caption(c):
     """Daftar masalah gaya caption (peringatan, bukan penolakan keras)."""
     c = c or ""; m = []
@@ -94,6 +114,11 @@ def cek_caption(c):
     tanya = len(re.findall(r"\?", badan)); ajak = len(re.findall(r"\b(komen|tulis di komentar|share|bagikan|simpan|save|tag)\b", badan, re.I))
     if tanya + ajak > 2:
         m.append("caption gaya: lebih dari satu ajakan; pilih satu")
+    if re.search(r"^\s*\d+[.)] ", badan, re.M):
+        m.append("caption gaya: daftar bernomor terasa kaku; tulis seperti cerita ke teman")
+    k = re.search(r"\b(merupakan|tersebut|yakni|dikarenakan|terhadap|berada di|saat ini)\b", badan, re.I)
+    if k:
+        m.append(f"caption gaya: '{k.group(1)}' terdengar seperti laporan; pakai bahasa ngobrol")
     if len(c) > 2200:
         m.append("caption gaya: lebih dari 2.200 karakter (batas Instagram)")
     return m

@@ -648,3 +648,4 @@ Data `data/diagnosa.md` (16 Des 21:57 WIB) + `data/riwayat.jsonl`:
   Prerelease uji tidak bisa dihapus dari sesi ini (izin rilis ditolak).
 - 25 Des 2026 14:01 WIB (pemilik): tidak mau bayar video AI. Muse dan Seedance dimatikan di kode; klip hanya cuplikan gratis dan 3D. Posting TikTok lewat inbox diterima pemilik.
 - 25 Des 2026 17:09 WIB (pemilik): caption tanpa sumber data, foto, audio, visual. Aset wajib atribusi (CC BY, Pexels, ElevenLabs gratis) berhenti dipakai.
+- 25 Des 2026 17:11 WIB (pemilik): caption lebih manusiawi, sesekali kata gaul dan emoji (`igskill.suara_caption`). Gaya caption daftar bernomor diganti gaya reaksi. Caption draf d6c dan a1 ditulis ulang di `data/ubah_caption/`.

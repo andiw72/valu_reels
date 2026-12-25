@@ -138,8 +138,11 @@ Claude dipakai manual untuk mengembangkan visual, audio, template, dan topik (ke
 - CAPTION TANPA SUMBER (pemilik 25 Des 2026 17:09): tidak ada sumber data, foto, audio, atau visual di caption, termasuk berita. `igskill.tanpa_sumber()` membersihkan
   saat produksi dan saat terbit; sumber tersimpan di `meta.json` (`sumber`). Karena itu aset yang mewajibkan atribusi tidak dipakai: Openverse hanya CC0/PDM,
   Pexels dan ElevenLabs gratis dimatikan. Butir lama di file ini yang menyuruh menulis kredit di caption tidak berlaku lagi.
+- CAPTION SANTAI (pemilik 25 Des 2026 17:11): seperti chat ke teman, sesekali kata gaul dan emoji. `igskill.suara_caption()` mengundi: sekitar 40% reel boleh satu
+  kata gaul, sebagian besar memakai satu atau dua emoji. Berita dan aturan resmi tanpa kata gaul. Naskah tetap mengikuti gaya ini juga.
+  Caption draf yang belum tayang bisa diganti lewat `data/ubah_caption/<id>.txt` (dibaca `terbit.py`).
 - VIDEO AI BERBAYAR DIMATIKAN (pemilik 25 Des 2026 14:01: tidak mau bayar). `BERBAYAR = False` di `pipeline/video_ai.py`; Muse dan Seedance tidak dipanggil.
-  Klip hanya dari cuplikan gratis (Pexels, Pixabay) dan 3D sendiri. Jangan menyalakan, menambah saldo, atau mengusulkan mesin berbayar lain. Butir di bawah ini
+  Klip hanya dari cuplikan gratis (Pixabay) dan 3D sendiri. Jangan menyalakan, menambah saldo, atau mengusulkan mesin berbayar lain. Butir di bawah ini
   yang menyebut Muse atau Seedance tinggal riwayat.
 - KLIP VIDEO DAN LAPISAN (pemilik 23 Des 2026 20:23: tambah Muse dan Seedance, layering, gaya real, cuplikan): `pipeline/video_ai.py` +
   `remotion/src/klip.tsx`. Mesin: `muse` (Meta muse-video-2.0, secret `MUSE_API`), `seedance` (lewat Nereo API, secret `SEEDANCE_API`), `cuplikan`

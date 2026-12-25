@@ -122,11 +122,17 @@ BATASAN KERAS:
 - Tanpa klise: krusial, esensial, di era, mari kita, perlu diingat, pada akhirnya, menariknya, tidak hanya X tapi juga Y.
 - Istilah tetap: "harga wajar" (bukan "wajar model"), "rata-rata pasar menilai 5 tahun ke belakang", "laba normal". Jangan sebut kata "kartu".
 
-CAPTION: 2 sampai 4 baris pendek (boleh 1 emoji). Baris pertama menyebut keanehannya dengan jelas. Baris terakhir satu pertanyaan. Lalu hashtag:
+CAPTION: 2 sampai 4 baris pendek. {_ig_suara(bahan)} Baris pertama menyebut keanehannya dengan jelas. Baris terakhir satu pertanyaan. Lalu hashtag:
 {' '.join(bahan['hashtag'])}. Tanpa disclaimer atau sumber. Angka hanya dari FAKTA.
 JUDUL COVER: 3 sampai 6 kata yang langsung bisa dimengerti, satu kata kunci boleh **tebal**, angka hanya dari FAKTA.
 
 Jawab JSON saja: {{"adegan": [["kalimat 1", "kalimat 2"], ...], "caption": "...", "judul_cover": "..."}}"""
+
+
+def _ig_suara(bahan):
+    import datetime as dt
+    import igskill
+    return igskill.suara_caption(bahan.get("topik") or "", dt.date.today().isoformat())
 
 
 def _alur(bahan):
