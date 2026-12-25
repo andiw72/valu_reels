@@ -1,14 +1,13 @@
 # Audit ideal reel (pipeline/audit.py)
 
-Reel teraudit: 49. Skor rata-rata 20 terakhir (1-5): hook 3.5, pembawaan 3.85, materi 3.75, tampilan 3.4, kalimat 3.9, alur 3.85
+Reel teraudit: 50. Skor rata-rata 20 terakhir (1-5): hook 3.55, pembawaan 3.85, materi 3.75, tampilan 3.4, kalimat 3.9, alur 3.85
 Prioritas perbaikan: tampilan, hook, materi
 
 ## Keputusan yang dipasang otomatis
-- Pelajaran naskah (masuk prompt): Hindari pemenggalan kalimat yang menggantung antar frame agar penonton tidak perlu menebak kata sambungnya.; Hindari menutup breakdown valuasi dengan wejangan normatif; tutup dengan rangkuman angka atau katalis spesifik emiten.; Gunakan perumpamaan yang lebih dekat dengan keseharian penonton keuangan agar konsep valuasi langsung masuk dalam satu detik.
+- Pelajaran naskah (masuk prompt): Hindari menutup breakdown valuasi dengan wejangan normatif; tutup dengan rangkuman angka atau katalis spesifik emiten.; Gunakan perumpamaan yang lebih dekat dengan keseharian penonton keuangan agar konsep valuasi langsung masuk dalam satu detik.
 - Dijeda dari pilihan: {"pembuka": ["klaim"], "penutup": ["rekap"], "tempo": [1.04], "visual": ["clay"]}
 
 ## Backlog visual/audio (dikerjakan riset harian)
-- Pastikan posisi subtitle berada di area aman (safe area) bagian tengah bawah dan tidak tertutup elemen UI platform.
 - Selaraskan jenis musik latar dengan tingkat serius topik investasi agar tidak terkesan terlalu santai.
 - Gunakan frame penutup untuk merangkum perbandingan angka akhir (harga kini vs harga wajar), bukan kartu kosong bertuliskan 'Simpan ini'.
 - Pastikan seluruh teks metadata kartu diperiksa agar tidak meloloskan tanggal template/placeholder di masa depan.
@@ -17,6 +16,7 @@ Prioritas perbaikan: tampilan, hook, materi
 - Pastikan pemenggalan teks per frame berdiri sebagai satu kesatuan frasa yang utuh agar mudah dibaca sekilas tanpa terpotong aneh.
 - Hindari pengulangan frame atau teks yang sama persis di akhir video agar tetap memberikan nilai tambah.
 - Hindari menampilkan kartu grafis angka yang sama di beberapa frame berurutan agar alur visual terasa terus bergerak maju.
+- Pastikan posisi teks subtitle selalu berada di area aman (safe zone) dan kontras dengan latar belakang agar tidak terpotong.
 - Tampilkan grafik data pasar atau visualisasi perbandingan alih-alih mempertahankan latar karakter statis sepanjang video.
 
 ## Variasi
@@ -25,18 +25,22 @@ Prioritas perbaikan: tampilan, hook, materi
 - tempo: '1.04' dipakai 7/14 reel terakhir
 - kategori: 'simulasi' dipakai 7/14 reel terakhir
 
-## QC dan skor vs views (Spearman, n=40)
+## QC dan skor vs views (Spearman, n=41)
 - lufs: 0.08
-- durasi: -0.13
-- avg_watch: 0.53
-- hook: 0.28
-- pembawaan: 0.38
-- materi: 0.33
-- tampilan: 0.46
-- kalimat: 0.42
-- alur: 0.45
+- durasi: -0.12
+- avg_watch: 0.52
+- hook: 0.27
+- pembawaan: 0.36
+- materi: 0.32
+- tampilan: 0.44
+- kalimat: 0.41
+- alur: 0.44
 
 ## Temuan per reel (terbaru dulu)
+### 2026-12-24-x1 investor_rugi [sinema3d] hook:5 pembawaan:5 materi:5 tampilan:4 kalimat:5 alur:5
+- tampilan: Pada frame pertama, terdapat teks latar belakang tabel angka yang agak bertumpuk dengan teks utama "Reksa dana ini", sedikit mengganggu kenyamanan baca sekilas.
+- heuristik: terlalu padat angka (3): Bayangkan kamu punya **Rp10.000.000**, naik 80%, untungnya **Rp8.000.000**.
+- heuristik: terlalu padat angka (3): Karena percaya diri, kamu tambah **Rp100.000.000**. Lalu turun 48%, hilang sekitar **Rp57.000.000**.
 ### 2026-12-24-a trading_halt [tangga] hook:4 pembawaan:4 materi:5 tampilan:4 kalimat:5 alur:5
 - hook: Tanggal 16 Oktober 2026 di masa depan sedikit membingungkan sebagai hook, sebaiknya gunakan kejadian masa lalu atau pertanyaan yang lebih tajam.
 - pembawaan: Transisi visual antar frame terasa agak monoton karena hanya mengandalkan pergerakan objek tangga yang serupa.
@@ -164,5 +168,3 @@ Prioritas perbaikan: tampilan, hook, materi
 - pembawaan: Musik ceria kurang pas dengan narasi yang membahas kerugian dan jebakan investasi.
 - tampilan: Terdapat teks latar belakang transparan yang agak bertumpuk dengan teks utama di beberapa frame sehingga sedikit menurunkan kenyamanan baca.
 - heuristik: terlalu padat angka (3): Modal **Rp100.000.000** turun **20%**, lalu naik **20%**.
-### 2026-12-20-d1 pinjol_setahun [dunia] hook:5 pembawaan:5 materi:5 tampilan:5 kalimat:5 alur:5
-- heuristik: terlalu padat angka (3): Pinjam **Rp1.000.000** selama 90 hari, biayanya **Rp270.000**.
