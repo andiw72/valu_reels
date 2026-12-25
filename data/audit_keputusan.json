@@ -17,6 +17,15 @@
   "Tampilkan grafik data pasar atau visualisasi perbandingan alih-alih mempertahankan latar karakter statis sepanjang video."
  ],
  "larang": {
+  "pembuka": [
+   "klaim"
+  ],
+  "penutup": [
+   "rekap"
+  ],
+  "tempo": [
+   1.04
+  ],
   "visual": [
    "clay"
   ]
@@ -48,6 +57,9 @@
  },
  "n_korelasi": 40,
  "variasi": [
-  "kategori: 'simulasi' dipakai 8/14 reel terakhir"
+  "pembuka: 'klaim' dipakai 5/11 reel terakhir",
+  "penutup: 'rekap' dipakai 5/11 reel terakhir",
+  "tempo: '1.04' dipakai 7/14 reel terakhir",
+  "kategori: 'simulasi' dipakai 7/14 reel terakhir"
  ]
 }
