@@ -242,6 +242,13 @@ if __name__ == "__main__":
         i = kreator()
         print("akun:", i.get("creator_username"), "privasi:", i.get("privacy_level_options"),
               "maks durasi:", i.get("max_video_post_duration_sec"))
+    elif len(a) >= 2 and a[0] == "status":  # baca saja: status dan jumlah byte yang diterima TikTok
+        for pid in a[1:]:
+            try:
+                r = _api("post/publish/status/fetch/", {"publish_id": pid})
+                print(pid, {k: r.get(k) for k in ("status", "uploaded_bytes", "downloaded_bytes", "fail_reason")})
+            except RuntimeError as e:
+                print(pid, "gagal dibaca:", str(e)[:160])
     elif len(a) == 2 and a[0] == "posting":
         od = a[1]
         print(json.dumps(posting_video(os.path.join(od, "video.mp4"), open(os.path.join(od, "caption.txt")).read().strip(), os.path.join(od, "cover.jpg"))))
