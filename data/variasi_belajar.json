@@ -2,7 +2,7 @@
  "struktur": {
   "median": {
    "tanya_jawab": 773.0,
-   "kerangka": 1751
+   "kerangka": 1827
   },
   "n": {
    "tanya_jawab": 4,
@@ -47,7 +47,7 @@
   "median": {
    "daftar": 2010,
    "satu_cerita": 288,
-   "tanya": 1751
+   "tanya": 1827
   },
   "n": {
    "daftar": 3,
@@ -57,7 +57,7 @@
  },
  "tempo": {
   "median": {
-   "1.08": 1845.0,
+   "1.08": 1883.0,
    "1.04": 0
   },
   "n": {
@@ -81,7 +81,7 @@
  },
  "aksen": {
   "median": {
-   "#9B8CFF": 1751,
+   "#9B8CFF": 1827,
    "#22C38E": 288
   },
   "n": {

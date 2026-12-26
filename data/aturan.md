@@ -5,7 +5,7 @@ Reel dinilai: 34, median views akun 1106.
 - aksi_korporasi: tidak ada data baru (n 1), maks kalimat 10
 - aturan_bursa: tidak ada data baru (n 1), maks kalimat 11
 - bedah_tunggal: tidak ada data baru (n 9), maks kalimat None
-- daging_aturan: n 2, views median 876, ditonton 37%, durasi 49.4 dtk, maks kalimat 12 -> 12
+- daging_aturan: tidak ada data baru (n 2), maks kalimat 12
 - daging_data_pasar: tidak ada data baru (n 1), maks kalimat 12
 - daging_matematika: tidak ada data baru (n 2), maks kalimat 12
 - daging_pajak: tidak ada data baru (n 1), maks kalimat 11
@@ -40,7 +40,7 @@ Median views 30 reel terakhir: 1241.
 ## Meledak (>= 3x median)
 - 2026-12-20-d3 pajak_dividen 19.25x | pemicu penasaran | struktur mitos_fakta | hook: Dividen saham kena pajak 10%.
 - 2026-12-11-a harga_wajar 13.93x | pemicu - | struktur - | hook: Kamu tahu BUVA sekarang Rp300?
-- 2026-12-25-a harga_wajar 10.78x | pemicu - | struktur kerangka | hook: Kamu tahu saham BMRI sekarang Rp3.950?
+- 2026-12-25-a harga_wajar 10.88x | pemicu - | struktur kerangka | hook: Kamu tahu saham BMRI sekarang Rp3.950?
 ## Sepi (<= 0,5x median)
 - 2026-12-17-a inst_crypto 0.0x | pemicu - | struktur - | hook: Satu bitcoin sekarang sekitar Rp832 juta.
 - 2026-12-18-d5 desember_ihsg 0.0x | pemicu - | struktur - | hook: IHSG naik 7 kali di Desember.
