@@ -259,9 +259,18 @@ export const zoomKamera = (t: number, ts: Tekan[]) => {
  *  dengan momen hening `suara.mix`), pil kecil "Tebak dulu" dengan tiga titik yang terisi bergantian mengajak penonton menebak sebelum
  *  angka diucapkan, lalu memantul hilang saat angka muncul. Tidak menampilkan angka apa pun (angka tetap hanya dari narasi/FAKTA).
  *  Posisi di antara area isi dan pita subtitle (y 950-1040), tidak ikut zoom. */
-export const tebakJendela = (tekan: Tekan[], total: number) => {
-  if (!tekan.length) return null;
-  const hz = tekan.reduce((a, b) => (Math.abs(b.at - 0.55 * total) < Math.abs(a.at - 0.55 * total) ? b : a)).at;
+export const tebakJendela = (tekan: Tekan[], total: number, scenes: {caps: Cap[]; dur: number}[] = []) => {
+  // Hanya titik tekan yang jatuh pada angka yang BARU pertama kali diucapkan (uji 27 Des 2026: jendela jatuh di "Rp500 juta" yang sudah
+  // disebut sebelumnya, jadi tidak ada yang bisa ditebak). Tidak ada angka baru = tanpa jendela.
+  const angka: {at: number; w: string}[] = []; let st = 0;
+  scenes.forEach((sc) => { sc.caps.forEach((c) => barisCap(c).forEach((r) => r.kata.forEach((k) => {
+    if (/\d/.test(k.w)) angka.push({at: st + k.at, w: k.w.split(' ')[0].toLowerCase().replace(/[^0-9a-z,.%]/g, '').replace(/[.,]+$/, '')}); }))); st += sc.dur; });
+  // spec.tekan dari sfx.py jatuh ~0,5 dtk sesudah awal kata: cari kata berangka terdekat di [at-0,8, at+0,2]
+  const baru: {at: number}[] = [];
+  tekan.forEach((z) => { let i = -1; angka.forEach((x, j) => { if (x.at >= z.at - 0.8 && x.at <= z.at + 0.2 && (i < 0 || Math.abs(x.at - z.at) < Math.abs(angka[i].at - z.at))) i = j; });
+    if (i >= 0 && !angka.slice(0, i).some((x) => x.w === angka[i].w)) baru.push({at: angka[i].at}); });  // layar jelas tepat saat kata angkanya muncul
+  if (!baru.length) return null;
+  const hz = baru.reduce((a, b) => (Math.abs(b.at - 0.55 * total) < Math.abs(a.at - 0.55 * total) ? b : a)).at;
   return hz - 1.35 < 1.5 ? null : {a: hz - 1.35, hz};
 };
 /** Isi layar disamarkan selama jendela tebak (angka yang sudah tampil tidak membocorkan jawaban), jelas lagi tepat saat angka diucapkan. */
@@ -270,9 +279,9 @@ export const tebakSamar = (t: number, w: {a: number; hz: number} | null) => {
   return Math.min(interpolate(t, [w.a, w.a + 0.25], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}),
     interpolate(t, [w.hz - 0.05, w.hz + 0.12], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}));
 };
-export const TebakDulu: React.FC<{tekan: Tekan[]; total: number; accent: string}> = ({tekan, total, accent}) => {
+export const TebakDulu: React.FC<{tekan: Tekan[]; total: number; accent: string; scenes: {caps: Cap[]; dur: number}[]}> = ({tekan, total, accent, scenes}) => {
   const t = useT();
-  const w = tebakJendela(tekan, total);
+  const w = tebakJendela(tekan, total, scenes);
   if (!w) return null;
   const {a, hz} = w;
   if (t < a - 0.05 || t > hz + 0.35) return null;

@@ -77,7 +77,7 @@ export const Reel: React.FC<{spec: Spec}> = ({spec}) => {
   // zoom penekanan (16 Des 2026): latar + adegan ikut zoom; subtitle tidak ikut supaya tetap di pita aman
   const [tekan] = useState(() => spec.tekan ?? titikTekan(S));  // spec.tekan dari pipeline/sfx.py (bunyi zoom ikut titik yang sama)
   const z = zoomKamera(tAbs, tekan);
-  const samar = spec.tebak ? tebakSamar(tAbs, tebakJendela(tekan, s)) : 0;  // variasi tebak: isi disamarkan sampai angka diucapkan
+  const samar = spec.tebak ? tebakSamar(tAbs, tebakJendela(tekan, s, S)) : 0;  // variasi tebak: isi disamarkan sampai angka diucapkan
   return (
     <AbsoluteFill style={{fontVariantNumeric: 'tabular-nums'}}>
       <AbsoluteFill style={{transform: `scale(${z})`, transformOrigin: '50% 38%', filter: samar > 0.01 ? `blur(${(14 * samar).toFixed(1)}px) brightness(${(1 - 0.35 * samar).toFixed(2)})` : undefined}}>
@@ -104,7 +104,7 @@ export const Reel: React.FC<{spec: Spec}> = ({spec}) => {
           <Captions caps={sc.caps} accent={warna(sc.warna)} />
         </Sequence>
       ))}
-      {spec.tebak && <TebakDulu tekan={tekan} total={s} accent={spec.tebak.warna || C.hijau} />}
+      {spec.tebak && <TebakDulu tekan={tekan} total={s} accent={spec.tebak.warna || C.hijau} scenes={S} />}
       {(spec.clay?.ticker ?? spec.sinema?.ticker) && S[idx].tpl === 'sinema' && <Ticker tk={spec.clay?.ticker ?? spec.sinema?.ticker} t={tAbs - (idx > 0 && S[idx - 1].tpl !== 'sinema' ? starts[idx] : 0)} fps={fps} />}
       {/* disclaimer kecil di video dihapus (pemilik 12 Des 2026): cukup di caption */}
       <Audio src={staticFile(spec.audio)} />

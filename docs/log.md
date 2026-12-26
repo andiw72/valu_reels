@@ -686,4 +686,10 @@ Data `data/diagnosa.md` (16 Des 21:57 WIB) + `data/riwayat.jsonl`:
   siaran pers DJP 1 Okt 2026; pajak.go.id 29 Sep, 28 Okt, 12 Nov 2026 (Rp500 juta pertama tidak kena PPh, PP 55/2022 Pasal 60 ayat 2 jo. PP 20/2026; batas gabungan semua toko);
   Opini Kemenkeu 22 Sep dan 15 Okt 2026.
 - Tantangan Minggu: calon arah "cetak terang" (duotone krem-navy-oranye, latar terang) di data/calon/, belum di kode; mengganti gaya dasar tetap keputusan pemilik.
-- QC: py_compile ok, tsc ok, still lokal 7 frame (Chromium Playwright), `naskah.periksa` naskah tetap pajak_marketplace tanpa kesalahan. Hasil uji Actions di bawah.
+- QC: py_compile ok, tsc ok, still lokal 9 frame (Chromium Playwright), `naskah.periksa` naskah tetap pajak_marketplace tanpa kesalahan.
+  Uji-naskah 4 putaran (runs 51999997117, 52001094091, 52002591770, 52003555362): "surat tahun ini tidak menolong di Januari" rancu, "buatannya sendiri" salah
+  makna (format baku PMK), "cara baru memungut" membingungkan; versi akhir lulus 8/10, inti dan sebab tertangkap. Sisa catatan: "cicilan pajakmu" di kalimat 12.
+  Uji-reel suara=uji (run 51999999318, naskah versi awal, tebak=1): QA lolos 60,3 dtk, flicker 0, klik 0, -14 LUFS. Frame video: jendela tebak jatuh di
+  "Rp500 juta" yang sudah disebut sebelumnya, jadi `tebakJendela` kini hanya memilih angka yang baru pertama kali diucapkan, dan layar jelas tepat saat kata
+  angkanya muncul (still lokal ara_arb_2027: tebak sebelum "30%"). Cuplikan pembuka ditolak (7/10); satu cuplikan celengan dipukul palu diterima (8/10) di adegan
+  puncak, klise yang perlu dipantau di `video_ai.sutradara`.
