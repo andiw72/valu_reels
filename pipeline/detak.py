@@ -55,6 +55,8 @@ ANTREAN = [
     ("a1", "ara_arb_2027", {"visual": "sinema3d"}),
     # riset harian 26 Des 2026: net sell asing 2026 dari sisi pembeli (data s.d. 11 Des 2026), tayang sebelum tutup tahun
     ("x2", "asing_jual", {"visual": "sinema3d"}),
+    # riset harian 27 Des 2026: surat pernyataan omzet marketplace wajib dikirim lagi tiap awal tahun pajak (PMK 37/2025 Pasal 6 ayat 5a), tayang sebelum Januari
+    ("x3", "pajak_marketplace", {"visual": "sinema3d"}),
 ]
 ANTREAN_PER_HARI = 1
 # draf untuk direvisi pemilik (tidak diposting): workflow uji-reel suara Gemini, hasil di prerelease uji-*

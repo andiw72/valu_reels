@@ -672,3 +672,18 @@ Data `data/diagnosa.md` (16 Des 21:57 WIB) + `data/riwayat.jsonl`:
   3 bentuk data baru (`rebah`, `tabung`, `gunung`), 3 ruang baru (`arsip`, `gudang`, `langit`). Jumlah: 22 bentuk, 10 ruang. Pembuka dipilih `sinema3d.PEMBUKA`:
   kata di naskah menentukan bentuk yang cocok, riwayat menentukan yang paling lama tidak tayang. Menjawab laporan jenuh `panah` 83%.
   Menambah pembuka baru: tulis bentuknya di data3d.tsx, kata pemicunya di PEMBUKA, dan bunyinya di `peristiwa()`.
+
+## 27 Des 2026 02:36 WIB: riset harian
+- Data (Windsor IG, 20-27 Des): pajak_dividen 37.796 views, 707 simpan, 195 bagikan; harga wajar BMRI 25 Des 13.539 views, 146 simpan, rata-rata tonton 29 dtk
+  (terbaik akun); WIFI 2.034, jebakan_dividen 1.852, trading_halt 1.548, Solar/Pertamax 1.462, investor_rugi 293. Pajak dan bedah saham sinema3d memimpin.
+  `segar.py`: `panah` 83% dari 6 reel, tetapi keenamnya diproduksi sebelum pembuka baru 26 Des 13:21; belum ada reel sesudahnya, jadi tidak diubah lagi.
+- Inovasi Minggu (dimensi variasi): `tebak` [0,1]. ~1,3 dtk sebelum titik tekan terdekat 55% durasi (titik momen hening `suara.mix`) isi layar disamarkan
+  dan pil "Tebak dulu" muncul; layar jelas lagi saat angka diucapkan. Tanpa angka pengecoh. Dasar: efek generasi (Slamecka & Graf 1978; Potts & Shanks 2014).
+  Versi pertama tanpa samar gagal di still: label -30% sudah tampil sebelum ditebak, jadi ditambah blur.
+- Sinema 3D: `undakan` diberi debu saat bola mendarat; label anak tangga dinaikkan (dulu menutupi bola yang mendarat, terlihat di still ara_arb_2027).
+- Topik baru `pajak_marketplace` (daging_pajak, alur `dua_orang` pertama kali, antrean x3): dua penjual omzet Rp20 juta/bulan (asumsi), potongan Rp100.000 vs Rp0;
+  surat pernyataan omzet wajib dikirim lagi tiap awal tahun pajak. Sumber: PMK 37/2025 Pasal 6 ayat 2 dan 5a, Pasal 8, Pasal 10 (peraturan.bpk.go.id);
+  siaran pers DJP 1 Okt 2026; pajak.go.id 29 Sep, 28 Okt, 12 Nov 2026 (Rp500 juta pertama tidak kena PPh, PP 55/2022 Pasal 60 ayat 2 jo. PP 20/2026; batas gabungan semua toko);
+  Opini Kemenkeu 22 Sep dan 15 Okt 2026.
+- Tantangan Minggu: calon arah "cetak terang" (duotone krem-navy-oranye, latar terang) di data/calon/, belum di kode; mengganti gaya dasar tetap keputusan pemilik.
+- QC: py_compile ok, tsc ok, still lokal 7 frame (Chromium Playwright), `naskah.periksa` naskah tetap pajak_marketplace tanpa kesalahan. Hasil uji Actions di bawah.

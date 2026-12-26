@@ -2,7 +2,7 @@
 import React, {useEffect, useState} from 'react';
 import {AbsoluteFill, Audio, Sequence, cancelRender, continueRender, delayRender, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {loadFont} from '@remotion/fonts';
-import {Background, C, Cap, Captions, FONT, SceneShell, VW, XFADE, Z, fit, titikTekan, warna, zoomKamera} from './kit';
+import {Background, C, Cap, Captions, FONT, SceneShell, TebakDulu, VW, tebakJendela, tebakSamar, XFADE, Z, fit, titikTekan, warna, zoomKamera} from './kit';
 import {TPL} from './tpl';
 import {Latar} from './tokoh';
 import {KartuVoxel, Panel, VSpec, VoxelAdegan} from './voxel';
@@ -17,7 +17,7 @@ import {DuniaLayer, DuniaSpec} from './dunia';
 import {KSpec, KlipLayer} from './klip';
 
 export type Scene = {tpl: string; dur: number; caps: Cap[]; data: any; warna?: string};
-export type Spec = {id: string; fps: number; tekan?: {at: number; tahan: number}[]; scenes: Scene[]; audio: string; disclaimer?: string; glow?: string; latar?: string; voxel?: VSpec; sinema?: SSpec; clay?: CSpec; tier?: TSpec; tangga?: TgSpec; dunia?: DuniaSpec; gaya2d?: G2; klip?: KSpec; panggung?: PSpec; data3d?: DSpec; papan?: {warna?: string | null; label?: (string | null)[]; sub?: (string | null)[]; big?: (string | null)[]}};
+export type Spec = {id: string; fps: number; tekan?: {at: number; tahan: number}[]; scenes: Scene[]; audio: string; disclaimer?: string; glow?: string; latar?: string; voxel?: VSpec; sinema?: SSpec; clay?: CSpec; tier?: TSpec; tangga?: TgSpec; dunia?: DuniaSpec; gaya2d?: G2; klip?: KSpec; panggung?: PSpec; data3d?: DSpec; tebak?: {warna?: string | null}; papan?: {warna?: string | null; label?: (string | null)[]; sub?: (string | null)[]; big?: (string | null)[]}};
 
 const WEIGHTS: [string, string][] = [['500', 'Medium'], ['600', 'SemiBold'], ['700', 'Bold'], ['800', 'ExtraBold'], ['900', 'Black']];
 
@@ -77,9 +77,10 @@ export const Reel: React.FC<{spec: Spec}> = ({spec}) => {
   // zoom penekanan (16 Des 2026): latar + adegan ikut zoom; subtitle tidak ikut supaya tetap di pita aman
   const [tekan] = useState(() => spec.tekan ?? titikTekan(S));  // spec.tekan dari pipeline/sfx.py (bunyi zoom ikut titik yang sama)
   const z = zoomKamera(tAbs, tekan);
+  const samar = spec.tebak ? tebakSamar(tAbs, tebakJendela(tekan, s)) : 0;  // variasi tebak: isi disamarkan sampai angka diucapkan
   return (
     <AbsoluteFill style={{fontVariantNumeric: 'tabular-nums'}}>
-      <AbsoluteFill style={{transform: `scale(${z})`, transformOrigin: '50% 38%'}}>
+      <AbsoluteFill style={{transform: `scale(${z})`, transformOrigin: '50% 38%', filter: samar > 0.01 ? `blur(${(14 * samar).toFixed(1)}px) brightness(${(1 - 0.35 * samar).toFixed(2)})` : undefined}}>
       {spec.data3d ? <Data3DLayer v={spec.data3d} scenes={S as any} starts={starts} durs={S.map((x) => x.dur)} t={tAbs} xf={XFADE} /> : spec.panggung ? <PanggungLatar v={spec.panggung} t={tAbs} idx={idx} mulai={starts[idx]} /> : spec.dunia ? <DuniaLayer v={spec.dunia} starts={starts} durs={S.map((x) => x.dur)} t={tAbs} /> : spec.tangga ? <TanggaLayer v={spec.tangga} starts={starts} durs={S.map((x) => x.dur)} t={tAbs} /> : spec.gaya2d ? <Gaya2D v={spec.gaya2d} t={tAbs} /> : spec.tier ? <TierLayer v={spec.tier} starts={starts} durs={S.map((x) => x.dur)} t={tAbs} /> : spec.clay ? <ClayLayer v={spec.clay} starts={starts} durs={S.map((x) => x.dur)} t={tAbs} /> : spec.sinema ? <SinemaLayer v={spec.sinema} starts={starts} durs={S.map((x) => x.dur)} t={tAbs} /> : spec.voxel ? <VoxelLayer spec={spec} starts={starts} /> : spec.latar ? (() => {
         // latar adegan hangat: terang saat adegan cerita, diredupkan di adegan data supaya kartu terbaca (transisi halus 0,4 dtk)
         const r = (i: number) => (S[i].tpl === 'cerita' ? 0 : 0.66);
@@ -103,6 +104,7 @@ export const Reel: React.FC<{spec: Spec}> = ({spec}) => {
           <Captions caps={sc.caps} accent={warna(sc.warna)} />
         </Sequence>
       ))}
+      {spec.tebak && <TebakDulu tekan={tekan} total={s} accent={spec.tebak.warna || C.hijau} />}
       {(spec.clay?.ticker ?? spec.sinema?.ticker) && S[idx].tpl === 'sinema' && <Ticker tk={spec.clay?.ticker ?? spec.sinema?.ticker} t={tAbs - (idx > 0 && S[idx - 1].tpl !== 'sinema' ? starts[idx] : 0)} fps={fps} />}
       {/* disclaimer kecil di video dihapus (pemilik 12 Des 2026): cukup di caption */}
       <Audio src={staticFile(spec.audio)} />

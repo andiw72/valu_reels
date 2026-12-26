@@ -43,6 +43,10 @@ DIMENSI = {
     "potong": [0, 1],  # 1 = ganti sudut kamera di tengah adegan 3D (lebih banyak potongan)
     "lapis": ["tanpa", "hook", "puncak", "cuplikan"],  # klip video di atas dunia 3D (pipeline/video_ai.py, pemilik 23 Des 2026)
     "papan": [0, 1],   # 1 = papan angka besar per babak (referensi cerita segaladuit/ceritaunikmu, 20 Des 2026)
+    # 1 = pil "Tebak dulu" ~1,3 dtk sebelum angka inti, di momen hening suara.mix (riset harian 27 Des 2026). Dasar: efek generasi
+    # (menebak dulu sebelum diberi jawaban meningkatkan ingatan; Slamecka & Graf 1978, Potts & Shanks 2014) dan ide antrean "kuis tebak
+    # angka". Tanpa angka pengecoh: hanya ajakan menebak, angka tetap dari narasi.
+    "tebak": [0, 1],
 }
 
 ARAH = {

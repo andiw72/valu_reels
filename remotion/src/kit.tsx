@@ -255,6 +255,45 @@ export const zoomKamera = (t: number, ts: Tekan[]) => {
   return z;
 };
 
+/** Jeda tebak (variasi `tebak`, riset harian 27 Des 2026): ~1,3 dtk sebelum titik tekan yang paling dekat 55% durasi (titik yang sama
+ *  dengan momen hening `suara.mix`), pil kecil "Tebak dulu" dengan tiga titik yang terisi bergantian mengajak penonton menebak sebelum
+ *  angka diucapkan, lalu memantul hilang saat angka muncul. Tidak menampilkan angka apa pun (angka tetap hanya dari narasi/FAKTA).
+ *  Posisi di antara area isi dan pita subtitle (y 950-1040), tidak ikut zoom. */
+export const tebakJendela = (tekan: Tekan[], total: number) => {
+  if (!tekan.length) return null;
+  const hz = tekan.reduce((a, b) => (Math.abs(b.at - 0.55 * total) < Math.abs(a.at - 0.55 * total) ? b : a)).at;
+  return hz - 1.35 < 1.5 ? null : {a: hz - 1.35, hz};
+};
+/** Isi layar disamarkan selama jendela tebak (angka yang sudah tampil tidak membocorkan jawaban), jelas lagi tepat saat angka diucapkan. */
+export const tebakSamar = (t: number, w: {a: number; hz: number} | null) => {
+  if (!w) return 0;
+  return Math.min(interpolate(t, [w.a, w.a + 0.25], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}),
+    interpolate(t, [w.hz - 0.05, w.hz + 0.12], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}));
+};
+export const TebakDulu: React.FC<{tekan: Tekan[]; total: number; accent: string}> = ({tekan, total, accent}) => {
+  const t = useT();
+  const w = tebakJendela(tekan, total);
+  if (!w) return null;
+  const {a, hz} = w;
+  if (t < a - 0.05 || t > hz + 0.35) return null;
+  const masuk = interpolate(t, [a, a + 0.22], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.back(1.6))});
+  const keluar = interpolate(t, [hz, hz + 0.3], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.in(Easing.cubic)});
+  const k = Math.min(masuk, keluar);
+  const isi = Math.floor(interpolate(t, [a + 0.25, hz - 0.1], [0, 3.99], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}));
+  return (
+    <div style={{position: 'absolute', left: 0, width: 1080, top: 958, display: 'flex', justifyContent: 'center', opacity: k}}>
+      <div style={{display: 'flex', alignItems: 'center', gap: 18, padding: '14px 30px', borderRadius: 999, background: 'rgba(10,14,20,0.82)',
+        border: `3px solid ${accent}`, boxShadow: `0 0 28px ${accent}55, 0 8px 22px rgba(0,0,0,0.6)`, transform: `scale(${0.7 + 0.3 * k})`,
+        fontFamily: FONT, fontWeight: 900, fontSize: 46, color: C.text, letterSpacing: 1}}>
+        <span>Tebak dulu</span>
+        <span style={{display: 'flex', gap: 10}}>
+          {[0, 1, 2].map((i) => <span key={i} style={{width: 16, height: 16, borderRadius: 999, background: i < isi ? accent : 'rgba(255,255,255,0.22)'}} />)}
+        </span>
+      </div>
+    </div>
+  );
+};
+
 export const XFADE = 0.25;
 export const SceneShell: React.FC<{dur: number; last?: boolean; first?: boolean; children: React.ReactNode}> = ({dur, last = false, first = false, children}) => {
   const f = useCurrentFrame(); const {fps} = useVideoConfig();

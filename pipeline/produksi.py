@@ -374,6 +374,8 @@ def main():
             spec["data3d"] = pg
     if (bahan.get("variasi") or {}).get("papan"):  # papan angka per babak (variasi, 20 Des 2026)
         spec["papan"] = {"warna": bahan["variasi"].get("aksen"), "label": label_papan, "sub": sub_papan, "big": big_papan}
+    if (bahan.get("variasi") or {}).get("tebak"):  # jeda tebak sebelum angka inti (variasi, riset harian 27 Des 2026)
+        spec["tebak"] = {"warna": bahan["variasi"].get("aksen")}
     if pemb.get("visual") in aturan.VISUAL_2D:  # gaya non-3D (20 Des 2026): ponsel/terminal, isi tetap template data
         vr = bahan.get("variasi") or {}
         spec["gaya2d"] = {"jenis": pemb["visual"], "judul": aturan.JUDUL_2D.get(pemb.get("subjenis")), "warna": vr.get("aksen"),

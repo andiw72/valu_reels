@@ -29,7 +29,7 @@ DAGING_MAT = {"volatility_drag", "rata_rata_semu", "investor_rugi", "urutan_retu
               "asing_jual"}
 DAGING_REG = {"pinjol_setahun", "deposito_riil", "jebakan_dividen"}
 # riset harian 22 Des 2026: pajak_dividen 16.360 views (13x median) -> pajak investasi jadi subjenis sendiri
-DAGING_PAJAK = {"pajak_dividen", "pajak_jual_rugi", "pajak_reksadana", "pajak_kripto"}
+DAGING_PAJAK = {"pajak_dividen", "pajak_jual_rugi", "pajak_reksadana", "pajak_kripto", "pajak_marketplace"}
 # riset harian 25 Des 2026: aturan bursa berkerangka (penjelasan + naskah tetap + sinema 3D), bukan dunia tangga. Pertama: ara_arb_2027.
 ATURAN_SEBAB = {"ara_arb_2027"}
 UTANG = {"cicilan_flat", "kpr_tenor", "kartu_kredit"}

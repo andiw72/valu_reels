@@ -817,6 +817,72 @@ def asing_jual(rng):
     }
 
 
+
+# ------------------------------------------------------------------ pajak marketplace (riset harian 27 Des 2026)
+def pajak_marketplace(rng):
+    """Pungutan PPh 22 marketplace 0,5% dari omzet (PMK 37/2025 Pasal 8; berjalan 1 Oktober 2026 di Shopee, Tokopedia, Lazada, Blibli, siaran pers
+    DJP 1 Okt 2026). Orang pribadi beromzet sampai Rp500 juta setahun tidak dipungut HANYA bila menyampaikan surat pernyataan (Pasal 6 ayat 2,
+    Pasal 10 ayat 1a), dan surat itu wajib disampaikan kembali tiap awal tahun pajak (Pasal 6 ayat 5a, omzet tidak melebihi Rp4,8 miliar).
+    Rp500 juta pertama orang pribadi dengan PPh final UMKM tidak dikenai PPh (PP 55/2022 Pasal 60 ayat 2, tetap berlaku setelah PP 20/2026; DJP
+    29 Sep 2026). Batas Rp500 juta dihitung dari gabungan semua toko (DJP 28 Okt 2026). Tanpa surat, penjual yang berhak bebas bisa tetap
+    terpotong (Opini Kemenkeu 15 Okt 2026). Contoh omzet Rp20 juta sebulan = asumsi; 0,5% x Rp20 juta = Rp100.000 sebulan, Rp1,2 juta setahun.
+    Alur `dua_orang` (belum pernah dipakai)."""
+    rows = [{"label": "Penjual A, kirim surat pernyataan", "nilai": 0.02, "teks": "Rp0", "warna": "hijau"},
+            {"label": "Penjual B, tanpa surat", "nilai": 1.2, "teks": "Rp1,2 jt", "warna": "merah", "sorot": True}]
+    return {
+        "topik": "pajak_marketplace", "judul": "Omzet sama, potongan pajaknya beda",
+        "fakta": {"tarif": "0,5% dari omzet (peredaran bruto), bukan dari untung, dipungut marketplace (PMK 37/2025 Pasal 8)",
+                  "mulai": "1 Oktober 2026 oleh Shopee, Tokopedia, Lazada, Blibli (siaran pers DJP 1 Oktober 2026)",
+                  "omzet_contoh": "Rp20 juta sebulan (asumsi contoh), setahun Rp240 juta",
+                  "potongan_sebulan_tanpa_surat": "0,5% x Rp20 juta = Rp100.000", "potongan_setahun_tanpa_surat": "Rp1,2 juta",
+                  "potongan_dengan_surat": "Rp0, tidak dipungut",
+                  "bebas_pajak": "Rp500 juta pertama omzet setahun orang pribadi dengan PPh final UMKM tidak dikenai PPh (PP 55/2022 Pasal 60 ayat 2, tetap setelah PP 20/2026)",
+                  "syarat_tidak_dipungut": "orang pribadi beromzet sampai Rp500 juta setahun DAN menyampaikan surat pernyataan ke marketplace (PMK 37/2025 Pasal 6 ayat 2, Pasal 10 ayat 1a)",
+                  "berlaku_surat": "surat pernyataan wajib disampaikan kembali tiap awal tahun pajak (Pasal 6 ayat 5a), jadi surat 2026 harus diperbarui Januari 2027",
+                  "batas_gabungan": "batas Rp500 juta dihitung dari gabungan semua toko, bukan per toko (DJP)",
+                  "bukan_pajak_baru": "pungutan ini cara pungut baru, bisa jadi kredit pajak atau bagian pelunasan PPh final (DJP)"},
+        "penjelasan": {
+            "inti": "Penjual kecil di marketplace bebas potongan 0,5% hanya kalau mengirim surat pernyataan omzet, dan surat itu harus dikirim lagi tiap awal tahun.",
+            "dugaan": "Omzet di bawah Rp500 juta otomatis tidak dipotong pajak marketplace.",
+            "contoh": "Dua penjual sama-sama beromzet Rp20 juta sebulan. A mengirim surat pernyataan, potongannya Rp0. B tidak, dipotong 0,5% atau Rp100.000 "
+                      "sebulan, Rp1,2 juta setahun, padahal omzet setahunnya masih jauh di bawah Rp500 juta.",
+            "sebab": "Marketplace tidak tahu total omzetmu di semua toko. Tanpa surat pernyataan, ia wajib memotong 0,5% dari tiap penjualan, "
+                     "dan surat itu hanya berlaku untuk satu tahun pajak.",
+            "arti": "Pembebasan Rp500 juta tidak berjalan sendiri: yang lupa memperbarui suratnya di Januari ikut dipotong walau pajaknya nol."},
+        "naskah_tetap": {
+            "alur": "dua_orang",
+            "adegan": [
+                ["Misalnya ada dua penjual online, omzetnya sama **Rp20 juta** sebulan.", "Yang satu dipotong **Rp100.000** tiap bulan, yang satu lagi **Rp0**."],
+                ["Bedanya cuma satu: penjual A mengirim **surat pernyataan omzet** ke marketplace.", "Penjual B tidak, jadi marketplace memotong **0,5%** dari omzetnya, bukan dari untungnya.",
+                 "Setahun, potongan penjual B jadi **Rp1,2 juta**."],
+                ["Padahal dengan pajak UMKM, **Rp500 juta** pertama omzet setahun tidak kena pajak.", "Tapi marketplace tidak tahu omzetmu di toko lain.",
+                 "Tanpa surat itu, ia **wajib memotong** dari tiap penjualan."],
+                ["Yang sering terlewat: surat ini cuma berlaku **satu tahun**.", "Tiap awal tahun pajak harus dikirim lagi, jadi surat tahun ini tidak menolong di **Januari**.",
+                 "Batas **Rp500 juta** juga dihitung dari gabungan semua toko, bukan per toko."],
+                ["Jadi potongan **0,5%** ini bukan pajak baru.", "Tapi bebasnya **tidak jalan sendiri**: yang lupa memperbarui surat ikut dipotong."],
+                ["Kamu jualan di berapa marketplace? **Tulis di komen**."]],
+            "caption": "Omzet sama-sama Rp20 juta sebulan, tapi yang satu dipotong Rp100.000, yang satu Rp0 🧾\nBedanya cuma satu surat, dan surat itu harus dikirim lagi tiap Januari.\n"
+                       "Kamu jualan di berapa marketplace?\n\n#pajakmarketplace #umkm #jualanonline #pajak #valuid",
+            "judul_cover": "Omzet sama, **potongannya beda**"},
+        "adegan": [
+            {"tpl": "hook", "data": {"kicker": "omzet sama Rp20 juta sebulan", "big": "Rp100.000 vs Rp0", "sub": "potongan tiap bulan"}, "n": 2, "warna": "merah",
+             "s3d": {"suasana": "gudang", "bentuk": "dua_arah"}, "arah": "Dua penjual beromzet sama, potongannya berbeda."},
+            {"tpl": "banding", "data": {"judul": "potongan setahun, omzet sama", "rows": rows}, "n": 3, "warna": "merah",
+             "s3d": {"suasana": "gudang", "bentuk": "timbangan", "kamera": 1}, "arah": "Satu surat membedakan Rp0 dan Rp1,2 juta setahun."},
+            {"tpl": "hook", "data": {"kicker": "omzet setahun tidak kena pajak", "big": "Rp500 juta", "sub": "pertama, pajak UMKM"}, "n": 3, "warna": "hijau",
+             "s3d": {"suasana": "pilar"}, "arah": "Rp500 juta pertama bebas, tetapi marketplace tidak tahu omzet di toko lain."},
+            {"tpl": "daftar", "data": {"judul": "surat pernyataan omzet", "ikon": "nomor", "items": [{"t": "Berlaku satu tahun pajak"}, {"t": "Dikirim lagi tiap Januari"},
+                                                                                                  {"t": "Batas dihitung gabungan semua toko"}]},
+             "n": 3, "warna": "emas", "s3d": {"suasana": "arsip"}, "arah": "Surat berlaku setahun, dihitung gabungan semua toko."},
+            {"tpl": "hook", "data": {"kicker": "potongan marketplace", "big": "0,5%", "sub": "bebasnya tidak otomatis"}, "n": 2, "warna": "emas",
+             "s3d": {"suasana": "brankas"}, "arah": "Bukan pajak baru, tetapi pembebasan tidak berjalan sendiri."},
+            _cta("Kamu jualan di berapa marketplace?", "angka"),
+        ],
+        "sumber": "PMK 37/2025 Pasal 6, 8, 10 (peraturan.bpk.go.id, jdih.kemenkeu.go.id); siaran pers DJP 1 Okt 2026; DJP pajak.go.id 29 Sep, 28 Okt, 12 Nov 2026; "
+                  "PP 55/2022 Pasal 60 ayat 2 jo. PP 20/2026; Opini Kemenkeu 22 Sep dan 15 Okt 2026",
+        "hashtag": ["#pajakmarketplace", "#umkm"] + HASHTAG,
+    }
+
 def _bungkus(f):
     def g(rng):
         b = f(rng)
@@ -832,5 +898,5 @@ _DASAR = {"volatility_drag": volatility_drag, "investor_rugi": investor_rugi, "b
            "desember_ihsg": desember_ihsg, "trading_ai": trading_ai,
            "pajak_jual_rugi": pajak_jual_rugi, "pajak_reksadana": pajak_reksadana, "pajak_kripto": pajak_kripto,
            "sering_menang": sering_menang, "per_puncak": per_puncak, "laba_buyback": laba_buyback, "obligasi_turun": obligasi_turun,
-           "rights_issue": rights_issue, "asing_jual": asing_jual}
+           "rights_issue": rights_issue, "asing_jual": asing_jual, "pajak_marketplace": pajak_marketplace}
 PEMBUAT = {k: _bungkus(v) for k, v in _DASAR.items()}

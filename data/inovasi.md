@@ -16,6 +16,10 @@ Tiap baris satu inovasi yang dipasang (tanggal, jenis, nama, tempat, status). Ri
 | 2026-12-20 | variasi | papan angka, belokan, caption | pipeline/variasi.py | dipasang |
 | 2026-12-20 | jadwal | 3 reel Selasa/Kamis/Sabtu | pipeline/detak.py | dipasang |
 | 2026-12-21 | dunia gerak | lomba (dua jalur saldo berpacu per tahun, celah di garis finis): urutan_return, biaya_kecil | remotion/src/dunia.tsx, pipeline/dunia.py | diuji (QA lolos) |
+| 2026-12-27 | dimensi variasi (inovasi Minggu) | `tebak` [0,1]: ~1,3 dtk sebelum titik tekan terdekat 55% durasi (momen hening suara.mix) isi layar disamarkan (blur 14 px, redup 35%) dan pil "Tebak dulu" dengan tiga titik terisi bergantian; layar jelas lagi tepat saat angka diucapkan. Tanpa angka pengecoh. Dasar: efek generasi (Slamecka & Graf 1978; Potts & Shanks 2014), ide antrean "kuis tebak angka" | pipeline/variasi.py, remotion/src/kit.tsx (TebakDulu, tebakJendela, tebakSamar), Reel.tsx, produksi.py | dipasang (still lokal 3 frame ara_arb_2027) |
+| 2026-12-27 | lapisan 3D | `undakan`: debu kecil saat bola mendarat (10 butir menyebar rendah, pudar 0,6 dtk); label anak tangga dinaikkan supaya tidak menutupi bola yang mendarat | remotion/src/data3d.tsx | dipasang (still lokal 4 frame) |
+| 2026-12-27 | topik daging_pajak | `pajak_marketplace`: omzet sama Rp20 juta/bulan, potongan Rp100.000 vs Rp0; surat pernyataan omzet wajib dikirim lagi tiap awal tahun pajak (PMK 37/2025 Pasal 6 ayat 5a). Alur `dua_orang` (pertama kali) | pipeline/daging.py, aturan.py, detak.ANTREAN x3 | dipasang, uji dipicu |
+| 2026-12-27 | calon gaya dasar (tantangan Minggu) | "cetak terang": duotone krem-navy dengan satu aksen oranye, latar terang seperti risograf koran; kebalikan arah gelap sinematik. Mock dari still undakan (olah gambar, belum di kode) | data/calon/2026-12-27-cetak-terang.jpg | calon, keputusan pemilik |
 
 ## Ide antrean (ambil dari sini, coret bila dipasang; tambah ide baru dari riset)
 - Dunia: timbangan (harga vs nilai, PER), jam pasir (waktu dan bunga majemuk), bola salju (majemuk/DCA), domino (rantai makro:
@@ -40,3 +44,4 @@ Tiap baris satu inovasi yang dipasang (tanggal, jenis, nama, tempat, status). Ri
 | 2026-12-26 | ruang 3D (inovasi Sabtu, gaya visual) | `pelabuhan`: dermaga malam, tumpukan kontainer kusam, derek gantri yang kaitnya masih berayun lalu mereda, air gelap dengan pantulan lampu natrium bergoyang, lampu merah berkedip; dipilih untuk kurs, ekspor-impor, dana asing (menjawab jenuh visual sinema3d 40% dengan ruang baru) | remotion/src/data3d.tsx, pipeline/sinema3d.py | dipasang (still lokal 4 frame, uji-reel asing_jual) |
 | 2026-12-26 | topik daging_mat | `asing_jual`: net sell asing Rp106 T dari sisi pembeli (alur `sisi_lain`, pertama kali), bentuk potong 1.601 = 1.496 + 106 | pipeline/daging.py, detak.ANTREAN x2 | dipasang, uji-naskah + uji-reel |
 - Lanjutan pelabuhan: kapal kontainer lewat di latar saat adegan arus uang; kabut laut tipis bergerak; kontainer diangkat derek saat angka berpindah.
+- Lanjutan tebak: hitung mundur bunyi tik pelan di jendela tebak (suara.mix); jendela kedua untuk reel > 50 dtk bila data mendukung.

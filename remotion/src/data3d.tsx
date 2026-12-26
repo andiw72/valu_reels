@@ -195,10 +195,15 @@ const bangun = (a: DAdegan, d: any, caps: Cap[], t: number, dur: number): Hasil 
     const x0 = bi ? X(bi - 1) : X(0), x1 = X(bi), y0 = bi ? H[bi - 1] : H[0], y1 = H[bi]; const bx = x0 - mundur + (x1 - x0) * u; const by = y0 + (y1 - y0) * u + 0.42 * Math.sin(Math.PI * u) + 0.16;
     const tekan = bi ? Math.max(0, 1 - prog(t, ta + 0.62, ta + 0.9)) * prog(t, ta + 0.55, ta + 0.62) : 0; const rb = 0.16;
     const anak = H.map((h, i) => { const k = i === 0 ? pantul(t, 0.05) : t < tA[i - 1] - 0.4 ? 0 : pantul(t, tA[i - 1] - 0.4); if (k <= 0) return null; const r = i ? R[i - 1] : null; const c = r ? wr(r.warna) : wr('abu');
-      if (r) L.push({p: [X(i), h + 0.12, 0.2], teks: r.teks, sub: r.label, c, o: prog(t, tA[i - 1] + 0.55, tA[i - 1] + 0.85), lebar: Math.min(300, VW / m + 30)});
+      if (r) L.push({p: [X(i), h + 0.5, 0.2], teks: r.teks, sub: r.label, c, o: prog(t, tA[i - 1] + 0.55, tA[i - 1] + 0.85), lebar: Math.min(300, VW / m + 30)});
       return <group key={i}><Kotak p={[X(i), (h * k) / 2, 0]} s={[cw * 0.98, h * k, 0.95]} c={i ? c : '#5A6A86'} r={a.bahan === 'kaca' ? 0.1 : 0.35} m={0.25} e={i && i === bi ? 0.22 : 0.06} o={a.bahan === 'kaca' ? 0.82 : 1} />
         {i > 0 && <mesh position={[X(i) - cw * 0.49, h * k + 0.012, 0.02]}><boxGeometry args={[0.03, 0.02, 0.97]} /><meshBasicMaterial color="#FF5A48" /></mesh>}</group>; });
-    return {isi: <group>{anak}<mesh position={[bx, by, 0.05]} scale={[1 + 0.25 * tekan, 1 - 0.3 * tekan, 1 + 0.25 * tekan]} castShadow><sphereGeometry args={[rb, 32, 32]} /><Mat c="#F4F1EA" r={0.2} m={0.6} e={0.1} /></mesh>
+    // debu kecil saat bola mendarat (riset harian 27 Des 2026, lapisan "udara"): 10 butir menyebar rendah lalu mengendap dan pudar 0,6 dtk
+    const dk = bi ? prog(t, ta + 0.6, ta + 1.2, Easing.out(Easing.cubic)) : 0;
+    const debu = dk > 0 && dk < 1 ? Array.from({length: 10}, (_, j) => { const sd = j + bi * 13; const ar = (j / 10) * Math.PI * 2 + acak(sd); const jr = (0.18 + 0.4 * acak(sd + 5)) * dk;
+      return <mesh key={`d${j}`} position={[x1 + Math.cos(ar) * jr * 1.4, y1 + 0.03 + 0.14 * Math.sin(Math.PI * Math.min(1, dk * 1.6)) * acak(sd + 9), Math.sin(ar) * jr * 0.6 + 0.05]}>
+        <sphereGeometry args={[0.035 + 0.03 * acak(sd + 2), 8, 8]} /><meshBasicMaterial color="#F3EAD6" transparent opacity={0.9 * (1 - dk)} depthWrite={false} /></mesh>; }) : null;
+    return {isi: <group>{anak}{debu}<mesh position={[bx, by, 0.05]} scale={[1 + 0.25 * tekan, 1 - 0.3 * tekan, 1 + 0.25 * tekan]} castShadow><sphereGeometry args={[rb, 32, 32]} /><Mat c="#F4F1EA" r={0.2} m={0.6} e={0.1} /></mesh>
       <pointLight position={[bx, by + 0.9, 0.9]} intensity={2.6} distance={2.6} color={bi >= n ? '#FF5A48' : '#FFE2B0'} /></group>, label: L};
   }
   if (a.bentuk === 'dua_arah') { // satu naik ke atas, satu amblas ke bawah: dua hasil dari hal yang sama
