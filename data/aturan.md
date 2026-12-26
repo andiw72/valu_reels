@@ -38,7 +38,7 @@ Median views 30 reel terakhir: 1241.
 ## Meledak (>= 3x median)
 - 2026-12-20-d3 pajak_dividen 19.25x | pemicu penasaran | struktur mitos_fakta | hook: Dividen saham kena pajak 10%.
 - 2026-12-11-a harga_wajar 13.93x | pemicu - | struktur - | hook: Kamu tahu BUVA sekarang Rp300?
-- 2026-12-25-a harga_wajar 10.58x | pemicu - | struktur kerangka | hook: Kamu tahu saham BMRI sekarang Rp3.950?
+- 2026-12-25-a harga_wajar 10.66x | pemicu - | struktur kerangka | hook: Kamu tahu saham BMRI sekarang Rp3.950?
 ## Sepi (<= 0,5x median)
 - 2026-12-17-a inst_crypto 0.0x | pemicu - | struktur - | hook: Satu bitcoin sekarang sekitar Rp832 juta.
 - 2026-12-18-d5 desember_ihsg 0.0x | pemicu - | struktur - | hook: IHSG naik 7 kali di Desember.
