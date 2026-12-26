@@ -5,7 +5,7 @@ Prioritas perbaikan: tampilan, hook, alur
 
 ## Keputusan yang dipasang otomatis
 - Pelajaran naskah (masuk prompt): Hindari menutup breakdown valuasi dengan wejangan normatif; tutup dengan rangkuman angka atau katalis spesifik emiten.; Gunakan perumpamaan yang lebih dekat dengan keseharian penonton keuangan agar konsep valuasi langsung masuk dalam satu detik.
-- Dijeda dari pilihan: {"pembuka": ["klaim"], "penutup": ["rekap"], "tempo": [1.04], "visual": ["clay"]}
+- Dijeda dari pilihan: {"pembuka": ["klaim"], "visual": ["clay"]}
 
 ## Backlog visual/audio (dikerjakan riset harian)
 - Gunakan frame penutup untuk merangkum perbandingan angka akhir (harga kini vs harga wajar), bukan kartu kosong bertuliskan 'Simpan ini'.
@@ -20,10 +20,10 @@ Prioritas perbaikan: tampilan, hook, alur
 - Pastikan frame pertama memuat teks hook/headline utama di area atas yang langsung terbaca saat video mulai berputar.
 
 ## Variasi
-- pembuka: 'klaim' dipakai 5/11 reel terakhir
-- penutup: 'rekap' dipakai 5/11 reel terakhir
-- tempo: '1.04' dipakai 7/14 reel terakhir
-- kategori: 'simulasi' dipakai 7/14 reel terakhir
+- struktur: 'kerangka' 3 reel berturut-turut
+- pembuka: 'klaim' dipakai 5/10 reel terakhir
+- visual: 'sinema3d' 3 reel berturut-turut
+- kategori: 'simulasi' dipakai 8/14 reel terakhir
 
 ## QC dan skor vs views (Spearman, n=42)
 - lufs: 0.05
