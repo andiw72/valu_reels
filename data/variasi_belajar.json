@@ -1,12 +1,12 @@
 {
  "struktur": {
   "median": {
-   "tanya_jawab": 773.0,
-   "kerangka": 1827
+   "tanya_jawab": 774.0,
+   "kerangka": 1663.5
   },
   "n": {
    "tanya_jawab": 4,
-   "kerangka": 3
+   "kerangka": 4
   },
   "terbaik": "kerangka"
  },
@@ -24,56 +24,71 @@
  "penutup": {
   "median": {
    "tanya": 1276,
+   "loop": 1939,
    "rekap": 0
   },
   "n": {
    "tanya": 3,
+   "loop": 3,
    "rekap": 3
   },
-  "terbaik": "tanya"
+  "terbaik": "loop"
  },
  "nada": {
   "median": {
-   "lugas": 1411.0,
-   "hangat": 1113.5
+   "lugas": 1463,
+   "hangat": 1116.0
   },
   "n": {
-   "lugas": 4,
+   "lugas": 5,
    "hangat": 4
   },
   "terbaik": "lugas"
  },
+ "belokan": {
+  "median": {
+   "pelaku_tak_terduga": 1939,
+   "biaya_tersembunyi": 1463
+  },
+  "n": {
+   "pelaku_tak_terduga": 3,
+   "biaya_tersembunyi": 3
+  },
+  "terbaik": "pelaku_tak_terduga"
+ },
  "caption": {
   "median": {
    "daftar": 2010,
-   "satu_cerita": 288,
-   "tanya": 1827
+   "satu_cerita": 293,
+   "angka": 0,
+   "tanya": 1864
   },
   "n": {
    "daftar": 3,
    "satu_cerita": 3,
+   "angka": 3,
    "tanya": 3
   }
  },
  "tempo": {
   "median": {
-   "1.08": 1883.0,
+   "1.08": 1864,
    "1.04": 0
   },
   "n": {
-   "1.08": 4,
+   "1.08": 5,
    "1.04": 5
   },
   "terbaik": 1.08
  },
  "musik": {
   "median": {
-   "tegang": 144.0,
+   "tegang": 293,
    "minimal": 2010,
-   "tenang": 1546
+   "tenang": 1548
   },
   "n": {
-   "tegang": 4,
+   "tegang": 5,
    "minimal": 3,
    "tenang": 3
   },
@@ -81,10 +96,12 @@
  },
  "aksen": {
   "median": {
-   "#9B8CFF": 1827,
-   "#22C38E": 288
+   "#29E3FF": 1276,
+   "#9B8CFF": 1864,
+   "#22C38E": 293
   },
   "n": {
+   "#29E3FF": 3,
    "#9B8CFF": 3,
    "#22C38E": 3
   },
@@ -92,55 +109,55 @@
  },
  "tata": {
   "median": {
-   "2": 1546,
-   "1": 144.0
+   "2": 1505.5,
+   "1": 146.5
   },
   "n": {
-   "2": 5,
+   "2": 6,
    "1": 4
   },
   "terbaik": 2
  },
  "pola": {
   "median": {
-   "0": 1974.5,
+   "0": 1939,
    "2": 0
   },
   "n": {
-   "0": 4,
+   "0": 5,
    "2": 5
   },
   "terbaik": 0
  },
  "kartu": {
   "median": {
-   "0": 1411.0,
+   "0": 1463,
    "1": 1939
   },
   "n": {
-   "0": 6,
+   "0": 7,
    "1": 5
   },
   "terbaik": 1
  },
  "potong": {
   "median": {
-   "1": 1411.0,
+   "1": 1463,
    "0": 1939
   },
   "n": {
-   "1": 6,
+   "1": 7,
    "0": 5
   },
   "terbaik": 0
  },
  "papan": {
   "median": {
-   "1": 1411.0,
+   "1": 1463,
    "0": 1939
   },
   "n": {
-   "1": 6,
+   "1": 7,
    "0": 5
   },
   "terbaik": 0

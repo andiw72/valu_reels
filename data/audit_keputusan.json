@@ -5,7 +5,6 @@
   "Gunakan tanggal atau skenario nyata masa lalu untuk membangun urgensi yang instan pada 3 detik pertama."
  ],
  "backlog_visual_audio": [
-  "Pastikan seluruh teks metadata kartu diperiksa agar tidak meloloskan tanggal template/placeholder di masa depan.",
   "Pastikan ukuran font pada angka-angka penting di grafik lebih besar agar nyaman dibaca tanpa harus menjeda video.",
   "Hindari menempatkan teks penting atau footnote terlalu dekat dengan tepi bawah layar agar aman dari UI Reels.",
   "Pastikan pemenggalan teks per frame berdiri sebagai satu kesatuan frasa yang utuh agar mudah dibaca sekilas tanpa terpotong aneh.",
@@ -14,7 +13,8 @@
   "Pastikan posisi teks subtitle selalu berada di area aman (safe zone) dan kontras dengan latar belakang agar tidak terpotong.",
   "Tampilkan grafik data pasar atau visualisasi perbandingan alih-alih mempertahankan latar karakter statis sepanjang video.",
   "Pastikan frame pertama memuat teks hook/headline utama di area atas yang langsung terbaca saat video mulai berputar.",
-  "Isi ruang visual utama di detik pertama dengan grafis data atau perbandingan kontras agar frame awal tidak tampak kosong."
+  "Isi ruang visual utama di detik pertama dengan grafis data atau perbandingan kontras agar frame awal tidak tampak kosong.",
+  "Pastikan tidak ada teks latar transparan yang bertumpuk dengan teks utama agar tetap bersih dibaca."
  ],
  "larang": {
   "visual": [
@@ -27,26 +27,26 @@
   "materi"
  ],
  "skor_rata": {
-  "hook": 3.7,
-  "pembawaan": 4,
-  "materi": 3.95,
-  "tampilan": 3.45,
-  "kalimat": 4,
-  "alur": 4
+  "hook": 3.65,
+  "pembawaan": 3.95,
+  "materi": 3.9,
+  "tampilan": 3.4,
+  "kalimat": 3.95,
+  "alur": 3.95
  },
  "korelasi_views": {
-  "lufs": 0.02,
+  "lufs": 0.04,
   "asr": null,
-  "durasi": -0.05,
-  "avg_watch": 0.55,
-  "hook": 0.29,
-  "pembawaan": 0.41,
-  "materi": 0.34,
-  "tampilan": 0.46,
-  "kalimat": 0.41,
-  "alur": 0.43
+  "durasi": -0.06,
+  "avg_watch": 0.56,
+  "hook": 0.26,
+  "pembawaan": 0.4,
+  "materi": 0.31,
+  "tampilan": 0.47,
+  "kalimat": 0.4,
+  "alur": 0.41
  },
- "n_korelasi": 43,
+ "n_korelasi": 44,
  "variasi": [
   "struktur: 'kerangka' 3 reel berturut-turut",
   "kategori: 'simulasi' dipakai 7/14 reel terakhir"

@@ -1,6 +1,6 @@
 # Audit ideal reel (pipeline/audit.py)
 
-Reel teraudit: 52. Skor rata-rata 20 terakhir (1-5): hook 3.7, pembawaan 4, materi 3.95, tampilan 3.45, kalimat 4, alur 4
+Reel teraudit: 53. Skor rata-rata 20 terakhir (1-5): hook 3.65, pembawaan 3.95, materi 3.9, tampilan 3.4, kalimat 3.95, alur 3.95
 Prioritas perbaikan: tampilan, hook, materi
 
 ## Keputusan yang dipasang otomatis
@@ -8,7 +8,6 @@ Prioritas perbaikan: tampilan, hook, materi
 - Dijeda dari pilihan: {"visual": ["clay"]}
 
 ## Backlog visual/audio (dikerjakan riset harian)
-- Pastikan seluruh teks metadata kartu diperiksa agar tidak meloloskan tanggal template/placeholder di masa depan.
 - Pastikan ukuran font pada angka-angka penting di grafik lebih besar agar nyaman dibaca tanpa harus menjeda video.
 - Hindari menempatkan teks penting atau footnote terlalu dekat dengan tepi bawah layar agar aman dari UI Reels.
 - Pastikan pemenggalan teks per frame berdiri sebagai satu kesatuan frasa yang utuh agar mudah dibaca sekilas tanpa terpotong aneh.
@@ -18,23 +17,40 @@ Prioritas perbaikan: tampilan, hook, materi
 - Tampilkan grafik data pasar atau visualisasi perbandingan alih-alih mempertahankan latar karakter statis sepanjang video.
 - Pastikan frame pertama memuat teks hook/headline utama di area atas yang langsung terbaca saat video mulai berputar.
 - Isi ruang visual utama di detik pertama dengan grafis data atau perbandingan kontras agar frame awal tidak tampak kosong.
+- Pastikan tidak ada teks latar transparan yang bertumpuk dengan teks utama agar tetap bersih dibaca.
 
 ## Variasi
 - struktur: 'kerangka' 3 reel berturut-turut
 - kategori: 'simulasi' dipakai 7/14 reel terakhir
 
-## QC dan skor vs views (Spearman, n=43)
-- lufs: 0.02
-- durasi: -0.05
-- avg_watch: 0.55
-- hook: 0.29
-- pembawaan: 0.41
-- materi: 0.34
-- tampilan: 0.46
-- kalimat: 0.41
-- alur: 0.43
+## QC dan skor vs views (Spearman, n=44)
+- lufs: 0.04
+- durasi: -0.06
+- avg_watch: 0.56
+- hook: 0.26
+- pembawaan: 0.4
+- materi: 0.31
+- tampilan: 0.47
+- kalimat: 0.4
+- alur: 0.41
 
 ## Temuan per reel (terbaru dulu)
+### 2026-12-26-a berita_makro [rekaman] hook:2 pembawaan:3 materi:2 tampilan:3 kalimat:3 alur:2
+- hook: Kalimat pertama 'Kamu tahu harga Solar masih Rp6.800 per liter?' menanyakan fakta umum yang sudah diketahui penonton sehingga tidak memicu rasa penasaran.
+- hook: Frame pembuka hanya menampilkan kartu harga dan panah merah tanpa ada taruhan atau konflik finansial yang menghentikan guliran.
+- pembawaan: Suara berkarakter ringan berbenturan dengan pilihan musik tegang serta visual gudang gelap dan panah merah besar.
+- pembawaan: Ikon panah merah mengarah ke bawah dipakai baik saat membahas subsidi penahan harga maupun saat membahas mahalnya Pertamax Rp16.000.
+- materi: Tiga adegan awal hanya mendaftar harga dasar Solar, Pertalite, dan Pertamax tanpa wawasan baru atau fakta berlawanan intuisi untuk audiens paham investasi.
+- materi: Hubungan antara BI-Rate 6% dan tekanan biaya energi tidak dijelaskan mekanismenya, begitu pula dampak fiskal atau beban biaya akibat selisih harga.
+- tampilan: Kata 'per' pada takarir 'Rp18.400 per' di frame ke-6 berwarna abu-abu gelap dengan kontras rendah terhadap latar gelap.
+- tampilan: Layar frame ke-6 baru menampilkan poin '1 BI-Rate 6%' saat narasi sudah menyebut 'Rp18.400', dan frame ke-8 menulis 'Operator' sementara narasi menyebut 'Pemerintah'.
+- kalimat: Frasa 'makin menekan biaya energi' pada konteks BI-Rate membingungkan karena 'menekan biaya' lazimnya berarti menurunkan biaya, bukan membebani.
+- kalimat: Rujukan 'selisih harga ini' di adegan kelima kabur karena sebelumnya membahas pembengkakan biaya operasional sekaligus harga energi dunia.
+- alur: Transisi dari daftar harga BBM (adegan 1-3) ke kurs dan BI-Rate (adegan 4) terasa melompat tanpa jembatan sebab-akibat yang mulus.
+- alur: Penutup 'Bagaimana kamu mengatur anggaran BBM bulan ini, tulis di komen?' hanya memancing interaksi generik tanpa menjawab taruhan makro atau menutup alur secara utuh.
+- kalimat: Kenaikan **BI-Rate** ke 6% juga makin menekan biaya energi.
+- kalimat: Harga energi dunia yang tinggi memicu **selisih** harga ini.
+- kalimat: Bagaimana kamu mengatur anggaran BBM bulan ini, tulis di **komen**?
 ### 2026-12-24-d6c jebakan_dividen [sinema3d] hook:4 pembawaan:5 materi:5 tampilan:4 kalimat:5 alur:5
 - hook: Kalimat pertama cukup menarik perhatian, namun visual 3D panah hijau kurang langsung menaikkan rasa penasaran penonton tingkat lanjut.
 - tampilan: Beberapa teks di bagian bawah agak terlalu dekat dengan batas aman layar sehingga rentan tertutup antarmuka platform.
@@ -159,19 +175,3 @@ Prioritas perbaikan: tampilan, hook, materi
 - materi: Materi menggunakan aturan 50/30/20 yang sudah sangat umum (basic), sehingga kurang memberikan wawasan baru yang berlawanan intuisi bagi audiens valu.id.
 - kalimat: Gaji Rp4 juta, Dinda selalu habis?
 - heuristik: terlalu padat angka (3): Coba aturan **50 30 20**.
-### 2026-12-11-c harga_waktu [None] hook:3 pembawaan:3 materi:3 tampilan:3 kalimat:3 alur:3
-- hook: Kata pembuka pada layar frame pertama hanya 'Putri jajan', belum memunculkan perbandingan waktu atau taruhan yang menghentikan scroll.
-- hook: Visual awal statis hanya menampilkan karakter berdiri tanpa aset visual pendukung (uang/jam) yang memancing rasa penasaran.
-- pembawaan: Latar visual jendela hujan dan posisi karakter statis selama 78 detik terasa monoton dan memperlambat tempo tonton.
-- pembawaan: Durasi 78 detik terlalu panjang untuk ide tunggal konversi harga ke jam kerja, membuat penonton rentan bosan sebelum akhir.
-- materi: Konsep menukar jam kerja dengan barang belanjaan merupakan materi personal finance mendasar yang sudah lumrah bagi audiens melek investasi.
-- materi: Klaim manfaat investasi disajikan sebagai nasihat normatif tanpa memberikan mekanisme atau data komparasi yang berlawanan dengan intuisi.
-- tampilan: Kartu UI angka (frame 3, 4, 5, dan 7) menimpa kepala dan badan karakter voxel di tengah layar secara canggung.
-- tampilan: Teks disclaimer di bawah kartu UI berwarna abu-abu redup dan menabrak tubuh karakter sehingga tidak terbaca jelas.
-- kalimat: Frasa 'Tiap menit berlalu harganya cuma Rp663' membingungkan dan memberi kesan waktu itu murah, bertentangan dengan pesan utama.
-- kalimat: Kalimat 'Jam kerja terbatas, makanya orang rajin berinvestasi' terasa sebagai lompatan logika yang mendadak dari analogi jajan.
-- alur: Transisi dari hitungan jajan/ongkir mendadak beralih ke ajakan investasi di adegan 5, memecah fokus bahasan frugal living.
-- alur: Pesan di adegan 6 dan 7 berulang-ulang menyampaikan nasihat moral yang sama tentang berhenti impulsif dan masa depan.
-- kalimat: Tiap menit berlalu harganya cuma Rp663.
-- kalimat: Jam kerja terbatas, makanya orang rajin berinvestasi.
-- kalimat: Putri jajan Rp40 ribu seharga 60 menit!

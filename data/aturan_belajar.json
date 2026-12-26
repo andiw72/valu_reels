@@ -72,12 +72,12 @@
  },
  "makro_dampak": {
   "basis": 10,
-  "n": 5,
-  "views_median": 172,
-  "tonton_median": 0.127,
-  "durasi_median": 55.5,
+  "n": 6,
+  "views_median": 604.5,
+  "tonton_median": 0.246,
+  "durasi_median": 49.3,
   "kalimat": 8,
-  "catatan": "reel ramai lebih pendek (36 vs 67 dtk); terbaik simpanan_timpang 1169 views pada 39 dtk."
+  "catatan": "reel ramai lebih pendek (38 vs 67 dtk); rata-rata ditonton cuma 25%; terbaik berita_makro 1463 views pada 43 dtk."
  },
  "pemula": {
   "basis": 10,
