@@ -1,9 +1,9 @@
 {
- "median": 1209,
+ "median": 1241.0,
  "meledak": [
   {
    "id": "2026-12-20-d3",
-   "kali": 19.76,
+   "kali": 19.25,
    "topik": "pajak_dividen",
    "hook": "Dividen saham kena pajak 10%.",
    "variasi": {
@@ -28,10 +28,33 @@
   },
   {
    "id": "2026-12-11-a",
-   "kali": 14.3,
+   "kali": 13.93,
    "topik": "harga_wajar",
    "hook": "Kamu tahu BUVA sekarang Rp300?",
    "variasi": {}
+  },
+  {
+   "id": "2026-12-25-a",
+   "kali": 10.35,
+   "topik": "harga_wajar",
+   "hook": "Kamu tahu saham BMRI sekarang Rp3.950?",
+   "variasi": {
+    "struktur": "kerangka",
+    "nada": "lugas",
+    "caption": "daftar",
+    "tempo": 1.04,
+    "musik": "tenang",
+    "aksen": "#FF9A3C",
+    "tata": 2,
+    "pola": 1,
+    "kartu": 0,
+    "potong": 1,
+    "lapis": "tanpa",
+    "papan": 1,
+    "fov": 28.2,
+    "tinggi": 0.99,
+    "alur": "penyelidikan"
+   }
   }
  ],
  "sepi": [
