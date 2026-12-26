@@ -853,7 +853,7 @@ def pajak_marketplace(rng):
             "alur": "dua_orang",
             "adegan": [
                 ["Misalnya ada dua penjual online, omzetnya sama **Rp20 juta** sebulan.", "Yang satu dipotong **Rp100.000** tiap bulan, yang satu lagi **Rp0**."],
-                ["Bedanya cuma satu: penjual A mengirim **surat pernyataan omzet** buatannya sendiri ke marketplace.", "Penjual B tidak, jadi marketplace memotong **0,5%** dari omzetnya, bukan dari untungnya.",
+                ["Bedanya cuma satu: penjual A mengirim **surat pernyataan omzet** sesuai format aturan pajak ke marketplace.", "Penjual B tidak, jadi marketplace memotong **0,5%** dari omzetnya, bukan dari untungnya.",
                  "Setahun, potongan penjual B jadi **Rp1,2 juta**."],
                 ["Padahal dengan pajak UMKM, **Rp500 juta** pertama omzet setahun tidak kena pajak.", "Tapi marketplace tidak tahu omzetmu di toko lain.",
                  "Tanpa surat itu, ia **wajib memotong** dari tiap penjualan."],
