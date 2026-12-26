@@ -16,9 +16,6 @@
   "Pastikan frame pertama memuat teks hook/headline utama di area atas yang langsung terbaca saat video mulai berputar."
  ],
  "larang": {
-  "pembuka": [
-   "klaim"
-  ],
   "visual": [
    "clay"
   ]
@@ -51,8 +48,6 @@
  "n_korelasi": 42,
  "variasi": [
   "struktur: 'kerangka' 3 reel berturut-turut",
-  "pembuka: 'klaim' dipakai 5/10 reel terakhir",
-  "visual: 'sinema3d' 3 reel berturut-turut",
-  "kategori: 'simulasi' dipakai 8/14 reel terakhir"
+  "kategori: 'simulasi' dipakai 7/14 reel terakhir"
  ]
 }
