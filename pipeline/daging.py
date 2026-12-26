@@ -840,7 +840,7 @@ def pajak_marketplace(rng):
                   "syarat_tidak_dipungut": "orang pribadi beromzet sampai Rp500 juta setahun DAN menyampaikan surat pernyataan ke marketplace (PMK 37/2025 Pasal 6 ayat 2, Pasal 10 ayat 1a)",
                   "berlaku_surat": "surat pernyataan wajib disampaikan kembali tiap awal tahun pajak (Pasal 6 ayat 5a), jadi surat 2026 harus diperbarui Januari 2027",
                   "batas_gabungan": "batas Rp500 juta dihitung dari gabungan semua toko, bukan per toko (DJP)",
-                  "bukan_pajak_baru": "pungutan ini cara pungut baru, bisa jadi kredit pajak atau bagian pelunasan PPh final (DJP)"},
+                  "bukan_pajak_baru": "pungutan ini cara pungut baru, bisa jadi kredit pajak atau bagian pelunasan PPh final (DJP); surat diunggah lewat fitur marketplace (Opini Kemenkeu 15 Okt 2026)"},
         "penjelasan": {
             "inti": "Penjual kecil di marketplace bebas potongan 0,5% hanya kalau mengirim surat pernyataan omzet, dan surat itu harus dikirim lagi tiap awal tahun.",
             "dugaan": "Omzet di bawah Rp500 juta otomatis tidak dipotong pajak marketplace.",
@@ -853,13 +853,13 @@ def pajak_marketplace(rng):
             "alur": "dua_orang",
             "adegan": [
                 ["Misalnya ada dua penjual online, omzetnya sama **Rp20 juta** sebulan.", "Yang satu dipotong **Rp100.000** tiap bulan, yang satu lagi **Rp0**."],
-                ["Bedanya cuma satu: penjual A mengirim **surat pernyataan omzet** sesuai format aturan pajak ke marketplace.", "Penjual B tidak, jadi marketplace memotong **0,5%** dari omzetnya, bukan dari untungnya.",
+                ["Bedanya cuma satu: penjual A mengirim **surat pernyataan omzet** ke marketplace, lewat fitur yang disediakan marketplace.", "Penjual B tidak, jadi marketplace memotong **0,5%** dari omzetnya, bukan dari untungnya.",
                  "Setahun, potongan penjual B jadi **Rp1,2 juta**."],
                 ["Padahal dengan pajak UMKM, **Rp500 juta** pertama omzet setahun tidak kena pajak.", "Tapi marketplace tidak tahu omzetmu di toko lain.",
                  "Tanpa surat itu, ia **wajib memotong** dari tiap penjualan."],
                 ["Yang sering terlewat: surat ini cuma berlaku **satu tahun**.", "Tiap awal tahun pajak harus dikirim lagi, jadi surat yang dikirim tahun 2026 tidak berlaku lagi mulai **Januari 2027**.",
                  "Batas **Rp500 juta** juga dihitung dari gabungan semua toko, bukan per toko."],
-                ["Potongan **0,5%** ini cuma cara baru memungut pajak penghasilan, bukan pajak baru.", "Tapi bebasnya **tidak jalan sendiri**: yang lupa memperbarui surat ikut dipotong."],
+                ["Potongan **0,5%** ini bukan pajak tambahan: ia dihitung sebagai cicilan pajakmu sendiri.", "Tapi bebasnya **tidak jalan sendiri**: yang lupa memperbarui surat ikut dipotong."],
                 ["Kamu jualan di berapa marketplace? **Tulis di komen**."]],
             "caption": "Omzet sama-sama Rp20 juta sebulan, tapi yang satu dipotong Rp100.000, yang satu Rp0 🧾\nBedanya cuma satu surat, dan surat itu harus dikirim lagi tiap Januari.\n"
                        "Kamu jualan di berapa marketplace?\n\n#pajakmarketplace #umkm #jualanonline #pajak #valuid",
