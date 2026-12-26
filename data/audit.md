@@ -1,14 +1,13 @@
 # Audit ideal reel (pipeline/audit.py)
 
-Reel teraudit: 51. Skor rata-rata 20 terakhir (1-5): hook 3.6, pembawaan 3.9, materi 3.8, tampilan 3.4, kalimat 3.9, alur 3.85
-Prioritas perbaikan: tampilan, hook, alur
+Reel teraudit: 52. Skor rata-rata 20 terakhir (1-5): hook 3.7, pembawaan 4, materi 3.95, tampilan 3.45, kalimat 4, alur 4
+Prioritas perbaikan: tampilan, hook, materi
 
 ## Keputusan yang dipasang otomatis
-- Pelajaran naskah (masuk prompt): Hindari menutup breakdown valuasi dengan wejangan normatif; tutup dengan rangkuman angka atau katalis spesifik emiten.; Gunakan perumpamaan yang lebih dekat dengan keseharian penonton keuangan agar konsep valuasi langsung masuk dalam satu detik.
+- Pelajaran naskah (masuk prompt): Gunakan perumpamaan yang lebih dekat dengan keseharian penonton keuangan agar konsep valuasi langsung masuk dalam satu detik.; Gunakan perbandingan analogi sehari-hari yang sangat dekat dengan penonton pada 3 detik pertama untuk mempercepat pemahaman.; Gunakan tanggal atau skenario nyata masa lalu untuk membangun urgensi yang instan pada 3 detik pertama.
 - Dijeda dari pilihan: {"visual": ["clay"]}
 
 ## Backlog visual/audio (dikerjakan riset harian)
-- Gunakan frame penutup untuk merangkum perbandingan angka akhir (harga kini vs harga wajar), bukan kartu kosong bertuliskan 'Simpan ini'.
 - Pastikan seluruh teks metadata kartu diperiksa agar tidak meloloskan tanggal template/placeholder di masa depan.
 - Pastikan ukuran font pada angka-angka penting di grafik lebih besar agar nyaman dibaca tanpa harus menjeda video.
 - Hindari menempatkan teks penting atau footnote terlalu dekat dengan tepi bawah layar agar aman dari UI Reels.
@@ -18,23 +17,27 @@ Prioritas perbaikan: tampilan, hook, alur
 - Pastikan posisi teks subtitle selalu berada di area aman (safe zone) dan kontras dengan latar belakang agar tidak terpotong.
 - Tampilkan grafik data pasar atau visualisasi perbandingan alih-alih mempertahankan latar karakter statis sepanjang video.
 - Pastikan frame pertama memuat teks hook/headline utama di area atas yang langsung terbaca saat video mulai berputar.
+- Isi ruang visual utama di detik pertama dengan grafis data atau perbandingan kontras agar frame awal tidak tampak kosong.
 
 ## Variasi
 - struktur: 'kerangka' 3 reel berturut-turut
 - kategori: 'simulasi' dipakai 7/14 reel terakhir
 
-## QC dan skor vs views (Spearman, n=42)
-- lufs: 0.05
-- durasi: -0.07
+## QC dan skor vs views (Spearman, n=43)
+- lufs: 0.02
+- durasi: -0.05
 - avg_watch: 0.55
-- hook: 0.26
-- pembawaan: 0.38
-- materi: 0.3
-- tampilan: 0.44
-- kalimat: 0.38
-- alur: 0.41
+- hook: 0.29
+- pembawaan: 0.41
+- materi: 0.34
+- tampilan: 0.46
+- kalimat: 0.41
+- alur: 0.43
 
 ## Temuan per reel (terbaru dulu)
+### 2026-12-24-d6c jebakan_dividen [sinema3d] hook:4 pembawaan:5 materi:5 tampilan:4 kalimat:5 alur:5
+- hook: Kalimat pertama cukup menarik perhatian, namun visual 3D panah hijau kurang langsung menaikkan rasa penasaran penonton tingkat lanjut.
+- tampilan: Beberapa teks di bagian bawah agak terlalu dekat dengan batas aman layar sehingga rentan tertutup antarmuka platform.
 ### 2026-12-25-a harga_wajar [sinema3d] hook:3 pembawaan:4 materi:3 tampilan:3 kalimat:3 alur:3
 - hook: Kalimat pembuka 'Tapi hitungan harga wajarnya berapa?' di adegan 1 terlalu datar dan kurang memunculkan taruhan atau kontradiksi untuk menghentikan guliran.
 - hook: Visual frame 1 dengan panah merah turun sudah cukup jelas, tetapi tidak dipasangkan dengan ketegangan yang membuat penonton penasaran apakah harga Rp3.950 ini diskon atau jebakan.
@@ -172,8 +175,3 @@ Prioritas perbaikan: tampilan, hook, alur
 - kalimat: Tiap menit berlalu harganya cuma Rp663.
 - kalimat: Jam kerja terbatas, makanya orang rajin berinvestasi.
 - kalimat: Putri jajan Rp40 ribu seharga 60 menit!
-### 2026-12-11-a harga_wajar [None] hook:4 pembawaan:4 materi:5 tampilan:4 kalimat:4 alur:5
-- hook: Kalimat 'Kamu tahu BUVA sekarang Rp300?' sudah bagus, namun frame pertama kurang memberikan visual kejutan yang memicu rasa penasaran mendalam.
-- tampilan: Ada sedikit potensi penumpukan elemen teks kecil di bagian bawah card grafik pada frame penutup yang agak padat dibaca dalam waktu singkat.
-- kalimat: Kalimat 'Harga sekarang 97% di atas harga wajar model' agak kaku untuk ditangkap secara lisan dalam sekali tonton.
-- kalimat: Harga sekarang 97% di atas harga wajar model.
