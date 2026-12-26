@@ -15,7 +15,7 @@ SUASANA = {
     "kilang": r"minyak|bbm|solar|pertalite|batu ?bara|tambang|energi|listrik|nikel|tembaga|\bgas\b|pabrik|produksi|komoditas|sawit|\bhba\b|\bicp\b",
     "kota": r"ekonomi|perusahaan|properti|gaji|obligasi|inflasi|pertumbuhan|suku bunga|karyawan|bisnis",
     # dermaga malam (26 Des 2026): uang dan barang lintas negara
-    "pelabuhan": r"rupiah|kurs|dolar|valas|impor|ekspor|asing|global|dagang|neraca|kapal|pelabuhan|kontainer|tarif impor|devisa",
+    "pelabuhan": r"rupiah melemah|rupiah menguat|\bkurs\b|dolar|valas|\bimpor|ekspor|\basing\b|global|dagang|neraca|kapal|pelabuhan|kontainer|tarif impor|devisa",
     # 26 Des 2026 (pemilik: variasi lebih banyak)
     "arsip": r"undang|peraturan|dokumen|laporan|sejarah|\bdulu\b|catatan|riwayat|\bdata\b|surat|kontrak|\bpasal|syarat",
     "gudang": r"barang|stok|beras|pangan|toko|umkm|grosir|bulog|panen|persediaan|distribusi|minyak goreng|sembako|kemasan",
@@ -34,10 +34,10 @@ PEMBUKA = {
     "retakan": r"ternyata|padahal|salah|keliru|jebak|mitos|bohong|anggapan|kira|aman|bukan|risiko|malah",
     "gerbang": r"ternyata|rahasia|sebenarnya|baru|resmi|dibuka|aturan|siapa|jarang|tersembunyi|di balik|mulai",
     "domino": r"karena|akibat|gara-gara|dampak|efek|menyeret|merembet|imbas|sebab|ikut|pemicu|beruntun",
-    "pusaran": r"uang|dana|triliun|miliar|modal|asing|kas|mengalir|tersedot|masuk|keluar|potongan|biaya",
+    "pusaran": r"\buang|\bdana\b|triliun|miliar|modal|\basing\b|\bkas\b|mengalir|tersedot|masuk|keluar|potongan|biaya",
     "pendulum": r"atau|antara|tebak|pilih|bolak-balik|volatil|kadang|naik turun|beda|sementara|lawan",
     "lensa": r"harga|pantas|wajar|hitung|cek|kenapa|kok bisa|selisih|berapa|jawabannya|angka",
-    "gelembung": r"mahal|tinggi|rekor|melonjak|ramai|viral|fomo|spekulasi|gorengan|terbaik|naik|besar",
+    "gelembung": r"mahal|tinggi|rekor|melonjak|ramai|viral|fomo|spekulasi|gorengan|terbaik|\bnaik\b",
 }
 LANGKAH = r"hari|minggu ke|bulan ke|tahap|langkah|putaran"  # baris berurutan per langkah: anak tangga (undakan, 25 Des 2026)
 
