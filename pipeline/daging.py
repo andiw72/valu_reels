@@ -853,13 +853,13 @@ def pajak_marketplace(rng):
             "alur": "dua_orang",
             "adegan": [
                 ["Misalnya ada dua penjual online, omzetnya sama **Rp20 juta** sebulan.", "Yang satu dipotong **Rp100.000** tiap bulan, yang satu lagi **Rp0**."],
-                ["Bedanya cuma satu: penjual A mengirim **surat pernyataan omzet** ke marketplace.", "Penjual B tidak, jadi marketplace memotong **0,5%** dari omzetnya, bukan dari untungnya.",
+                ["Bedanya cuma satu: penjual A mengirim **surat pernyataan omzet** buatannya sendiri ke marketplace.", "Penjual B tidak, jadi marketplace memotong **0,5%** dari omzetnya, bukan dari untungnya.",
                  "Setahun, potongan penjual B jadi **Rp1,2 juta**."],
                 ["Padahal dengan pajak UMKM, **Rp500 juta** pertama omzet setahun tidak kena pajak.", "Tapi marketplace tidak tahu omzetmu di toko lain.",
                  "Tanpa surat itu, ia **wajib memotong** dari tiap penjualan."],
-                ["Yang sering terlewat: surat ini cuma berlaku **satu tahun**.", "Tiap awal tahun pajak harus dikirim lagi, jadi surat tahun ini tidak menolong di **Januari**.",
+                ["Yang sering terlewat: surat ini cuma berlaku **satu tahun**.", "Tiap awal tahun pajak harus dikirim lagi, jadi surat yang dikirim tahun 2026 tidak berlaku lagi mulai **Januari 2027**.",
                  "Batas **Rp500 juta** juga dihitung dari gabungan semua toko, bukan per toko."],
-                ["Jadi potongan **0,5%** ini bukan pajak baru.", "Tapi bebasnya **tidak jalan sendiri**: yang lupa memperbarui surat ikut dipotong."],
+                ["Potongan **0,5%** ini cuma cara baru memungut pajak penghasilan, bukan pajak baru.", "Tapi bebasnya **tidak jalan sendiri**: yang lupa memperbarui surat ikut dipotong."],
                 ["Kamu jualan di berapa marketplace? **Tulis di komen**."]],
             "caption": "Omzet sama-sama Rp20 juta sebulan, tapi yang satu dipotong Rp100.000, yang satu Rp0 🧾\nBedanya cuma satu surat, dan surat itu harus dikirim lagi tiap Januari.\n"
                        "Kamu jualan di berapa marketplace?\n\n#pajakmarketplace #umkm #jualanonline #pajak #valuid",
