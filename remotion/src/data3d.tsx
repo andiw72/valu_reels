@@ -11,8 +11,10 @@ import * as THREE from 'three';
 import {RoomEnvironment} from 'three/examples/jsm/environments/RoomEnvironment.js';
 import {Cap, FONT, VW, Z, fit, prog, revealAt} from './kit';
 
-export type DSuasana = 'ruang' | 'brankas' | 'bursa' | 'kota' | 'pilar' | 'kilang' | 'pelabuhan';
-export type DBentuk = 'menara' | 'potong' | 'garis' | 'timbangan' | 'panah' | 'runtuh' | 'lempeng' | 'panel' | 'kereta' | 'dua_arah' | 'undakan';
+export type DSuasana = 'ruang' | 'brankas' | 'bursa' | 'kota' | 'pilar' | 'kilang' | 'pelabuhan' | 'arsip' | 'gudang' | 'langit';
+export type DBentuk = 'menara' | 'potong' | 'garis' | 'timbangan' | 'panah' | 'runtuh' | 'lempeng' | 'panel' | 'kereta' | 'dua_arah' | 'undakan'
+  | 'jam_pasir' | 'retakan' | 'gerbang' | 'domino' | 'pusaran' | 'pendulum' | 'lensa' | 'gelembung' // pembuka (26 Des 2026)
+  | 'rebah' | 'tabung' | 'gunung'; // data (26 Des 2026)
 export type DBahan = 'balok' | 'uang' | 'emas' | 'drum' | 'kaca';
 export type DAdegan = {suasana: DSuasana; bentuk: DBentuk; bahan: DBahan; arah?: 1 | -1; kamera?: number};
 export type DSpec = {adegan: DAdegan[]};
@@ -34,6 +36,10 @@ const S: Record<DSuasana, {bg: string; kunci: string; tepi: string; lantai: stri
   kilang: {bg: '#1D1210', kunci: '#FF9F5A', tepi: '#FF5A1F', lantai: '#1B1614', kilap: 0.3, terang: 0.95},
   // dermaga malam (26 Des 2026): kurs, ekspor-impor, dana asing. Lampu natrium jingga + kabut laut biru kehijauan
   pelabuhan: {bg: '#081A22', kunci: '#FFC27A', tepi: '#3FC7C9', lantai: '#2A2D2E', kilap: 0.35, terang: 0.92},
+  // 26 Des 2026: arsip (dokumen, aturan lama), gudang (barang, harga pangan), langit (target, masa depan)
+  arsip: {bg: '#17201C', kunci: '#FFE0A8', tepi: '#5FBF95', lantai: '#2B2A20', kilap: 0.3, terang: 0.95},
+  gudang: {bg: '#1A1C20', kunci: '#FFE3B8', tepi: '#7FA6D9', lantai: '#33353A', kilap: 0.4, terang: 0.95},
+  langit: {bg: '#5A4A6E', kunci: '#FFD2A6', tepi: '#FF9F86', lantai: '#4B4263', kilap: 0.3, terang: 1},
 };
 
 let _noise: THREE.CanvasTexture | null = null;
@@ -42,6 +48,13 @@ const noise = () => {
   const c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d')!; const im = x.createImageData(256, 256);
   for (let i = 0; i < 256 * 256; i++) { const v = 150 + 90 * acak(i) * (0.6 + 0.4 * acak(Math.floor(i / 7))); im.data[i * 4] = im.data[i * 4 + 1] = im.data[i * 4 + 2] = v; im.data[i * 4 + 3] = 255; }
   x.putImageData(im, 0, 0); _noise = new THREE.CanvasTexture(c); _noise.wrapS = _noise.wrapT = THREE.RepeatWrapping; _noise.repeat.set(2, 2); return _noise;
+};
+let _senja: THREE.CanvasTexture | null = null;
+const senja = () => {
+  if (_senja) return _senja;
+  const c = document.createElement('canvas'); c.width = 4; c.height = 512; const x = c.getContext('2d')!; const g = x.createLinearGradient(0, 0, 0, 512);
+  ([[0, '#3B2F5C'], [0.35, '#6E4A78'], [0.58, '#B56D7C'], [0.74, '#EE9E72'], [0.85, '#FFD09A'], [1, '#FFD09A']] as [number, string][]).forEach(([q, w]) => g.addColorStop(q, w));
+  x.fillStyle = g; x.fillRect(0, 0, 4, 512); _senja = new THREE.CanvasTexture(c); _senja.colorSpace = THREE.SRGBColorSpace; return _senja;
 };
 const Mat: React.FC<{c: string; r?: number; m?: number; e?: number; o?: number}> = ({c, r = 0.42, m = 0.15, e = 0, o = 1}) => (
   <meshStandardMaterial color={c} roughness={r} metalness={m} roughnessMap={noise()} bumpMap={noise()} bumpScale={0.35} emissive={c} emissiveIntensity={e} transparent={o < 1} opacity={o} />);
@@ -73,6 +86,24 @@ const Latar: React.FC<{n: DSuasana; t: number; seed: number}> = ({n, t, seed}) =
     {Array.from({length: 7}, (_, i) => <mesh key={i} position={[0, 0.7 + i * 0.62, -0.15]}><boxGeometry args={[14, 0.012, 0.01]} /><meshBasicMaterial color="#234A8C" /></mesh>)}</group>;
   if (n === 'kota') return <group position={[0, 0, -5]}>{Array.from({length: 15}, (_, i) => { const w = 0.55 + 0.35 * acak(i + seed), h = 1.6 + 4.2 * acak(i * 2 + seed), x = -5 + i * 0.72, z = -1.6 * acak(i * 7); return <group key={i} position={[x, h / 2, z]}><Kotak p={[0, 0, 0]} s={[w, h, 0.6]} c="#1B2347" r={0.5} m={0.3} bayang={false} />{Array.from({length: 22}, (_, j) => acak(i * 40 + j + seed) > 0.45 ? <mesh key={j} position={[(-0.32 + (j % 3) * 0.32) * w, -h / 2 + 0.3 + Math.floor(j / 3) * (h / 8), 0.31]}><planeGeometry args={[w * 0.18, h / 20]} /><meshBasicMaterial color={['#FFD28A', '#FFB45E', '#9CC4FF'][j % 3]} /></mesh> : null)}</group>; })}</group>;
   if (n === 'pilar') return <group position={[0, 0, -3.4]}><Kotak p={[0, 3, -1.6]} s={[14, 9, 0.2]} c="#7E6F5E" r={0.9} m={0} />{Array.from({length: 6}, (_, i) => <group key={i} position={[-3.6 + i * 1.45, 0, 0]}><mesh position={[0, 2.8, 0]} castShadow receiveShadow><cylinderGeometry args={[0.31, 0.37, 5.6, 20]} /><Mat c="#D8C7AC" r={0.75} m={0} /></mesh>{Array.from({length: 10}, (_, j) => <mesh key={j} position={[Math.cos(j * 0.628) * 0.345, 2.8, Math.sin(j * 0.628) * 0.345]}><cylinderGeometry args={[0.028, 0.032, 5.5, 6]} /><Mat c="#BBA98C" r={0.8} m={0} /></mesh>)}<Kotak p={[0, 0.14, 0]} s={[0.95, 0.28, 0.95]} c="#CDBB9E" r={0.8} m={0} /></group>)}</group>;
+  if (n === 'arsip') return <group position={[0, 0, -3.6]}>
+    <Kotak p={[0, 3, -0.45]} s={[14, 9, 0.1]} c="#2A2018" r={0.9} m={0} bayang={false} />
+    {Array.from({length: 6}, (_, r) => <group key={r}><Kotak p={[0, 0.35 + r * 0.92, 0]} s={[9, 0.07, 0.6]} c="#6B4A2C" r={0.6} />
+      {Array.from({length: 27}, (_, i) => { const q = r * 31 + i + seed; if (acak(q * 3) < 0.13) return null; const h = 0.5 + 0.26 * acak(q); return <Kotak key={i} p={[-3.4 + i * 0.262, 0.39 + r * 0.92 + h / 2, 0.02]} s={[0.17 + 0.06 * acak(q + 5), h, 0.42]} rot={[0, 0, acak(q * 7) > 0.88 ? 0.13 : 0]} c={['#7C2F2A', '#2F5A4A', '#B08A4A', '#34495F', '#8C7A62'][Math.floor(acak(q * 5) * 5)]} r={0.8} m={0} bayang={false} />; })}</group>)}
+    {[-3.55, -1.2, 1.2, 3.55].map((x) => <Kotak key={x} p={[x, 3, 0]} s={[0.12, 6, 0.64]} c="#5A3D24" r={0.6} />)}
+    <group position={[1.75, 0, 0.75]} rotation={[-0.14, 0, 0]}>{[-0.28, 0.28].map((x) => <Kotak key={x} p={[x, 2.2, 0]} s={[0.06, 4.4, 0.06]} c="#B98A50" r={0.5} />)}{Array.from({length: 11}, (_, i) => <Kotak key={i} p={[0, 0.35 + i * 0.38, 0]} s={[0.56, 0.05, 0.06]} c="#B98A50" r={0.5} />)}</group>
+    <pointLight position={[-1.6, 3.6, 1.6]} color="#FFD79A" intensity={5} distance={6} decay={2} /></group>;
+  if (n === 'gudang') return <group position={[0, 0, -3.8]}>
+    <Kotak p={[0, 3, -0.9]} s={[16, 9, 0.1]} c="#3A3E45" r={0.8} m={0.3} bayang={false} />
+    {[0.05, 1.45, 2.85, 4.25].map((y, r) => <group key={y}><Kotak p={[0, y, 0]} s={[9.4, 0.09, 1]} c="#D9702B" r={0.5} m={0.4} />
+      {Array.from({length: 9}, (_, i) => { const q = r * 17 + i + seed; if (acak(q * 3) < 0.16) return null; const h = 0.55 + 0.6 * acak(q); const w = 0.6 + 0.22 * acak(q + 3); return <group key={i} position={[-3.9 + i * 0.97, y + 0.05 + h / 2, 0.05]}><Kotak p={[0, 0, 0]} s={[w, h, 0.75]} c={['#B98B57', '#A67845', '#C79C6A'][q % 3 | 0]} r={0.9} m={0} bayang={false} /><Kotak p={[0, 0, 0.38]} s={[0.09, h, 0.01]} c="#E0C9A0" r={0.8} m={0} bayang={false} /></group>; })}</group>)}
+    {[-3.6, -1.2, 1.2, 3.6].map((x) => <Kotak key={x} p={[x, 2.9, 0.48]} s={[0.12, 5.9, 0.1]} c="#2F5E9E" r={0.5} m={0.5} />)}
+    {[-1.7, 1.7].map((x, i) => <group key={x} position={[x, 4.7, 1.8]} rotation={[0, 0, 0.05 * Math.sin(t * 1.1 + i * 2)]}><mesh position={[0, 0.6, 0]}><cylinderGeometry args={[0.012, 0.012, 1.2, 6]} /><Mat c="#20242A" /></mesh><mesh><coneGeometry args={[0.36, 0.3, 24, 1, true]} /><meshStandardMaterial color="#2B3038" side={THREE.DoubleSide} metalness={0.6} roughness={0.4} /></mesh><mesh position={[0, -0.1, 0]}><sphereGeometry args={[0.12, 14, 14]} /><meshBasicMaterial color="#FFE9C0" /></mesh></group>)}</group>;
+  if (n === 'langit') return <group position={[0, 0, -5]}>
+    <mesh position={[0, 3, -2.5]}><planeGeometry args={[26, 12]} /><meshBasicMaterial fog={false} map={senja()} /></mesh>
+    <mesh position={[0.9, 2.1 + 0.02 * t, -2.2]}><circleGeometry args={[0.95, 48]} /><meshBasicMaterial fog={false} color="#FFE2A8" /></mesh>
+    {[1.25, 1.6].map((r, i) => <mesh key={r} position={[0.9, 2.1 + 0.02 * t, -2.3 - i * 0.05]}><circleGeometry args={[r, 48]} /><meshBasicMaterial fog={false} color="#FFC58A" transparent opacity={0.28 - i * 0.1} /></mesh>)}
+    {Array.from({length: 46}, (_, i) => { const l = i % 3; const x = -5.5 + 11 * acak(i + seed) + (0.05 + 0.04 * l) * t; const s = 0.55 + 0.75 * acak(i * 3 + seed); return <mesh key={i} position={[x, 0.1 + 0.28 * acak(i * 5) + (2 - l) * 0.24, -1.5 + l * 1.3]} scale={[s * 1.7, s * 0.55, s * 0.8]}><sphereGeometry args={[0.6, 18, 14]} /><meshStandardMaterial color={['#C98FA0', '#E3AFA4', '#F3D3C2'][l]} roughness={1} metalness={0} fog={false} emissive={['#C98FA0', '#E3AFA4', '#F3D3C2'][l]} emissiveIntensity={0.22} /></mesh>; })}</group>;
   if (n === 'pelabuhan') return <group position={[0, 0, -3.6]}>
     {/* air gelap di belakang dermaga, pantulan lampu bergoyang pelan */}
     <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.05, -3]}><planeGeometry args={[30, 8]} /><meshStandardMaterial color="#06141B" roughness={0.12} metalness={0.6} /></mesh>
@@ -175,6 +206,64 @@ const bangun = (a: DAdegan, d: any, caps: Cap[], t: number, dur: number): Hasil 
     const Pn = (x: number, y: number, s: number, c: string, turun: boolean, o: number) => <group position={[x, y, 0]} scale={s} rotation={[0, 0.22 * Math.sin(t * 0.8 + x), turun ? 0 : Math.PI]}><Kotak p={[0, 0.42, 0]} s={[0.4, 0.84, 0.3]} c={c} r={0.22} m={0.2} e={0.4 * o} /><mesh position={[0, -0.26, 0]} rotation={[Math.PI, Math.PI / 4, 0]} castShadow><coneGeometry args={[0.6, 0.64, 4]} /><Mat c={c} r={0.22} m={0.2} e={0.4 * o} /></mesh></group>;
     return {isi: <group>{Pn(-0.72, 0.2 + 0.62 * k1 + ap, 0.95 * k1, '#12B76A', false, 1)}{k2 > 0.01 && Pn(0.72, 1.75 - 1.17 * k2 - ap, 0.95, '#E5372B', true, 1)}<pointLight position={[0.8, 1, 1.2]} intensity={2.5 * k2} distance={3} color="#FF4433" /></group>, label: L};
   }
+  // ---------------------------------------------------------------- pembuka tambahan (pemilik 26 Des 2026 13:16: variasi lebih banyak; panah jenuh 83%)
+  const tk = caps[1]?.at ?? dur * 0.5; // saat kalimat kedua mulai: titik kejadian
+  const cb = wr(a.arah === 1 ? 'hijau' : 'merah');
+  if (a.bentuk === 'jam_pasir') { // waktu yang habis
+    const k = Math.min(1, t / Math.max(dur, 1)); const sa = Math.cbrt(Math.max(0.02, 1 - 0.9 * k)), sb = Math.cbrt(0.04 + 0.9 * k);
+    const Kr: React.FC<{y: number; b: boolean}> = ({y, b}) => <mesh position={[0, y, 0]} rotation={[b ? Math.PI : 0, 0, 0]}><coneGeometry args={[0.6, 0.86, 40, 1, true]} /><meshStandardMaterial color="#CFE6FF" transparent opacity={0.2} roughness={0.05} metalness={0.2} side={THREE.DoubleSide} depthWrite={false} /></mesh>;
+    return {isi: <group rotation={[0, 0.3 * Math.sin(t * 0.5), 0]}>{[0.06, 1.88].map((y) => <mesh key={y} position={[0, y, 0]} castShadow receiveShadow><cylinderGeometry args={[0.74, 0.78, 0.12, 40]} /><Mat c="#B5852F" r={0.25} m={0.95} /></mesh>)}{[0, 1, 2].map((i) => <mesh key={i} position={[0.66 * Math.cos(i * 2.094 + 0.5), 0.97, 0.66 * Math.sin(i * 2.094 + 0.5)]} castShadow><cylinderGeometry args={[0.035, 0.035, 1.8, 12]} /><Mat c="#D9A94C" r={0.25} m={0.95} /></mesh>)}
+      <mesh position={[0, 0.97 + 0.4 * sa, 0]} rotation={[Math.PI, 0, 0]} scale={[sa, sa, sa]}><coneGeometry args={[0.55, 0.8, 36]} /><Mat c="#F0A020" r={0.9} m={0} e={0.25} /></mesh><mesh position={[0, 0.13 + 0.3 * sb, 0]} scale={[sb, sb, sb]}><coneGeometry args={[0.55, 0.6, 36]} /><Mat c="#F0A020" r={0.9} m={0} e={0.25} /></mesh>
+      <mesh position={[0, 0.55, 0]}><cylinderGeometry args={[0.018, 0.018, 0.84, 8]} /><meshBasicMaterial color="#FFC860" /></mesh><Kr y={1.4} b /><Kr y={0.54} b={false} /></group>, label: L};
+  }
+  if (a.bentuk === 'retakan') { // anggapan yang pecah: bola baja menghantam pelat kaca tepat di kalimat kedua
+    const q = t - tk; const z = q < 0 ? interpolate(q, [-0.35, 0], [4.5, 0.16], J) : 0.16; const by = q < 0 ? 1.12 : Math.max(0.17, 1.12 - 2.4 * q * q); const g = q > 0 && q < 0.4 ? 0.03 * Math.sin(q * 90) * (1 - q / 0.4) : 0;
+    return {isi: <group position={[g, 0, 0]}><Kotak p={[0, 1.06, 0]} s={[2.1, 1.75, 0.07]} c="#6FB4FF" r={0.06} m={0.1} e={0.16} o={0.42} />{[-1, 1].map((s) => <Kotak key={s} p={[s * 1.08, 1.02, 0]} s={[0.07, 1.98, 0.14]} c="#C9D2E0" r={0.25} m={0.9} />)}{[0.12, 1.96].map((y) => <Kotak key={y} p={[0, y, 0]} s={[2.2, 0.07, 0.14]} c="#C9D2E0" r={0.25} m={0.9} />)}
+      {q > 0 && Array.from({length: 13}, (_, i) => { let x = 0, y = 1.12, s = (i / 13) * Math.PI * 2 + 0.3 * acak(i); return [0, 1, 2].map((j) => { const p = prog(q, 0.03 + j * 0.16, 0.14 + j * 0.16); const w = 0.2 + 0.2 * acak(i * 3 + j); s += (acak(i * 5 + j) - 0.5) * 0.7; const x0 = x, y0 = y; x += Math.cos(s) * w; y += Math.sin(s) * w; if (p <= 0 || Math.abs(x) > 1.05 || y > 1.92 || y < 0.17) return null; return <Kotak key={`${i}-${j}`} p={[x0 + (Math.cos(s) * w * p) / 2, y0 + (Math.sin(s) * w * p) / 2, 0.045]} s={[w * p, 0.02 - j * 0.004, 0.012]} rot={[0, 0, s]} c="#FFFFFF" r={0.3} m={0} e={0.9} bayang={false} />; }); })}
+      {q > 0.03 && Array.from({length: 14}, (_, i) => { const r = q - 0.03; const y = Math.max(0.03, 1.12 + (acak(i) - 0.3) * 0.7 + 0.9 * acak(i + 3) * r - 3 * r * r); return <Kotak key={`s${i}`} p={[(acak(i + 7) - 0.5) * (0.4 + 1.8 * Math.min(r, 0.8)), y, 0.12 + Math.min(r, 0.8) * (0.3 + acak(i + 9))]} s={[0.05 + 0.08 * acak(i), 0.05 + 0.06 * acak(i + 1), 0.015]} rot={y <= 0.031 ? [1.57, 0, i] : [r * 6, i, r * 5]} c="#BFE0FF" r={0.08} e={0.4} />; })}
+      {q > -0.35 && <mesh position={[0, by, z]} castShadow><sphereGeometry args={[0.17, 32, 32]} /><Mat c="#D5DAE2" r={0.12} m={1} /></mesh>}<pointLight position={[0, 1.2, 1]} intensity={q > 0 ? 5 * Math.exp(-3 * q) + 0.6 : 0.6} distance={3} color="#DDF0FF" /></group>, label: L};
+  }
+  if (a.bentuk === 'gerbang') { // sesuatu yang selama ini tertutup, terbuka di kalimat kedua
+    const b = prog(t, tk - 0.35, tk + 1.0, Easing.inOut(Easing.cubic)); const sinar = 0.15 + 0.85 * b;
+    return {isi: <group><Kotak p={[0, 0.98, -0.32]} s={[1.72, 1.9, 0.02]} c="#FFE7B0" r={1} m={0} e={0.4 + 1.3 * b} bayang={false} />{[-1, 1].map((s) => <Kotak key={s} p={[s * 0.98, 1.0, -0.05]} s={[0.22, 2.0, 0.5]} c="#7D8796" r={0.4} m={0.7} />)}<Kotak p={[0, 2.06, -0.05]} s={[2.2, 0.22, 0.5]} c="#7D8796" r={0.4} m={0.7} />
+      {[-1, 1].map((s) => <group key={s} position={[s * 0.87, 0.98, 0.05]} rotation={[0, s * 1.35 * b, 0]}><Kotak p={[-s * 0.435, 0, 0]} s={[0.86, 1.88, 0.1]} c="#4A5568" r={0.35} m={0.8} />{[-0.62, 0, 0.62].map((y) => <Kotak key={y} p={[-s * 0.435, y, 0.06]} s={[0.72, 0.44, 0.03]} c="#5D6B82" r={0.35} m={0.8} />)}<mesh position={[-s * 0.76, 0, 0.12]}><sphereGeometry args={[0.055, 18, 18]} /><Mat c="#F0C04A" r={0.2} m={1} e={0.2} /></mesh></group>)}
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.012, 0.75]} scale={[1, 1, 1]}><planeGeometry args={[1.7 * b + 0.02, 1.9]} /><meshBasicMaterial color="#FFDFA0" transparent opacity={0.3 * b} depthWrite={false} /></mesh><pointLight position={[0, 1.1, 0.5]} intensity={6 * sinar * b} distance={4.5} color="#FFD98A" /></group>, label: L};
+  }
+  if (a.bentuk === 'domino') { // sebab kecil menjatuhkan yang besar
+    const N = 8; return {isi: <group>{Array.from({length: N}, (_, i) => { const h = 0.34 + i * 0.13, w = 0.09, x = -1.45 + i * 0.29 + i * i * 0.008; const m = prog(t, tk + i * 0.12, tk + i * 0.12 + 0.36, Easing.in(Easing.quad)); const s = (i === N - 1 ? 1.571 : 1.27) * m; const pp = pantul(t, 0.03 * i); return <group key={i} position={[x + w / 2, 0.01, 0]} rotation={[0, 0, -s]} scale={[1, pp, 1]}><Kotak p={[-w / 2, h / 2, 0]} s={[w, h, 0.3 + i * 0.05]} c={i === N - 1 ? cb : i ? '#E8EDF5' : '#F0A020'} r={0.25} m={0.2} e={i === N - 1 ? 0.35 : 0.05} /></group>; })}</group>, label: L};
+  }
+  if (a.bentuk === 'pusaran') { // uang yang tersedot turun atau terangkat naik
+    const s = a.arah ?? -1; return {isi: <group>{Array.from({length: 44}, (_, i) => { const f = (((i / 44 + s * t * 0.11) % 1) + 1) % 1; const q = i * 2.4 + t * (1.5 + 0.9 * (1 - f)) * -s; const r = 0.16 + 0.95 * f; const o = interpolate(f, [0, 0.08, 0.9, 1], [0, 1, 1, 0], J); return <Kotak key={i} p={[r * Math.cos(q), 0.1 + 1.85 * f, r * Math.sin(q) * 0.8]} s={[0.34 * o, 0.028, 0.17 * o]} rot={[0.3 * Math.sin(i + t * 2), -q, 0.35 * Math.cos(i * 2 + t * 2)]} c={i % 4 ? wr('hijau') : '#F0C04A'} r={0.65} m={0} e={0.22} />; })}<mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.02, 0]}><ringGeometry args={[0.2, 0.3 + 0.05 * Math.sin(t * 5), 40]} /><meshBasicMaterial color={cb} transparent opacity={0.8} /></mesh><pointLight position={[0, 0.5, 0.6]} intensity={3} distance={3} color={cb} /></group>, label: L};
+  }
+  if (a.bentuk === 'pendulum') { // berayun di antara dua kemungkinan
+    const q = 0.82 * Math.cos(t * 2.5); const px = 1.35 * Math.sin(q), py = 1.98 - 1.35 * Math.cos(q); return {isi: <group>{[-1, 1].map((s) => <group key={s}><Kotak p={[s * 1.32, 1.02, -0.35]} s={[0.08, 2.04, 0.08]} c="#C9D2E0" r={0.25} m={0.9} /><Kotak p={[s * 1.0, 0.05, 0]} s={[0.7, 0.1, 0.8]} c={s < 0 ? '#E5372B' : '#12B76A'} r={0.25} m={0.2} e={0.12 + 0.9 * Math.max(0, s * Math.sin(q) - 0.25)} /></group>)}<Kotak p={[0, 2.0, -0.35]} s={[2.72, 0.09, 0.09]} c="#C9D2E0" r={0.25} m={0.9} /><Kotak p={[0, 1.98, -0.15]} s={[0.1, 0.1, 0.45]} c="#E0B257" r={0.25} m={1} />
+      <group position={[0, 1.98, 0]} rotation={[0, 0, q]}><mesh position={[0, -0.62, 0]}><cylinderGeometry args={[0.018, 0.018, 1.24, 10]} /><Mat c="#E5E9F0" r={0.25} m={1} /></mesh></group><mesh position={[px, py, 0]} castShadow><sphereGeometry args={[0.27, 36, 36]} /><Mat c="#E8B84A" r={0.18} m={1} e={0.08} /></mesh></group>, label: L};
+  }
+  if (a.bentuk === 'lensa') { // kaca pembesar menyisir deretan kubus lalu berhenti di satu yang berbeda
+    const h = prog(t, tk - 0.9, tk, Easing.inOut(Easing.cubic)); const gx = 0.5, gy = 0.73; const lx = (1 - h) * 1.05 * Math.sin(t * 1.5 + 2.6) + h * gx, ly = (1 - h) * (1.05 + 0.55 * Math.sin(t * 2.3)) + h * gy;
+    return {isi: <group>{Array.from({length: 30}, (_, i) => { const x = -1.25 + (i % 6) * 0.5 + 0, y = 0.23 + Math.floor(i / 6) * 0.42; const xx = x - 0, dekat = Math.max(0, 1 - Math.hypot(xx - lx, y - ly) / 0.5); const beda = i % 6 === 3 && Math.floor(i / 6) === 1; const s = 0.27 * (1 + 0.45 * dekat) * pantul(t, 0.012 * i); return <Kotak key={i} p={[xx + (beda ? 0.25 : 0) * 0, y, -0.1 + 0.14 * dekat]} s={[s, s, s]} rot={[0, 0.35 * dekat, 0]} c={beda ? (h > 0.6 ? cb : '#6C7D99') : '#6C7D99'} r={0.3} m={0.4} e={beda ? 0.7 * h : 0.05 + 0.25 * dekat} />; })}
+      <group position={[lx - (h * 0.25), ly - h * 0.08, 0.62]}><mesh castShadow><torusGeometry args={[0.4, 0.045, 16, 48]} /><Mat c="#E0B257" r={0.2} m={1} /></mesh><mesh><circleGeometry args={[0.38, 40]} /><meshStandardMaterial color="#D8ECFF" transparent opacity={0.14} roughness={0.05} depthWrite={false} /></mesh><group rotation={[0, 0, -0.75]}><mesh position={[0, -0.72, 0]} castShadow><cylinderGeometry args={[0.05, 0.065, 0.6, 16]} /><Mat c="#5A3620" r={0.45} m={0.1} /></mesh></group></group></group>, label: L};
+  }
+  if (a.bentuk === 'gelembung') { // membesar, bergetar, lalu pecah tepat di kalimat kedua
+    const q = t - tk; const k = prog(t, 0, tk, Easing.out(Easing.quad)); const r = 0.24 + 0.6 * k; const g = q < 0 ? 0.035 * prog(t, tk - 1.1, tk) * Math.sin(t * 42) : 0; const r2 = 0.3 * prog(q, 1.3, 3.2);
+    const Bl: React.FC<{y: number; r: number; g: number}> = ({y, r: rr, g: gg}) => <group position={[0, y, 0]} scale={[rr * (1 + gg), rr * (1 - gg), rr]}><mesh><sphereGeometry args={[1, 48, 40]} /><meshStandardMaterial color="#8FC7FF" transparent opacity={0.34} roughness={0.04} metalness={0.25} emissive="#5B8FD6" emissiveIntensity={0.35} depthWrite={false} /></mesh><mesh position={[-0.38, 0.45, 0.72]} rotation={[0, 0, 0.7]} scale={[0.24, 0.1, 0.05]}><sphereGeometry args={[1, 16, 12]} /><meshBasicMaterial color="#FFFFFF" transparent opacity={0.85} /></mesh></group>;
+    return {isi: <group>{q < 0 ? <Bl y={0.16 + r + 0.04 * Math.sin(t * 2)} r={r} g={g} /> : <group>{Array.from({length: 30}, (_, i) => { const u = acak(i) * Math.PI * 2, e = (acak(i + 4) - 0.35) * 1.6, v = 0.9 + 1.1 * acak(i + 8); const w = Math.min(q, 1.1); const y = Math.max(0.05, 1.0 + Math.sin(e) * 0.8 + e * 1.1 * q - 2.7 * q * q); return <mesh key={i} position={[Math.cos(u) * Math.cos(e) * (0.8 + v * w * 0.8), y, Math.sin(u) * Math.cos(e) * (0.7 + v * w * 0.4)]} scale={y <= 0.051 ? [1.5, 0.35, 1.5] : [1, 1, 1]} castShadow><sphereGeometry args={[0.035 + 0.05 * acak(i + 2), 14, 12]} /><Mat c={i % 3 ? '#8FC7FF' : cb} r={0.08} m={0.2} e={0.45} /></mesh>; })}{r2 > 0.02 && <Bl y={0.1 + r2} r={r2} g={0} />}</group>}
+      <pointLight position={[0, 1.1, 1.1]} intensity={q > 0 ? 1.2 + 6 * Math.exp(-5 * q) : 1.2} distance={3.2} color="#CFE6FF" /></group>, label: L};
+  }
+  // ---------------------------------------------------------------- bentuk data tambahan
+  if (a.bentuk === 'rebah' && n) { // batang rebah berlomba ke kanan
+    const st = Math.min(0.62, 1.95 / n); return {isi: <group>{R.map((r, i) => { const ta = revealAt(caps, i, n); if (t < ta) return null; const y = 0.14 + (n - 1 - i) * st; const w = Math.max(0.06, (2.75 * Math.abs(r.nilai)) / max) * prog(t, ta, ta + 0.85, Easing.out(Easing.cubic)); const c = wr(r.warna); L.push({p: [-1.38 + 0.62, y + 0.12, 0.2], teks: r.teks, sub: r.label, c, o: prog(t, ta + 0.1, ta + 0.4), lebar: 400});
+      return <group key={i}><Kotak p={[0, y - 0.1, -0.05]} s={[2.85, 0.03, 0.5]} c="#39445A" r={0.5} m={0.5} /><Kotak p={[-1.38 + w / 2, y, 0]} s={[w, 0.17, 0.4]} c={c} r={0.24} m={0.25} e={0.1 + (r.sorot ? 0.2 : 0)} /><Kotak p={[-1.38 + w, y, 0]} s={[0.035, 0.19, 0.42]} c="#FFFFFF" r={0.3} m={0} e={0.7} bayang={false} /></group>; })}</group>, label: L};
+  }
+  if (a.bentuk === 'tabung' && n) { // tabung ukur terisi cairan setinggi nilainya
+    const K = kolom(n); const rr = Math.min(0.36, K.cw * 0.36), H0 = 1.62; return {isi: <group>{R.map((r, i) => { const ta = revealAt(caps, i, n); const h = Math.max(0.05, ((H0 - 0.08) * Math.abs(r.nilai)) / max) * prog(t, ta, ta + 1.0, Easing.out(Easing.cubic)); const c = wr(r.warna); const om = 0.03 * Math.sin(t * 6 + i) * Math.exp(-1.6 * Math.max(0, t - ta - 0.9)); if (t > ta) L.push({p: [K.x(i), H0 + 0.16, 0], teks: r.teks, sub: r.label, c, o: prog(t, ta + 0.15, ta + 0.45), lebar: VW / n - 6});
+      return <group key={i} position={[K.x(i), 0, 0]}><mesh position={[0, 0.04, 0]} castShadow receiveShadow><cylinderGeometry args={[rr * 1.2, rr * 1.28, 0.08, 36]} /><Mat c="#8C97A8" r={0.3} m={0.9} /></mesh>{t > ta && <group><mesh position={[0, 0.08 + h / 2, 0]} castShadow><cylinderGeometry args={[rr * 0.9, rr * 0.9, h, 36]} /><Mat c={c} r={0.15} m={0.1} e={0.3} /></mesh><mesh position={[0, 0.085 + h, 0]} rotation={[om * 4, 0, om * 5]}><cylinderGeometry args={[rr * 0.9, rr * 0.9, 0.015, 36]} /><meshBasicMaterial color={new THREE.Color(c).lerp(new THREE.Color('#FFFFFF'), 0.5)} /></mesh></group>}
+        <mesh position={[0, 0.08 + H0 / 2, 0]}><cylinderGeometry args={[rr, rr, H0, 36, 1, true]} /><meshStandardMaterial color="#DCEBFF" transparent opacity={0.17} roughness={0.04} metalness={0.2} side={THREE.DoubleSide} depthWrite={false} /></mesh><mesh position={[0, 0.08 + H0, 0]} rotation={[Math.PI / 2, 0, 0]}><torusGeometry args={[rr, 0.014, 8, 36]} /><meshBasicMaterial color="#E9F3FF" /></mesh>{[0.25, 0.5, 0.75].map((q) => <Kotak key={q} p={[-rr * 0.55, 0.08 + H0 * q, rr * 0.85]} s={[rr * 0.5, 0.012, 0.01]} c="#FFFFFF" r={0.4} m={0} e={0.6} bayang={false} />)}</group>; })}</group>, label: L};
+  }
+  if (a.bentuk === 'gunung' && n) { // puncak gunung setinggi nilainya, puncak tertinggi bersalju
+    const K = kolom(n); return {isi: <group>{R.map((r, i) => { const ta = revealAt(caps, i, n); if (t < ta) return null; const k = prog(t, ta, ta + 0.9, Easing.out(Easing.back(1.1))); const h = Math.max(0.1, (HMAX * Math.abs(r.nilai)) / max) * k; const c = wr(r.warna); const b = K.cw * 0.62; L.push({p: [K.x(i), h + 0.12, 0], teks: r.teks, sub: r.label, c, o: prog(t, ta + 0.3, ta + 0.6), lebar: VW / n - 6});
+      return <group key={i} position={[K.x(i), 0, 0]} rotation={[0, 0.5 + i, 0]}><mesh position={[0, h / 2, 0]} castShadow receiveShadow><coneGeometry args={[b, h, 7]} /><meshStandardMaterial color={c} roughness={0.75} metalness={0.05} flatShading emissive={c} emissiveIntensity={0.1} /></mesh><mesh position={[0, h * 0.86 + 0.004, 0]}><coneGeometry args={[b * 0.29, h * 0.285, 7]} /><meshStandardMaterial color="#F6F8FC" roughness={0.6} flatShading emissive="#FFFFFF" emissiveIntensity={0.15} /></mesh></group>; })}</group>, label: L};
+  }
   if (a.bentuk === 'panah') { // tiga panah raksasa menembus kisi peta, arah sesuai isi
     const s = a.arah ?? -1; return {isi: <group>{[0, 1, 2].map((i) => { const u = ((t * 0.34 + i / 3) % 1); const y = s < 0 ? 2.9 - 3.3 * u : -0.3 + 3.3 * u; const o = interpolate(u, [0, 0.15, 0.8, 1], [0, 1, 1, 0], J); const c = s < 0 ? '#E5372B' : '#12B76A'; const z = -0.4 - i * 0.8, x = (i - 1) * 0.92;
       return <group key={i} position={[x, y, z]} scale={o} rotation={[0, 0.25 * Math.sin(t * 0.7 + i), s < 0 ? 0 : Math.PI]}><Kotak p={[0, 0.42, 0]} s={[0.36, 0.84, 0.26]} c={c} r={0.22} m={0.2} e={0.55} /><mesh position={[0, -0.26, 0]} rotation={[Math.PI, Math.PI / 4, 0]} castShadow><coneGeometry args={[0.56, 0.62, 4]} /><Mat c={c} r={0.22} m={0.2} e={0.55} /></mesh></group>; })}<pointLight position={[0, 1.4, 1.2]} intensity={3} distance={5} color={s < 0 ? '#FF4433' : '#33FFA0'} /></group>, label: L};
@@ -229,7 +318,7 @@ export const Data3DLayer: React.FC<{v: DSpec; scenes: {tpl: string; data: any; c
     return <AbsoluteFill key={i} style={{opacity: o}}><AdeganD a={a} d={scenes[i]?.data} caps={(scenes[i]?.caps ?? []) as Cap[]} t={Math.max(0, tl)} dur={durs[i]} i={i} /></AbsoluteFill>; })}</AbsoluteFill>);
 
 /** true = data sudah digambar sebagai benda 3D, panel tidak perlu */
-export const DATA3D_PENUH = new Set<DBentuk>(['menara', 'potong', 'garis', 'timbangan', 'kereta', 'undakan']);
+export const DATA3D_PENUH = new Set<DBentuk>(['menara', 'potong', 'garis', 'timbangan', 'kereta', 'undakan', 'rebah', 'tabung', 'gunung']);
 
 /** Poin daftar sebagai lempeng kaca yang berdiri di ruang, bukan daftar centang. */
 export const Lempeng: React.FC<{d: any; caps: Cap[]; t: number; accent: string}> = ({d, caps, t, accent}) => { const I = (d.items ?? []) as any[]; const n = I.length; const rh = Math.min(200, 640 / Math.max(1, n)); return <AbsoluteFill style={{perspective: 1500}}>

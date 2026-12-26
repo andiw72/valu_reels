@@ -16,12 +16,29 @@ SUASANA = {
     "kota": r"ekonomi|perusahaan|properti|gaji|obligasi|inflasi|pertumbuhan|suku bunga|karyawan|bisnis",
     # dermaga malam (26 Des 2026): uang dan barang lintas negara
     "pelabuhan": r"rupiah|kurs|dolar|valas|impor|ekspor|asing|global|dagang|neraca|kapal|pelabuhan|kontainer|tarif impor|devisa",
+    # 26 Des 2026 (pemilik: variasi lebih banyak)
+    "arsip": r"undang|peraturan|dokumen|laporan|sejarah|\bdulu\b|catatan|riwayat|\bdata\b|surat|kontrak|\bpasal|syarat",
+    "gudang": r"barang|stok|beras|pangan|toko|umkm|grosir|bulog|panen|persediaan|distribusi|minyak goreng|sembako|kemasan",
+    "langit": r"target|masa depan|jangka panjang|tahun lagi|impian|rencana|harapan|proyeksi|prediksi|pensiun|\b20(?:2[7-9]|[3-9]\d)\b",
     "ruang": r"\bkamu\b|rumah|belanja|dapur|warung|sehari|keluarga|dompet|teman|misal|bayangkan",
 }
 URUT_WAKTU = r"tahun|bulan|awal|akhir|naik|turun|setelah|sesudah|sebelum|lalu|kini|sekarang|modal|20\d\d"
 TURUN = r"turun|rugi|hilang|jatuh|anjlok|berkurang|minus|tekor|potong|jebak|pajak|susut|lemah|merosot"
 NAIK = r"naik|untung|tumbuh|laba|melonjak|rekor|menguat|cuan"
-PENUH = {"menara", "potong", "garis", "timbangan", "kereta", "undakan"}
+PENUH = {"menara", "potong", "garis", "timbangan", "kereta", "undakan", "rebah", "tabung", "gunung"}
+# Pembuka: kata di naskah menentukan bentuk yang MASUK AKAL, riwayat tayang menentukan mana yang dipakai (26 Des 2026; dulu panah di 5 dari 6 reel).
+PEMBUKA = {
+    "panah": TURUN + "|" + NAIK,
+    "runtuh": r"runtuh|jatuh|anjlok|rugi|hilang|bangkrut|ambruk|krisis|tekor|merosot|amblas|gagal",
+    "jam_pasir": r"tahun|bulan|hari|waktu|lama|tenggat|sebelum|mulai|batas|tunggu|jatuh tempo|berakhir|telat",
+    "retakan": r"ternyata|padahal|salah|keliru|jebak|mitos|bohong|anggapan|kira|aman|bukan|risiko|malah",
+    "gerbang": r"ternyata|rahasia|sebenarnya|baru|resmi|dibuka|aturan|siapa|jarang|tersembunyi|di balik|mulai",
+    "domino": r"karena|akibat|gara-gara|dampak|efek|menyeret|merembet|imbas|sebab|ikut|pemicu|beruntun",
+    "pusaran": r"uang|dana|triliun|miliar|modal|asing|kas|mengalir|tersedot|masuk|keluar|potongan|biaya",
+    "pendulum": r"atau|antara|tebak|pilih|bolak-balik|volatil|kadang|naik turun|beda|sementara|lawan",
+    "lensa": r"harga|pantas|wajar|hitung|cek|kenapa|kok bisa|selisih|berapa|jawabannya|angka",
+    "gelembung": r"mahal|tinggi|rekor|melonjak|ramai|viral|fomo|spekulasi|gorengan|terbaik|naik|besar",
+}
 LANGKAH = r"hari|minggu ke|bulan ke|tahap|langkah|putaran"  # baris berurutan per langkah: anak tangga (undakan, 25 Des 2026)
 
 
@@ -35,7 +52,7 @@ def _suasana(i, narasi, judul, lalu, awal_lalu, rng, pakai=()):
         nilai[s] = 2.0 * len(re.findall(pola, a)) + 1.0 * len(re.findall(pola, judul)) + rng.random() * 0.6
         cocok = nilai[s] >= 1
         if not cocok:
-            nilai[s] -= {"kilang": 10, "pilar": 3, "pelabuhan": 6}.get(s, 0)  # ruang khusus hanya bila naskahnya menyebut
+            nilai[s] -= {"kilang": 10, "pilar": 3, "pelabuhan": 6, "arsip": 3, "gudang": 6, "langit": 3}.get(s, 0)  # ruang khusus hanya bila naskahnya menyebut
         if s == lalu:
             nilai[s] -= 50     # adegan berurutan berganti ruang
         nilai[s] -= 1.6 * list(pakai).count(s)  # satu reel sebaiknya melewati beberapa ruang
@@ -53,6 +70,17 @@ def _bahan(suasana, d, teks):
     if re.search(r"Rp[\d.,]+ ?(jt|juta|miliar|triliun|rb)|Rp\d{2,3}\.\d{3}\.\d{3}", r) and suasana != "bursa":
         return "uang"
     return "kaca" if suasana in ("bursa", "kota") else "balok"
+
+
+def _pembuka(isi, sudah, pakai, rng):
+    """Bentuk pembuka yang cocok dengan isi dan paling lama tidak tayang."""
+    import segar
+    cocok = [b for b, pola in PEMBUKA.items() if re.search(pola, isi) and b not in sudah]
+    calon = cocok or [b for b in ("gerbang", "lensa", "pusaran", "pendulum") if b not in sudah]
+    if not calon:
+        return "panel"
+    rng.shuffle(calon)
+    return segar.terlama(calon, pakai)
 
 
 def _potong(rows):
@@ -85,11 +113,12 @@ def rencana(bahan, narasi, seed, riwayat=None):
             if _potong(rows):
                 calon = ["potong"]
             elif n == 2:
-                calon = ["timbangan", "menara"]
+                calon = ["timbangan", "menara", "tabung", "rebah"]
             elif 3 <= n <= 5 and sum(bool(re.search(LANGKAH, str(r.get("label", "")).lower())) for r in rows) >= n - 1:
-                calon = ["undakan", "garis", "menara"]
+                calon = ["undakan", "garis", "tabung", "menara"]
             elif 3 <= n <= 4:
-                calon = (["garis"] if sum(bool(re.search(URUT_WAKTU, str(r.get("label", "")).lower())) for r in rows) >= n - 1 and "cara" not in label else []) + ["menara"]
+                calon = (["garis"] if sum(bool(re.search(URUT_WAKTU, str(r.get("label", "")).lower())) for r in rows) >= n - 1 and "cara" not in label else []) + ["menara", "gunung", "tabung", "rebah"]
+            rng.shuffle(calon)
             baru = [c for c in calon if c not in sudah and c not in terakhir] or [c for c in calon if c not in sudah] or calon
             x["bentuk"] = segar.terlama(baru, pakai) if baru else "panel"  # yang paling lama tidak tayang
         elif a["tpl"] == "daftar":
@@ -97,9 +126,7 @@ def rencana(bahan, narasi, seed, riwayat=None):
         elif a["tpl"] == "hook":
             isi = t + " " + _teks([str(d.get(k) or "") for k in ("kicker", "big", "sub")]); tu, na = len(re.findall(TURUN, isi)), len(re.findall(NAIK, isi))
             x["arah"] = -1 if tu >= na else 1
-            x["bentuk"] = "runtuh" if ("panah" in sudah or ("panah" in terakhir and tu)) and tu >= na else "panah"
-            if x["bentuk"] in sudah:
-                x["bentuk"] = "panel"  # ruang saja, papan yang bicara
+            x["bentuk"] = _pembuka(isi, sudah, pakai, rng)
         arahan = dict(a.get("s3d") or {})
         if segar.khusus_dilarang(arahan.get("bentuk"), bahan.get("topik"), riwayat):
             arahan.pop("bentuk")  # adegan khusus cerita lain: jangan jadi template
@@ -128,12 +155,18 @@ def peristiwa(v, bahan, timing):
             t1 = _buka(c, 1, n); out += [(i, 0.35, "dum"), (i, t1 + 0.05, "retak"), (i, t1 + 1.58, "dum")]
         elif x["bentuk"] == "timbangan":
             out += [(i, _buka(c, q, n) + 0.34, "dum") for q in range(n)]
-        elif x["bentuk"] == "menara":
+        elif x["bentuk"] in ("menara", "gunung", "rebah", "tabung"):
             out += [(i, _buka(c, q, n) + 0.3, "tuk") for q in range(n)]
         elif x["bentuk"] == "kereta" and len(c) > 2:
             out += [(i, c[1]["at"] + 0.5 + q * 0.26, "tuk") for q in range(5)] + [(i, c[2]["at"] + 1.55, "dum"), (i, c[2]["at"] + 1.7, "retak")]
         elif x["bentuk"] == "undakan":
             out += [(i, _buka(c, q, n) + 0.62, "tuk") for q in range(n)]
+        elif x["bentuk"] in ("retakan", "gelembung"):
+            t = c[1]["at"] if len(c) > 1 else timing[i]["dur"] * 0.5; out += [(i, t, "retak")] + ([(i, t + 0.6, "tuk")] if x["bentuk"] == "retakan" else [])
+        elif x["bentuk"] == "gerbang":
+            t = c[1]["at"] if len(c) > 1 else timing[i]["dur"] * 0.5; out += [(i, t - 0.3, "tuk"), (i, t + 0.95, "dum")]
+        elif x["bentuk"] == "domino":
+            t = c[1]["at"] if len(c) > 1 else timing[i]["dur"] * 0.5; out += [(i, t + q * 0.12 + 0.3, "tuk") for q in range(0, 7, 2)] + [(i, t + 1.2, "dum")]
         elif x["bentuk"] == "dua_arah" and len(c) > 1:
             out += [(i, c[1]["at"] + 0.68, "dum")]
         elif x["bentuk"] == "runtuh":

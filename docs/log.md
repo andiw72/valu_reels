@@ -668,3 +668,7 @@ Data `data/diagnosa.md` (16 Des 21:57 WIB) + `data/riwayat.jsonl`:
 - QC: py_compile ok, tsc ok, still lokal 6 frame (props reel 25-a, ruang diganti pelabuhan), periksa naskah tetap lolos lokal.
 - Uji-naskah asing_jual (run 51838914470): lulus, jelas 9/10, inti dan sebab tertangkap, tanpa salah makna. Uji-reel suara=uji (run 51838916440): QA lolos
   58 dtk, flicker 0, klik 0, -14 LUFS; cuplikan pembuka ditolak (6/10), pembuka 3D pelabuhan dipakai; frame dicek: ruang pelabuhan, dua_arah, potong Rp93+Rp7, tanpa tabrakan label.
+- 26 Des 2026 13:16 WIB (pemilik): variasi diperbanyak. Sinema 3D: 8 pembuka baru (`jam_pasir`, `retakan`, `gerbang`, `domino`, `pusaran`, `pendulum`, `lensa`, `gelembung`),
+  3 bentuk data baru (`rebah`, `tabung`, `gunung`), 3 ruang baru (`arsip`, `gudang`, `langit`). Jumlah: 22 bentuk, 10 ruang. Pembuka dipilih `sinema3d.PEMBUKA`:
+  kata di naskah menentukan bentuk yang cocok, riwayat menentukan yang paling lama tidak tayang. Menjawab laporan jenuh `panah` 83%.
+  Menambah pembuka baru: tulis bentuknya di data3d.tsx, kata pemicunya di PEMBUKA, dan bunyinya di `peristiwa()`.
