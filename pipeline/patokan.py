@@ -114,6 +114,38 @@ def kumpul():
     return out + sisa
 
 
+CIRI_JUDUL = {
+    "kalimat pertama caption berupa pertanyaan": r"\?", "menyebut keluarga, pasangan, atau anak": r"\b(suami|istri|nikah|pasangan|pasutri|anak|ortu|orang ?tua|keluarga|rumah tangga|doi)\b",
+    "menyebut utang, cicilan, atau gaji": r"\b(utang|hutang|cicil\w*|gaji|kpr|pinjol|debt|salary)\b", "membuka dengan kata pembalik (ternyata, padahal, bukan, tapi)": r"\b(ternyata|padahal|bukan|tapi|malah|justru|but|actually)\b",
+    "ada angka": r"\d", "menyapa penonton (kamu, kalian)": r"\b(kamu|kalian|lo|lu|you|your)\b", "menjanjikan tips atau cara": r"\b(tips|cara|langkah|how to|panduan|strategi|rahasia)\b",
+    "menyebut saham atau investasi": r"\b(saham|investasi|ihsg|emiten|stock|invest\w*|crypto|bitcoin|emas|gold)\b", "menyebut bahaya atau kerugian": r"\b(rugi|bahaya|hati-hati|jangan|salah|anjlok|korban|gagal|crash)\b"}
+
+
+def judul():
+    """Ciri kalimat pertama caption yang membedakan reel meledak dan biasa, dihitung di dalam akun yang sama (Mantel-Haenszel). Hitungan, tanpa AI."""
+    import re
+    try:
+        R = [r for r in json.load(open(F_REEL))["reel"] if not r["buang"] and len(r["judul"]) > 8]
+    except (OSError, ValueError, KeyError):
+        return []
+    out = []
+    for nama, pola in CIRI_JUDUL.items():
+        A = {}
+        for r in R:
+            m, b = r["kali"] >= MELEDAK, BIASA[0] <= r["kali"] <= BIASA[1]
+            if m or b:
+                f = bool(re.search(pola, r["judul"], re.I)); A.setdefault(r["akun"], [0, 0, 0, 0])[(0 if f else 1) if m else (2 if f else 3)] += 1
+        num = den = O = E = V = 0.0
+        for a, b, c, d in A.values():
+            t, n1, m1 = a + b + c + d, a + b, a + c
+            if t < 2 or n1 in (0, t):
+                continue
+            num += a * d / t; den += b * c / t; O += a; E += n1 * m1 / t; V += n1 * (t - n1) * m1 * (t - m1) / (t * t * (t - 1))
+        if den and V:
+            out.append({"ciri": nama, "kali": round(num / den, 2), "z": round((O - E) / V ** .5, 1)})
+    return sorted(out, key=lambda x: -x["z"])
+
+
 def _bedah_jsonl():
     return [json.loads(x) for x in open(F_BEDAH)] if os.path.exists(F_BEDAH) else []
 
@@ -221,6 +253,7 @@ def teks(maks=1900):
     except (OSError, ValueError):
         d = None
     L = ["PATOKAN DARI AKUN LAIN (ambil prinsipnya; jangan meniru kalimat, premis, atau tokohnya):"] + [f"- {x}" for x in STUDI]
+    L += [f"- Di akun yang sama, reel yang {h['ciri']} {h['kali']:g}x " + ("lebih mungkin" if h["z"] > 0 else "kemungkinannya untuk") + " meledak dibanding yang tidak." for h in judul() if abs(h["z"]) >= 2]
     if d:
         kuat = [h for h in d["pembeda"] if h["z"] >= 1.6][:5]; lemah = [h for h in d["pembeda"] if h["z"] <= -1.6][-3:]
         L += [f"- Lebih sering di reel keuangan yang meledak: {h['arti']} ({h['meledak']}% vs {h['biasa']}% di reel biasa)." for h in kuat]
