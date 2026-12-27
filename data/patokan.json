@@ -1,0 +1,249 @@
+{
+ "waktu": "2026-12-27",
+ "n": [
+  13,
+  16
+ ],
+ "akun": 18,
+ "pembeda": [
+  {
+   "ciri": "berlawanan",
+   "arti": "pembuka atau isi membalik dugaan umum (dikira A, ternyata B)",
+   "meledak": 85,
+   "biasa": 44,
+   "z": 2.3
+  },
+  {
+   "ciri": "emosi_kuat",
+   "arti": "memancing kaget, geli, marah, atau haru yang jelas",
+   "meledak": 62,
+   "biasa": 25,
+   "z": 2.0
+  },
+  {
+   "ciri": "nama_dikenal",
+   "arti": "ada merek, tokoh, atau tempat yang dikenal semua orang di pembuka",
+   "meledak": 69,
+   "biasa": 38,
+   "z": 1.7
+  },
+  {
+   "ciri": "situasi",
+   "arti": "pembuka menyebut situasi yang pernah dialami penonton sendiri",
+   "meledak": 23,
+   "biasa": 6,
+   "z": 1.3
+  },
+  {
+   "ciri": "bisa_dipakai",
+   "arti": "penonton bisa langsung memakai isinya untuk dirinya",
+   "meledak": 46,
+   "biasa": 25,
+   "z": 1.2
+  },
+  {
+   "ciri": "kabar_buruk",
+   "arti": "pembuka langsung menyebut kerugian, bahaya, atau kabar buruk",
+   "meledak": 38,
+   "biasa": 25,
+   "z": 0.8
+  },
+  {
+   "ciri": "mengajari",
+   "arti": "pembuka menjanjikan tips, cara, atau daftar",
+   "meledak": 31,
+   "biasa": 19,
+   "z": 0.8
+  },
+  {
+   "ciri": "sebab",
+   "arti": "dijelaskan kenapa bisa begitu, bukan hanya apa",
+   "meledak": 69,
+   "biasa": 62,
+   "z": 0.4
+  },
+  {
+   "ciri": "cerita",
+   "arti": "ada cerita dengan pelaku dan urutan kejadian",
+   "meledak": 38,
+   "biasa": 38,
+   "z": 0.1
+  },
+  {
+   "ciri": "barang_harian",
+   "arti": "memakai barang atau kegiatan sehari-hari sebagai contoh utama",
+   "meledak": 15,
+   "biasa": 19,
+   "z": -0.2
+  },
+  {
+   "ciri": "identitas",
+   "arti": "penonton ingin mengirimnya karena menggambarkan dirinya, keluarganya, atau temannya",
+   "meledak": 15,
+   "biasa": 19,
+   "z": -0.2
+  },
+  {
+   "ciri": "angka_awal",
+   "arti": "ada angka spesifik dalam 3 detik pertama",
+   "meledak": 23,
+   "biasa": 31,
+   "z": -0.5
+  },
+  {
+   "ciri": "peragaan",
+   "arti": "gambar memperagakan isi ucapan, bukan orang bicara ke kamera saja",
+   "meledak": 46,
+   "biasa": 56,
+   "z": -0.5
+  },
+  {
+   "ciri": "satu_temuan",
+   "arti": "ada satu temuan jelas yang jarang orang tahu, bukan kumpulan tips",
+   "meledak": 15,
+   "biasa": 25,
+   "z": -0.6
+  },
+  {
+   "ciri": "belokan",
+   "arti": "ada belokan yang mengubah arah di tengah atau akhir",
+   "meledak": 8,
+   "biasa": 19,
+   "z": -0.9
+  },
+  {
+   "ciri": "pertanyaan",
+   "arti": "pembuka berupa pertanyaan",
+   "meledak": 15,
+   "biasa": 50,
+   "z": -2.0
+  }
+ ],
+ "detik": [
+  63,
+  98
+ ],
+ "contoh": [
+  {
+   "akun": "pockethero.app",
+   "kali": 156.5,
+   "topik": "tips atur keuangan pasangan anti ribet",
+   "pembuka": "atur uang pasangan satu atap beda gaji dengan 3 rekening",
+   "temuan": "Atur keuangan pasangan dengan rasio proporsional dan tiga rekening terpisah.",
+   "susunan": "satu atap dua gaji, bagi 50 50 tidak adil, sistem tiga rekening, alokasi rumah tangga, tabungan, dan pribadi",
+   "dikirim_ke": "Pasangan hidup untuk didiskusikan saat mengatur keuangan bersama.",
+   "link": "https://www.instagram.com/reel/DgmI_MZRiC2/"
+  },
+  {
+   "akun": "fellexandro",
+   "kali": 83.75,
+   "topik": "Standar orang tua masa kini",
+   "pembuka": "Perbincangan jujur tentang beratnya tekanan menjadi orang tua zaman sekarang",
+   "temuan": "Standar orang tua masa kini terlalu berat dan anak-anak bisa menjadi guru dalam belajar memahami mereka.",
+   "susunan": "percakapan podcast, tekanan orang tua, refleksi diri, pengalaman ngontrak",
+   "dikirim_ke": "Pasangan suami istri agar lebih saling memahami dalam mengasuh anak",
+   "link": "https://www.instagram.com/reel/DbF04E7ykWQ/"
+  },
+  {
+   "akun": "kasisolusi",
+   "kali": 61.07,
+   "topik": "alasan banyak pihak protes swasembada pangan",
+   "pembuka": "Mengapa program swasembada pangan yang penting justru ditentang banyak pihak?",
+   "temuan": "",
+   "susunan": "protes swasembada, berantas mafia, importir rugi, alih anggaran",
+   "dikirim_ke": "teman yang peduli isu korupsi dan kebijakan pangan nasional",
+   "link": "https://www.instagram.com/reel/DgHjAZji-TY/"
+  },
+  {
+   "akun": "herfirst100k",
+   "kali": 52.09,
+   "topik": "Skandal penipuan crypto Sam Bankman-Fried",
+   "pembuka": "Kenalkan kasus penipuan 8 miliar dolar dan skandal dibalik film dokumenter.",
+   "temuan": "Serial Netflix The Altruists menyoroti skandal crypto SBF dan Caroline Ellison.",
+   "susunan": "Pengenalan SBF, kasus penipuan 8 miliar, hubungan asmara, serial Netflix",
+   "dikirim_ke": "Teman yang suka film dokumenter kriminal nyata.",
+   "link": "https://www.instagram.com/reel/DgJE4OtPDhP/"
+  },
+  {
+   "akun": "bukancumaposting",
+   "kali": 49.14,
+   "topik": "formula konten video viral",
+   "pembuka": "video perselingkuhan yang viral ini ternyata cuma trik jualan hotel.",
+   "temuan": "video viral perselingkuhan ternyata teknik jualan hotel.",
+   "susunan": "hook kontroversial, tunda pengungkapan, penjualan puncak",
+   "dikirim_ke": "teman yang suka bikin konten agar videonya viral.",
+   "link": "https://www.instagram.com/reel/Dfj2aYVN2Ut/"
+  },
+  {
+   "akun": "humphreytalks",
+   "kali": 16.47,
+   "topik": "menjual batang perak bentuk kaleng soda",
+   "pembuka": "Saya ingin menjual batang perak berbentuk kaleng Diet Coke.",
+   "temuan": "batang perak berbentuk kaleng Diet Coke dihargai dua kali lipat harga pasaran perak.",
+   "susunan": "buka kaleng, keluarkan perak, cek harga pasaran, terima uang tunai",
+   "dikirim_ke": "",
+   "link": "https://www.instagram.com/reel/DeACu0WtHce/"
+  },
+  {
+   "akun": "dosendeso",
+   "kali": 14.65,
+   "topik": "Rating merek logam mulia investasi",
+   "pembuka": "Review jujur berbagai merek logam mulia investasi di Indonesia.",
+   "temuan": "Logam mulia Antam masuk peringkat C karena spread tinggi dan fluktuasi harga pasar.",
+   "susunan": "pengantar, merek antam, merek ubs, merek lain, rangking s",
+   "dikirim_ke": "Teman yang mau investasi emas agar tidak salah pilih merek.",
+   "link": "https://www.instagram.com/reel/DfUWmj8xtzN/"
+  },
+  {
+   "akun": "finansialku_com",
+   "kali": 13.0,
+   "topik": "kesulitan menjual rumah saat ini",
+   "pembuka": "Kenapa sekarang jualan rumah susah banget dan harus turun harga drastis?",
+   "temuan": "",
+   "susunan": "pertanyaan, cerita harga turun, curhat warganet, rugi besar",
+   "dikirim_ke": "pemilik rumah yang mau jual agar tahu kondisi pasar sekarang",
+   "link": "https://www.instagram.com/reel/DgzQe8WPHIl/"
+  },
+  {
+   "akun": "bigalphaid",
+   "kali": 8.87,
+   "topik": "Dana Desa Prabowo",
+   "pembuka": "Prabowo bilang dana desa 5 miliar, tapi kades sebut cuma terima 375 juta.",
+   "temuan": "Kades Senggigi menyatakan dana desa yang diterima hanya Rp375 juta, tidak sesuai pernyataan Prabowo.",
+   "susunan": "pernyataan presiden, klaim dana desa, klarifikasi kades, harapan pencegahan fitnah",
+   "dikirim_ke": "",
+   "link": "https://www.instagram.com/reel/Dg_2904hdvj/"
+  },
+  {
+   "akun": "narasinewsroom",
+   "kali": 8.64,
+   "topik": "ibunda silva menangis",
+   "pembuka": "ibunda silva sempat tak boleh masuk dan menangis di depan ruang sidang",
+   "temuan": "",
+   "susunan": "larangan masuk, tangisan ibu, pendampingan hukum, situasi persidangan",
+   "dikirim_ke": "orang tua yang peduli dengan keadilan hukum dan empati kemanusiaan",
+   "link": "https://www.instagram.com/reel/DhPk2PqBC5T/"
+  },
+  {
+   "akun": "bibit.id",
+   "kali": 7.71,
+   "topik": "Simulasi imbal hasil investasi SBN",
+   "pembuka": "Simulasi keuntungan investasi surat berharga negara seri ST017-T4.",
+   "temuan": "",
+   "susunan": "simulasi, modal, imbal hasil, total, ketentuan",
+   "dikirim_ke": "teman yang ingin tahu simulasi investasi Surat Berharga Negara",
+   "link": "https://www.instagram.com/reel/DgCFhhaSSSk/"
+  },
+  {
+   "akun": "raymondchins",
+   "kali": 4.45,
+   "topik": "matikan fitur training AI sekarang",
+   "pembuka": "Matikan pengaturan AI anda supaya data anda tidak dipakai untuk training.",
+   "temuan": "Pengaturan AI untuk melatih model secara default menyala, sehingga data kita bisa dipakai.",
+   "susunan": "ChatGPT, Claude, training, data, privasi",
+   "dikirim_ke": "teman kantor agar datanya aman dari AI",
+   "link": "https://www.instagram.com/reel/DgtsbuLSXRS/"
+  }
+ ],
+ "auc_juri": 0.61
+}
