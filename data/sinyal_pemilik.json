@@ -230,12 +230,23 @@
    "visual": "clay",
    "kategori": "harga_wajar",
    "media_id": "18354173386249017"
+  },
+  "2026-12-24-x1": {
+   "tanggal": "2026-12-27",
+   "topik": "investor_rugi",
+   "visual": "sinema3d",
+   "kategori": "simulasi",
+   "media_id": "18106595225654960"
+  },
+  "2026-12-25-a1": {
+   "tanggal": "2026-12-27",
+   "topik": "ara_arb_2027",
+   "visual": "sinema3d",
+   "kategori": "simulasi",
+   "media_id": "17907741735374271"
   }
  },
- "curiga": {
-  "2026-12-24-x1": 1,
-  "2026-12-25-a1": 1
- },
+ "curiga": {},
  "balasan_dihapus": [
   {
    "reply_id": "18116046791352036",
