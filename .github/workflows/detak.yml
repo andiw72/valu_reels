@@ -19,4 +19,5 @@ jobs:
       GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
+        with: { ref: main }   # run yang lama menunggu tetap memakai kode dan mode terbaru
       - run: python3 pipeline/detak.py
