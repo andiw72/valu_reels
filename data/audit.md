@@ -21,6 +21,7 @@ Prioritas perbaikan: tampilan, hook, materi
 
 ## Variasi
 - struktur: 'kerangka' 3 reel berturut-turut
+- tempo: '1.08' 3 reel berturut-turut
 - kategori: 'simulasi' dipakai 7/14 reel terakhir
 
 ## QC dan skor vs views (Spearman, n=44)

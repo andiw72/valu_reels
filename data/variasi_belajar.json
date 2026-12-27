@@ -1,8 +1,8 @@
 {
  "struktur": {
   "median": {
-   "tanya_jawab": 775.0,
-   "kerangka": 1677.5
+   "tanya_jawab": 776.5,
+   "kerangka": 1686.5
   },
   "n": {
    "tanya_jawab": 4,
@@ -36,8 +36,8 @@
  },
  "nada": {
   "median": {
-   "lugas": 1468,
-   "hangat": 1117.0
+   "lugas": 1475,
+   "hangat": 1118.5
   },
   "n": {
    "lugas": 5,
@@ -48,7 +48,7 @@
  "belokan": {
   "median": {
    "pelaku_tak_terduga": 1939,
-   "biaya_tersembunyi": 1468
+   "biaya_tersembunyi": 1475
   },
   "n": {
    "pelaku_tak_terduga": 3,
@@ -59,9 +59,9 @@
  "caption": {
   "median": {
    "daftar": 2010,
-   "satu_cerita": 295,
+   "satu_cerita": 298,
    "angka": 0,
-   "tanya": 1887
+   "tanya": 1898
   },
   "n": {
    "daftar": 3,
@@ -72,7 +72,7 @@
  },
  "tempo": {
   "median": {
-   "1.08": 1887,
+   "1.08": 1898,
    "1.04": 0
   },
   "n": {
@@ -83,9 +83,9 @@
  },
  "musik": {
   "median": {
-   "tegang": 295,
+   "tegang": 298,
    "minimal": 2010,
-   "tenang": 1550
+   "tenang": 1553
   },
   "n": {
    "tegang": 5,
@@ -97,8 +97,8 @@
  "aksen": {
   "median": {
    "#29E3FF": 1276,
-   "#9B8CFF": 1887,
-   "#22C38E": 295
+   "#9B8CFF": 1898,
+   "#22C38E": 298
   },
   "n": {
    "#29E3FF": 3,
@@ -109,8 +109,8 @@
  },
  "tata": {
   "median": {
-   "2": 1509.0,
-   "1": 147.5
+   "2": 1514.0,
+   "1": 149.0
   },
   "n": {
    "2": 6,
@@ -131,7 +131,7 @@
  },
  "kartu": {
   "median": {
-   "0": 1468,
+   "0": 1475,
    "1": 1939
   },
   "n": {
@@ -142,7 +142,7 @@
  },
  "potong": {
   "median": {
-   "1": 1468,
+   "1": 1475,
    "0": 1939
   },
   "n": {
@@ -153,7 +153,7 @@
  },
  "papan": {
   "median": {
-   "1": 1468,
+   "1": 1475,
    "0": 1939
   },
   "n": {
