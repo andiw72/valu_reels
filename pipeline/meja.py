@@ -9,9 +9,11 @@
 Nilai tidak memakai performa reel valu.id. Tampilan dan suara tidak dinilai di sini (pemilik: sudah puas)."""
 import json
 import random
+import time
 
 import gemini
 
+BATAS_DTK = 1500   # paling lama 25 menit per naskah: model gratis sering sibuk, sisanya dilanjutkan run berikutnya
 LULUS, WAJIB, MAKS_BUANG, REVISI = 7, ("pembuka", "temuan", "sebab"), 1, 3
 AUC_MIN, ARENA_MIN = 0.65, 0.6
 TANYA = {
@@ -105,7 +107,10 @@ def pilih(bahan, gaya, playbook, seed, revisi=None):
     import adu
     import naskah
     ar = _arena(seed); tangan = bool(bahan.get("naskah_tetap")) and not revisi; tetap = bahan["topik"] in ("harga_wajar", "bedah_kilat"); C = []
+    t0 = time.monotonic()
     for i in range(1 if tangan or tetap or revisi else len(SUDUT)):
+        if C and time.monotonic() - t0 > BATAS_DTK * 0.6:
+            break
         try:
             nk = naskah.tulis(bahan, gaya, playbook + ("" if tangan or tetap else "\n" + SUDUT[(i + seed) % len(SUDUT)]), coba=4, revisi=revisi)
         except RuntimeError as e:
@@ -115,7 +120,7 @@ def pilih(bahan, gaya, playbook, seed, revisi=None):
         if h["lulus"] and tangan:
             break
     putaran = 0
-    while C and not any(h["lulus"] for h, _ in C) and putaran < REVISI:
+    while C and not any(h["lulus"] for h, _ in C) and putaran < REVISI and time.monotonic() - t0 < BATAS_DTK:
         h, nk = max(C, key=lambda x: x[0]["nilai"]); putaran += 1
         try:
             baru = naskah.tulis({k: v for k, v in bahan.items() if k != "naskah_tetap"}, gaya, playbook, coba=4, revisi={"naskah": nk["adegan"], "catatan": h["catatan"]})

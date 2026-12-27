@@ -45,6 +45,8 @@ def tanya(prompt, as_json=False, models=None, temperature=0.2, gambar=None, medi
             try:
                 teks = _panggil(m, body, key)
                 STAT.append([m, round(time.monotonic() - t0, 1), "ok" if teks.strip() else "kosong"])
+                if STAT[-1][1] > 60:
+                    print("[gemini] lambat", STAT[-1], flush=True)
                 if teks.strip():
                     return m, teks
                 galat.append(f"{m}: jawaban kosong")
@@ -60,7 +62,7 @@ def tanya(prompt, as_json=False, models=None, temperature=0.2, gambar=None, medi
                 break
             except (urllib.error.URLError, TimeoutError, KeyError, IndexError, ValueError) as e:
                 STAT.append([m, round(time.monotonic() - t0, 1), type(e).__name__])
-                galat.append(f"{m}: {type(e).__name__}")
+                galat.append(f"{m}: {type(e).__name__}"); print("[gemini]", STAT[-1], flush=True)
                 break
     raise RuntimeError("semua model gagal: " + "; ".join(galat))
 
