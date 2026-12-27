@@ -5,7 +5,7 @@ Prioritas perbaikan: tampilan, hook, materi
 
 ## Keputusan yang dipasang otomatis
 - Pelajaran naskah (masuk prompt): Gunakan perumpamaan yang lebih dekat dengan keseharian penonton keuangan agar konsep valuasi langsung masuk dalam satu detik.; Gunakan perbandingan analogi sehari-hari yang sangat dekat dengan penonton pada 3 detik pertama untuk mempercepat pemahaman.; Gunakan tanggal atau skenario nyata masa lalu untuk membangun urgensi yang instan pada 3 detik pertama.
-- Dijeda dari pilihan: {"visual": ["clay"]}
+- Dijeda dari pilihan: {"tempo": [1.08], "visual": ["clay"]}
 
 ## Backlog visual/audio (dikerjakan riset harian)
 - Pastikan ukuran font pada angka-angka penting di grafik lebih besar agar nyaman dibaca tanpa harus menjeda video.
@@ -20,9 +20,8 @@ Prioritas perbaikan: tampilan, hook, materi
 - Pastikan tidak ada teks latar transparan yang bertumpuk dengan teks utama agar tetap bersih dibaca.
 
 ## Variasi
-- struktur: 'kerangka' 3 reel berturut-turut
+- tempo: '1.08' dipakai 7/14 reel terakhir
 - tempo: '1.08' 3 reel berturut-turut
-- kategori: 'simulasi' dipakai 7/14 reel terakhir
 
 ## QC dan skor vs views (Spearman, n=44)
 - lufs: 0.04

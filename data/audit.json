@@ -35,7 +35,7 @@
   },
   {
    "id": "2026-12-25-a",
-   "kali": 11.03,
+   "kali": 11.06,
    "topik": "harga_wajar",
    "hook": "Kamu tahu saham BMRI sekarang Rp3.950?",
    "variasi": {
@@ -59,12 +59,6 @@
  ],
  "sepi": [
   {
-   "id": "2026-12-17-a",
-   "kali": 0.0,
-   "topik": "inst_crypto",
-   "hook": "Satu bitcoin sekarang sekitar Rp832 juta."
-  },
-  {
    "id": "2026-12-18-d5",
    "kali": 0.0,
    "topik": "desember_ihsg",
@@ -87,6 +81,12 @@
    "kali": 0.0,
    "topik": "harga_wajar",
    "hook": "Rp3.300. Itu harga saham RATU."
+  },
+  {
+   "id": "2026-12-24-x1",
+   "kali": 0.0,
+   "topik": "investor_rugi",
+   "hook": "Reksa dana ini untung 18% setahun, terbaik di Amerika selama satu dekade."
   }
  ]
 }
