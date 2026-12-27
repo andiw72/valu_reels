@@ -302,7 +302,7 @@ JSON: {{"nilai": [angka per calon], "alasan": "satu kalimat untuk yang terbaik"}
         raise Gagal("penilaian cuplikan kosong")
     i = max(range(len(n)), key=lambda j: n[j] + (0.5 if layak[j]["potret"] else 0))
     print(f"[klip] cuplikan terbaik {n[i]}/10 {layak[i]['id']} [{layak[i]['tag'][:60]}] {str(d.get('alasan'))[:160]}", flush=True)
-    if n[i] < NILAI_MIN:
+    if n[i] < (NILAI_MIN - 1 if tempat else NILAI_MIN):  # arahan topik sudah menentukan tempatnya: 7 cukup
         raise Gagal(f"cuplikan terbaik hanya {n[i]}/10, ditolak")
     open(mentah, "wb").write(_http(layak[i]["url"], timeout=300, mentah=True)); _PAKAI.add(layak[i]["id"])
     return layak[i]["id"]
@@ -423,13 +423,14 @@ def pasang(bahan, narasi, timing, pub, rid, seed, jeda=0.25):
         sd = os.path.join(pub, "klip", rid); os.makedirs(sd, exist_ok=True); out = []
         for i, x in sorted(nyata.items()):
             cari = x.get("cari") or (arah.get(i) or {}).get("cari") or []
+            maksud = teks[i] + (f" (gambar yang dicari: {x['maksud']})" if x.get("maksud") else "")
             for jenis in dict.fromkeys([x.get("jenis", "foto"), "foto", "klip"]):
                 try:
                     if jenis == "foto":
-                        f, s = foto(cari, teks[i], os.path.join(sd, f"f{i}"), x.get("n", 3))
+                        f, s = foto(cari, maksud, os.path.join(sd, f"f{i}"), x.get("n", 3))
                         out.append({"i": i, "foto": f, "gaya": x.get("gaya") or gaya.pop(0), "sumber": ",".join(s)})
                     else:
-                        s = klip("cuplikan", "", cari, timing[i]["dur"] + jeda, os.path.join(sd, f"k{i}.mp4"), rid, teks[i], tempat=bool(x.get("cari")))
+                        s = klip("cuplikan", "", cari, timing[i]["dur"] + jeda, os.path.join(sd, f"k{i}.mp4"), rid, maksud, tempat=bool(x.get("cari")))
                         out.append({"i": i, "vid": f"k{i}.mp4", "sumber": s})
                     print(f"[nyata] adegan {i} {jenis} {s}", flush=True); break
                 except (RuntimeError, KeyError, ValueError, TypeError, OSError, subprocess.CalledProcessError) as e:

@@ -368,9 +368,9 @@ def main():
         spec["clay"] = clay; spec.pop("latar", None); spec.pop("sinema", None)
     if klip:
         spec["klip"] = klip
-        for a in klip["adegan"]:  # benda 3D di balik gambar nyata tidak terlihat: jangan dirender atau dihitung di riwayat bentuk
-            if pg and a["i"] < len(pg["adegan"]):
-                pg["adegan"][a["i"]]["bentuk"] = "panel"
+        for kl in klip["adegan"]:  # benda 3D di balik gambar nyata tidak terlihat: jangan dirender atau dihitung di riwayat bentuk
+            if pg and kl["i"] < len(pg["adegan"]):
+                pg["adegan"][kl["i"]]["bentuk"] = "panel"
     if pemb.get("visual") in aturan.VISUAL_TANPA_3D:  # cahaya latar ikut aksen variasi supaya antar reel tidak seragam
         spec.pop("latar", None); spec["glow"] = (bahan.get("variasi") or {}).get("aksen") or spec["glow"]
         if pg:
