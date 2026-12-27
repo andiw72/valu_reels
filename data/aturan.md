@@ -3,12 +3,12 @@
 Reel dinilai: 38, median views akun 1241.
 
 - aksi_korporasi: tidak ada data baru (n 1), maks kalimat 10
-- aturan_bursa: n 2, views median 1528, ditonton 43%, durasi 39.5 dtk, maks kalimat 11 -> 11
+- aturan_bursa: tidak ada data baru (n 2), maks kalimat 11
 - bedah_tunggal: tidak ada data baru (n 9), maks kalimat None
 - daging_aturan: tidak ada data baru (n 2), maks kalimat 12
 - daging_data_pasar: tidak ada data baru (n 1), maks kalimat 12
-- daging_matematika: n 3, views median 1939, ditonton 38%, durasi 58.6 dtk, maks kalimat 12 -> 12
-- daging_pajak: n 2, views median 12524, ditonton 53%, durasi 49.0 dtk, maks kalimat 11 -> 11
+- daging_matematika: tidak ada data baru (n 3), maks kalimat 12
+- daging_pajak: tidak ada data baru (n 2), maks kalimat 11
 - instrumen_volatil: tidak ada data baru (n 1), maks kalimat 11
 - kenyataan_pahit: tidak ada data baru (n 1), maks kalimat 13
 - makro_dampak: tidak ada data baru (n 6), maks kalimat 8
