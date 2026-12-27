@@ -18,10 +18,10 @@ STAT = []  # skill cost-aware-llm-pipeline (20 Des 2026): [model, detik, hasil] 
 LANJUT = {402, 403, 404, 429, 500, 502, 503, 504}  # 402: kredit prabayar habis untuk model ini; 403: model tidak diizinkan; coba model lain
 
 
-def _panggil(model, body, key):
+def _panggil(model, body, key, tunggu=240):
     req = urllib.request.Request(URL.format(m=model), data=json.dumps(body).encode(), method="POST",
                                  headers={"Content-Type": "application/json", "x-goog-api-key": key})
-    with urllib.request.urlopen(req, timeout=240) as f:
+    with urllib.request.urlopen(req, timeout=tunggu) as f:
         r = json.load(f)
     parts = r["candidates"][0]["content"]["parts"]
     return "".join(p.get("text", "") for p in parts if not p.get("thought"))
@@ -43,7 +43,7 @@ def tanya(prompt, as_json=False, models=None, temperature=0.2, gambar=None, medi
         for coba in range(2):
             t0 = time.monotonic()
             try:
-                teks = _panggil(m, body, key)
+                teks = _panggil(m, body, key, 240 if media or gambar else 110)  # teks saja biasanya < 60 dtk; model yang macet jangan menahan antrean
                 STAT.append([m, round(time.monotonic() - t0, 1), "ok" if teks.strip() else "kosong"])
                 if STAT[-1][1] > 60:
                     print("[gemini] lambat", STAT[-1], flush=True)

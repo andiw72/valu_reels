@@ -8,6 +8,7 @@
 
 Nilai tidak memakai performa reel valu.id. Tampilan dan suara tidak dinilai di sini (pemilik: sudah puas)."""
 import json
+import os
 import random
 import time
 
@@ -120,7 +121,7 @@ def pilih(bahan, gaya, playbook, seed, revisi=None):
         if h["lulus"] and tangan:
             break
     putaran = 0
-    while C and not any(h["lulus"] for h, _ in C) and putaran < REVISI and time.monotonic() - t0 < BATAS_DTK:
+    while C and not os.environ.get("TANPA_REVISI") and not any(h["lulus"] for h, _ in C) and putaran < REVISI and time.monotonic() - t0 < BATAS_DTK:
         h, nk = max(C, key=lambda x: x[0]["nilai"]); putaran += 1
         try:
             baru = naskah.tulis({k: v for k, v in bahan.items() if k != "naskah_tetap"}, gaya, playbook, coba=4, revisi={"naskah": nk["adegan"], "catatan": h["catatan"]})
