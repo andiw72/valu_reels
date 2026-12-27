@@ -1,127 +1,127 @@
 {
  "waktu": "2026-12-27",
  "n": [
-  13,
-  16
+  21,
+  26
  ],
  "akun": 18,
  "pembeda": [
   {
-   "ciri": "berlawanan",
-   "arti": "pembuka atau isi membalik dugaan umum (dikira A, ternyata B)",
-   "meledak": 85,
-   "biasa": 44,
-   "z": 2.3
-  },
-  {
    "ciri": "emosi_kuat",
    "arti": "memancing kaget, geli, marah, atau haru yang jelas",
-   "meledak": 62,
-   "biasa": 25,
-   "z": 2.0
+   "meledak": 48,
+   "biasa": 23,
+   "z": 1.8
+  },
+  {
+   "ciri": "berlawanan",
+   "arti": "pembuka atau isi membalik dugaan umum (dikira A, ternyata B)",
+   "meledak": 67,
+   "biasa": 46,
+   "z": 1.4
   },
   {
    "ciri": "nama_dikenal",
    "arti": "ada merek, tokoh, atau tempat yang dikenal semua orang di pembuka",
-   "meledak": 69,
-   "biasa": 38,
-   "z": 1.7
-  },
-  {
-   "ciri": "situasi",
-   "arti": "pembuka menyebut situasi yang pernah dialami penonton sendiri",
-   "meledak": 23,
-   "biasa": 6,
+   "meledak": 62,
+   "biasa": 42,
    "z": 1.3
   },
   {
    "ciri": "bisa_dipakai",
    "arti": "penonton bisa langsung memakai isinya untuk dirinya",
-   "meledak": 46,
-   "biasa": 25,
-   "z": 1.2
+   "meledak": 48,
+   "biasa": 35,
+   "z": 0.9
   },
   {
-   "ciri": "kabar_buruk",
-   "arti": "pembuka langsung menyebut kerugian, bahaya, atau kabar buruk",
-   "meledak": 38,
-   "biasa": 25,
-   "z": 0.8
+   "ciri": "situasi",
+   "arti": "pembuka menyebut situasi yang pernah dialami penonton sendiri",
+   "meledak": 19,
+   "biasa": 12,
+   "z": 0.7
   },
   {
    "ciri": "mengajari",
    "arti": "pembuka menjanjikan tips, cara, atau daftar",
-   "meledak": 31,
-   "biasa": 19,
-   "z": 0.8
+   "meledak": 33,
+   "biasa": 27,
+   "z": 0.5
   },
   {
    "ciri": "sebab",
    "arti": "dijelaskan kenapa bisa begitu, bukan hanya apa",
-   "meledak": 69,
-   "biasa": 62,
-   "z": 0.4
+   "meledak": 62,
+   "biasa": 58,
+   "z": 0.3
   },
   {
-   "ciri": "cerita",
-   "arti": "ada cerita dengan pelaku dan urutan kejadian",
-   "meledak": 38,
-   "biasa": 38,
-   "z": 0.1
-  },
-  {
-   "ciri": "barang_harian",
-   "arti": "memakai barang atau kegiatan sehari-hari sebagai contoh utama",
-   "meledak": 15,
-   "biasa": 19,
-   "z": -0.2
-  },
-  {
-   "ciri": "identitas",
-   "arti": "penonton ingin mengirimnya karena menggambarkan dirinya, keluarganya, atau temannya",
-   "meledak": 15,
-   "biasa": 19,
-   "z": -0.2
-  },
-  {
-   "ciri": "angka_awal",
-   "arti": "ada angka spesifik dalam 3 detik pertama",
-   "meledak": 23,
+   "ciri": "kabar_buruk",
+   "arti": "pembuka langsung menyebut kerugian, bahaya, atau kabar buruk",
+   "meledak": 33,
    "biasa": 31,
-   "z": -0.5
-  },
-  {
-   "ciri": "peragaan",
-   "arti": "gambar memperagakan isi ucapan, bukan orang bicara ke kamera saja",
-   "meledak": 46,
-   "biasa": 56,
-   "z": -0.5
+   "z": 0.2
   },
   {
    "ciri": "satu_temuan",
    "arti": "ada satu temuan jelas yang jarang orang tahu, bukan kumpulan tips",
-   "meledak": 15,
-   "biasa": 25,
+   "meledak": 24,
+   "biasa": 23,
+   "z": 0.1
+  },
+  {
+   "ciri": "identitas",
+   "arti": "penonton ingin mengirimnya karena menggambarkan dirinya, keluarganya, atau temannya",
+   "meledak": 19,
+   "biasa": 19,
+   "z": -0.0
+  },
+  {
+   "ciri": "peragaan",
+   "arti": "gambar memperagakan isi ucapan, bukan orang bicara ke kamera saja",
+   "meledak": 57,
+   "biasa": 58,
+   "z": -0.0
+  },
+  {
+   "ciri": "cerita",
+   "arti": "ada cerita dengan pelaku dan urutan kejadian",
+   "meledak": 33,
+   "biasa": 35,
+   "z": -0.1
+  },
+  {
+   "ciri": "angka_awal",
+   "arti": "ada angka spesifik dalam 3 detik pertama",
+   "meledak": 29,
+   "biasa": 35,
+   "z": -0.4
+  },
+  {
+   "ciri": "barang_harian",
+   "arti": "memakai barang atau kegiatan sehari-hari sebagai contoh utama",
+   "meledak": 19,
+   "biasa": 27,
    "z": -0.6
   },
   {
    "ciri": "belokan",
    "arti": "ada belokan yang mengubah arah di tengah atau akhir",
-   "meledak": 8,
+   "meledak": 5,
    "biasa": 19,
-   "z": -0.9
+   "z": -1.5
   },
   {
    "ciri": "pertanyaan",
    "arti": "pembuka berupa pertanyaan",
-   "meledak": 15,
-   "biasa": 50,
-   "z": -2.0
+   "meledak": 24,
+   "biasa": 58,
+   "z": -2.3
   }
  ],
  "detik": [
-  63,
-  98
+  65,
+  90
  ],
  "contoh": [
   {
@@ -133,6 +133,16 @@
    "susunan": "satu atap dua gaji, bagi 50 50 tidak adil, sistem tiga rekening, alokasi rumah tangga, tabungan, dan pribadi",
    "dikirim_ke": "Pasangan hidup untuk didiskusikan saat mengatur keuangan bersama.",
    "link": "https://www.instagram.com/reel/DgmI_MZRiC2/"
+  },
+  {
+   "akun": "pockethero.app",
+   "kali": 154.36,
+   "topik": "tips atur keuangan pasangan suami istri",
+   "pembuka": "Cara mudah bagi hasil keuangan untuk pasangan yang adil.",
+   "temuan": "Sistem pembagian 60-20-20 untuk rumah tangga, tabungan, dan pribadi.",
+   "susunan": "Atur uang, beda gaji, bagi porsi, rumah tangga, tabungan, pribadi",
+   "dikirim_ke": "Pasangan hidup, agar keuangan rumah tangga lebih adil dan transparan.",
+   "link": "https://www.instagram.com/reel/DhF9vxexHmU/"
   },
   {
    "akun": "fellexandro",
@@ -175,6 +185,26 @@
    "link": "https://www.instagram.com/reel/Dfj2aYVN2Ut/"
   },
   {
+   "akun": "herfirst100k",
+   "kali": 38.2,
+   "topik": "prioritas investasi perempuan",
+   "pembuka": "Tahukah kamu peringkat investasi pria dan wanita sangat berbeda?",
+   "temuan": "Investasi berada di urutan ke-11 bagi wanita.",
+   "susunan": "pertanyaan data, masalah kepercayaan, solusi investasi, ajakan bertindak",
+   "dikirim_ke": "teman wanita agar lebih percaya diri berinvestasi",
+   "link": "https://www.instagram.com/reel/DgdQg8PzsnC/"
+  },
+  {
+   "akun": "kasisolusi",
+   "kali": 25.88,
+   "topik": "Cuan Produk Digital Borong Dagangan UMKM",
+   "pembuka": "Hari ini saya akan melunasi utang UMKM dari penjualan produk digital.",
+   "temuan": "Penjualan produk digital bisa menghasilkan pendapatan harian yang cukup besar untuk memborong dagangan UMKM.",
+   "susunan": "cek saldo, borong dagangan, jelaskan produk digital, tunjukkan hasil penjualan",
+   "dikirim_ke": "",
+   "link": "https://www.instagram.com/reel/Dgfa7cvC6Rd/"
+  },
+  {
    "akun": "humphreytalks",
    "kali": 16.47,
    "topik": "menjual batang perak bentuk kaleng soda",
@@ -213,37 +243,7 @@
    "susunan": "pernyataan presiden, klaim dana desa, klarifikasi kades, harapan pencegahan fitnah",
    "dikirim_ke": "",
    "link": "https://www.instagram.com/reel/Dg_2904hdvj/"
-  },
-  {
-   "akun": "narasinewsroom",
-   "kali": 8.64,
-   "topik": "ibunda silva menangis",
-   "pembuka": "ibunda silva sempat tak boleh masuk dan menangis di depan ruang sidang",
-   "temuan": "",
-   "susunan": "larangan masuk, tangisan ibu, pendampingan hukum, situasi persidangan",
-   "dikirim_ke": "orang tua yang peduli dengan keadilan hukum dan empati kemanusiaan",
-   "link": "https://www.instagram.com/reel/DhPk2PqBC5T/"
-  },
-  {
-   "akun": "bibit.id",
-   "kali": 7.71,
-   "topik": "Simulasi imbal hasil investasi SBN",
-   "pembuka": "Simulasi keuntungan investasi surat berharga negara seri ST017-T4.",
-   "temuan": "",
-   "susunan": "simulasi, modal, imbal hasil, total, ketentuan",
-   "dikirim_ke": "teman yang ingin tahu simulasi investasi Surat Berharga Negara",
-   "link": "https://www.instagram.com/reel/DgCFhhaSSSk/"
-  },
-  {
-   "akun": "raymondchins",
-   "kali": 4.45,
-   "topik": "matikan fitur training AI sekarang",
-   "pembuka": "Matikan pengaturan AI anda supaya data anda tidak dipakai untuk training.",
-   "temuan": "Pengaturan AI untuk melatih model secara default menyala, sehingga data kita bisa dipakai.",
-   "susunan": "ChatGPT, Claude, training, data, privasi",
-   "dikirim_ke": "teman kantor agar datanya aman dari AI",
-   "link": "https://www.instagram.com/reel/DgtsbuLSXRS/"
   }
  ],
- "auc_juri": 0.61
+ "auc_juri": 0.63
 }
