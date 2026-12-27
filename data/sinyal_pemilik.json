@@ -232,7 +232,10 @@
    "media_id": "18354173386249017"
   }
  },
- "curiga": {},
+ "curiga": {
+  "2026-12-24-x1": 1,
+  "2026-12-25-a1": 1
+ },
  "balasan_dihapus": [
   {
    "reply_id": "18116046791352036",
@@ -254,6 +257,13 @@
    "balasan": "Makasih banyak ya dukungannya! 😊",
    "media": "18123197027010639",
    "tanggal": "2026-12-21"
+  },
+  {
+   "reply_id": "18041029217909271",
+   "komentar": "Saham bbyb raja",
+   "balasan": "Buat analisis sahamnya, kamu bisa coba cek sendiri di bit.ly/valuid-app ya! 📊",
+   "media": "18106595225654960",
+   "tanggal": "2026-12-27"
   }
  ]
 }
