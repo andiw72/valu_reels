@@ -110,7 +110,16 @@ PROMPT = """Tonton video ini sampai habis dengan suaranya. Catat apa adanya. Kam
 Untuk tiap ciri, true hanya bila jelas terlihat atau terdengar:
 {ciri}
 JSON: {{"ciri": {{{kunci}}}, "topik": "maks 6 kata, bahasa Indonesia", "pembuka": "gagasan kalimat pembuka dengan katamu sendiri, maks 14 kata, bahasa Indonesia, bukan kutipan",
-"temuan": "hal baru yang penonton tahu setelah menonton, satu kalimat, kosong bila tidak ada", "susunan": "urutan isi dalam 4-6 kata kunci dipisah koma", "dikirim_ke": "siapa yang akan dikirimi dan kenapa, maks 14 kata"}}"""
+"temuan": "hal baru yang penonton tahu setelah menonton, satu kalimat, kosong bila tidak ada", "susunan": "urutan isi dalam 4-6 kata kunci dipisah koma", "dikirim_ke": "siapa yang akan dikirimi dan kenapa, maks 14 kata",
+"penahan": "pertanyaan di kepala penonton yang membuatnya bertahan sampai akhir, maks 14 kata, kosong bila tidak ada", "temuan_detik": detik saat temuan utama terungkap (0 bila tidak ada),
+"kalimat_per_10dtk": perkiraan jumlah kalimat ucapan per 10 detik}}"""
+
+
+def _angka(x):
+    try:
+        return round(float(x), 1)
+    except (TypeError, ValueError):
+        return 0.0
 
 
 def _tonton(url):
@@ -126,7 +135,7 @@ def _tonton(url):
         p = PROMPT.format(ciri="\n".join(f"- {k}: {v}" for k, v in CIRI.items()), kunci=", ".join(f'"{k}": true/false' for k in CIRI))
         m, x = gemini.tanya(p, as_json=True, temperature=0.1, models=[m for m in gemini.MODELS if "lite" not in m] + [m for m in gemini.MODELS if "lite" in m][:1], media=[("video/mp4", open(b, "rb").read())])
         d = json.loads(x); d = d[0] if isinstance(d, list) else d
-        return {"ciri": {k: d["ciri"].get(k) is True for k in CIRI}, "detik": round(dtk), "model": m, **{k: str(d.get(k) or "")[:200] for k in ("topik", "pembuka", "temuan", "susunan", "dikirim_ke")}}
+        return {"ciri": {k: d["ciri"].get(k) is True for k in CIRI}, "detik": round(dtk), "model": m, **{k: str(d.get(k) or "")[:200] for k in ("topik", "pembuka", "temuan", "susunan", "dikirim_ke", "penahan")}, "temuan_detik": _angka(d.get("temuan_detik")), "kalimat_per_10dtk": _angka(d.get("kalimat_per_10dtk"))}
 
 
 def bedah(n=30, R=None):
