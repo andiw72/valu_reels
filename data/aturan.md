@@ -1,14 +1,14 @@
 # Aturan segmen: belajar dari data
 
-Reel dinilai: 35, median views akun 1209.
+Reel dinilai: 38, median views akun 1241.
 
 - aksi_korporasi: tidak ada data baru (n 1), maks kalimat 10
-- aturan_bursa: tidak ada data baru (n 1), maks kalimat 11
+- aturan_bursa: n 2, views median 1528, ditonton 43%, durasi 39.5 dtk, maks kalimat 11 -> 11
 - bedah_tunggal: tidak ada data baru (n 9), maks kalimat None
 - daging_aturan: tidak ada data baru (n 2), maks kalimat 12
 - daging_data_pasar: tidak ada data baru (n 1), maks kalimat 12
-- daging_matematika: tidak ada data baru (n 2), maks kalimat 12
-- daging_pajak: tidak ada data baru (n 1), maks kalimat 11
+- daging_matematika: n 3, views median 1939, ditonton 38%, durasi 58.6 dtk, maks kalimat 12 -> 12
+- daging_pajak: n 2, views median 12524, ditonton 53%, durasi 49.0 dtk, maks kalimat 11 -> 11
 - instrumen_volatil: tidak ada data baru (n 1), maks kalimat 11
 - kenyataan_pahit: tidak ada data baru (n 1), maks kalimat 13
 - makro_dampak: tidak ada data baru (n 6), maks kalimat 8
@@ -17,23 +17,24 @@ Reel dinilai: 35, median views akun 1209.
 - tren_harian: tidak ada data baru (n 1), maks kalimat 9
 
 ## Variasi per dimensi
-- struktur: terbaik kerangka (n {'tanya_jawab': 4, 'kerangka': 4})
+- struktur: terbaik kerangka (n {'tanya_jawab': 4, 'kerangka': 6})
 - pembuka: terbaik klaim (n {'janji': 3, 'klaim': 3})
-- penutup: terbaik loop (n {'tanya': 3, 'loop': 3, 'rekap': 3})
-- nada: terbaik lugas (n {'lugas': 5, 'hangat': 4})
+- penutup: terbaik loop (n {'tanya': 4, 'loop': 3, 'rekap': 3})
+- nada: terbaik - (n {'lugas': 5, 'hangat': 6, 'penasaran': 3})
 - belokan: terbaik pelaku_tak_terduga (n {'pelaku_tak_terduga': 3, 'biaya_tersembunyi': 3})
-- caption: terbaik - (n {'daftar': 3, 'satu_cerita': 3, 'angka': 3, 'tanya': 3})
-- tempo: terbaik 1.08 (n {'1.08': 5, '1.04': 5})
-- musik: terbaik minimal (n {'tegang': 5, 'minimal': 3, 'tenang': 3})
-- aksen: terbaik #9B8CFF (n {'#29E3FF': 3, '#9B8CFF': 3, '#22C38E': 3})
-- tata: terbaik 2 (n {'2': 6, '1': 4})
-- pola: terbaik 0 (n {'0': 5, '2': 5})
-- kartu: terbaik 1 (n {'0': 7, '1': 5})
-- potong: terbaik 0 (n {'1': 7, '0': 5})
-- papan: terbaik 0 (n {'1': 7, '0': 5})
+- caption: terbaik - (n {'daftar': 3, 'satu_cerita': 3, 'angka': 4, 'tanya': 3})
+- tempo: terbaik 1.08 (n {'1.08': 6, '1.12': 3, '1.04': 6})
+- musik: terbaik - (n {'tegang': 5, 'minimal': 4, 'tenang': 4})
+- aksen: terbaik #9B8CFF (n {'#29E3FF': 3, '#9B8CFF': 4, '#22C38E': 4})
+- tata: terbaik 0 (n {'2': 7, '1': 5, '0': 3})
+- pola: terbaik - (n {'1': 4, '0': 6, '2': 5})
+- kartu: terbaik 1 (n {'0': 8, '1': 7})
+- potong: terbaik 0 (n {'1': 8, '0': 7})
+- lapis: terbaik - (n {'tanpa': 5, 'cuplikan': 3})
+- papan: terbaik 0 (n {'1': 8, '0': 7})
 
 # Efek suara: belajar dari data
-Reel dengan catatan SFX: 12.
+Reel dengan catatan SFX: 15.
 - belum cukup data (minimal 3 reel per kata cari).
 
 # Audit outlier (skill ig-audit)

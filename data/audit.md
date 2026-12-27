@@ -1,41 +1,53 @@
 # Audit ideal reel (pipeline/audit.py)
 
-Reel teraudit: 54. Skor rata-rata 20 terakhir (1-5): hook 3.55, pembawaan 3.8, materi 3.8, tampilan 3.35, kalimat 3.9, alur 3.85
-Prioritas perbaikan: tampilan, hook, pembawaan
+Reel teraudit: 57. Skor rata-rata 20 terakhir (1-5): hook 3.6, pembawaan 3.9, materi 3.8, tampilan 3.35, kalimat 3.95, alur 3.85
+Prioritas perbaikan: tampilan, hook, materi
 
 ## Keputusan yang dipasang otomatis
-- Pelajaran naskah (masuk prompt): Gunakan perbandingan yang lebih membumi untuk angka valuasi ekstrem agar langsung masuk akal di 3 detik pertama.; Gunakan perbandingan analogi sehari-hari yang sangat dekat dengan penonton pada 3 detik pertama untuk mempercepat pemahaman.; Gunakan tanggal atau skenario nyata masa lalu untuk membangun urgensi yang instan pada 3 detik pertama.
-- Dijeda dari pilihan: {"struktur": ["kerangka"], "pembuka": ["angka"], "penutup": ["tanya"], "visual": ["clay"]}
+- Pelajaran naskah (masuk prompt): Gunakan perbandingan yang lebih membumi untuk angka valuasi ekstrem agar langsung masuk akal di 3 detik pertama.; Gunakan perbandingan analogi sehari-hari yang sangat dekat dengan penonton pada 3 detik pertama untuk mempercepat pemahaman.; Gunakan tanggal atau skenario nyata masa lalu untuk membangun urgensi yang instan pada 3 detik pertama.; Pertahankan format penjelasan berbasis data matematis yang kontraintuitif seperti ini untuk menjaga retensi penonton.
+- Dijeda dari pilihan: {"struktur": ["kerangka"], "penutup": ["tanya"], "belokan": ["anggapan_terbalik"], "visual": ["sinema3d", "clay"]}
 
 ## Backlog visual/audio (dikerjakan riset harian)
-- Hindari menempatkan teks penting atau footnote terlalu dekat dengan tepi bawah layar agar aman dari UI Reels.
-- Pastikan pemenggalan teks per frame berdiri sebagai satu kesatuan frasa yang utuh agar mudah dibaca sekilas tanpa terpotong aneh.
-- Hindari pengulangan frame atau teks yang sama persis di akhir video agar tetap memberikan nilai tambah.
 - Hindari menampilkan kartu grafis angka yang sama di beberapa frame berurutan agar alur visual terasa terus bergerak maju.
 - Pastikan posisi teks subtitle selalu berada di area aman (safe zone) dan kontras dengan latar belakang agar tidak terpotong.
+- Jaga jarak teks subtitle bawah agar tidak terlalu mepet dengan batas bawah layar Reels.
 - Tampilkan grafik data pasar atau visualisasi perbandingan alih-alih mempertahankan latar karakter statis sepanjang video.
 - Pastikan frame pertama memuat teks hook/headline utama di area atas yang langsung terbaca saat video mulai berputar.
 - Isi ruang visual utama di detik pertama dengan grafis data atau perbandingan kontras agar frame awal tidak tampak kosong.
 - Pastikan tidak ada teks latar transparan yang bertumpuk dengan teks utama agar tetap bersih dibaca.
 - Gunakan visualisasi data progresif yang konsisten untuk memperjelas konsep matematika keuangan yang kompleks.
+- Gunakan latar musik yang bernada netral atau sedikit serius untuk topik kerugian matematika investasi.
+- Pastikan visual angka perbandingan utama (seperti selisih 97%) dibuat lebih kontras dan menonjol agar langsung terbaca.
 
 ## Variasi
-- struktur: 'kerangka' dipakai 7/14 reel terakhir
-- pembuka: 'angka' dipakai 4/8 reel terakhir
-- penutup: 'tanya' dipakai 4/8 reel terakhir
+- struktur: 'kerangka' dipakai 9/14 reel terakhir
+- penutup: 'tanya' dipakai 4/6 reel terakhir
+- belokan: 'anggapan_terbalik' dipakai 3/6 reel terakhir
+- visual: 'sinema3d' dipakai 7/14 reel terakhir
+- kategori: 'simulasi' dipakai 7/14 reel terakhir
 
-## QC dan skor vs views (Spearman, n=45)
-- lufs: 0.04
-- durasi: -0.06
+## QC dan skor vs views (Spearman, n=48)
+- lufs: 0.08
+- durasi: -0.05
 - avg_watch: 0.55
-- hook: 0.25
-- pembawaan: 0.39
-- materi: 0.31
-- tampilan: 0.46
-- kalimat: 0.39
-- alur: 0.4
+- hook: 0.3
+- pembawaan: 0.42
+- materi: 0.36
+- tampilan: 0.49
+- kalimat: 0.42
+- alur: 0.43
 
 ## Temuan per reel (terbaru dulu)
+### 2026-12-27-a gocap_hilang [tangga] hook:5 pembawaan:5 materi:5 tampilan:5 kalimat:5 alur:5
+- heuristik: terlalu padat angka (3): Kalau kamu punya saham **Rp2**, turun **Rp1** langsung amblas **50%** sehari.
+- heuristik: terlalu padat angka (3): Modal minimal **1 lot** sekarang cuma **Rp100**, dulu **Rp5.000**.
+### 2026-12-27-x3 pajak_marketplace [sinema3d] hook:5 pembawaan:5 materi:5 tampilan:4 kalimat:5 alur:5
+- tampilan: Terdapat sedikit penumpukan elemen teks dan kartu di beberapa frame tengah yang agak padat dibaca secara cepat.
+- heuristik: terlalu panjang (19 kata): Tiap awal tahun pajak harus dikirim lagi, jadi surat yang dikirim tahun 2026 tidak berlaku lagi mulai **Januari 2027**.
+### 2026-12-26-x2 asing_jual [sinema3d] hook:5 pembawaan:5 materi:5 tampilan:4 kalimat:5 alur:5
+- tampilan: Ada sedikit penumpukan teks di frame awal saat kalimat 'pembelinya investor lokal' muncul di atas teks lain.
+- tampilan: Teks di bagian bawah pada beberapa frame terlihat terlalu dekat dengan batas aman layar.
+- heuristik: terlalu padat angka (3): Dari tiap **Rp100** yang dijual, **Rp93** dibeli lagi oleh asing, sisanya **Rp7** oleh investor lokal.
 ### 2026-12-25-a1 ara_arb_2027 [sinema3d] hook:3 pembawaan:2 materi:3 tampilan:3 kalimat:4 alur:3
 - hook: Frame 1 dan kalimat "Menurutmu, hari ini harganya bisa jatuh sampai mana?" terasa terlalu datar bagi penonton yang sudah paham investasi karena belum memunculkan paradoks aturan 2027 atau risiko terjebak.
 - hook: Taruhan di 3 detik pertama lemah karena belum menyinggung sisi menyakitkan dari kepanikan pasar seperti tidak bisa keluar dari posisi.
@@ -162,29 +174,3 @@ Prioritas perbaikan: tampilan, hook, pembawaan
 - kalimat: Aku mau bongkar dampaknya untuk dompet.
 - kalimat: Saham Metaside pada SMA 100 persen dikuasai.
 - kalimat: Artinya uang tunai ini sangat besar.
-### 2026-12-10-c untung_jualan [None] hook:4 pembawaan:4 materi:4 tampilan:3 kalimat:4 alur:4
-- hook: Kalimat pembuka 'Jangan salah, Bima jual es teh Rp5 ribu!' sudah cukup menarik, namun taruhan atau rasa penasaran bisa lebih dipertajam dengan langsung menyebutkan angka omzet fantastis di detik pertama.
-- tampilan: Terdapat teks kecil di bagian bawah (seperti catatan kaki ilustrasi) yang kontrasnya terlalu rendah dan hampir tidak terbaca.
-- tampilan: Beberapa frame terasa kosong di bagian bawah karena teks utama terpotong ke baris baru dengan jarak yang cukup jauh dari elemen visual.
-- kalimat: Kalimat transisi seperti 'mencapai' dan 'hitung modal.' berdiri sendiri tanpa konteks yang utuh jika penonton hanya melihat teks kilat tersebut.
-- kalimat: Daripada pusing cicilan Harbolnas 12.12, mending cari cuan!
-- kalimat: Banyak yang langsung belanja tanpa hitung modal.
-### 2026-12-10-a anggaran_503020 [None] hook:2 pembawaan:3 materi:2 tampilan:3 kalimat:4 alur:3
-- hook: Premis 'Kamu kayak Dinda, gaji Rp4 juta selalu habis?' terlalu generik dan klise, tidak menciptakan rasa penasaran atau taruhan tinggi bagi penonton.
-- hook: Visual frame awal hanya karakter flat statis dengan teks nominal gaji biasa yang kurang menghentikan jempol.
-- pembawaan: Gaya visual ilustrasi datar dan transisi angka terasa monoton tanpa dinamika visual yang menarik hingga akhir durasi.
-- materi: Materi aturan 50/30/20 murni edukasi normatif pemula, tidak ada fakta kontraintuitif maupun mekanisme mendalam bagi audiens teredukasi.
-- materi: Perhitungan setahun Rp9,6 juta hanya perkalian dasar (800 ribu x 12), tanpa memperhitungkan instrumen atau friksi riil seperti inflasi/biaya hidup.
-- tampilan: Porsi tengah frame memiliki ruang kosong gelap yang terlalu dominan, membuat tampilan tampak sepi dan membosankan.
-- tampilan: Pada frame 6, penempatan teks nominal 'Rp800 rb' menumpuk di tepi batas batang grafik tabungan.
-- kalimat: Kalimat 'Coba cara Dinda pakai aturan 50 30 20' terdengar seperti skrip template iklan edukasi yang kaku.
-- alur: Alur berjalan linear dan datar (masalah -> bagi pos -> total tahunan) tanpa ada belokan (twist) atau puncak pembahasan yang mengejutkan.
-- kalimat: Kamu kayak Dinda, gaji Rp4 juta selalu habis?
-- kalimat: Coba cara Dinda pakai aturan 50 30 20.
-- heuristik: terlalu padat angka (3): Coba cara Dinda pakai aturan **50 30 20**.
-### 2026-12-09-a harga_wajar [None] hook:3 pembawaan:4 materi:4 tampilan:3 kalimat:4 alur:4
-- hook: Pertanyaan 'Kamu pantau JPFA di Rp1.385?' kurang memberikan taruhan atau rasa penasaran yang kuat bagi penonton umum.
-- tampilan: Ukuran teks pada bagian bawah (seperti keterangan rumus dan disclaimer) terlalu kecil dan kontrasnya rendah sehingga sulit dibaca dengan cepat.
-- tampilan: Beberapa frame awal terasa kosong dan monoton secara visual karena hanya menampilkan teks harga tanpa elemen grafis pendukung.
-- kalimat: Kamu pantau JPFA di Rp1.385?
-- heuristik: terlalu padat angka (3): Laba **Rp288** kali PER **5**, hasilnya **Rp1.435**.

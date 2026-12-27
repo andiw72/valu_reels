@@ -9,10 +9,10 @@
  },
  "aturan_bursa": {
   "basis": 11,
-  "n": 1,
-  "views_median": 1419,
-  "tonton_median": 0.441,
-  "durasi_median": 37.6,
+  "n": 2,
+  "views_median": 1528.5,
+  "tonton_median": 0.43,
+  "durasi_median": 39.5,
   "kalimat": 11
  },
  "bedah_tunggal": {
@@ -40,18 +40,18 @@
  },
  "daging_matematika": {
   "basis": 12,
-  "n": 2,
-  "views_median": 1090.5,
-  "tonton_median": 0.356,
-  "durasi_median": 45.5,
+  "n": 3,
+  "views_median": 1939,
+  "tonton_median": 0.382,
+  "durasi_median": 58.6,
   "kalimat": 12
  },
  "daging_pajak": {
   "basis": 11,
-  "n": 1,
-  "views_median": 16489,
-  "tonton_median": 0.688,
-  "durasi_median": 33.5,
+  "n": 2,
+  "views_median": 12524.0,
+  "tonton_median": 0.529,
+  "durasi_median": 49.0,
   "kalimat": 11
  },
  "instrumen_volatil": {
