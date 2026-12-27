@@ -118,3 +118,10 @@ Uji sebelum push: `uji-reel` dengan `suara=uji`, kejelasan minimal 8/10, QA tanp
 2. Adegan boleh meminta gambar nyata lewat `nyata` (`jenis` foto atau klip, `cari`, `gaya`, `n`). Lihat frame hasilnya: tempat harus Indonesia bila naskahnya tentang
    Indonesia, tanpa wajah yang bisa dikenali, logo, atau uang asing. Gaya foto bergilir; tambah gaya baru bila satu gaya terlalu sering muncul.
 3. Topik baru yang memakai `nyata`: jalankan workflow `pilih-gambar`, lihat gambarnya, lalu kunci nomor Pixabay-nya lewat `pasti`.
+
+## Aturan boom: tugas utama riset harian adalah satu naskah yang kuat (pemilik 27 Des 2026)
+1. Bila `data/mode.json` = boom: tiap run menulis SATU topik tulisan tangan di `daging.py` (`penjelasan` + `naskah_tetap`), bukan beberapa yang setengah jadi. Mulai dari
+   situasi yang dikenal semua orang, satu temuan yang belum diketahui, sebabnya, dan orang yang akan dikirimi.
+2. Jalankan workflow `uji-naskah`. Belum lulus ruang naskah = perbaiki sesuai catatan juri sampai lulus; jangan menurunkan ambang supaya lulus.
+3. Masukkan ke `detak.ANTREAN` hanya setelah lulus. Stok yang sehat: 3 sampai 4 topik lulus di depan.
+4. Senin: workflow `patokan` (n=40) sekali untuk menambah reel akun lain yang dibedah, lalu baca `data/patokan.md`. Jangan mengejar angka reel valu.id.

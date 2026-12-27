@@ -710,3 +710,17 @@ Data `data/diagnosa.md` (16 Des 21:57 WIB) + `data/riwayat.jsonl`:
 - Uji pertama meloloskan foto keluarga dengan wajah anak dan klip hutan (nomor gambar tertukar di penilaian banyak gambar). Sejak itu tiap foto dan klip diperiksa lagi
   satu per satu (`video_ai._lolos`: wajah, anak, merek, tempat asing; ragu = ditolak), klip diperiksa dari empat frame. Gambar yang sudah ditinjau dikunci lewat `pasti`.
   Workflow `pilih-gambar` menampilkan pilihan gambar satu topik dalam beberapa menit tanpa merender.
+
+## 27 Des 2026 19:09 WIB — aturan "boom": satu reel per hari, naskah selesai sebelum render (pemilik)
+- Permintaan: satu reel per hari yang naskahnya sudah maksimal sebelum tayang, bukan diperbaiki setelahnya; tampilan, variasi, dan suara tetap; penilaian tidak
+  dari reel lama akun sendiri tetapi dari akun lain; siapkan jalan kembali.
+- `pipeline/meja.py`: calon naskah dinilai dua juri dengan delapan pertanyaan berbukti kutipan, diadu dengan gagasan reel akun lain, direvisi paling banyak tiga
+  putaran. Tidak lulus = tidak diproduksi. `kurasi.py` kini hanya menahan cacat berat pada video jadi.
+- `pipeline/patokan.py`: 33 akun, 1.414 reel (180 hari), views asli dibagi median akunnya; 206 reel >= 4x median. Sepasang reel meledak dan reel biasa dari akun
+  yang sama ditonton Gemini tanpa diberi tahu mana yang meledak. Batas panggilan Instagram per jam sempat habis (56 akun sekali jalan); sekarang daftar disimpan
+  14 hari dan alamat video diambil hanya untuk akun yang dibedah.
+- Studi luar: Trender, 231.626 reel (trndr.app, September 2026): pembuka situasi yang dikenali sekitar 25% di atas pembuka yang menjanjikan pelajaran. Adam Mosseri lewat Buffer
+  (Oktober 2026): lama ditonton, suka per jangkauan, kirim per jangkauan.
+- `belajar.playbook()` dan pilihan topik/gaya tidak lagi condong ke performa reel sendiri dalam mode ini.
+- Jalan kembali: `data/mode.json` lewat workflow `mode` (boom atau lama). Mode lama memakai `detak_lama.py`, kuota lama, dan penulis lama. Cadangan kode: commit b7c6a8c.
+- Bentuk 3D baru `lingkaran` (12 orang, uang berpindah), khusus topik contoh `arisan_terakhir`.
