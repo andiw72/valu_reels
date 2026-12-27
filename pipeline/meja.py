@@ -15,8 +15,10 @@ import time
 import gemini
 
 BATAS_DTK = 1500   # paling lama 25 menit per naskah: model gratis sering sibuk, sisanya dilanjutkan run berikutnya
-LULUS, WAJIB, MAKS_BUANG, REVISI = 7, ("pembuka", "dibalik", "temuan", "sebab"), 1, 3   # "dibalik" wajib sejak 27 Des 2026: ciri paling membedakan di patokan luar (85% lawan 44%, z +2,3)
+LULUS, WAJIB, MAKS_BUANG, REVISI = 7, ("pembuka", "dibalik", "sebab"), 1, 3   # "dibalik" wajib sejak 27 Des 2026: ciri paling membedakan di patokan luar (85% lawan 44%, z +2,3)
 AUC_MIN, ARENA_MIN = 0.65, 0.6
+# "temuan" tidak lagi wajib mayoritas (27 Des 2026): naskah dengan angka sama dinilai ya lalu tidak, dan di patokan luar ciri ini tidak membedakan reel
+# meledak (15% lawan 25%, z -0,6). Tetap dihitung di skor, dan minimal satu juri harus mengakuinya: naskah tanpa temuan sama sekali tetap ditolak.
 TANYA = {
     "pembuka": "kalimat pertama saja sudah membuat orang yang tidak kenal akun ini ingin tahu kelanjutannya, dan langsung bisa dimengerti",
     "dikenali": "di dua kalimat pertama ada situasi, benda, atau berita yang pernah dialami atau dilihat penonton sendiri",
@@ -82,7 +84,7 @@ def nilai(adegan, tanya=None, arena=None):
     cat += [f"kalimat {n} tidak menambah apa pun, hapus atau isi dengan hal baru: {K[n - 1]!r}" for n in buang]
     cat += [x for j in J for x in j["perbaikan"][:2]]
     a = arena(adegan) if arena else None
-    ok = skor >= LULUS and all(ya[k] for k in WAJIB) and len(buang) <= MAKS_BUANG
+    ok = skor >= LULUS and all(ya[k] for k in WAJIB) and any(j["ya"]["temuan"] for j in J) and len(buang) <= MAKS_BUANG
     if a and a.get("syarat") and a["peringkat"] < ARENA_MIN:
         ok = False; cat.insert(0, f"gagasannya kalah menarik dari reel akun lain (mengalahkan {a['peringkat']:.0%}): pertajam temuan dan alasan mengirimnya")
     return {"lulus": ok, "nilai": round(skor + ((a or {}).get("peringkat") or 0) - 0.5 * max(0, len(buang) - MAKS_BUANG), 2), "catatan": cat[:10], "juri": J, "arena": a, "ya": ya}
