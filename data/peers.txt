@@ -1,19 +1,59 @@
-# Akun keuangan Indonesia untuk riset hook dan format (Business Discovery hanya membaca akun bisnis/kreator publik).
+# Akun untuk patokan luar (Business Discovery hanya membaca akun bisnis/kreator publik; nama yang salah atau tertutup dilewati).
+# Keuangan, saham, bisnis, ekonomi Indonesia
 finansialku_com
 zapfinance
-jouska_id
 andhika.diskartes
 finfolkmoney
-bukanduitorangtua
-mamak_naziha
-cobapahamduit
 typemotion.id
-# rujukan pemilik 10 Des 2026 (pola viral lintas niche)
+timothyronaldd
+raymondchins
+kasisolusi
+ngomonginuang
+ternakuang
+bigalphaid
+sahamtalk
+stockbit
+bibit.id
+pritaghozie
+melvin_mumpuni
+reinerrahardja
+dosendeso
+jsxproid
+vanesgd
+financeforindonesia
+mamaber.uang
+adrianmaulana
+leonhartono
+felicia.tjiasaka
+fellexandro
+cnbcindonesia
+bisniscom
+kontannews
+katadatacoid
+goodstats.id
+bloombergtechnoz
+narasinewsroom
+digitalministry.id
+afutami
+usaharealistis
+# Penjelas lintas niche (rujukan pemilik 10 Des 2026)
 cedapcedup
 papaghufron
-usaharealistis
 harinesia.id
-el.pasar91
 pockethero.app
 argusterminal
 bukancumaposting
+# Keuangan luar negeri
+humphreytalks
+yourrichbff
+herfirst100k
+nischa.me
+personalfinanceclub
+erikakullberg
+morningbrew
+finimize
+visualcap
+marktilbury
+austinhankwitz
+moneywithkatie
+wealthsimple

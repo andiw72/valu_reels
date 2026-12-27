@@ -1,0 +1,36 @@
+name: patokan
+# Patokan luar: bedah reel meledak vs reel biasa dari akun lain (pipeline/patokan.py). Dipicu detak lewat workflow belajar tiap Senin, atau manual.
+on:
+  workflow_dispatch:
+    inputs:
+      n:
+        description: "Paling banyak berapa reel ditonton pada run ini (0 = hanya kumpulkan daftar)"
+        default: "30"
+permissions:
+  contents: write
+concurrency:
+  group: patokan
+jobs:
+  patokan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      IG_TOKEN: ${{ secrets.IG_TOKEN }}
+      ARSIP_TOKEN: ${{ secrets.ARSIP_TOKEN }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      N: ${{ inputs.n }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+      - name: Kumpul dan bedah
+        run: |
+          case "$N" in ''|*[!0-9]*) echo "n harus angka"; exit 1;; esac
+          if [ "$N" = 0 ]; then python3 pipeline/patokan.py kumpul; else python3 pipeline/patokan.py bedah "$N"; python3 pipeline/patokan.py arena; fi
+      - name: Simpan
+        if: always()
+        run: |
+          git config user.name valu-reels-bot; git config user.email actions@users.noreply.github.com
+          git add data/patokan* && git commit -q -m "patokan: $(date -u +%F)" || exit 0
+          git pull -q --rebase && git push -q
