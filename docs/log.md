@@ -724,3 +724,13 @@ Data `data/diagnosa.md` (16 Des 21:57 WIB) + `data/riwayat.jsonl`:
 - `belajar.playbook()` dan pilihan topik/gaya tidak lagi condong ke performa reel sendiri dalam mode ini.
 - Jalan kembali: `data/mode.json` lewat workflow `mode` (boom atau lama). Mode lama memakai `detak_lama.py`, kuota lama, dan penulis lama. Cadangan kode: commit b7c6a8c.
 - Bentuk 3D baru `lingkaran` (12 orang, uang berpindah), khusus topik contoh `arisan_terakhir`.
+
+## 27 Des 2026 malam: ruang naskah dikalibrasi, reel contoh jatuh_80
+- Patokan luar: 29 reel akun lain ditonton (13 meledak >= 4x median, 16 biasa, 18 akun). Membalik dugaan umum 85% lawan 44% (z +2,3), memancing emosi jelas 62% lawan 25%
+  (z +2,0), pembuka berupa pertanyaan 15% lawan 50% (z -2,0). Sampel kecil dan banyak ciri diuji sekaligus: petunjuk, bukan bukti. AUC arena 0,61 (< 0,65): dicatat, tidak memblokir.
+- meja.py: tiga juri suara terbanyak; wajib = pembuka, dibalik, sebab; `temuan` dihitung dan minimal satu juri harus mengakui (sebelumnya wajib semua juri; jawabannya berubah
+  untuk naskah dengan angka sama dan cirinya tidak membedakan di patokan luar); batas kalimat lemah 15% panjang naskah; naskah tulisan tangan tidak ditulis ulang Gemini.
+- arisan_terakhir v1 sampai v3 ditolak dan tidak dipakai (temuan lemah). jatuh_80 lulus di percobaan ke-8 dengan 7 dari 8; `menahan` belum terpenuhi.
+- hitung_jatuh80.py + workflow `hitung`: hitungan data sendiri. 914 saham terbaca, 618 pernah jatuh 80%, 316 kemudian tinggal separuh lagi; lebih dulu 2x lipat 291, separuh 258.
+- Reel contoh 2026-12-27-c1: draf, tidak masuk antrean, belum diposting; menunggu keputusan pemilik.
+- Saklar `mode` membatalkan detak yang menunggu juga; detak memakai main.
