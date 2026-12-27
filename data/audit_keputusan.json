@@ -17,8 +17,14 @@
   "Pastikan tidak ada teks latar transparan yang bertumpuk dengan teks utama agar tetap bersih dibaca."
  ],
  "larang": {
-  "tempo": [
-   1.08
+  "struktur": [
+   "kerangka"
+  ],
+  "pembuka": [
+   "angka"
+  ],
+  "penutup": [
+   "tanya"
   ],
   "visual": [
    "clay"
@@ -51,7 +57,8 @@
  },
  "n_korelasi": 44,
  "variasi": [
-  "tempo: '1.08' dipakai 7/14 reel terakhir",
-  "tempo: '1.08' 3 reel berturut-turut"
+  "struktur: 'kerangka' dipakai 7/14 reel terakhir",
+  "pembuka: 'angka' dipakai 4/8 reel terakhir",
+  "penutup: 'tanya' dipakai 4/8 reel terakhir"
  ]
 }
