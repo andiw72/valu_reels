@@ -6,7 +6,6 @@
   "Pertahankan format penjelasan berbasis data matematis yang kontraintuitif seperti ini untuk menjaga retensi penonton."
  ],
  "backlog_visual_audio": [
-  "Hindari menampilkan kartu grafis angka yang sama di beberapa frame berurutan agar alur visual terasa terus bergerak maju.",
   "Pastikan posisi teks subtitle selalu berada di area aman (safe zone) dan kontras dengan latar belakang agar tidak terpotong.",
   "Jaga jarak teks subtitle bawah agar tidak terlalu mepet dengan batas bawah layar Reels.",
   "Tampilkan grafik data pasar atau visualisasi perbandingan alih-alih mempertahankan latar karakter statis sepanjang video.",
@@ -15,7 +14,8 @@
   "Pastikan tidak ada teks latar transparan yang bertumpuk dengan teks utama agar tetap bersih dibaca.",
   "Gunakan visualisasi data progresif yang konsisten untuk memperjelas konsep matematika keuangan yang kompleks.",
   "Gunakan latar musik yang bernada netral atau sedikit serius untuk topik kerugian matematika investasi.",
-  "Pastikan visual angka perbandingan utama (seperti selisih 97%) dibuat lebih kontras dan menonjol agar langsung terbaca."
+  "Pastikan visual angka perbandingan utama (seperti selisih 97%) dibuat lebih kontras dan menonjol agar langsung terbaca.",
+  "Atur hierarki tata letak agar kartu informasi atau teks pop-up tidak menutupi wajah atau badan karakter utama."
  ],
  "larang": {
   "struktur": [
@@ -38,26 +38,26 @@
   "materi"
  ],
  "skor_rata": {
-  "hook": 3.6,
-  "pembawaan": 3.9,
-  "materi": 3.8,
-  "tampilan": 3.35,
-  "kalimat": 3.95,
-  "alur": 3.85
+  "hook": 3.7,
+  "pembawaan": 4,
+  "materi": 3.9,
+  "tampilan": 3.4,
+  "kalimat": 4.05,
+  "alur": 3.95
  },
  "korelasi_views": {
-  "lufs": 0.08,
+  "lufs": 0.09,
   "asr": null,
-  "durasi": -0.05,
+  "durasi": -0.03,
   "avg_watch": 0.55,
-  "hook": 0.3,
-  "pembawaan": 0.42,
+  "hook": 0.31,
+  "pembawaan": 0.43,
   "materi": 0.36,
   "tampilan": 0.49,
   "kalimat": 0.42,
   "alur": 0.43
  },
- "n_korelasi": 48,
+ "n_korelasi": 49,
  "variasi": [
   "struktur: 'kerangka' dipakai 9/14 reel terakhir",
   "penutup: 'tanya' dipakai 4/6 reel terakhir",

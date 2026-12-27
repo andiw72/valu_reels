@@ -1,6 +1,6 @@
 # Audit ideal reel (pipeline/audit.py)
 
-Reel teraudit: 57. Skor rata-rata 20 terakhir (1-5): hook 3.6, pembawaan 3.9, materi 3.8, tampilan 3.35, kalimat 3.95, alur 3.85
+Reel teraudit: 58. Skor rata-rata 20 terakhir (1-5): hook 3.7, pembawaan 4, materi 3.9, tampilan 3.4, kalimat 4.05, alur 3.95
 Prioritas perbaikan: tampilan, hook, materi
 
 ## Keputusan yang dipasang otomatis
@@ -8,7 +8,6 @@ Prioritas perbaikan: tampilan, hook, materi
 - Dijeda dari pilihan: {"struktur": ["kerangka"], "penutup": ["tanya"], "belokan": ["anggapan_terbalik"], "visual": ["sinema3d", "clay"]}
 
 ## Backlog visual/audio (dikerjakan riset harian)
-- Hindari menampilkan kartu grafis angka yang sama di beberapa frame berurutan agar alur visual terasa terus bergerak maju.
 - Pastikan posisi teks subtitle selalu berada di area aman (safe zone) dan kontras dengan latar belakang agar tidak terpotong.
 - Jaga jarak teks subtitle bawah agar tidak terlalu mepet dengan batas bawah layar Reels.
 - Tampilkan grafik data pasar atau visualisasi perbandingan alih-alih mempertahankan latar karakter statis sepanjang video.
@@ -18,6 +17,7 @@ Prioritas perbaikan: tampilan, hook, materi
 - Gunakan visualisasi data progresif yang konsisten untuk memperjelas konsep matematika keuangan yang kompleks.
 - Gunakan latar musik yang bernada netral atau sedikit serius untuk topik kerugian matematika investasi.
 - Pastikan visual angka perbandingan utama (seperti selisih 97%) dibuat lebih kontras dan menonjol agar langsung terbaca.
+- Atur hierarki tata letak agar kartu informasi atau teks pop-up tidak menutupi wajah atau badan karakter utama.
 
 ## Variasi
 - struktur: 'kerangka' dipakai 9/14 reel terakhir
@@ -26,18 +26,21 @@ Prioritas perbaikan: tampilan, hook, materi
 - visual: 'sinema3d' dipakai 7/14 reel terakhir
 - kategori: 'simulasi' dipakai 7/14 reel terakhir
 
-## QC dan skor vs views (Spearman, n=48)
-- lufs: 0.08
-- durasi: -0.05
+## QC dan skor vs views (Spearman, n=49)
+- lufs: 0.09
+- durasi: -0.03
 - avg_watch: 0.55
-- hook: 0.3
-- pembawaan: 0.42
+- hook: 0.31
+- pembawaan: 0.43
 - materi: 0.36
 - tampilan: 0.49
 - kalimat: 0.42
 - alur: 0.43
 
 ## Temuan per reel (terbaru dulu)
+### 2026-12-27-v1 juara_judol [sinema3d] hook:5 pembawaan:5 materi:5 tampilan:4 kalimat:5 alur:5
+- tampilan: Ada beberapa teks di bagian bawah yang agak terlalu dekat dengan batas aman layar.
+- tampilan: Visual ilustrasi kerumunan pada adegan perbandingan proporsi agak kecil dan kurang tajam.
 ### 2026-12-27-a gocap_hilang [tangga] hook:5 pembawaan:5 materi:5 tampilan:5 kalimat:5 alur:5
 - heuristik: terlalu padat angka (3): Kalau kamu punya saham **Rp2**, turun **Rp1** langsung amblas **50%** sehari.
 - heuristik: terlalu padat angka (3): Modal minimal **1 lot** sekarang cuma **Rp100**, dulu **Rp5.000**.
@@ -162,15 +165,3 @@ Prioritas perbaikan: tampilan, hook, materi
 - alur: Alur dari simulasi angka ke poin-poin biaya di akhir agak melompat dari narasi kuantitatif ke kualitatif.
 - kalimat: Bunga majemuk justru berbalik merugikan uangmu.
 - CACAT TAMPILAN BERAT
-### 2026-12-21-r9 berita_aksi [terminal] hook:3 pembawaan:4 materi:2 tampilan:3 kalimat:2 alur:2
-- hook: Kalimat 'Nilai Rp1,1 T ini bikin kaget' terlalu generik dan tidak memberikan konteks mengapa penonton harus peduli.
-- hook: Tidak ada taruhan atau urgensi yang jelas di 3 detik pertama untuk menahan penonton.
-- materi: Terlalu banyak pengulangan angka (Rp1,1 T dan Rp1,2 T) tanpa penjelasan mendalam mengenai implikasi strategis bagi investor.
-- materi: Tidak ada 'insight' atau analisis berlawanan intuisi; hanya penyampaian data mentah yang bisa dibaca di berita.
-- kalimat: Penggunaan kata 'SMA' dan 'Metaside' tanpa penjelasan konteks membuat penonton awam bingung.
-- kalimat: Kalimat 'Aku mau bongkar dampaknya untuk dompet' tidak terbukti di akhir video karena tidak ada penjelasan dampak ke dompet penonton.
-- alur: Narasi terasa melompat-lompat antara angka akuisisi dan kepemilikan saham tanpa transisi logika yang mulus.
-- alur: Penutup tidak menjawab hook; tidak ada kesimpulan yang memberikan nilai tambah bagi penonton.
-- kalimat: Aku mau bongkar dampaknya untuk dompet.
-- kalimat: Saham Metaside pada SMA 100 persen dikuasai.
-- kalimat: Artinya uang tunai ini sangat besar.
