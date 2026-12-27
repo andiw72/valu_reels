@@ -57,6 +57,9 @@ ANTREAN = [
     ("x2", "asing_jual", {"visual": "sinema3d"}),
     # riset harian 27 Des 2026: surat pernyataan omzet marketplace wajib dikirim lagi tiap awal tahun pajak (PMK 37/2025 Pasal 6 ayat 5a), tayang sebelum Januari
     ("x3", "pajak_marketplace", {"visual": "sinema3d"}),
+    # riset harian 28 Des 2026: lulus meja 8,88 (juri 8/8/8) dan paham 8/10. TBP LPS 4,25%/6,5% berlaku s.d. 31 Jan 2027: wajib tayang sebelum itu,
+    # setelahnya cek ulang angka TBP periode baru sebelum produksi.
+    ("x4", "bunga_lps", {"visual": "sinema3d"}),
 ]
 # draf untuk direvisi pemilik (tidak diposting): workflow uji-reel suara Gemini, hasil di prerelease uji-*
 UJI = [("2026-12-13", 15, 30, {"topik": "berita_makro", "suara": "asli", "voxel": "0",

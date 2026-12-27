@@ -45,3 +45,6 @@ Tiap baris satu inovasi yang dipasang (tanggal, jenis, nama, tempat, status). Ri
 | 2026-12-26 | topik daging_mat | `asing_jual`: net sell asing Rp106 T dari sisi pembeli (alur `sisi_lain`, pertama kali), bentuk potong 1.601 = 1.496 + 106 | pipeline/daging.py, detak.ANTREAN x2 | dipasang, uji-naskah + uji-reel |
 - Lanjutan pelabuhan: kapal kontainer lewat di latar saat adegan arus uang; kabut laut tipis bergerak; kontainer diangkat derek saat angka berpindah.
 - Lanjutan tebak: hitung mundur bunyi tik pelan di jendela tebak (suara.mix); jendela kedua untuk reel > 50 dtk bila data mendukung.
+| 2026-12-28 | topik daging_aturan (aturan boom: satu naskah kuat) | `bunga_lps`: bunga di atas TBP LPS melepas jaminan seluruh simpanan; alur `tabrakan`; tanda bahan baru `angka_pasti` (batas resmi tidak dibulatkan) | pipeline/daging.py, pipeline/angka.py, pipeline/aturan.py, detak.ANTREAN x4 | lulus uji-naskah (meja 8,88) |
+- Lanjutan bunga_lps: TBP periode Februari 2027 (cek lps.go.id akhir Januari); valas 2% untuk deposito dolar; BPR syariah (bagi hasil) memakai batas yang sama.
+- Inovasi Senin (dunia gerak) tidak dikerjakan run ini: aturan boom mendahulukan satu naskah yang lulus.

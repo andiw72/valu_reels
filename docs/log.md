@@ -734,3 +734,17 @@ Data `data/diagnosa.md` (16 Des 21:57 WIB) + `data/riwayat.jsonl`:
 - hitung_jatuh80.py + workflow `hitung`: hitungan data sendiri. 914 saham terbaca, 618 pernah jatuh 80%, 316 kemudian tinggal separuh lagi; lebih dulu 2x lipat 291, separuh 258.
 - Reel contoh 2026-12-27-c1: draf, tidak masuk antrean, dijadwalkan tayang 28 Des 18:40 atas permintaan pemilik (daftar TERBIT).
 - Saklar `mode` membatalkan detak yang menunggu juga; detak memakai main.
+
+## 28 Des 2026 — riset harian: topik bunga_lps, angka resmi tidak dibulatkan
+- Data akun 7 hari (Windsor.ai, insight IG): BMRI harga wajar 13.861 views (147 simpan, tonton rata-rata 29 dtk) jauh di atas reel lain (1.151-2.049).
+  Sesuai aturan boom, angka akun sendiri hanya dicatat, tidak dikejar. Patokan luar diperbarui (workflow `patokan` n=40): 21 meledak lawan 26 biasa;
+  pembuka berupa pertanyaan 24% lawan 58% (z -2,3), memancing emosi +1,8, membalik dugaan +1,4 (melemah dari +2,3 setelah sampel bertambah).
+- Topik baru `bunga_lps` (daging_aturan, alur `tabrakan`, paling lama tidak dipakai): bunga simpanan di atas tingkat bunga penjaminan LPS membuat seluruh
+  simpanan, pokok dan bunga, tidak dijamin. TBP 1 Des 2026-31 Jan 2027: bank umum 4,25%, BPR 6,5% (lps.go.id; ANTARA, Kompas, Bisnis 30 Nov 2026).
+  Aturan tidak layak bayar dan cashback dihitung bunga: PLPS 1/2023, FAQ lps.go.id. 20 BPR/BPRS dicabut izinnya sepanjang 2026 s.d. 18 Des (CNBC Indonesia
+  25 Des, Literasi Hukum 27 Des; 19 per 17 Des di Warta Ekonomi, Herald). Contoh Rp100 juta bunga 7% di BPR: tambahan Rp500.000 setahun = hitungan sendiri.
+- Galat ditemukan: `angka.bulatkan_bahan` membulatkan persen >= 1 ke bilangan bulat (4,25% jadi 4%, 6,5% jadi 7%), sehingga batas resmi tertulis salah.
+  Ditambah tanda `angka_pasti` per topik (bahan tidak dibulatkan); dipakai bunga_lps.
+- uji-naskah: v1 gagal validasi angka (galat di atas); v2 meja 7,97, pembuka belum; v3 (pembuka langsung kerugian, kalimat pengisi dan cashback dibuang)
+  LULUS 8,88, juri 8/8/8, paham 8/10. Masuk `detak.ANTREAN` x4; wajib tayang sebelum 31 Jan 2027 (TBP periode baru bisa berbeda).
+- Jenuh `segar`: bentuk `runtuh` 44% dan visual sinema3d 80%. bunga_lps memakai retakan, menara, gerbang, timbangan, tabung (tanpa runtuh).
