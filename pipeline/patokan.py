@@ -50,6 +50,35 @@ def _tulis(f, d):
     json.dump(d, open(f, "w"), ensure_ascii=False, indent=1)
 
 
+def _batas(e):
+    return "request limit reached" in str(e)
+
+
+def _daftar(maks_umur=14):
+    """Daftar tersimpan bila masih segar: 56 akun menghabiskan jatah panggilan Instagram per jam, yang juga dipakai untuk posting dan balasan komentar."""
+    try:
+        d = json.load(open(F_REEL))
+    except (OSError, ValueError):
+        return None
+    return d["reel"] if d.get("reel") and (dt.date.today() - dt.date.fromisoformat(d["waktu"])).days <= maks_umur else None
+
+
+def _isi_url(P):
+    """Alamat video berlaku singkat, jadi diambil ulang hanya untuk akun yang akan dibedah."""
+    import ig
+    me = ig.IG_USER_ID if ig.jenis() == "fb" else ig.akun()["user_id"]; url = {}
+    for u in dict.fromkeys(r["akun"] for r in P):
+        try:
+            d = ig._req("GET", me, {"fields": f"business_discovery.username({u}){{media.limit(100){{permalink,media_url}}}}"})["business_discovery"]
+        except Exception as e:  # noqa: BLE001
+            print("[url] lewat", u, str(e)[:120], flush=True)
+            if _batas(e):
+                break
+            continue
+        url.update({m["permalink"].rstrip("/").split("/")[-1]: m.get("media_url") for m in (d.get("media") or {}).get("data", [])})
+    return [{**r, "url": url[r["id"]]} for r in P if url.get(r["id"])]
+
+
 def kumpul():
     import ig
     me = ig.IG_USER_ID if ig.jenis() == "fb" else ig.akun()["user_id"]
@@ -60,9 +89,12 @@ def kumpul():
             try:
                 d = ig._req("GET", me, {"fields": f"business_discovery.username({u}){{followers_count,media.limit(100){{{bidang}}}}}"})["business_discovery"]; break
             except Exception as e:  # noqa: BLE001
-                g = str(e)[:140]
+                g = str(e)[:240]
         if d is None:
-            print("lewat", u, g, flush=True); continue
+            print("lewat", u, g, flush=True)
+            if _batas(g):
+                break
+            continue
         R = [m for m in (d.get("media") or {}).get("data", []) if m.get("media_product_type") == "REELS" and str(m.get("timestamp")) >= batas]
         # reel < 4 hari belum selesai menyebar
         R = [m for m in R if str(m["timestamp"]) <= (dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=4)).isoformat()]
@@ -76,8 +108,10 @@ def kumpul():
             out.append({"id": m["permalink"].rstrip("/").split("/")[-1], "akun": u, "link": m["permalink"], "tgl": m["timestamp"][:10], "kali": round(n(m) / max(1, med), 2), "nilai": n(m),
                         "judul": cap.split("\n")[0][:140], "buang": any(b in cap.lower() for b in BUANG), "url": m.get("media_url")})
     print(f"{len(akun)} akun, {len(out)} reel, meledak {sum(r['kali'] >= MELEDAK and not r['buang'] for r in out)}", flush=True)
-    _tulis(F_REEL, {"waktu": dt.date.today().isoformat(), "akun": akun, "reel": [{k: v for k, v in r.items() if k != "url"} for r in out]})
-    return out
+    lama = json.load(open(F_REEL)) if os.path.exists(F_REEL) else {"akun": {}, "reel": []}  # akun yang tidak sempat terbaca memakai catatan lama
+    sisa = [r for r in lama["reel"] if r["akun"] not in akun]; akun = {**{k: v for k, v in lama["akun"].items() if k not in akun}, **akun}
+    _tulis(F_REEL, {"waktu": dt.date.today().isoformat(), "akun": akun, "reel": [{k: v for k, v in r.items() if k != "url"} for r in out] + sisa})
+    return out + sisa
 
 
 def _bedah_jsonl():
@@ -88,7 +122,7 @@ def pasangan(R, sudah, n, rng):
     """Reel meledak dan reel biasa seimbang, paling banyak 3 pasang per akun supaya satu akun tidak menguasai hasil."""
     ak = {}
     for r in R:
-        if r.get("url") and not r["buang"] and r["id"] not in sudah:
+        if not r["buang"] and r["id"] not in sudah:
             ak.setdefault(r["akun"], {"m": [], "b": []})
             j = "m" if r["kali"] >= MELEDAK and r["nilai"] >= 300 else "b" if BIASA[0] <= r["kali"] <= BIASA[1] else None
             if j:
@@ -139,8 +173,8 @@ def _tonton(url):
 
 
 def bedah(n=30, R=None):
-    R = R or kumpul(); L = _bedah_jsonl(); gagal = 0
-    for r in pasangan(R, {x["id"] for x in L}, n, random.Random(dt.date.today().toordinal())):
+    R = R or _daftar() or kumpul(); L = _bedah_jsonl(); gagal = 0
+    for r in _isi_url(pasangan(R, {x["id"] for x in L}, n, random.Random(dt.date.today().toordinal()))):
         try:
             h = _tonton(r["url"])
         except Exception as e:  # noqa: BLE001
