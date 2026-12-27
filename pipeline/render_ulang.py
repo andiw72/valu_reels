@@ -6,6 +6,7 @@ import json
 import os
 import subprocess
 import sys
+from datetime import datetime, timedelta, timezone
 
 import produksi
 import qa
@@ -31,7 +32,14 @@ if baru:
     import sinema3d
     riw = [r for r in belajar.riwayat() if r.get("id") != rid]
     bahan = {"judul": meta.get("judul_cover") or meta["topik"], "adegan": spec["scenes"]}
+    for a, x in zip(spec["scenes"], (spec.get("data3d") or {}).get("adegan") or []):
+        if x.get("bentuk") not in ("panel", "lempeng"):  # pertahankan rancangan lama; rencana() hanya mengganti bentuk yang jenuh
+            a["s3d"] = {k: x[k] for k in ("suasana", "bentuk", "bahan", "arah") if k in x}
+        else:
+            a["s3d"] = {"suasana": x.get("suasana")}
     pg = arah if arah else sinema3d.rencana(bahan, meta["naskah"], zlib.crc32(rid.encode()) % 100000, riw)
+    for a in spec["scenes"]:
+        a.pop("s3d", None)
     for k in ("clay", "sinema", "klip", "papan", "latar", "gaya2d", "panggung"):
         spec.pop(k, None)
     spec["data3d"] = pg; meta["sinema3d"] = sinema3d.ringkas(pg); meta.setdefault("pembawaan", {})["visual"] = "sinema3d"
@@ -51,5 +59,5 @@ if baru:
     for i, l in enumerate(L):
         r = json.loads(l) if l.strip() else {}
         if r.get("id") == rid:
-            r["sinema3d"] = meta["sinema3d"]; r.setdefault("pembawaan", {})["visual"] = "sinema3d"; L[i] = json.dumps(r, ensure_ascii=False)
+            r["sinema3d"] = meta["sinema3d"]; r["disegarkan"] = str(datetime.now(timezone(timedelta(hours=7))).date()); r.setdefault("pembawaan", {})["visual"] = "sinema3d"; L[i] = json.dumps(r, ensure_ascii=False)
     open(f, "w").write("\n".join(L) + "\n")

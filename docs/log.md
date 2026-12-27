@@ -693,3 +693,6 @@ Data `data/diagnosa.md` (16 Des 21:57 WIB) + `data/riwayat.jsonl`:
   "Rp500 juta" yang sudah disebut sebelumnya, jadi `tebakJendela` kini hanya memilih angka yang baru pertama kali diucapkan, dan layar jelas tepat saat kata
   angkanya muncul (still lokal ara_arb_2027: tebak sebelum "30%"). Cuplikan pembuka ditolak (7/10); satu cuplikan celengan dipukul palu diterima (8/10) di adegan
   puncak, klise yang perlu dipantau di `video_ai.sutradara`.
+- 27 Des 2026 10:39 WIB (pemilik): reel ARB 2027 tayang dengan panah merah padahal `panah` sudah dilaporkan jenuh. Sebab: pengecekan hanya saat reel dibuat,
+  drafnya dirender 25 Des. Sekarang bentuk yang tampil di >= 50% dari 6 reel 3D terakhir dilarang (juga untuk arahan `s3d`), dan `detak` merender ulang draf
+  antrean yang memakainya sebelum tayang (`segar.perlu_disegarkan`, suara tetap, tanpa kuota TTS).

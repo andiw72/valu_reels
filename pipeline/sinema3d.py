@@ -103,6 +103,7 @@ def rencana(bahan, narasi, seed, riwayat=None):
     rng = random.Random(seed * 17 + zlib.crc32(judul.encode()))
     lama = [r["sinema3d"] for r in (riwayat or []) if isinstance(r.get("sinema3d"), dict)][-3:]
     awal = {x.get("awal") for x in lama[-2:]}; terakhir = set((lama[-1].get("bentuk") if lama else None) or []); pakai = segar.bentuk_terpakai(riwayat)
+    jenuh = segar.bentuk_jenuh(riwayat) | segar.bentuk_jenuh(riwayat, hanya_terbit=True)
     out, sudah, lalu = [], [], None; kam = rng.randrange(4)
     for i, a in enumerate(bahan["adegan"][:len(narasi)]):
         d = a.get("data") or {}; t = _teks(narasi[i]); s = _suasana(i, narasi, judul, lalu, awal, rng, [q["suasana"] for q in out]); lalu = s
@@ -118,7 +119,7 @@ def rencana(bahan, narasi, seed, riwayat=None):
                 calon = ["undakan", "garis", "tabung", "menara"]
             elif 3 <= n <= 4:
                 calon = (["garis"] if sum(bool(re.search(URUT_WAKTU, str(r.get("label", "")).lower())) for r in rows) >= n - 1 and "cara" not in label else []) + ["menara", "gunung", "tabung", "rebah"]
-            rng.shuffle(calon)
+            rng.shuffle(calon); calon = [c for c in calon if c not in jenuh] or calon
             baru = [c for c in calon if c not in sudah and c not in terakhir] or [c for c in calon if c not in sudah] or calon
             x["bentuk"] = segar.terlama(baru, pakai) if baru else "panel"  # yang paling lama tidak tayang
         elif a["tpl"] == "daftar":
@@ -126,10 +127,10 @@ def rencana(bahan, narasi, seed, riwayat=None):
         elif a["tpl"] == "hook":
             isi = t + " " + _teks([str(d.get(k) or "") for k in ("kicker", "big", "sub")]); tu, na = len(re.findall(TURUN, isi)), len(re.findall(NAIK, isi))
             x["arah"] = -1 if tu >= na else 1
-            x["bentuk"] = _pembuka(isi, sudah, pakai, rng)
+            x["bentuk"] = _pembuka(isi, sudah + list(jenuh), pakai, rng)
         arahan = dict(a.get("s3d") or {})
-        if segar.khusus_dilarang(arahan.get("bentuk"), bahan.get("topik"), riwayat):
-            arahan.pop("bentuk")  # adegan khusus cerita lain: jangan jadi template
+        if arahan.get("bentuk") in jenuh or segar.khusus_dilarang(arahan.get("bentuk"), bahan.get("topik"), riwayat):
+            arahan.pop("bentuk")  # jenuh, atau adegan khusus cerita lain: jangan jadi template
         x.update(arahan)  # arahan tulisan tangan dari topik (bentuk khusus cerita itu)
         lalu = x["suasana"]; sudah.append(x["bentuk"]); out.append(x)
     v = {"adegan": out}

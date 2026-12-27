@@ -244,9 +244,18 @@ def antrean(now):
         if gagal < 2 and (not akhir or now - akhir >= dt.timedelta(minutes=60) or runs[0].get("conclusion") == "success"):
             q, t, kw = belum[0]
             picu("produksi.yml", {"slot": q, "topik": t, "posting": "false", **kw})
+    # draf lama yang bentuk 3D-nya sudah jenuh di reel terbit dirender ulang (suara tetap) sebelum boleh tayang (pemilik 27 Des 2026)
+    import segar
+    runs_u, sibuk_u = _jalan("render-ulang.yml"); hari = now.date().isoformat(); drafs = {v[1] for v in st.values() if v[0] == "draft"}
+    gagal_u = sum(1 for r in runs_u if r.get("conclusion") == "failure" and dt.datetime.fromisoformat(r["created_at"].replace("Z", "+00:00")).astimezone(WIB).date() == now.date())
+    usang = [r["id"] for r in segar.unik(riw) if r.get("id") in drafs and segar.perlu_disegarkan(r, riw, hari)]
+    if usang and gagal_u < 2 and not sibuk_u:
+        picu("render-ulang.yml", {"id": usang[0], "gaya": "sinema3d"}); sibuk_u = True
+    if gagal_u >= 2:
+        usang = []  # render ulang gagal dua kali hari ini: jangan menahan jadwal tayang
     # terbit: berurutan; item pertama yang belum terbit harus sudah jadi draf
     berikut = next((q for q, *_ in ANTREAN if st[q][0] != "terbit"), None)
-    if berikut and st[berikut][0] == "draft" and boleh_tayang(now):
+    if berikut and st[berikut][0] == "draft" and boleh_tayang(now) and st[berikut][1] not in usang and not sibuk_u:
         akhir_t = terbit_terakhir()
         _, sibuk_t = _jalan("terbit-rilis.yml")
         q_hari = sum(1 for r in riw if r.get("terbit") and str(r.get("id", "")).rsplit("-", 1)[-1] in {x[0] for x in ANTREAN}

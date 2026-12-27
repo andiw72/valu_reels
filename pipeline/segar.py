@@ -35,6 +35,7 @@ WUJUD = {
 ALUR_JENIS = {"bedah": ("tabrakan", "tebakan", "penyelidikan"),   # urutan kartunya tetap
               "berita": ("tabrakan", "tebakan", "mundur")}        # tanpa tokoh contoh atau motif yang bisa dikarang
 KHUSUS = {"kereta"}     # adegan buatan khusus satu cerita: topik lain tidak memakainya lagi
+KELUARGA = {"dua_arah": "panah"}  # beda kode, di mata penonton sama: dihitung dan dilarang bersama
 JEDA_KHUSUS = 40        # reel
 JENUH = 0.4             # satu nilai mengisi >= 40% dari 10 reel terakhir = jenuh
 
@@ -61,6 +62,25 @@ def pilih_alur(riwayat, rng, jenis="", tetap=None):
 
 def bentuk_terpakai(riwayat):
     return [b for r in riwayat or [] if isinstance(r.get("sinema3d"), dict) for b in r["sinema3d"].get("bentuk") or []]
+
+
+def bentuk_jenuh(riwayat, hanya_terbit=False, n=6):
+    """Bentuk yang tampil di separuh atau lebih dari n reel 3D terakhir. Dilarang dipakai, termasuk oleh arahan tulisan tangan.
+    27 Des 2026 (pemilik): `panah` sudah dilaporkan jenuh tetapi draf lama tetap tayang memakainya. Laporan saja tidak cukup."""
+    r = [x for x in unik(riwayat or []) if isinstance(x.get("sinema3d"), dict) and (not hanya_terbit or x.get("terbit"))]
+    if hanya_terbit:
+        r.sort(key=lambda x: x["terbit"])
+    r = r[-n:]
+    c = collections.Counter(b for x in r for b in {KELUARGA.get(b, b) for b in x["sinema3d"].get("bentuk") or []})
+    out = {b for b, j in c.items() if len(r) >= 3 and j / len(r) >= 0.5}
+    return out | {a for a, induk in KELUARGA.items() if induk in out}
+
+
+def perlu_disegarkan(rec, riwayat, hari):
+    """True bila draf memakai bentuk yang sudah jenuh di reel TERBIT; paling banyak sekali per hari per draf."""
+    if not isinstance(rec.get("sinema3d"), dict) or rec.get("disegarkan") == hari:
+        return False
+    return bool(set(rec["sinema3d"].get("bentuk") or []) & bentuk_jenuh([r for r in riwayat if r.get("id") != rec.get("id")], hanya_terbit=True))
 
 
 def khusus_dilarang(bentuk, topik, riwayat):
