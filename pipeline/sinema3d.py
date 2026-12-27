@@ -172,6 +172,10 @@ def peristiwa(v, bahan, timing):
             t = c[1]["at"] if len(c) > 1 else timing[i]["dur"] * 0.5; out += [(i, t + q * 0.12 + 0.3, "tuk") for q in range(0, 7, 2)] + [(i, t + 1.2, "dum")]
         elif x["bentuk"] == "dua_arah" and len(c) > 1:
             out += [(i, c[1]["at"] + 0.68, "dum")]
+        elif x["bentuk"] == "lingkaran":
+            D = timing[i]["dur"]
+            out += [(i, c[1]["at"] if len(c) > 1 else D * 0.5, "dum")] if not x.get("arah") else [(i, 1.2 + q * 0.2, "tuk") for q in range(1, 12, 2)] if x["arah"] > 0 else \
+                [(i, 0.5 + (q + 0.9) * max(0.42, (D - 1.1) / 11), "tuk") for q in range(0, 11, 2)]
         elif x["bentuk"] == "runtuh":
             t = (c[1]["at"] if len(c) > 1 else timing[i]["dur"] * 0.5) + 0.1; out += [(i, t + 0.55, "dum"), (i, t + 0.75, "tuk")]
     return out

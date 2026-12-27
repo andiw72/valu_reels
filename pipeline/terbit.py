@@ -88,6 +88,15 @@ def main(od):
     if str(meta.get("suara", "")).startswith("chirp") and os.environ.get("IZINKAN_CHIRP", "0") != "1":
         print(f"{meta.get('id')}: suara Chirp, tidak diterbitkan (pemilik 12 Des 2026 20:09: hanya suara Orus)")
         sys.exit(0)
+    import kurasi
+    import mode  # gerbang pra-tayang (pemilik 27 Des 2026 18:49)
+    tayang = ig.aktif()
+    if mode.boom() and tayang and os.environ.get("PAKSA") != "1" and not kurasi.lulus(meta["id"]):
+        if any(r["id"] == meta["id"] for r in belajar.riwayat()):
+            sys.exit(f"{meta['id']} belum lulus kurasi, tidak diterbitkan")
+        print(meta["id"], "belum dikurasi: disimpan sebagai draf"); tayang = False
+    if not tayang:
+        kurasi.batal(meta["id"])
     rec = {k: meta.get(k) for k in ("id", "tanggal", "slot", "topik", "topik_dasar", "kode", "gaya", "suara", "visual", "durasi", "pembawaan", "pola_hook", "sfx", "variasi", "seri", "waktu", "hook_skor", "sinema3d")}
     if meta.get("naskah"):  # kalimat pembuka untuk audit outlier (skill ig-audit)
         rec["hook"] = re.sub(r"\*\*", "", str((meta["naskah"][0] or [""])[0]))[:140]
@@ -103,7 +112,7 @@ def main(od):
     open(fc, "w").write(bersih + "\n")
     rec["rilis"] = rilis(od, meta)
     print("rilis:", rec["rilis"])
-    if ig.aktif():
+    if tayang:
         url, cover = url_media(od, meta)
         mid, link = ig.posting_reel(url, open(os.path.join(od, "caption.txt")).read().strip(), cover_url=cover)
         rec.update(media_id=mid, permalink=link, terbit=dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"), status="terbit")
@@ -125,9 +134,9 @@ def main(od):
             except Exception as e:  # noqa: BLE001
                 print("permintaan gagal ditandai:", str(e)[:150])
     else:
-        rec["status"] = "draft (IG_TOKEN belum ada)"
-        print("IG_TOKEN belum ada: video disimpan di Release saja")
-    if ig.aktif():  # TikTok ikut gerbang posting yang sama dengan Instagram
+        rec["status"] = "draft (menunggu kurasi)"
+        print("Draf: video disimpan di Release, menunggu kurasi")
+    if tayang:  # TikTok ikut gerbang posting yang sama dengan Instagram
         kirim_tiktok(od, rec)
     belajar.tambah_riwayat(rec)
 

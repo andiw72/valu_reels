@@ -1,0 +1,28 @@
+name: mode
+# Saklar aturan reel: boom (1 per hari, naskah harus lulus ruang naskah) atau lama (aturan sebelum 27 Des 2026). Detak dimulai ulang supaya langsung berlaku.
+on:
+  workflow_dispatch:
+    inputs:
+      aturan:
+        type: choice
+        options: [boom, lama]
+        required: true
+permissions:
+  contents: write
+  actions: write
+jobs:
+  ganti:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      A: ${{ inputs.aturan }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 pipeline/mode.py "$A"
+          git config user.name valu-reels-bot; git config user.email actions@users.noreply.github.com
+          git add data/mode.json && { git commit -q -m "mode: $A" || true; }
+          for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done
+          for r in $(gh run list -R "$GITHUB_REPOSITORY" --workflow detak.yml --status in_progress --json databaseId -q '.[].databaseId'); do gh run cancel "$r" -R "$GITHUB_REPOSITORY"; done
+          sleep 25; gh workflow run detak.yml -R "$GITHUB_REPOSITORY" --ref main

@@ -195,23 +195,34 @@ def teks(maks=1900):
     return "\n".join(L)[:maks]
 
 
-def arena(kalimat, rng=None, putaran=2):
-    """Adu pembuka kita secara buta dengan pembuka reel meledak dan reel biasa akun lain. (peringkat 0-1 di antara semuanya, nilai) atau None.
+def auc():
+    try:
+        return json.load(open(F)).get("auc_juri")
+    except (OSError, ValueError):
+        return None
+
+
+def _gagasan(x):
+    return x["pembuka"].rstrip(".") + (". Isinya: " + x["temuan"] if x.get("temuan") else "")
+
+
+def arena(kita_, rng=None, putaran=2):
+    """Adu gagasan kita {pembuka, temuan} secara buta dengan gagasan reel meledak dan reel biasa akun lain. (peringkat 0-1 di antara semuanya, nilai) atau None.
     1 = mengalahkan semuanya. Pembuka akun lain diparafrasa, jadi yang diadu gagasannya, bukan gaya bahasanya; kalimat kita ikut diparafrasa lebih dulu."""
     import gemini
-    rng = rng or random.Random(); L = _bedah_jsonl(); M = [x["pembuka"] for x in L if x["meledak"] and x["pembuka"]]; B = [x["pembuka"] for x in L if not x["meledak"] and x["pembuka"]]
+    rng = rng or random.Random(); L = _bedah_jsonl(); M = [_gagasan(x) for x in L if x["meledak"] and x["pembuka"]]; B = [_gagasan(x) for x in L if not x["meledak"] and x["pembuka"]]
     if min(len(M), len(B)) < 10:
         return None
     menang = []; kita = []
     for _ in range(putaran):
-        X = [(kalimat, "kita")] + [(x, "m") for x in rng.sample(M, 5)] + [(x, "b") for x in rng.sample(B, 5)]; rng.shuffle(X)
+        X = [(_gagasan(kita_), "kita")] + [(x, "m") for x in rng.sample(M, 5)] + [(x, "b") for x in rng.sample(B, 5)]; rng.shuffle(X)
         n = _nilai([x for x, _ in X], gemini); k = next(n[i] for i, (_, j) in enumerate(X) if j == "kita")
         lain = [n[i] for i, (_, j) in enumerate(X) if j != "kita"]; menang.append(sum((k > v) + .5 * (k == v) for v in lain) / len(lain)); kita.append(k)
     return round(st.mean(menang), 2), round(st.mean(kita), 1)
 
 
 def _nilai(K, gemini):
-    q = f"""Kamu sedang menggulir Instagram, bosan, jempolmu cepat. Tiap baris adalah gagasan pembuka satu video. Untuk tiap baris: nilai 0-10 seberapa besar kamu
+    q = f"""Kamu sedang menggulir Instagram, bosan, jempolmu cepat. Tiap baris adalah gagasan satu video: pembukanya, lalu isinya. Untuk tiap baris: nilai 0-10 seberapa besar kamu
 berhenti, menonton sampai habis, lalu mengirimnya ke seseorang. Kebanyakan video biasa saja: 4-5. Pakai seluruh rentang nilai.
 {chr(10).join(f'{i + 1}. {x.replace("**", "")}' for i, x in enumerate(K))}
 JSON: {{"nilai": [angka per baris, berurutan, tepat {len(K)} angka]}}"""
@@ -228,7 +239,7 @@ def uji_arena():
     for i in range(0, len(L), 12):
         K = L[i:i + 12]
         try:
-            nl += list(zip(_nilai([x["pembuka"] for x in K], gemini), [x["meledak"] for x in K]))
+            nl += list(zip(_nilai([_gagasan(x) for x in K], gemini), [x["meledak"] for x in K]))
         except (RuntimeError, ValueError, KeyError, TypeError) as e:
             print("[arena] lewat", str(e)[:100])
     M = [n for n, m in nl if m]; B = [n for n, m in nl if not m]

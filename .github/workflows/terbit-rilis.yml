@@ -6,6 +6,10 @@ on:
       id:
         description: "ID reel, contoh 2026-12-09-a (tag rilis reel-<id>)"
         required: true
+      paksa:
+        description: "Terbitkan walau belum lulus kurasi (hanya atas permintaan pemilik)"
+        type: boolean
+        default: false
 permissions:
   contents: write
 concurrency:
@@ -21,6 +25,7 @@ jobs:
       TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
       TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
       GH_TOKEN: ${{ github.token }}
+      PAKSA: ${{ inputs.paksa && '1' || '' }}
     steps:
       - uses: actions/checkout@v4
       - name: Pasang ffmpeg (cover TikTok)

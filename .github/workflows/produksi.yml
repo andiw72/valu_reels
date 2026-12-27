@@ -31,6 +31,12 @@ on:
       visual:
         description: "Paksa visual (kosong = dipilih variasi), contoh dunia, nyata, ponsel"
         default: ""
+      tanggal:
+        description: "Tanggal reel YYYY-MM-DD (kosong = hari ini); dipakai untuk menyiapkan stok"
+        default: ""
+      revisi:
+        description: "ID draf yang belum lulus kurasi; naskah diperbaiki dengan catatan juri"
+        default: ""
       otomatis:
         description: "Dipicu penjadwal detak (lewati bila slot hari ini sudah ada)"
         type: boolean
@@ -76,13 +82,15 @@ jobs:
       KODE: ${{ inputs.kode }}
       BERITA_LINK: ${{ inputs.berita_link }}
       VISUAL: ${{ inputs.visual }}
+      REVISI: ${{ inputs.revisi }}
+      TANGGAL: ${{ inputs.tanggal }}
     steps:
       - uses: actions/checkout@v4
       - name: Cek slot
         id: cek
         run: |
           SLOT="${{ inputs.slot }}"; [ -z "$SLOT" ] && { [ "$(date +%H)" -lt 15 ] && SLOT=a || SLOT=b; }
-          ID="$(date +%F)-$SLOT"; echo "slot=$SLOT" >> "$GITHUB_OUTPUT"; echo "id=$ID" >> "$GITHUB_OUTPUT"
+          ID="${TANGGAL:-$(date +%F)}-$SLOT"; echo "slot=$SLOT" >> "$GITHUB_OUTPUT"; echo "id=$ID" >> "$GITHUB_OUTPUT"
           if { [ "${{ github.event_name }}" = "schedule" ] || [ "${{ inputs.otomatis }}" = "true" ]; } && grep -q "\"id\": \"$ID\"" data/riwayat.jsonl 2>/dev/null; then
             echo "lewat=1" >> "$GITHUB_OUTPUT"; echo "$ID sudah ada"; fi
       - uses: actions/setup-python@v5
@@ -115,6 +123,7 @@ jobs:
         if: steps.cek.outputs.lewat != '1'
         run: |
           ARGS="--slot ${{ steps.cek.outputs.slot }}"
+          [ -n "$TANGGAL" ] && ARGS="$ARGS --tanggal $TANGGAL"
           [ -n "${{ inputs.topik }}" ] && ARGS="$ARGS --topik ${{ inputs.topik }}"
           python3 pipeline/produksi.py $ARGS
       - name: Terbit

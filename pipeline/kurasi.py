@@ -1,13 +1,9 @@
 #!/usr/bin/env python3
 """Kurasi pra-tayang (pemilik 27 Des 2026 18:49: "bukan post terus ada temuan baru diperbaiki setelahnya").
 
-Reel jadi ditonton utuh (video + suara) oleh dua juri Gemini terpisah SEBELUM boleh tayang. Yang tidak lulus direvisi dengan catatannya,
-paling banyak MAKS_PERCOBAAN kali, lalu ditahan. Hari tanpa reel lulus = tidak tayang.
-
-Dasar ambang (40 reel teraudit s.d. 27 Des 2026): semua dimensi >= 4 dari 5 = 7 dari 9 reel tembus 1.000 views; sisanya 11 dari 31.
-Catatan: audit lama diberi tahu reel mana yang diarsip pemilik, jadi angka itu condong bagus. Juri di sini tidak diberi tahu apa pun.
-Tiga reel terbesar (40.767, 20.475, 13.720 views) sama-sama banyak disimpan dan dibagikan, karena itu alasan menyimpan atau mengirim ikut dinilai.
-Lulus kurasi memperbesar peluang, bukan jaminan ramai.
+Pemeriksaan terakhir pada video jadi. Naskah sudah harus lulus di meja.py sebelum dirender, dan pemilik sudah puas dengan tampilan dan suara
+(19:09), jadi di sini yang menahan hanya cacat berat yang ditemukan DUA juri Gemini: teks terpotong, layar kosong, salah ucap, suara tertutup, dan
+sejenisnya. Skor 1-5 dicatat tetapi tidak menahan. Paling banyak MAKS_PERCOBAAN kali diperbaiki, lalu ditahan.
 
 python3 pipeline/kurasi.py <id>            nilai draf, tulis data/kurasi.json dan data/kurasi.md
 python3 pipeline/kurasi.py --uji id1,id2   kalibrasi pada reel lama, tidak menulis apa pun
@@ -25,8 +21,6 @@ sys.path.insert(0, HERE)
 F = os.path.join(DATA, "kurasi.json"); F_MD = os.path.join(DATA, "kurasi.md")
 DIM = ["hook", "materi", "alur", "kalimat", "tampilan", "suara"]
 BIDANG = {"hook": "naskah", "materi": "naskah", "alur": "naskah", "kalimat": "naskah", "tampilan": "visual", "suara": "audio"}
-MIN_DIM = 4.0        # rata-rata dua juri, tiap dimensi
-MIN_GUNA = 6.5       # nilai tertinggi dari "ingin simpan" dan "ingin kirim" (0-10), rata-rata dua juri
 MAKS_PERCOBAAN = 3
 
 PROMPT = """Tonton video Reels ini sampai habis, dengan suaranya. Kamu {peran}
@@ -107,15 +101,10 @@ def nilai(vid, meta):
     guna = round(max(st.mean(j["simpan"] for j in J), st.mean(j["kirim"] for j in J)), 1)
     cacat = [c for j in J for c in (j.get("cacat") or []) if isinstance(c, dict) and c.get("masalah")]
     berat = [c for c in cacat if c.get("berat") is True]
-    gagal = [f"{k} {v:g}/5" for k, v in skor.items() if v < MIN_DIM]
-    gagal += [f"alasan menyimpan atau mengirim {guna:g}/10"] if guna < MIN_GUNA else []
-    gagal += ["tidak ada temuan"] if not all(str(j.get("temuan") or "").strip() for j in J) else []
-    gagal += [f"cacat berat: {c['masalah']}" for c in berat] if sum(any(c.get("berat") is True for c in (j.get("cacat") or []) if isinstance(c, dict)) for j in J) == 2 else []
+    gagal = [f"cacat berat: {c['masalah']}" for c in berat] if sum(any(c.get("berat") is True for c in (j.get("cacat") or []) if isinstance(c, dict)) for j in J) == 2 else []
     if (meta.get("paham") or {}).get("lulus") is False and (meta.get("paham") or {}).get("dasar") is False:
         gagal.append("penonton uji belum menangkap inti naskah")
-    bid = {BIDANG[k] for k, v in skor.items() if v < MIN_DIM} | {c.get("bidang") for c in berat if gagal}
-    if guna < MIN_GUNA or any(x.startswith(("tidak ada", "penonton uji")) for x in gagal):
-        bid.add("naskah")
+    bid = {c.get("bidang") for c in berat if gagal} | ({"naskah"} if any(x.startswith("penonton uji") for x in gagal) else set())
     return {"lulus": not gagal, "skor": skor, "guna": guna, "gagal": gagal, "bidang": sorted(x for x in bid if x in ("naskah", "visual", "audio")),
             "temuan": [j.get("temuan") for j in J], "untuk_siapa": [j.get("untuk_siapa") for j in J],
             "berhenti": [f"dtk {j.get('berhenti_detik')}: {j.get('berhenti_sebab')}" for j in J],
@@ -123,7 +112,7 @@ def nilai(vid, meta):
 
 
 def laporan(K):
-    L = ["# Kurasi pra-tayang (pipeline/kurasi.py)", "", f"Syarat lulus: semua sisi >= {MIN_DIM:g}/5, alasan simpan/kirim >= {MIN_GUNA:g}/10, ada temuan, tanpa cacat berat.", ""]
+    L = ["# Kurasi pra-tayang (pipeline/kurasi.py)", "", "Menahan tayang: cacat berat yang ditemukan kedua juri. Skor lain hanya catatan; naskah dinilai lebih dulu di meja.py.", ""]
     for i in sorted(K, key=lambda x: K[x].get("waktu", ""), reverse=True)[:15]:
         k = K[i]
         L += [f"## {i} {k.get('topik')}: {k['status']} (percobaan {k['percobaan']})", "- skor: " + ", ".join(f"{a} {b:g}" for a, b in k["skor"].items()) + f", simpan/kirim {k['guna']:g}",

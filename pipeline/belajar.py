@@ -48,7 +48,8 @@ def pilih(dimensi, calon, rng=random):
     calon = list(calon)
     if not calon:
         raise ValueError("calon kosong: " + dimensi)
-    b = bobot().get(dimensi, {})
+    import mode
+    b = {} if mode.boom() else bobot().get(dimensi, {})  # aturan boom: pilihan tidak condong ke performa reel sendiri
     if rng.random() < EKSPLORASI or not b:
         return rng.choice(calon)
 
@@ -59,6 +60,11 @@ def pilih(dimensi, calon, rng=random):
 
 
 def playbook():
+    import mode
+    if mode.boom():  # patokan hanya dari akun lain (pemilik 27 Des 2026 19:09), bukan dari performa reel sendiri
+        import patokan
+        pola = os.path.join(DATA, "pola.md")
+        return patokan.teks() + ("\n" + open(pola).read().strip()[:1200] if os.path.exists(pola) else "")
     out = open(PLAYBOOK).read().strip()[:1500] if os.path.exists(PLAYBOOK) else ""
     pj = os.path.join(DATA, "peers.json")
     dg = os.path.join(DATA, "diagnosa.json")

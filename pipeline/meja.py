@@ -1,0 +1,138 @@
+"""Ruang naskah (pemilik 27 Des 2026 19:09): naskah harus sudah kuat SEBELUM suara dan render, bukan diperbaiki setelah tayang.
+
+1. calon     naskah tulisan tangan, atau tiga naskah dengan sudut pembuka berbeda; semuanya sudah lolos naskah.periksa dan penonton uji (paham.uji).
+2. juri      dua pembaca terpisah menjawab delapan pertanyaan ya/tidak dan wajib mengutip buktinya. Kalimat yang bisa dibuang disebut satu per satu.
+3. arena     gagasan naskah diadu buta dengan gagasan reel akun lain yang meledak dan yang biasa (patokan.py). Hanya jadi syarat bila jurinya terbukti
+             bisa membedakan keduanya (AUC >= AUC_MIN); kalau tidak, hanya dicatat.
+4. revisi    yang belum lulus ditulis ulang dengan catatan juri, paling banyak REVISI putaran. Tetap gagal = TIDAK diproduksi.
+
+Nilai tidak memakai performa reel valu.id. Tampilan dan suara tidak dinilai di sini (pemilik: sudah puas)."""
+import json
+import random
+
+import gemini
+
+LULUS, WAJIB, MAKS_BUANG, REVISI = 7, ("pembuka", "temuan", "sebab"), 1, 3
+AUC_MIN, ARENA_MIN = 0.65, 0.6
+TANYA = {
+    "pembuka": "kalimat pertama saja sudah membuat orang yang tidak kenal akun ini ingin tahu kelanjutannya, dan langsung bisa dimengerti",
+    "dikenali": "di dua kalimat pertama ada situasi, benda, atau berita yang pernah dialami atau dilihat penonton sendiri",
+    "dibalik": "ada dugaan umum yang ternyata salah atau tidak lengkap",
+    "temuan": "ada SATU temuan jelas yang belum diketahui kebanyakan pekerja 23-40 tahun yang sudah punya aplikasi saham",
+    "sebab": "dijelaskan kenapa bisa begitu, langkah demi langkah, tanpa lompatan",
+    "menahan": "jawaban pembuka tidak langsung habis di awal; sampai menjelang akhir masih ada yang ingin diketahui",
+    "dikirim": "ada orang tertentu yang akan dikirimi video ini, dan alasannya masuk akal (sebut siapa)",
+    "lisan": "semua kalimat terdengar seperti orang bercerita, bukan artikel, iklan, atau terjemahan",
+}
+SUDUT = ["Pembuka: situasi yang pasti pernah dialami penonton, lalu satu hal janggal di dalamnya yang tidak pernah ia sadari.",
+         "Pembuka: hal yang dikira semua orang benar, langsung dibantah oleh fakta terkuat.",
+         "Pembuka: akibat paling mengejutkan disebut dulu tanpa sebabnya; sebabnya baru terungkap menjelang akhir."]
+PERAN = ["orang yang sedang menggulir Instagram sambil menunggu kereta: cepat bosan, tidak peduli siapa pembuatnya",
+         "penyunting naskah yang dibayar untuk menolak naskah biasa-biasa saja"]
+
+
+class Tolak(RuntimeError):
+    pass
+
+
+def _j(t):
+    d = json.loads(t); d = d[0] if isinstance(d, list) else d
+    if not isinstance(d, dict):
+        raise ValueError("bukan objek")
+    return d
+
+
+def baris(adegan):
+    return [k.replace("**", "") for a in adegan for k in a]
+
+
+def juri(adegan, peran, tanya=None):
+    K = baris(adegan); isi = "\n".join(f"{i + 1}. {k}" for i, k in enumerate(K)); polos = " ".join(K).lower()
+    p = f"""Kamu {peran}. Di bawah ini narasi lengkap satu video pendek keuangan. Nilai dengan pelit: naskah biasa saja mendapat 3 sampai 5 jawaban ya.
+{isi}
+
+Jawab tiap pertanyaan dengan true hanya bila buktinya ada di naskah, dan salin kutipan buktinya (kosong bila false):
+{chr(10).join(f'- {k}: {v}' for k, v in TANYA.items())}
+Kalimat ajakan komentar di akhir tidak perlu dinilai.
+JSON: {{"jawab": {{{", ".join(f'"{k}": {{"ya": true/false, "bukti": "kutipan"}}' for k in TANYA)}}},
+"kirim_ke": "siapa dan kenapa", "ceritakan": "satu kalimat yang akan kamu ceritakan ke teman setelah menonton",
+"buang": [nomor kalimat yang bisa dihapus tanpa mengurangi apa pun], "perbaikan": ["maksimal 4 perintah konkret, sebut nomor kalimatnya"]}}"""
+    d = _j((tanya or gemini.tanya)(p, as_json=True, temperature=0.2)[1]); ya = {}
+    for k in TANYA:
+        x = d["jawab"].get(k) or {}; b = str(x.get("bukti") or "").lower().strip(" .?!'\"")
+        # bukti yang tidak ada di naskah = jawaban tidak dihitung; "menahan" dan "lisan" menilai keseluruhan, tidak wajib dikutip
+        ya[k] = x.get("ya") is True and (k in ("menahan", "lisan") or len(b) > 5 and any(p2 in polos for p2 in (b, b[:40], b[-40:])))
+    return {"ya": ya, "nilai": sum(ya.values()), "buang": [int(n) for n in d.get("buang") or [] if str(n).isdigit() and 1 <= int(n) < len(K)],
+            "kirim_ke": str(d.get("kirim_ke") or "")[:160], "ceritakan": str(d.get("ceritakan") or "")[:200], "perbaikan": [str(x)[:220] for x in (d.get("perbaikan") or [])[:4]]}
+
+
+def nilai(adegan, tanya=None, arena=None):
+    """{lulus, nilai, catatan, juri, arena}."""
+    J = [juri(adegan, p, tanya) for p in PERAN]; cat = []
+    for k, v in TANYA.items():
+        if not all(j["ya"][k] for j in J):
+            cat.append(f"belum terpenuhi: {v}")
+    buang = sorted(set(J[0]["buang"]) & set(J[1]["buang"])); K = baris(adegan)
+    cat += [f"kalimat {n} tidak menambah apa pun, hapus atau isi dengan hal baru: {K[n - 1]!r}" for n in buang]
+    cat += [x for j in J for x in j["perbaikan"][:3]]
+    a = arena(adegan) if arena else None
+    ok = all(j["nilai"] >= LULUS and all(j["ya"][k] for k in WAJIB) for j in J) and len(buang) <= MAKS_BUANG
+    if a and a.get("syarat") and a["peringkat"] < ARENA_MIN:
+        ok = False; cat.insert(0, f"gagasannya kalah menarik dari reel akun lain (mengalahkan {a['peringkat']:.0%}): pertajam temuan dan alasan mengirimnya")
+    return {"lulus": ok, "nilai": round(sum(j["nilai"] for j in J) / 2 + ((a or {}).get("peringkat") or 0) - 0.5 * max(0, len(buang) - MAKS_BUANG), 2), "catatan": cat[:10], "juri": J, "arena": a}
+
+
+def gagasan(adegan):
+    """Naskah kita diringkas dengan format yang sama seperti catatan reel akun lain, supaya yang diadu gagasannya."""
+    d = _j(gemini.tanya(f"""Narasi video:\n{chr(10).join(baris(adegan))}\n
+JSON: {{"pembuka": "gagasan kalimat pembuka dengan katamu sendiri, maks 14 kata, bukan kutipan", "temuan": "hal baru yang penonton tahu setelah menonton, satu kalimat"}}""", as_json=True, temperature=0.1)[1])
+    return {"pembuka": str(d.get("pembuka") or "")[:200], "temuan": str(d.get("temuan") or "")[:200]}
+
+
+def _arena(seed):
+    def f(adegan):
+        import patokan
+        try:
+            r = patokan.arena(gagasan(adegan), random.Random(seed))
+        except (RuntimeError, ValueError, KeyError, TypeError) as e:
+            print("[meja] arena dilewati:", str(e)[:120], flush=True); return None
+        return r and {"peringkat": r[0], "nilai": r[1], "auc": patokan.auc(), "syarat": (patokan.auc() or 0) >= AUC_MIN}
+    return f
+
+
+def pilih(bahan, gaya, playbook, seed, revisi=None):
+    """Naskah terbaik yang lulus; Tolak bila tidak ada. Harga wajar memakai struktur tetap: hanya satu calon, lalu revisi."""
+    import adu
+    import naskah
+    ar = _arena(seed); tangan = bool(bahan.get("naskah_tetap")) and not revisi; tetap = bahan["topik"] in ("harga_wajar", "bedah_kilat"); C = []
+    for i in range(1 if tangan or tetap or revisi else len(SUDUT)):
+        try:
+            nk = naskah.tulis(bahan, gaya, playbook + ("" if tangan or tetap else "\n" + SUDUT[(i + seed) % len(SUDUT)]), coba=4, revisi=revisi)
+        except RuntimeError as e:
+            print(f"[meja] calon {i + 1} gagal:", str(e)[:200], flush=True); continue
+        nk = nk if tangan else adu.hook(bahan, nk, seed + i)
+        h = nilai(nk["adegan"], arena=ar); C.append((h, nk)); _cetak(f"calon {i + 1}", h, nk)
+        if h["lulus"] and tangan:
+            break
+    putaran = 0
+    while C and not any(h["lulus"] for h, _ in C) and putaran < REVISI:
+        h, nk = max(C, key=lambda x: x[0]["nilai"]); putaran += 1
+        try:
+            baru = naskah.tulis({k: v for k, v in bahan.items() if k != "naskah_tetap"}, gaya, playbook, coba=4, revisi={"naskah": nk["adegan"], "catatan": h["catatan"]})
+        except RuntimeError as e:
+            print(f"[meja] revisi {putaran} gagal:", str(e)[:200], flush=True); continue
+        hb = nilai(baru["adegan"], arena=ar); C.append((hb, baru)); _cetak(f"revisi {putaran}", hb, baru)
+    L = [x for x in C if x[0]["lulus"]]
+    if not L:
+        h = max((x[0] for x in C), key=lambda x: x["nilai"], default=None)
+        raise Tolak(f"naskah {bahan['topik']} belum cukup kuat ({h['nilai'] if h else 0}): " + "; ".join((h or {}).get("catatan", [])[:3]))
+    h, nk = max(L, key=lambda x: x[0]["nilai"])
+    nk["meja"] = {"nilai": h["nilai"], "calon": len(C), "revisi": putaran, "arena": h["arena"], "kirim_ke": [j["kirim_ke"] for j in h["juri"]], "ceritakan": [j["ceritakan"] for j in h["juri"]]}
+    return nk
+
+
+def _cetak(nama, h, nk):
+    print(f"[meja] {nama} {'LULUS' if h['lulus'] else 'belum'} {h['nilai']} | juri {[j['nilai'] for j in h['juri']]} | belum: {[sorted(k for k, v in j['ya'].items() if not v) for j in h['juri']]} | "
+          f"arena {h['arena']} | {baris(nk['adegan'])[0]} | diceritakan: {h['juri'][0]['ceritakan']} | dikirim: {h['juri'][0]['kirim_ke']}", flush=True)
+    for c in h["catatan"][:8] if not h["lulus"] else []:
+        print("[meja]    -", c[:230], flush=True)

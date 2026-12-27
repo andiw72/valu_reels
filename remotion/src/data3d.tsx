@@ -15,6 +15,7 @@ export type DSuasana = 'ruang' | 'brankas' | 'bursa' | 'kota' | 'pilar' | 'kilan
 export type DBentuk = 'menara' | 'potong' | 'garis' | 'timbangan' | 'panah' | 'runtuh' | 'lempeng' | 'panel' | 'kereta' | 'dua_arah' | 'undakan'
   | 'jam_pasir' | 'retakan' | 'gerbang' | 'domino' | 'pusaran' | 'pendulum' | 'lensa' | 'gelembung' // pembuka (26 Des 2026)
   | 'rebah' | 'tabung' | 'gunung' // data (26 Des 2026)
+  | 'lingkaran' // 12 orang melingkar, uang berpindah (arisan, 27 Des 2026)
   | 'seratus'; // dari tiap 100 orang, berapa (27 Des 2026)
 export type DBahan = 'balok' | 'uang' | 'emas' | 'drum' | 'kaca';
 export type DAdegan = {suasana: DSuasana; bentuk: DBentuk; bahan: DBahan; arah?: 1 | -1; kamera?: number};
@@ -277,6 +278,18 @@ const bangun = (a: DAdegan, d: any, caps: Cap[], t: number, dur: number): Hasil 
     const K = kolom(n); const sx = Math.min(0.15, (K.cw * 0.92) / 10), sy = 0.176; return {isi: <group>{R.map((r, i) => { const ta = revealAt(caps, i, n); const m = Math.round(Math.abs(r.nilai)); const c = wr(r.warna); if (t > ta) L.push({p: [K.x(i), 1.92, 0], teks: r.teks, sub: r.label, c, o: prog(t, ta + 0.2, ta + 0.5), lebar: VW / n - 6});
       return <group key={i} position={[K.x(i), 0.06, 0]}>{Array.from({length: 100}, (_, j) => { const kx = j % 10, ky = Math.floor(j / 10); const ur = 9 - ky; const nyala = ky === 0 && kx < m; const k = nyala ? prog(t, ta + 0.35 + kx * 0.13, ta + 0.65 + kx * 0.13, Easing.out(Easing.back(2))) : 0; const p = prog(t, i * 0.12 + ur * 0.02 + kx * 0.012, i * 0.12 + ur * 0.02 + kx * 0.012 + 0.3); if (p <= 0) return null; const s = p * (1 + 0.42 * k);
         return <mesh key={j} geometry={orang()} position={[(kx - 4.5) * sx, ky * sy, 0.34 * k]} scale={[s, s, s]} castShadow={nyala}><Mat c={k > 0.05 ? c : '#8291AB'} r={0.45} m={0.1} e={k > 0.05 ? 0.55 * k : 0.06} /></mesh>; })}</group>; })}</group>, label: L};
+  }
+  if (a.bentuk === 'lingkaran') { // tanpa arah: satu orang berubah merah di kalimat kedua; arah 1: semua uang ke yang pertama; arah -1: yang terakhir setor tiap bulan
+    const N = 12, rx = 1.22, rz = 1.0, dp = a.arah ?? 0; const ang = (j: number) => -Math.PI / 2 - (j / N) * Math.PI * 2; const P = (j: number): V3 => [rx * Math.cos(ang(j)), 0.1, -rz * Math.sin(ang(j))];
+    const bulan = Math.max(0.42, (dur - 1.1) / 11); const giliran = dp < 0 ? Math.floor((t - 0.5) / bulan) : -1; const c0 = dp > 0 ? '#12B76A' : '#E5372B'; const kena = dp === 0 ? prog(t, tk, tk + 0.6) : prog(t, 0.1, 0.5);
+    const F = P(0); const uang: React.ReactNode[] = []; const lembar = (k: string, p: V3, s = 1) => <Kotak key={k} p={p} s={[0.26 * s, 0.035, 0.14 * s]} rot={[0, 0.5 * acak(k.length + p[0]), 0]} c="#E0483E" r={0.5} m={0} e={0.35} />;
+    const terbang = (dari: V3, ke: V3, k: number): V3 => [dari[0] + (ke[0] - dari[0]) * k, dari[1] + 0.3 + (ke[1] - dari[1]) * k + 0.75 * Math.sin(Math.PI * k), dari[2] + (ke[2] - dari[2]) * k];
+    if (dp > 0) for (let j = 1; j < N; j++) { const k = prog(t, 0.5 + j * 0.2, 1.25 + j * 0.2, Easing.inOut(Easing.quad)); if (k <= 0) continue; uang.push(k < 1 ? lembar(`u${j}`, terbang(P(j), F, k)) : lembar(`u${j}`, [F[0] + 0.42, 0.06 + j * 0.05, F[2] + 0.1], 1.25)); }
+    if (dp < 0) for (let j = 1; j < N; j++) { const k = prog(t, 0.5 + (j - 1) * bulan, 0.5 + (j - 1) * bulan + bulan * 0.9, Easing.inOut(Easing.quad)); if (k > 0) uang.push(k < 1 ? lembar(`u${j}`, terbang(F, P(j), k), 1.2) : lembar(`u${j}`, [P(j)[0] + 0.2, 0.16, P(j)[2] + 0.12])); }
+    if (dp < 0) L.push({p: [0, 0.78, 0], teks: `bulan ${Math.max(1, Math.min(11, giliran + 1))}`, sub: 'setor lagi', c: c0, o: prog(t, 0.3, 0.6), lebar: 300});
+    return {isi: <group position={[0, 0.55, 0]} rotation={[0.5, 0.05 * Math.sin(t * 0.5), 0]}><mesh position={[0, 0.02, 0]} scale={[1, 1, rz / rx]} castShadow receiveShadow><cylinderGeometry args={[1.62, 1.68, 0.1, 64]} /><Mat c="#4A3322" r={0.45} m={0.1} /></mesh><mesh position={[0, 0.075, 0]} rotation={[Math.PI / 2, 0, 0]} scale={[1, rz / rx, 1]}><torusGeometry args={[0.78, 0.012, 8, 64]} /><meshBasicMaterial color="#FFCF87" transparent opacity={0.5} /></mesh>
+      {Array.from({length: N}, (_, j) => { const p = pantul(t, j * 0.04); const f = j === 0 ? kena : dp < 0 ? prog(t, 0.5 + (j - 1) * bulan + bulan * 0.8, 0.5 + j * bulan) : 0; const c = j === 0 ? (f > 0.4 ? c0 : '#9FB0CC') : f > 0.5 ? '#12B76A' : '#9FB0CC'; const s = 3.3 * p * (1 + (j === 0 ? 0.32 : 0.06) * f); return <mesh key={j} geometry={orang()} position={[P(j)[0], 0.07 + (j === 0 ? 0.03 * f * Math.abs(Math.sin(t * 3)) : 0), P(j)[2]]} scale={[s, s, s]} castShadow><Mat c={c} r={0.45} m={0.1} e={j === 0 ? 0.12 + 0.55 * f : 0.08 + 0.3 * f} /></mesh>; })}
+      {uang}<pointLight position={[F[0], 0.9, F[2] + 0.5]} intensity={2.6 * kena} distance={2.2} color={c0} /></group>, label: L};
   }
   if (a.bentuk === 'gunung' && n) { // puncak gunung setinggi nilainya, puncak tertinggi bersalju
     const K = kolom(n); return {isi: <group>{R.map((r, i) => { const ta = revealAt(caps, i, n); if (t < ta) return null; const k = prog(t, ta, ta + 0.9, Easing.out(Easing.back(1.1))); const h = Math.max(0.1, (HMAX * Math.abs(r.nilai)) / max) * k; const c = wr(r.warna); const b = K.cw * 0.62; L.push({p: [K.x(i), h + 0.12, 0], teks: r.teks, sub: r.label, c, o: prog(t, ta + 0.3, ta + 0.6), lebar: VW / n - 6});

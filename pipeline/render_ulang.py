@@ -61,3 +61,5 @@ if baru:
         if r.get("id") == rid:
             r["sinema3d"] = meta["sinema3d"]; r["disegarkan"] = str(datetime.now(timezone(timedelta(hours=7))).date()); r.setdefault("pembawaan", {})["visual"] = "sinema3d"; L[i] = json.dumps(r, ensure_ascii=False)
     open(f, "w").write("\n".join(L) + "\n")
+import kurasi  # noqa: E402  video berubah: nilai kurasi lama tidak berlaku
+kurasi.batal(rid)

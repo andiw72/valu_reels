@@ -100,7 +100,7 @@ def pilih(tgl, slot, paksa=None):
             daftar = rotasi.pembuat().get(kat) or rotasi.pembuat()["simulasi"]
             jeda = {}
             try:
-                jeda = json.load(open(os.path.join(ROOT, "data", "diagnosa.json"))).get("hindari_topik", {})
+                jeda = {} if __import__("mode").boom() else json.load(open(os.path.join(ROOT, "data", "diagnosa.json"))).get("hindari_topik", {})
             except (OSError, ValueError):
                 pass
             # topik yang tayang 10 hari terakhir tidak diulang (diagnosa 16 Des 2026: rapikan_2027, rupiah_2027, simpanan_timpang,
@@ -129,7 +129,7 @@ def pilih(tgl, slot, paksa=None):
         else:
             jeda = {}  # topik yang dijeda diagnosa views (distribusi rendah), lihat pipeline/diagnosa.py
             try:
-                jeda = json.load(open(os.path.join(ROOT, "data", "diagnosa.json"))).get("hindari_topik", {})
+                jeda = {} if __import__("mode").boom() else json.load(open(os.path.join(ROOT, "data", "diagnosa.json"))).get("hindari_topik", {})
             except (OSError, ValueError):
                 pass
             calon = [t for t in topik.TOPIK if t not in ("harga_wajar", "tren") and t not in baru and jeda.get(t, "") < tgl.isoformat()]
@@ -241,6 +241,21 @@ def main():
     nama, gaya, sv, kw, mm = pilih(tgl, slot, a.topik)
     tahap("pilih")
     seed = int(tgl.strftime("%Y%m%d")) * 10 + (1 if slot == "a" else 2)
+    import adu
+    import kurasi
+    import mode
+    boom = mode.boom()
+    rev = boom and kurasi.catatan_revisi(os.environ.get("REVISI") or "")  # belum lulus kurasi: naskah lama + catatan juri (27 Des 2026)
+    if rev:
+        seed += 7 * rev["percobaan"]; print("[revisi]", os.environ["REVISI"], json.dumps(rev["catatan"], ensure_ascii=False)[:600], flush=True)
+        try:  # topik dan emiten yang sama, bukan undian baru
+            lama = next(r for r in belajar.riwayat() if r["id"] == os.environ["REVISI"])
+            if not a.topik and lama.get("topik_dasar") != nama and lama.get("topik_dasar") in topik.TOPIK:
+                nama = lama["topik_dasar"]; kw = {"visual": "cerita"}
+            if nama == "harga_wajar" and lama.get("kode"):
+                kw.pop("hindari", None); kw.update(db=kw.get("db") or topik.emiten_db(), kode=lama["kode"])
+        except StopIteration:
+            pass
     if nama == "tren" and "data" not in kw:
         kw = {"data": trenmod.pilih_tren(), "visual": kw.get("visual", "cerita")}
         if not kw["data"]:
@@ -256,6 +271,24 @@ def main():
         nama = belajar.pilih("topik", [x for x in rotasi.pembuat()["simulasi"] if x not in gg["topik"]] or rotasi.pembuat()["simulasi"])
         PILIHAN.update(kategori="simulasi", pengisi=True); kw = {"visual": "cerita"}
         bahan = topik.buat(nama, seed, **kw)
+    if boom and not a.topik and not rev and nama not in ("harga_wajar", "bedah_kilat"):  # ide diadu dulu: tanpa temuan yang layak disimpan atau dikirim = ganti topik
+        n0, r0 = adu.ide(bahan)
+        if n0 is not None and n0 < adu.MIN_IDE:
+            ada = rotasi.pembuat(); gg = rotasi.gugur(belajar.riwayat(), tgl)["topik"]; b60 = (tgl - dt.timedelta(days=60)).isoformat()
+            lewat = {r.get("topik_dasar") for r in belajar.riwayat() if str(r.get("tanggal", "")) >= b60} | gg | {nama}
+            L = [x for k in ("simulasi", "aturan_main", "data_publik") for x in ada.get(k, []) if x not in lewat]
+            random.Random(seed).shuffle(L); terbaik = (n0, nama, bahan, r0)
+            for x in L[:4]:
+                try:
+                    bx = topik.buat(x, seed, visual="cerita"); nx, rx = adu.ide(bx)
+                except Exception as e:  # noqa: BLE001
+                    print("[adu] lewati", x, str(e)[:100], flush=True); continue
+                if nx is not None and nx > terbaik[0]:
+                    terbaik = (nx, x, bx, rx)
+            n0, nama, bahan, r0 = terbaik; PILIHAN.update(kategori=rotasi.kategori_dari({"topik_dasar": nama}))
+        print("[adu] ide", nama, n0, json.dumps(r0, ensure_ascii=False)[:300], flush=True)
+        if n0 is not None and n0 < adu.MIN_IDE - 1.5:
+            sys.exit(f"tidak ada ide yang layak (terbaik {nama} {n0}/10)")
     tahap("bahan")
     angka.bulatkan_bahan(bahan)  # angka tampilan dan narasi dibulatkan (pemilik 12 Des 2026)
     for k in ("instrumen", "berita_link"):
@@ -276,7 +309,11 @@ def main():
         print("[sinema] rencana", json.dumps({"ticker": bahan["sinema"].get("ticker"), "tpl": [x["tpl"] for x in bahan["adegan"]]}, ensure_ascii=False), flush=True)
     tahap("rencana")
     import audit  # pelajaran audit ideal reel tayang (20 Des 2026)
-    nk = naskah.tulis(bahan, gaya, "\n".join(x for x in (belajar.playbook(), audit.pelajaran()) if x))
+    if boom:  # naskah dibereskan di sini, sebelum suara dan render; tidak lulus = tidak diproduksi
+        import meja
+        nk = meja.pilih(bahan, gaya, belajar.playbook(), seed, rev)
+    else:
+        nk = naskah.tulis(bahan, gaya, "\n".join(x for x in (belajar.playbook(), audit.pelajaran()) if x))
     tahap("naskah")
     if nama in ("harga_wajar", "bedah_kilat"):  # penutup 3-5 dtk ke aplikasi/web (pemilik 12 Des 2026 21:08); kalimat tetap, bukan Gemini
         nk["adegan"].append(["Mau cek harga wajar saham lain **sendiri**? Buka **valu.id**, link ada di komentar."])
@@ -294,6 +331,8 @@ def main():
     suara.TEMPO = vr.get("tempo", 1.08)  # variasi laju bicara (bicara lebih cepat berkaitan dengan lebih banyak share, Xiao dkk. 2024)
     import variasi as _vr
     suara.GAYA_EKSTRA = _vr.GAYA_SUARA.get(vr.get("nada"), "")
+    if rev and rev["audio"]:
+        suara.GAYA_EKSTRA = (suara.GAYA_EKSTRA + " Perbaiki dari rekaman sebelumnya: " + "; ".join(rev["audio"]))[:420]
     vo, timing, log = suara.susun(nk["adegan"], sv)
     mus = os.environ.get("MUSIK")
     if not mus:  # musik latar buatan sendiri (bebas lisensi), variasi per reel
@@ -437,7 +476,7 @@ def main():
     asal = {"data": bahan.get("sumber"), "foto": sorted(set(foto_pexels or [])), "klip": [a["sumber"] for a in (klip or {}).get("adegan", [])]}
     open(os.path.join(od, "caption.txt"), "w").write(nk["caption"].strip() + "\n")
     meta = {"id": rid, "tanggal": tgl.isoformat(), "slot": slot, "topik": bahan["topik"], "topik_dasar": nama, "kode": bahan.get("kode"), "kode_list": bahan.get("kode_list"), **PILIHAN,
-            "gaya": gaya, "suara": suara.suara_dipakai(sv), "visual": kw.get("visual"), "durasi": hasil_qa["durasi"], "naskah": nk["adegan"], "model_naskah": nk.get("model"), "paham": nk.get("paham"), "sinema3d": sinema3d.ringkas(pg) if pg else None, "pola_hook": nk.get("pola_hook"), "pembawaan": bahan.get("pembawaan"), "variasi": bahan.get("variasi"), "seri": bahan.get("seri"), "sfx": list(_sfx.PILIH), "waktu": dict(WAKTU), "hook_skor": nk.get("hook_skor"), "gemini": __import__("gemini").STAT[-40:],  # pilihan SFX dan waktu tahap (20 Des 2026)
+            "gaya": gaya, "suara": suara.suara_dipakai(sv), "visual": kw.get("visual"), "durasi": hasil_qa["durasi"], "naskah": nk["adegan"], "model_naskah": nk.get("model"), "paham": nk.get("paham"), "adu_hook": nk.get("adu_hook"), "meja": nk.get("meja"), "revisi_dari": os.environ.get("REVISI") or None, "sinema3d": sinema3d.ringkas(pg) if pg else None, "pola_hook": nk.get("pola_hook"), "pembawaan": bahan.get("pembawaan"), "variasi": bahan.get("variasi"), "seri": bahan.get("seri"), "sfx": list(_sfx.PILIH), "waktu": dict(WAKTU), "hook_skor": nk.get("hook_skor"), "gemini": __import__("gemini").STAT[-40:],  # pilihan SFX dan waktu tahap (20 Des 2026)
             "suara_log": log, "qa": hasil_qa, "caption": nk["caption"], "sumber": asal, "judul_cover": nk.get("judul_cover"), "spec": spec}
     json.dump(meta, open(os.path.join(od, "meta.json"), "w"), ensure_ascii=False, indent=1)
     # Keputusan pemilik 9 Des 2026: posting tidak perlu terlalu ketat. Yang memblokir hanya cacat berat

@@ -285,13 +285,21 @@ def _tanya_besar(p, tunggu=[480]):
     return gemini.tanya(p, as_json=True, temperature=0.8)
 
 
-def tulis(bahan, gaya, playbook="", coba=6):
+def tulis(bahan, gaya, playbook="", coba=6, revisi=None):
     """Tulis, periksa aturan, lalu uji ke penonton yang hanya mendengar narasi (paham.uji). Tidak lulus = ditulis ulang dengan catatannya.
     Naskah tetap (bahan["naskah_tetap"], tulisan tangan) melewati pemeriksaan yang sama, tanpa penulis."""
     kerangka = paham.kerangka(bahan, _tanya_besar)
     print("[paham] inti:", kerangka["inti"][:200], flush=True)
     p = prompt(bahan, gaya, playbook, kerangka); catatan = []; terbaik = None
     tetap = bahan.get("naskah_tetap")
+    if revisi and revisi.get("naskah") and revisi.get("catatan"):  # belum lulus kurasi pra-tayang (27 Des 2026): perbaiki naskah lama, jangan mulai dari nol
+        lama = [k for a in (revisi["naskah"] if len(revisi["naskah"]) == len(bahan["adegan"]) else revisi["naskah"][:len(bahan["adegan"])]) for k in a]
+        catatan = ["naskah sebelumnya (pertahankan yang tidak dikeluhkan, ubah yang dikeluhkan juri): " + " / ".join(lama)] + revisi["catatan"][:10]
+        if tetap:
+            try:
+                return tulis({k: v for k, v in bahan.items() if k != "naskah_tetap"}, gaya, playbook, coba, revisi)
+            except RuntimeError as e:
+                print("[revisi] penulis gagal, naskah tangan dipakai lagi:", str(e)[:200], flush=True)
     if tetap:
         h = json.loads(json.dumps(tetap)); salah = periksa(bahan, h)
         keras = [c for c in salah if not c.startswith(("re-hook", "manusiawi", "total kalimat"))]

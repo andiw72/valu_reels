@@ -58,7 +58,6 @@ ANTREAN = [
     # riset harian 27 Des 2026: surat pernyataan omzet marketplace wajib dikirim lagi tiap awal tahun pajak (PMK 37/2025 Pasal 6 ayat 5a), tayang sebelum Januari
     ("x3", "pajak_marketplace", {"visual": "sinema3d"}),
 ]
-ANTREAN_PER_HARI = 1
 # draf untuk direvisi pemilik (tidak diposting): workflow uji-reel suara Gemini, hasil di prerelease uji-*
 UJI = [("2026-12-13", 15, 30, {"topik": "berita_makro", "suara": "asli", "voxel": "0",
                                 "berita_link": "https://www.cnbcindonesia.com/news/20261211164840-4-793403/sudah-terserap-98-anggaran-subsidi-bbm-bisa-bengkak-ke-rp800-t"}),
@@ -80,13 +79,6 @@ def gh(*a):
 def jatuh_tempo(now):
     """Daftar (workflow, waktu jatuh tempo terakhir <= now, inputs)."""
     hari = now.date(); out = []
-    slots = [(11, 17, "a"), (19, 17, "b")]  # slot b 19:17 sejak 12 Des 2026 (puncak penonton malam)
-    if uji_frekuensi(hari):  # eksperimen 3 reel/hari (20 Des 2026): slot c 15:17 Selasa/Kamis/Sabtu
-        slots.append((15, 17, "c"))
-    for jam, mnt, slot in slots:
-        t = dt.datetime.combine(hari, dt.time(jam, mnt), WIB)
-        if t <= now:
-            out.append(("produksi.yml", t, {"slot": slot, "posting": "true", "otomatis": "true"}))
     for tgl, jam, mnt, rid in TERBIT:
         t = dt.datetime.combine(dt.date.fromisoformat(tgl), dt.time(jam, mnt), WIB)
         if t <= now and t.date() == hari:
@@ -121,18 +113,7 @@ def jatuh_tempo(now):
 
 JENDELA = (7, 0), (21, 30)  # jam tayang yang boleh (WIB): reel yang terbit 23:00-05:00 kalah jauh (data 11-12 Des: ~210 views vs ~1.300)
 JARAK_MIN = dt.timedelta(hours=2, minutes=30)  # jarak minimal antar posting: dua reel berdekatan saling memakan jangkauan
-MAKS_HARI = 2  # maksimal posting per hari WIB (diagnosa 16 Des 2026: 14 Des terbit 7 reel, semua non-harga-wajar TURUN)
-# Eksperimen frekuensi (autopilot pemilik 20 Des 2026 02:17 "perbaiki jadwal dari self-learning"). Data 37 reel sampai 20 Des:
-# median views per reel 292 (1 reel/hari, n=4), 612 (2/hari, n=6), 1.524 (3/hari, n=9), 217 (4+/hari, n=10). Sampel kecil dan
-# bercampur topik, jadi diuji terkendali: hari Selasa/Kamis/Sabtu 21 Des 2026-3 Jan 2027 boleh 3 reel (slot c 15:17), hari lain tetap 2.
-# Evaluasi 4 Jan 2027 (riset harian): bandingkan median views per reel dan total views per hari antara hari 3 dan hari 2;
-# pertahankan bila median per reel tidak turun > 20% dan total per hari naik, kalau tidak kembalikan ke 2.
-UJI_FREKUENSI = (dt.date(2026, 12, 21), dt.date(2027, 1, 3), {1, 3, 5})
-
-
-def uji_frekuensi(hari):
-    a, b, hr = UJI_FREKUENSI
-    return a <= hari <= b and hari.weekday() in hr
+MAKS_HARI = 1  # pemilik 27 Des 2026 18:49: satu reel per hari, dipoles sebelum tayang (menggantikan 2 per hari dan uji 3 per hari)
 
 
 # Mode GAS (pemilik 20 Des 2026 18:13: "langsung upload sampai limit model di pipeline habis"): dalam jendela ini batas harian
@@ -151,7 +132,7 @@ def jarak_min(now):
 def maks_hari(now):
     if gas(now):
         return 99
-    return 3 if uji_frekuensi(now.date()) else MAKS_HARI
+    return MAKS_HARI
 
 
 def terbit_hari_ini(now):
@@ -220,49 +201,99 @@ def _jalan(wf):
     return runs, any(r["status"] != "completed" for r in runs)
 
 
-def antrean(now):
-    """Jalankan antrean pemilik. True selama antrean belum habis (slot rutin ditahan)."""
-    riw = _riwayat(); st = {}
-    for q, *_ in ANTREAN:
-        rs = [r for r in riw if str(r.get("id", "")).endswith(f"-{q}")]
-        # status "dihapus" (pemilik minta ganti versi baru, mis. 2026-12-13-q1 diganti q1b) = sudah selesai, draf lama tidak diterbitkan ulang
-        st[q] = ("terbit" if any(str(r.get("status", "")).startswith(("terbit", "dihapus")) for r in rs) else "draft" if rs else None,
-                 next((r["id"] for r in reversed(rs)), None))
-    if all(v[0] == "terbit" for v in st.values()):
-        return False
-    # produksi: item pertama yang belum ada sama sekali; satu per satu; gagal (kuota habis) diulang paling cepat 60 menit kemudian
-    runs, sibuk = _jalan("produksi.yml")
-    belum = [(q, t, kw) for q, t, kw in ANTREAN if st[q][0] is None]
-    if belum and not sibuk:
-        akhir = max((dt.datetime.fromisoformat(r["created_at"].replace("Z", "+00:00")) for r in runs), default=None)
-        # kuota reset 15:00 WIB (Gemini) dan 07:00 WIB (gambar Cloudflare, 00:00 UTC): dua kali gagal sejak reset terakhir
-        # = tunggu reset berikutnya
-        reset = max(r - dt.timedelta(days=1) if r > now else r
-                    for r in (now.replace(hour=h, minute=0, second=0, microsecond=0) for h in (7, 15)))
-        gagal = sum(1 for r in runs if r.get("conclusion") == "failure"
-                    and dt.datetime.fromisoformat(r["created_at"].replace("Z", "+00:00")) >= reset)
-        if gagal < 2 and (not akhir or now - akhir >= dt.timedelta(minutes=60) or runs[0].get("conclusion") == "success"):
-            q, t, kw = belum[0]
-            picu("produksi.yml", {"slot": q, "topik": t, "posting": "false", **kw})
-    # draf lama yang bentuk 3D-nya sudah jenuh di reel terbit dirender ulang (suara tetap) sebelum boleh tayang (pemilik 27 Des 2026)
+# ---------- Satu reel per hari dari stok yang lulus kurasi (pemilik 27 Des 2026 18:49) ----------
+# Senin, Rabu, Jumat = harga wajar (slot a); hari lain = antrean topik bertemuan. Produksi H-1 atau lebih awal, dinilai kurasi.py, direvisi bila belum
+# lulus, dan hanya yang berstatus "lulus" yang tayang. Tidak ada yang lulus = hari itu kosong.
+HARI_WAJAR = (0, 2, 4)
+JAM_TAYANG = {True: (11, 45), False: (18, 45)}  # harga wajar siang, lainnya malam: reel 20 rb, 14 rb (siang) dan 41 rb views (18:52)
+STOK_HARI = 4        # hari yang disiapkan ke depan, termasuk hari ini
+
+
+def _kurasi():
+    try:
+        return json.loads(subprocess.run(["gh", "api", "-H", "Accept: application/vnd.github.raw", f"repos/{REPO}/contents/data/kurasi.json"],
+                                         check=True, text=True, capture_output=True).stdout or "{}")
+    except subprocess.CalledProcessError as e:
+        if "404" in (e.stderr or ""):
+            return {}
+        raise
+
+
+def keadaan(akhiran, riw, K):
+    """(status, id): None belum dibuat, baru, revisi, lulus, ditahan, terbit. `akhiran` = id penuh (slot a) atau nama slot antrean."""
+    rs = [r for r in riw if str(r.get("id", "")) == akhiran or str(r.get("id", "")).endswith(f"-{akhiran}")]
+    if any(str(r.get("status", "")).startswith(("terbit", "dihapus")) for r in rs):
+        return "terbit", None
+    if not rs:
+        return None, None
+    rid = rs[-1]["id"]; s = K.get(rid, {}).get("status")
+    return ("baru" if s in (None, "ulang") else s), rid
+
+
+def rencana(now, riw, K, terbit_n):
+    """[(tanggal, jenis, kunci, topik, kw, status, id)] untuk STOK_HARI hari, urut tanggal."""
+    antre = [(q, t, kw, *keadaan(q, riw, K)) for q, t, kw in ANTREAN]
+    antre = [x for x in antre if x[3] not in ("terbit", "ditahan")]; out = []
+    for d in range(STOK_HARI):
+        tgl = now.date() + dt.timedelta(days=d); a = f"{tgl.isoformat()}-a"; sa, ia = keadaan(a, riw, K)
+        if d == 0 and terbit_n >= MAKS_HARI:
+            continue
+        if sa not in ("ditahan", "terbit") and (tgl.weekday() in HARI_WAJAR or not antre):
+            out.append((tgl, "rutin", "a", None, {}, sa, ia))
+        elif antre:
+            q, t, kw, s, i = antre.pop(0); out.append((tgl, "antrean", q, t, kw, s, i))
+    return out
+
+
+def putuskan(now, riw, K, terbit_n, boleh_tayang_sekarang=True, usang=lambda rid: False):
+    """Satu tindakan (workflow, inputs) atau None. Fungsi murni supaya bisa diuji tanpa GitHub."""
+    R = rencana(now, riw, K, terbit_n); hari = now.date()
+    if terbit_n < MAKS_HARI and boleh_tayang_sekarang:
+        ini = [x for x in R if x[0] == hari]
+        jam = dt.time(*JAM_TAYANG[hari.weekday() in HARI_WAJAR])
+        if ini and ini[0][5] == "lulus" and now.time() >= jam:
+            return "terbit-rilis.yml", {"id": ini[0][6]}
+        if now.time() >= dt.time(18, 45):  # reel hari ini belum lulus: pakai stok antrean yang sudah lulus
+            for q, *_ in ANTREAN:
+                s, i = keadaan(q, riw, K)
+                if s == "lulus":
+                    return "terbit-rilis.yml", {"id": i}
+    for tgl, jenis, slot, t, kw, s, rid in R:
+        d = (tgl - hari).days
+        if s == "baru":
+            if usang(rid):  # bentuk 3D sudah jenuh di reel terbit (pemilik 27 Des 2026): segarkan sebelum dinilai
+                return "render-ulang.yml", {"id": rid, "gaya": "sinema3d"}
+            return "kurasi.yml", {"id": rid}
+        if s not in (None, "revisi"):
+            continue
+        if jenis == "rutin" and not (d == 0 and now.hour < 19 or d == 1 and now.hour >= 17):
+            continue  # harga wajar memakai harga penutupan terbaru: dibuat setelah 17:00 hari sebelumnya, bukan lebih awal
+        e = K.get(rid or "", {})
+        if s == "revisi" and e.get("bidang") == ["visual"] and e.get("sinema3d"):
+            return "render-ulang.yml", {"id": rid, "gaya": "sinema3d"}
+        inp = {"slot": slot, "posting": "false", "tanggal": (tgl if jenis == "rutin" else hari).isoformat(), **({"topik": t} if t else {}), **kw}
+        return "produksi.yml", {**inp, **({"revisi": rid} if s == "revisi" else {})}
+    return None
+
+
+def _gagal_beruntun(wf, now):
+    """True bila workflow ini sebaiknya menunggu: gagal 2 kali sejak kuota terakhir reset, atau gagal kurang dari 60 menit lalu."""
+    runs, _ = _jalan(wf); w = lambda r: dt.datetime.fromisoformat(r["created_at"].replace("Z", "+00:00"))
+    reset = max(r - dt.timedelta(days=1) if r > now else r for r in (now.replace(hour=h, minute=0, second=0, microsecond=0) for h in (7, 15)))
+    g = [r for r in runs if r.get("conclusion") == "failure" and w(r) >= reset]
+    return len(g) >= 2 or any(now - w(r) < dt.timedelta(minutes=60) for r in g)
+
+
+def harian(now):
+    if any(_jalan(w)[1] for w in ("produksi.yml", "kurasi.yml", "render-ulang.yml", "terbit-rilis.yml")):
+        return
     import segar
-    runs_u, sibuk_u = _jalan("render-ulang.yml"); hari = now.date().isoformat(); drafs = {v[1] for v in st.values() if v[0] == "draft"}
-    gagal_u = sum(1 for r in runs_u if r.get("conclusion") == "failure" and dt.datetime.fromisoformat(r["created_at"].replace("Z", "+00:00")).astimezone(WIB).date() == now.date())
-    usang = [r["id"] for r in segar.unik(riw) if r.get("id") in drafs and segar.perlu_disegarkan(r, riw, hari)]
-    if usang and gagal_u < 2 and not sibuk_u:
-        picu("render-ulang.yml", {"id": usang[0], "gaya": "sinema3d"}); sibuk_u = True
-    if gagal_u >= 2:
-        usang = []  # render ulang gagal dua kali hari ini: jangan menahan jadwal tayang
-    # terbit: berurutan; item pertama yang belum terbit harus sudah jadi draf
-    berikut = next((q for q, *_ in ANTREAN if st[q][0] != "terbit"), None)
-    if berikut and st[berikut][0] == "draft" and boleh_tayang(now) and st[berikut][1] not in usang and not sibuk_u:
-        akhir_t = terbit_terakhir()
-        _, sibuk_t = _jalan("terbit-rilis.yml")
-        q_hari = sum(1 for r in riw if r.get("terbit") and str(r.get("id", "")).rsplit("-", 1)[-1] in {x[0] for x in ANTREAN}
-                     and dt.datetime.fromisoformat(r["terbit"]).astimezone(WIB).date() == now.date())
-        if not sibuk_t and (not akhir_t or now - akhir_t >= jarak_min(now)) and terbit_hari_ini(now) < maks_hari(now) and (q_hari < ANTREAN_PER_HARI or gas(now)):
-            picu("terbit-rilis.yml", {"id": st[berikut][1]})
-    return True
+    riw = segar.unik(_riwayat()); hari = now.date().isoformat(); byid = {r.get("id"): r for r in riw}
+    akhir = terbit_terakhir()
+    a = putuskan(now, riw, _kurasi(), terbit_hari_ini(now), boleh_tayang(now) and (not akhir or now - akhir >= JARAK_MIN),
+                 lambda rid: rid in byid and segar.perlu_disegarkan(byid[rid], riw, hari))
+    if a and not _gagal_beruntun(a[0], now):
+        picu(*a)
 
 
 def picu(wf, inputs):
@@ -274,17 +305,18 @@ def picu(wf, inputs):
 
 
 def main():
+    import mode
+    if not mode.boom():
+        import detak_lama
+        return detak_lama.main()
     mulai = time.time()
     while time.time() - mulai < BATAS:
         now = dt.datetime.now(WIB)
         try:
-            aktif = antrean(now)
+            harian(now)
         except subprocess.CalledProcessError as e:
-            print("antrean gagal", e.stderr[:200], flush=True); aktif = True
+            print("jadwal harian gagal", e.stderr[:200], flush=True)
         for wf, t, inp in jatuh_tempo(now):
-            terbit_khusus = wf == "terbit-rilis.yml" and inp.get("id") in {x[3] for x in TERBIT}
-            if aktif and not terbit_khusus and (wf == "terbit-rilis.yml" or (wf == "produksi.yml" and inp.get("slot") != "a")):
-                continue  # antrean pemilik didahulukan; slot rutin b menunggu, slot a tetap jalan (16 Des 2026)
             # tugas produksi hanya dipicu dalam 6 jam setelah jatuh tempo (tidak mengejar jadwal lama)
             if now - t > dt.timedelta(hours=10 if wf == "produksi.yml" else 6):
                 continue

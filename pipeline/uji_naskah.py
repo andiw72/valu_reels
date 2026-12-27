@@ -12,7 +12,14 @@ for i, n in enumerate(sys.argv[1].split(",")):
     try:
         b = topik.buat(n.strip(), 202612230 + i, visual="angka")
         angka.bulatkan_bahan(b)
-        h = naskah.tulis(b, "pertanyaan" if "pertanyaan" in naskah.GAYA_HOOK else next(iter(naskah.GAYA_HOOK)))
+        import mode
+        if mode.boom():
+            import belajar
+            import meja
+            h = meja.pilih(b, "tanya", belajar.playbook(), 202612230 + i)
+            print("[MEJA]", json.dumps(h["meja"], ensure_ascii=False))
+        else:
+            h = naskah.tulis(b, "pertanyaan" if "pertanyaan" in naskah.GAYA_HOOK else next(iter(naskah.GAYA_HOOK)))
         print(f"[HASIL] {n} | {h['model']} | {json.dumps(h.get('paham'), ensure_ascii=False)}")
         for a in h["adegan"]:
             print("   ", " / ".join(a).replace("**", ""))

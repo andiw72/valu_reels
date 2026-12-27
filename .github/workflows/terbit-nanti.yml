@@ -6,6 +6,10 @@ on:
       id:
         description: "ID reel yang sudah jadi, contoh 2026-12-27-v1"
         required: true
+      paksa:
+        description: "Terbitkan walau belum lulus kurasi (hanya atas permintaan pemilik)"
+        type: boolean
+        default: false
       jam:
         description: "Jam tayang WIB, contoh 19:00 (paling lama 5,5 jam dari sekarang)"
         required: true
@@ -23,6 +27,7 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       ID: ${{ inputs.id }}
       JAM: ${{ inputs.jam }}
+      PAKSA: ${{ inputs.paksa }}
     steps:
       - name: Tunggu lalu terbit
         run: |
@@ -31,4 +36,4 @@ jobs:
           sisa=$(( $(TZ=Asia/Jakarta date -d "$JAM" +%s) - $(date +%s) ))
           [ "$sisa" -gt -600 ] && [ "$sisa" -lt 19800 ] || { echo "Jam $JAM di luar jangkauan ($sisa detik)"; exit 1; }
           echo "Menunggu $sisa detik"; [ "$sisa" -gt 0 ] && sleep "$sisa"
-          gh workflow run terbit-rilis.yml -R "$GITHUB_REPOSITORY" --ref main -f id="$ID"
+          gh workflow run terbit-rilis.yml -R "$GITHUB_REPOSITORY" --ref main -f id="$ID" -f paksa="${PAKSA:-false}"

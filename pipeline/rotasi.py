@@ -22,7 +22,14 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 
 MULAI = dt.date(2026, 12, 14)
-KUOTA = {  # kategori: kali per minggu
+KUOTA_BARU = {  # satu reel per hari (pemilik 27 Des 2026): hanya kategori yang dibangun dari satu temuan. Berita menjadi bahan topik antrean.
+    "harga_wajar": 3,   # Senin, Rabu, Jumat (keputusan pemilik 9 Des 2026)
+    "simulasi": 2,      # topik daging tulisan tangan
+    "aturan_main": 1,
+    "data_publik": 1,
+    "tren": 0,
+}
+KUOTA_LAMA = {  # kategori: kali per minggu
     # 20 Des 2026 22:39 (pemilik: porsi kategori emiten dikurangi sedikit). Data 37 reel: harga wajar median 1.553 views (n=8, tertinggi),
     # aksi 208 (n=1), tokoh 177 (n=1), simulasi/daging 445 (n=19). Jadi yang dipangkas porsi emiten yang lemah: slot bebas harga wajar
     # (4 -> 3, Senin/Rabu/Jumat tetap) dan aksi (2 -> 1); slotnya pindah ke simulasi/daging (dunia gerak) dan aturan_main. Emiten 7 -> 5 dari 17.
@@ -39,6 +46,8 @@ KUOTA = {  # kategori: kali per minggu
     "selingan": 1,
     "aturan_main": 2,   # aturan main bursa (gocap Rp1, trading halt, fraksi harga), 20 Des 2026
 }
+import mode  # noqa: E402
+KUOTA = KUOTA_BARU if mode.boom() else KUOTA_LAMA
 INSTRUMEN = ["crypto", "emas", "rdpu", "komoditas", "obligasi"]  # obligasi: kupon, yield, harga (tambahan pemilik 11 Des 2026)
 BERITA_KATEGORI = {"rupiah_2027": "makro", "wapres_lhkpn": "tokoh", "berita_makro": "makro", "berita_tokoh": "tokoh", "berita_prabowo": "makro",
                    "berita_insider": "aksi", "berita_aksi": "aksi", "berita_kongres": "kongres"}
@@ -95,7 +104,7 @@ def gugur(riw, tgl):
 def slot_tersisa(tgl, slot):
     """Jumlah slot rutin (termasuk slot ini) dari sekarang sampai Minggu."""
     hari = 6 - tgl.weekday()
-    return hari * 2 + (2 if slot == "a" else 1)
+    return hari + 1 if mode.boom() else hari * 2 + (2 if slot == "a" else 1)
 
 
 def skor(kat, st, tgl, slot, riw, b=None):

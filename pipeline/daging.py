@@ -950,6 +950,63 @@ def juara_judol(rng):
     }
 
 
+def arisan_terakhir(rng):
+    """Arisan setoran sama rata: penerima pertama meminjam tanpa bunga dari anggota lain, penerima terakhir meminjami. Hitungan sendiri: 12 orang x
+    Rp1 juta; penerima pertama baru setor Rp1 juta tetapi memegang Rp12 juta, jadi Rp11 juta adalah uang anggota lain. Beda manfaat waktu: Rp12 juta x
+    6%/12 x 11 bulan = Rp660.000 (bunga sederhana, sebelum pajak; 6% = asumsi, BI-Rate Desember 2026 6,25%). Arisan menurun (setoran makin kecil untuk
+    urutan belakang) nyata dipraktikkan: OCBC (artikel arisan menurun), jurnal IAI Ibrahimy, UIN Sunan Gunung Djati, IAIN Kediri. Tidak menilai hukum agamanya."""
+    beda = [{"label": "dapat pertama", "nilai": 660, "teks": "+Rp660 rb", "warna": "hijau"},
+            {"label": "dapat terakhir", "nilai": 0, "teks": "Rp0", "warna": "merah", "sorot": True}]
+    return {
+        "topik": "arisan_terakhir", "judul": "Siapa yang sebenarnya rugi di arisan",
+        "fakta": {"anggota": "12 orang", "setoran": "Rp1 juta per bulan, sama rata", "dapat_sekali_kocok": "Rp12 juta",
+                  "dapat_pertama": "baru setor Rp1 juta, sudah pegang Rp12 juta; Rp11 juta di antaranya uang anggota lain, seperti pinjaman tanpa bunga",
+                  "dapat_terakhir": "sampai bulan ke-11 sudah setor Rp11 juta dan belum pegang apa pun; ia yang meminjami",
+                  "beda_manfaat": "andai Rp12 juta disimpan dengan bunga 6% setahun, yang pertama dapat tambahan sekitar Rp660.000 sampai arisan selesai, yang terakhir Rp0",
+                  "arisan_menurun": "ada arisan yang setorannya makin kecil untuk yang dapat belakangan"},
+        "penjelasan": {
+            "inti": "Di arisan yang setorannya sama rata, yang dapat terakhir sebenarnya meminjamkan uangnya ke yang dapat duluan, tanpa dibayar bunga.",
+            "dugaan": "Arisan itu adil, karena semua orang setor dan dapat jumlah yang sama.",
+            "contoh": "12 orang setor Rp1 juta per bulan. Yang pertama baru setor Rp1 juta tapi memegang Rp12 juta. Yang terakhir setor Rp11 juta dulu tanpa memegang apa pun. "
+                      "Dengan bunga 6% setahun, bedanya sekitar Rp660.000.",
+            "sebab": "Jumlahnya sama tetapi waktunya beda. Uang yang diterima lebih dulu berasal dari setoran orang yang belum dapat, jadi mereka yang meminjami.",
+            "arti": "Dapat terakhir bukan cuma soal sabar: ia sedang meminjami satu grup. Itu alasan ada arisan yang setorannya makin kecil untuk urutan belakang."},
+        "naskah_tetap": {
+            "alur": "dua_orang",
+            "adegan": [
+                ["Di arisanmu ada satu orang yang **rugi**, dan dia nggak sadar.", "Bukan yang telat bayar, tapi yang namanya keluar **paling akhir**."],
+                ["Misalnya **12 orang**, tiap bulan setor **Rp1 juta**.", "Semua setor sama, semua dapat **Rp12 juta**, jadi kelihatannya adil.", "Yang beda cuma satu: **kapan** uangnya datang."],
+                ["Yang dapat pertama baru setor **Rp1 juta**, tapi sudah pegang **Rp12 juta**.", "Berarti **Rp11 juta** di tangannya itu uang teman-temannya.",
+                 "Dia baru saja dapat pinjaman **tanpa bunga**."],
+                ["Nah, yang meminjami siapa? Ya yang belum dapat.", "Yang terakhir setor terus **11 bulan**, dan belum pegang uang sepeser pun.", "Dia jadi **bank** buat satu grup, tapi nggak dibayar."],
+                ["Coba **Rp12 juta** tadi disimpan, anggap bunganya **6% setahun**.", "Sampai arisan bubar, yang pertama dapat tambahan sekitar **Rp660.000**.", "Yang terakhir? **Nol**."],
+                ["Makanya ada arisan yang setorannya **makin kecil** buat yang dapat belakangan.", "Itu bukan diskon, itu **bunga** buat orang yang sudah meminjami."],
+                ["Kamu biasanya dapat **urutan** berapa? Kirim ini ke **grup arisanmu**."]],
+            "caption": "Yang dapat arisan paling akhir itu bukan cuma sabar. Dia lagi minjemin uang ke satu grup, tanpa bunga 😅\n"
+                       "Hitungannya cuma beda di waktu, tapi lumayan kerasa.\nKamu biasanya dapat urutan berapa?\n\n#arisan #keuanganpribadi #literasikeuangan #valuid",
+            "judul_cover": "Yang **rugi** di arisanmu"},
+        "adegan": [
+            {"tpl": "hook", "data": {"kicker": "di arisanmu", "big": "ada yang rugi", "sub": "dan dia nggak sadar"}, "n": 2, "warna": "merah",
+             "s3d": {"suasana": "ruang", "bentuk": "lingkaran", "arah": 0, "kamera": 2}, "arah": "Ada satu orang yang rugi di arisan: yang dapat paling akhir."},
+            {"tpl": "hook", "data": {"kicker": "12 orang x Rp1 juta", "big": "Rp12 juta", "sub": "giliran tiap bulan"}, "n": 3, "warna": "emas",
+             "nyata": {"jenis": "foto", "gaya": "kliping", "maksud": "uang kertas rupiah, kalender, amplop uang, atau gulungan kertas undian; tanpa wajah orang",
+                       "cari": ["indonesian rupiah", "calendar", "envelope money", "lottery paper jar"]},
+             "s3d": {"suasana": "ruang"}, "arah": "Semua setor dan dapat sama; yang beda waktunya."},
+            {"tpl": "hook", "data": {"kicker": "yang dapat pertama", "big": "Rp11 juta", "sub": "pinjaman tanpa bunga"}, "n": 3, "warna": "hijau",
+             "s3d": {"suasana": "kota", "bentuk": "lingkaran", "arah": 1, "kamera": 0}, "arah": "Penerima pertama memegang uang anggota lain."},
+            {"tpl": "hook", "data": {"kicker": "yang dapat terakhir", "big": "jadi bank", "sub": "tapi nggak dibayar"}, "n": 3, "warna": "merah",
+             "s3d": {"suasana": "brankas", "bentuk": "lingkaran", "arah": -1, "kamera": 1}, "arah": "Penerima terakhir setor 11 bulan tanpa memegang uang."},
+            {"tpl": "banding", "data": {"judul": "tambahan dari bunga 6% setahun", "rows": beda}, "n": 3, "warna": "hijau",
+             "s3d": {"suasana": "arsip", "bentuk": "tabung"}, "arah": "Pertama sekitar Rp660.000, terakhir nol."},
+            {"tpl": "hook", "data": {"kicker": "setoran makin kecil", "big": "bukan diskon", "sub": "itu bunga buat yang meminjami"}, "n": 2, "warna": "hijau",
+             "s3d": {"suasana": "langit"}, "arah": "Ada arisan yang setorannya makin kecil untuk urutan belakang."},
+            _cta("Kamu biasanya dapat urutan berapa?", "awal / akhir"),
+        ],
+        "sumber": "hitungan sendiri; OCBC dan jurnal IAI Ibrahimy tentang arisan menurun; Bank Indonesia (BI-Rate Desember 2026)",
+        "hashtag": ["#arisan"] + HASHTAG,
+    }
+
+
 def _bungkus(f):
     def g(rng):
         b = f(rng)
@@ -965,5 +1022,5 @@ _DASAR = {"volatility_drag": volatility_drag, "investor_rugi": investor_rugi, "b
            "desember_ihsg": desember_ihsg, "trading_ai": trading_ai,
            "pajak_jual_rugi": pajak_jual_rugi, "pajak_reksadana": pajak_reksadana, "pajak_kripto": pajak_kripto,
            "sering_menang": sering_menang, "per_puncak": per_puncak, "laba_buyback": laba_buyback, "obligasi_turun": obligasi_turun,
-           "rights_issue": rights_issue, "asing_jual": asing_jual, "pajak_marketplace": pajak_marketplace, "juara_judol": juara_judol}
+           "rights_issue": rights_issue, "asing_jual": asing_jual, "pajak_marketplace": pajak_marketplace, "juara_judol": juara_judol, "arisan_terakhir": arisan_terakhir}
 PEMBUAT = {k: _bungkus(v) for k, v in _DASAR.items()}
