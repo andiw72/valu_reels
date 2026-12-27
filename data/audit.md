@@ -1,14 +1,13 @@
 # Audit ideal reel (pipeline/audit.py)
 
-Reel teraudit: 53. Skor rata-rata 20 terakhir (1-5): hook 3.65, pembawaan 3.95, materi 3.9, tampilan 3.4, kalimat 3.95, alur 3.95
-Prioritas perbaikan: tampilan, hook, materi
+Reel teraudit: 54. Skor rata-rata 20 terakhir (1-5): hook 3.55, pembawaan 3.8, materi 3.8, tampilan 3.35, kalimat 3.9, alur 3.85
+Prioritas perbaikan: tampilan, hook, pembawaan
 
 ## Keputusan yang dipasang otomatis
-- Pelajaran naskah (masuk prompt): Gunakan perumpamaan yang lebih dekat dengan keseharian penonton keuangan agar konsep valuasi langsung masuk dalam satu detik.; Gunakan perbandingan analogi sehari-hari yang sangat dekat dengan penonton pada 3 detik pertama untuk mempercepat pemahaman.; Gunakan tanggal atau skenario nyata masa lalu untuk membangun urgensi yang instan pada 3 detik pertama.
+- Pelajaran naskah (masuk prompt): Gunakan perbandingan yang lebih membumi untuk angka valuasi ekstrem agar langsung masuk akal di 3 detik pertama.; Gunakan perbandingan analogi sehari-hari yang sangat dekat dengan penonton pada 3 detik pertama untuk mempercepat pemahaman.; Gunakan tanggal atau skenario nyata masa lalu untuk membangun urgensi yang instan pada 3 detik pertama.
 - Dijeda dari pilihan: {"struktur": ["kerangka"], "pembuka": ["angka"], "penutup": ["tanya"], "visual": ["clay"]}
 
 ## Backlog visual/audio (dikerjakan riset harian)
-- Pastikan ukuran font pada angka-angka penting di grafik lebih besar agar nyaman dibaca tanpa harus menjeda video.
 - Hindari menempatkan teks penting atau footnote terlalu dekat dengan tepi bawah layar agar aman dari UI Reels.
 - Pastikan pemenggalan teks per frame berdiri sebagai satu kesatuan frasa yang utuh agar mudah dibaca sekilas tanpa terpotong aneh.
 - Hindari pengulangan frame atau teks yang sama persis di akhir video agar tetap memberikan nilai tambah.
@@ -18,24 +17,42 @@ Prioritas perbaikan: tampilan, hook, materi
 - Pastikan frame pertama memuat teks hook/headline utama di area atas yang langsung terbaca saat video mulai berputar.
 - Isi ruang visual utama di detik pertama dengan grafis data atau perbandingan kontras agar frame awal tidak tampak kosong.
 - Pastikan tidak ada teks latar transparan yang bertumpuk dengan teks utama agar tetap bersih dibaca.
+- Gunakan visualisasi data progresif yang konsisten untuk memperjelas konsep matematika keuangan yang kompleks.
 
 ## Variasi
 - struktur: 'kerangka' dipakai 7/14 reel terakhir
 - pembuka: 'angka' dipakai 4/8 reel terakhir
 - penutup: 'tanya' dipakai 4/8 reel terakhir
 
-## QC dan skor vs views (Spearman, n=44)
+## QC dan skor vs views (Spearman, n=45)
 - lufs: 0.04
 - durasi: -0.06
-- avg_watch: 0.56
+- avg_watch: 0.55
 - hook: 0.25
-- pembawaan: 0.4
+- pembawaan: 0.39
 - materi: 0.31
-- tampilan: 0.47
-- kalimat: 0.4
+- tampilan: 0.46
+- kalimat: 0.39
 - alur: 0.4
 
 ## Temuan per reel (terbaru dulu)
+### 2026-12-25-a1 ara_arb_2027 [sinema3d] hook:3 pembawaan:2 materi:3 tampilan:3 kalimat:4 alur:3
+- hook: Frame 1 dan kalimat "Menurutmu, hari ini harganya bisa jatuh sampai mana?" terasa terlalu datar bagi penonton yang sudah paham investasi karena belum memunculkan paradoks aturan 2027 atau risiko terjebak.
+- hook: Taruhan di 3 detik pertama lemah karena belum menyinggung sisi menyakitkan dari kepanikan pasar seperti tidak bisa keluar dari posisi.
+- pembawaan: Musik "ceria" dan nada "hangat" bertabrakan dengan topik kepanikan jual, rugi lebih dari 30%, dan visual panah merah turun.
+- pembawaan: Metafora visual timbangan emas di frame 3-4 memberi kesan keseimbangan, bukan batas lantai harga atau penolakan sistem.
+- materi: Fakta berlawanan intuisi tentang asimetri aturan 2027 (turun maksimal 7% tapi naik boleh 25%) yang ada di caption justru tidak dibahas di naskah.
+- materi: Bagi penonton paham dasar investasi, informasi bahwa ARB berturut-turut membuat rugi majemuk dan harus antre jual terasa masih terlalu mendasar.
+- tampilan: Area sepertiga bawah di hampir seluruh 9 frame tampak gelap dan kosong di sekitar takarir yang hanya muncul satu-dua kata.
+- tampilan: Frame 3 dan 4 memakai adegan timbangan statis yang kurang menggambarkan mekanisme "ditolak sistem" pada kalimatnya.
+- kalimat: Kalimat pada adegan 3 mengulang kata "turun" dan "turunnya" secara berdekatan sehingga terasa kurang ringkas.
+- kalimat: Label grafik pada frame 6-7 langsung membulatkan angka ke "-20%" dan "-30%" tanpa tanda perkiraan meski narasi menyebut "hampir 20%" dan "lebih dari 30%".
+- alur: Urutan adegan 3 dan 4 agak terbalik secara sebab-akibat: mekanisme antrean penjual (adegan 4) seharusnya menjelaskan mengapa penurunan berlanjut ke hari ke-3 dan ke-5 (adegan 3).
+- alur: Durasi 51,88 detik terlalu panjang untuk satu konsep sederhana, dan penutup langsung melempar tanya ke komentar tanpa merangkum jawaban atas pertanyaan hook di awal.
+- kalimat: Menurutmu, hari ini harganya bisa jatuh sampai mana?
+- kalimat: Besok batasnya dihitung dari harga kemarin yang sudah turun, jadi turunnya bertumpuk.
+- kalimat: Batas ini melindungi atau malah bikin terjebak? Tulis di komen.
+- heuristik: terlalu padat angka (4): Mulai **1 Januari 2027**, sehari paling jauh turun **7%**, jadi **Rp930**.
 ### 2026-12-26-a berita_makro [rekaman] hook:2 pembawaan:3 materi:2 tampilan:3 kalimat:3 alur:2
 - hook: Kalimat pertama 'Kamu tahu harga Solar masih Rp6.800 per liter?' menanyakan fakta umum yang sudah diketahui penonton sehingga tidak memicu rasa penasaran.
 - hook: Frame pembuka hanya menampilkan kartu harga dan panah merah tanpa ada taruhan atau konflik finansial yang menghentikan guliran.
@@ -171,8 +188,3 @@ Prioritas perbaikan: tampilan, hook, materi
 - tampilan: Beberapa frame awal terasa kosong dan monoton secara visual karena hanya menampilkan teks harga tanpa elemen grafis pendukung.
 - kalimat: Kamu pantau JPFA di Rp1.385?
 - heuristik: terlalu padat angka (3): Laba **Rp288** kali PER **5**, hasilnya **Rp1.435**.
-### 2026-12-11-d anggaran_503020 [None] hook:3 pembawaan:4 materi:3 tampilan:4 kalimat:4 alur:4
-- hook: Kalimat pertama 'Gaji Rp4 juta, Dinda selalu habis?' terlalu klise dan kurang memberi taruhan yang kuat bagi penonton yang sudah paham dasar investasi.
-- materi: Materi menggunakan aturan 50/30/20 yang sudah sangat umum (basic), sehingga kurang memberikan wawasan baru yang berlawanan intuisi bagi audiens valu.id.
-- kalimat: Gaji Rp4 juta, Dinda selalu habis?
-- heuristik: terlalu padat angka (3): Coba aturan **50 30 20**.
