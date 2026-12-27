@@ -1,0 +1,36 @@
+name: kurasi
+# Dua juri menonton reel jadi sebelum tayang (pipeline/kurasi.py). `uji` = kalibrasi pada reel lama, tanpa menulis.
+on:
+  workflow_dispatch:
+    inputs:
+      id:
+        description: "ID draf, contoh 2026-12-28-a"
+        default: ""
+      uji:
+        description: "Daftar ID reel lama dipisah koma (hanya mencetak nilai)"
+        default: ""
+permissions:
+  contents: write
+concurrency:
+  group: kurasi
+  cancel-in-progress: false
+jobs:
+  kurasi:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GH_TOKEN: ${{ github.token }}
+      ID: ${{ inputs.id }}
+      UJI: ${{ inputs.uji }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null && pip install -q numpy pillow num2words
+      - run: if [ -n "$UJI" ]; then python3 pipeline/kurasi.py --uji "$UJI"; else python3 pipeline/kurasi.py "$ID"; fi
+      - if: inputs.id != ''
+        run: |
+          git config user.name valu-reels-bot; git config user.email actions@users.noreply.github.com
+          git add data/kurasi.json data/kurasi.md && git commit -q -m "kurasi: $ID" || exit 0
+          for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done
