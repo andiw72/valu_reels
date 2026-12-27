@@ -696,3 +696,14 @@ Data `data/diagnosa.md` (16 Des 21:57 WIB) + `data/riwayat.jsonl`:
 - 27 Des 2026 10:39 WIB (pemilik): reel ARB 2027 tayang dengan panah merah padahal `panah` sudah dilaporkan jenuh. Sebab: pengecekan hanya saat reel dibuat,
   drafnya dirender 25 Des. Sekarang bentuk yang tampil di >= 50% dari 6 reel 3D terakhir dilarang (juga untuk arahan `s3d`), dan `detak` merender ulang draf
   antrean yang memakainya sebelum tayang (`segar.perlu_disegarkan`, suara tetap, tanpa kuota TTS).
+
+## 27 Des 2026 14:02 — foto nyata, kategori data publik, reel juara judol
+- Permintaan pemilik: olah unggahan "Jabar juara judol dan pinjol" ditambah data, tayang 19:00, dan sesekali pakai foto atau potongan klip nyata.
+- Topik baru `juara_judol` (`daging.py`): peringkat jumlah dibagi jumlah penduduk. Pemain judol 2025 (PPATK lewat ANTARA dan GoodStats): Jabar 2.927.602 =
+  5,77% penduduk, urutan 7; Sumsel 7,23% urutan 1. Utang pinjol Des 2025 (OJK lewat Databoks): Jabar Rp23,94 T, Jakarta Rp15,62 T; dibagi penduduk BPS 2026
+  (51,16 juta dan 10,67 juta) = sekitar Rp470 ribu dan Rp1,46 juta per orang.
+- Foto nyata (`video_ai.foto`, Pixabay, dipilih Gemini nilai >= 7, tanpa wajah yang dikenali atau uang asing) dengan 4 gaya di `klip.tsx`: tumpuk, sobek, potong,
+  kliping. Adegan bisa memintanya lewat `nyata`; sekitar 60% reel sinema3d lain mendapat satu foto atau klip nyata di tengah.
+- Bentuk 3D baru `seratus` (dua kelompok 100 orang), khusus cerita ini (`segar.KHUSUS`).
+- Kategori baru `data_publik` dengan subjenis `angka_viral`, `di_balik_harga`, `dulu_sekarang` (`aturan.py`).
+- Workflow baru `terbit-nanti`: menunggu jam yang diminta lalu memicu `terbit-rilis`.

@@ -883,6 +883,70 @@ def pajak_marketplace(rng):
         "hashtag": ["#pajakmarketplace", "#umkm"] + HASHTAG,
     }
 
+# ------------------------------------------------------------------ angka viral yang diluruskan (permintaan pemilik 27 Des 2026 14:02)
+def juara_judol(rng):
+    """Peringkat judol dan pinjol yang viral dihitung ulang per penduduk. Pemain judol 2025 (PPATK, dikutip ANTARA; GoodStats, Cryptowave, Pojoksatu,
+    Info Aceh Timur Nov-Des 2026): Jabar 2.927.602 = 5,77% penduduk, urutan 7; Sumatera Selatan 645.228 = 7,23%, urutan 1; Jambi 7,19%.
+    Pinjaman daring Des 2025 (OJK, Statistik LPBBTI; Databoks, Trenasia): Jabar Rp23,94 T, DKI Jakarta Rp15,62 T. Penduduk 2025 dari jumlah pemain dibagi
+    persentasenya: Jabar 50,7 juta, Jakarta 10,7 juta (cocok dengan BPS 2026: 51,16 dan 10,67 juta). Utang per penduduk = hitungan sendiri:
+    23,94 T / 50,7 jt = Rp472 ribu; 15,62 T / 10,7 jt = Rp1,46 juta; 3,1 kali. Orangnya tidak dihakimi: yang dibahas cara membaca peringkat."""
+    judol = [{"label": "Jawa Barat, urutan 7", "nilai": 5.77, "teks": "sekitar 6", "warna": "biru"},
+             {"label": "Sumatera Selatan, urutan 1", "nilai": 7.23, "teks": "lebih dari 7", "warna": "merah", "sorot": True}]
+    utang = [{"label": "Jawa Barat, per penduduk", "nilai": 0.472, "teks": "Rp470 rb", "warna": "biru"},
+             {"label": "Jakarta, per penduduk", "nilai": 1.46, "teks": "Rp1,5 jt", "warna": "merah", "sorot": True}]
+    return {
+        "topik": "juara_judol", "judul": "Jabar juara judol, tapi coba dibagi penduduk",
+        "fakta": {"pemain_judol_jabar": "2,9 juta orang pada 2025, terbanyak di Indonesia", "penduduk_jabar": "sekitar 51 juta, terbanyak di Indonesia",
+                  "per_100_penduduk_jabar": "sekitar 6 orang (5,77%), urutan ketujuh", "per_100_penduduk_sumsel": "lebih dari 7 orang (7,23%), urutan pertama",
+                  "utang_pinjol_jabar": "hampir Rp24 triliun, terbesar di Indonesia (Desember 2025)", "utang_per_penduduk_jabar": "sekitar Rp470.000",
+                  "utang_per_penduduk_jakarta": "sekitar Rp1,5 juta, tiga kali Jawa Barat"},
+        "penjelasan": {
+            "inti": "Jawa Barat nomor satu di jumlah pemain judol dan utang pinjol terutama karena penduduknya terbanyak. Dibagi jumlah penduduk, juaranya provinsi lain.",
+            "dugaan": "Jabar juara judol, berarti orang Jabar paling suka judi.",
+            "contoh": "Dari tiap 100 penduduk, di Jabar sekitar 6 yang main judol (urutan ketujuh), di Sumatera Selatan lebih dari 7 (urutan pertama). "
+                      "Utang pinjol per penduduk: Jabar sekitar Rp470.000, Jakarta sekitar Rp1,5 juta.",
+            "sebab": "Provinsi berpenduduk terbanyak hampir selalu juara di hitungan jumlah. Yang adil adalah membaginya dengan jumlah penduduk.",
+            "arti": "Sebelum percaya peringkat daerah, cek dulu apakah angkanya sudah dibagi jumlah penduduk."},
+        "naskah_tetap": {
+            "alur": "penyelidikan",
+            "adegan": [
+                ["Jawa Barat lagi disebut **juara judi online**, pemainnya **2,9 juta orang**.", "Tapi benarkah orang Jabar **paling doyan** judi online?"],
+                ["Dugaan pertama: pemainnya terbanyak, berarti warganya paling kecanduan.", "Masalahnya, penduduk Jabar juga **terbanyak** se-Indonesia, sekitar **51 juta orang**.",
+                 "Provinsi paling ramai hampir pasti juara di hitungan **jumlah** apa pun."],
+                ["Coba hitung ulang: dari tiap **seratus** warga Jabar, yang main sekitar **6 orang**, urutan **ketujuh**.",
+                 "Nomor satunya justru **Sumatera Selatan**, lebih dari **7 orang** per seratus."],
+                ["Pinjol juga begitu: utang warga Jabar terbesar, hampir **Rp24 triliun**.", "Nah, coba angka itu dibagi ke **semua penduduknya**."],
+                ["Di Jawa Barat jatuhnya sekitar **Rp470.000** per orang.", "Di Jakarta sekitar **Rp1,5 juta** per orang, **tiga kali** lipatnya."],
+                ["Bukan berarti Jabar aman, **2,9 juta orang** itu tetap banyak.", "Tapi terbanyak **belum tentu** paling parah.",
+                 "Jadi tiap lihat peringkat daerah, tanya dulu: sudah **dibagi penduduknya** belum?"],
+                ["Menurutmu provinsimu urutan berapa? **Tulis di komen**."]],
+            "caption": "Jabar juara judol dan pinjol? Coba dibagi jumlah penduduk dulu, plot twist 👀\nJuara judolnya pindah ke Sumatera, juara utang pinjolnya pindah ke Jakarta.\n"
+                       "Provinsimu kira-kira urutan berapa?\n\n#judol #pinjol #jawabarat #keuanganpribadi #valuid",
+            "judul_cover": "Jabar juara judol? **Hitung ulang**"},
+        "adegan": [
+            {"tpl": "hook", "data": {"kicker": "pemain judi online Jawa Barat", "big": "2,9 juta", "sub": "paling doyan judi?"}, "n": 2, "warna": "merah",
+             "nyata": {"jenis": "klip", "cari": ["smartphone dark hand", "man phone night", "using phone in dark", "scrolling smartphone"]},
+             "s3d": {"suasana": "kota"}, "arah": "Jabar disebut juara judol. Benarkah warganya paling doyan?"},
+            {"tpl": "hook", "data": {"kicker": "penduduk Jawa Barat", "big": "51 juta", "sub": "terbanyak se-Indonesia"}, "n": 3, "warna": "emas",
+             "nyata": {"jenis": "foto", "gaya": "sobek", "cari": ["bandung indonesia", "jakarta crowd street", "indonesia traffic motorcycle", "indonesia market people", "indonesia train station"]},
+             "s3d": {"suasana": "kota"}, "arah": "Jumlah terbanyak wajar karena penduduknya terbanyak."},
+            {"tpl": "banding", "data": {"judul": "dari tiap 100 penduduk, yang main judol", "rows": judol}, "n": 2, "warna": "merah",
+             "s3d": {"suasana": "arsip", "bentuk": "seratus"}, "arah": "Per 100 penduduk: Jabar sekitar 6, Sumatera Selatan lebih dari 7."},
+            {"tpl": "hook", "data": {"kicker": "utang pinjol Jawa Barat", "big": "Rp24 T", "sub": "coba dibagi penduduknya"}, "n": 2, "warna": "emas",
+             "nyata": {"jenis": "foto", "gaya": "tumpuk", "cari": ["rupiah", "indonesian money", "rupiah banknotes", "indonesia currency"]},
+             "s3d": {"suasana": "brankas"}, "arah": "Utang pinjol Jabar juga terbesar secara jumlah."},
+            {"tpl": "banding", "data": {"judul": "utang pinjol per penduduk", "rows": utang}, "n": 2, "warna": "merah",
+             "s3d": {"suasana": "brankas", "bentuk": "rebah"}, "arah": "Per penduduk, Jakarta tiga kali Jawa Barat."},
+            {"tpl": "hook", "data": {"kicker": "sebelum percaya peringkat", "big": "bagi penduduk", "sub": "terbanyak belum tentu paling parah"}, "n": 3, "warna": "hijau",
+             "nyata": {"jenis": "klip", "cari": ["jakarta city night", "indonesia city aerial", "jakarta traffic", "asian city crowd night"]},
+             "s3d": {"suasana": "langit"}, "arah": "Terbanyak belum tentu paling parah."},
+            _cta("Provinsimu urutan berapa?", "Sumsel / Jakarta"),
+        ],
+        "sumber": "PPATK 2025 lewat ANTARA, GoodStats, Pojoksatu, Info Aceh Timur; OJK Statistik LPBBTI Desember 2025 lewat Databoks dan Trenasia; BPS",
+        "hashtag": ["#judol", "#pinjol"] + HASHTAG,
+    }
+
+
 def _bungkus(f):
     def g(rng):
         b = f(rng)
@@ -898,5 +962,5 @@ _DASAR = {"volatility_drag": volatility_drag, "investor_rugi": investor_rugi, "b
            "desember_ihsg": desember_ihsg, "trading_ai": trading_ai,
            "pajak_jual_rugi": pajak_jual_rugi, "pajak_reksadana": pajak_reksadana, "pajak_kripto": pajak_kripto,
            "sering_menang": sering_menang, "per_puncak": per_puncak, "laba_buyback": laba_buyback, "obligasi_turun": obligasi_turun,
-           "rights_issue": rights_issue, "asing_jual": asing_jual, "pajak_marketplace": pajak_marketplace}
+           "rights_issue": rights_issue, "asing_jual": asing_jual, "pajak_marketplace": pajak_marketplace, "juara_judol": juara_judol}
 PEMBUAT = {k: _bungkus(v) for k, v in _DASAR.items()}

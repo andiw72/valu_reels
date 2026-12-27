@@ -110,3 +110,10 @@ Pemilik menyukai `investor_rugi`, dan khawatir pujiannya dijadikan template samp
 6. Seminggu sekali (Minggu) tantang gaya dasarnya sendiri: buat satu still dengan arah yang benar-benar berbeda, simpan di data/inovasi.md sebagai calon.
    Calon boleh diuji dengan `uji-reel suara=uji`, tetapi mengganti gaya dasar tetap keputusan pemilik.
 Uji sebelum push: `uji-reel` dengan `suara=uji`, kejelasan minimal 8/10, QA tanpa kesalahan.
+
+## Foto nyata dan kategori data publik (pemilik 27 Des 2026)
+1. Kategori `data_publik` punya tiga subjenis di `aturan.py`: `angka_viral` (peringkat atau angka ramai yang berubah arti setelah dibagi penduduk, inflasi, atau
+   pendapatan), `di_balik_harga` (rantai biaya sebuah barang), `dulu_sekarang` (perubahan harga atau kebiasaan dibanding pendapatan). Dua yang terakhir masih
+   kosong: tulis topiknya satu per satu, daftarkan di himpunannya, dan cek angkanya di minimal dua sumber. Jangan menyalahkan warga suatu daerah.
+2. Adegan boleh meminta gambar nyata lewat `nyata` (`jenis` foto atau klip, `cari`, `gaya`, `n`). Lihat frame hasilnya: tempat harus Indonesia bila naskahnya tentang
+   Indonesia, tanpa wajah yang bisa dikenali, logo, atau uang asing. Gaya foto bergilir; tambah gaya baru bila satu gaya terlalu sering muncul.

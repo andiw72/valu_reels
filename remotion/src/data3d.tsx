@@ -14,7 +14,8 @@ import {Cap, FONT, VW, Z, fit, prog, revealAt} from './kit';
 export type DSuasana = 'ruang' | 'brankas' | 'bursa' | 'kota' | 'pilar' | 'kilang' | 'pelabuhan' | 'arsip' | 'gudang' | 'langit';
 export type DBentuk = 'menara' | 'potong' | 'garis' | 'timbangan' | 'panah' | 'runtuh' | 'lempeng' | 'panel' | 'kereta' | 'dua_arah' | 'undakan'
   | 'jam_pasir' | 'retakan' | 'gerbang' | 'domino' | 'pusaran' | 'pendulum' | 'lensa' | 'gelembung' // pembuka (26 Des 2026)
-  | 'rebah' | 'tabung' | 'gunung'; // data (26 Des 2026)
+  | 'rebah' | 'tabung' | 'gunung' // data (26 Des 2026)
+  | 'seratus'; // dari tiap 100 orang, berapa (27 Des 2026)
 export type DBahan = 'balok' | 'uang' | 'emas' | 'drum' | 'kaca';
 export type DAdegan = {suasana: DSuasana; bentuk: DBentuk; bahan: DBahan; arah?: 1 | -1; kamera?: number};
 export type DSpec = {adegan: DAdegan[]};
@@ -48,6 +49,13 @@ const noise = () => {
   const c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d')!; const im = x.createImageData(256, 256);
   for (let i = 0; i < 256 * 256; i++) { const v = 150 + 90 * acak(i) * (0.6 + 0.4 * acak(Math.floor(i / 7))); im.data[i * 4] = im.data[i * 4 + 1] = im.data[i * 4 + 2] = v; im.data[i * 4 + 3] = 255; }
   x.putImageData(im, 0, 0); _noise = new THREE.CanvasTexture(c); _noise.wrapS = _noise.wrapT = THREE.RepeatWrapping; _noise.repeat.set(2, 2); return _noise;
+};
+// satu orang kecil (badan + kepala) sebagai satu bentuk, dipakai 100x per kelompok
+let _orang: THREE.BufferGeometry | null = null;
+const orang = () => {
+  if (_orang) return _orang;
+  const p = [new THREE.Vector2(0, 0), new THREE.Vector2(0.036, 0), new THREE.Vector2(0.046, 0.05), new THREE.Vector2(0.034, 0.084), new THREE.Vector2(0.014, 0.092), new THREE.Vector2(0.026, 0.1), new THREE.Vector2(0.031, 0.118), new THREE.Vector2(0.024, 0.138), new THREE.Vector2(0, 0.147)];
+  _orang = new THREE.LatheGeometry(p, 14); return _orang;
 };
 let _senja: THREE.CanvasTexture | null = null;
 const senja = () => {
@@ -265,6 +273,11 @@ const bangun = (a: DAdegan, d: any, caps: Cap[], t: number, dur: number): Hasil 
       return <group key={i} position={[K.x(i), 0, 0]}><mesh position={[0, 0.04, 0]} castShadow receiveShadow><cylinderGeometry args={[rr * 1.2, rr * 1.28, 0.08, 36]} /><Mat c="#8C97A8" r={0.3} m={0.9} /></mesh>{t > ta && <group><mesh position={[0, 0.08 + h / 2, 0]} castShadow><cylinderGeometry args={[rr * 0.9, rr * 0.9, h, 36]} /><Mat c={c} r={0.15} m={0.1} e={0.3} /></mesh><mesh position={[0, 0.085 + h, 0]} rotation={[om * 4, 0, om * 5]}><cylinderGeometry args={[rr * 0.9, rr * 0.9, 0.015, 36]} /><meshBasicMaterial color={new THREE.Color(c).lerp(new THREE.Color('#FFFFFF'), 0.5)} /></mesh></group>}
         <mesh position={[0, 0.08 + H0 / 2, 0]}><cylinderGeometry args={[rr, rr, H0, 36, 1, true]} /><meshStandardMaterial color="#DCEBFF" transparent opacity={0.17} roughness={0.04} metalness={0.2} side={THREE.DoubleSide} depthWrite={false} /></mesh><mesh position={[0, 0.08 + H0, 0]} rotation={[Math.PI / 2, 0, 0]}><torusGeometry args={[rr, 0.014, 8, 36]} /><meshBasicMaterial color="#E9F3FF" /></mesh>{[0.25, 0.5, 0.75].map((q) => <Kotak key={q} p={[-rr * 0.55, 0.08 + H0 * q, rr * 0.85]} s={[rr * 0.5, 0.012, 0.01]} c="#FFFFFF" r={0.4} m={0} e={0.6} bayang={false} />)}</group>; })}</group>, label: L};
   }
+  if (a.bentuk === 'seratus' && n) { // 10 x 10 orang per kelompok; yang terhitung berubah warna dan maju
+    const K = kolom(n); const sx = Math.min(0.15, (K.cw * 0.92) / 10), sy = 0.176; return {isi: <group>{R.map((r, i) => { const ta = revealAt(caps, i, n); const m = Math.round(Math.abs(r.nilai)); const c = wr(r.warna); if (t > ta) L.push({p: [K.x(i), 1.92, 0], teks: r.teks, sub: r.label, c, o: prog(t, ta + 0.2, ta + 0.5), lebar: VW / n - 6});
+      return <group key={i} position={[K.x(i), 0.06, 0]}>{Array.from({length: 100}, (_, j) => { const kx = j % 10, ky = Math.floor(j / 10); const ur = 9 - ky; const nyala = ky === 0 && kx < m; const k = nyala ? prog(t, ta + 0.35 + kx * 0.13, ta + 0.65 + kx * 0.13, Easing.out(Easing.back(2))) : 0; const p = prog(t, i * 0.12 + ur * 0.02 + kx * 0.012, i * 0.12 + ur * 0.02 + kx * 0.012 + 0.3); if (p <= 0) return null; const s = p * (1 + 0.42 * k);
+        return <mesh key={j} geometry={orang()} position={[(kx - 4.5) * sx, ky * sy, 0.34 * k]} scale={[s, s, s]} castShadow={nyala}><Mat c={k > 0.05 ? c : '#8291AB'} r={0.45} m={0.1} e={k > 0.05 ? 0.55 * k : 0.06} /></mesh>; })}</group>; })}</group>, label: L};
+  }
   if (a.bentuk === 'gunung' && n) { // puncak gunung setinggi nilainya, puncak tertinggi bersalju
     const K = kolom(n); return {isi: <group>{R.map((r, i) => { const ta = revealAt(caps, i, n); if (t < ta) return null; const k = prog(t, ta, ta + 0.9, Easing.out(Easing.back(1.1))); const h = Math.max(0.1, (HMAX * Math.abs(r.nilai)) / max) * k; const c = wr(r.warna); const b = K.cw * 0.62; L.push({p: [K.x(i), h + 0.12, 0], teks: r.teks, sub: r.label, c, o: prog(t, ta + 0.3, ta + 0.6), lebar: VW / n - 6});
       return <group key={i} position={[K.x(i), 0, 0]} rotation={[0, 0.5 + i, 0]}><mesh position={[0, h / 2, 0]} castShadow receiveShadow><coneGeometry args={[b, h, 7]} /><meshStandardMaterial color={c} roughness={0.75} metalness={0.05} flatShading emissive={c} emissiveIntensity={0.1} /></mesh><mesh position={[0, h * 0.86 + 0.004, 0]}><coneGeometry args={[b * 0.29, h * 0.285, 7]} /><meshStandardMaterial color="#F6F8FC" roughness={0.6} flatShading emissive="#FFFFFF" emissiveIntensity={0.15} /></mesh></group>; })}</group>, label: L};
@@ -323,7 +336,7 @@ export const Data3DLayer: React.FC<{v: DSpec; scenes: {tpl: string; data: any; c
     return <AbsoluteFill key={i} style={{opacity: o}}><AdeganD a={a} d={scenes[i]?.data} caps={(scenes[i]?.caps ?? []) as Cap[]} t={Math.max(0, tl)} dur={durs[i]} i={i} /></AbsoluteFill>; })}</AbsoluteFill>);
 
 /** true = data sudah digambar sebagai benda 3D, panel tidak perlu */
-export const DATA3D_PENUH = new Set<DBentuk>(['menara', 'potong', 'garis', 'timbangan', 'kereta', 'undakan', 'rebah', 'tabung', 'gunung']);
+export const DATA3D_PENUH = new Set<DBentuk>(['menara', 'potong', 'garis', 'timbangan', 'kereta', 'undakan', 'rebah', 'tabung', 'gunung', 'seratus']);
 
 /** Poin daftar sebagai lempeng kaca yang berdiri di ruang, bukan daftar centang. */
 export const Lempeng: React.FC<{d: any; caps: Cap[]; t: number; accent: string}> = ({d, caps, t, accent}) => { const I = (d.items ?? []) as any[]; const n = I.length; const rh = Math.min(200, 640 / Math.max(1, n)); return <AbsoluteFill style={{perspective: 1500}}>

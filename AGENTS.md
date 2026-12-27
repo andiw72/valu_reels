@@ -32,6 +32,9 @@ Claude dipakai manual untuk mengembangkan visual, audio, template, dan topik (ke
   bersumber, benda memperagakan sebab) dan JEDA wujudnya (alur, pembuka, adegan utama). Jangan menaikkan frekuensi atau bobot karena pujian.
   Penjaganya kode, bukan ingatan: `pipeline/segar.py` memilih alur dan bentuk yang paling lama tidak dipakai, melarang adegan khusus dipakai cerita lain,
   dan melaporkan kejenuhan ke `data/segar.md`.
+- GAMBAR NYATA SESEKALI (pemilik 27 Des 2026 14:02): sinema 3D boleh diselingi foto dan potongan klip nyata gratis (Pixabay), lewat `nyata` per adegan atau
+  acak satu adegan di tengah (`pipeline/video_ai.py`, komponen `Foto` di `remotion/src/klip.tsx`, 4 gaya). Tanpa wajah yang dikenali, logo, uang asing, atau
+  tempat yang bukan Indonesia bila ceritanya tentang Indonesia. Gambar milik akun lain tidak dipakai. Kategori baru `data_publik` (angka_viral, di_balik_harga, dulu_sekarang).
 - KEJELASAN DI ATAS GAYA (pemilik 23 Des 2026 22:29: "gapaham apa maksud videonya"; reel diarsip karena infonya sulit dipahami, bukan karena
   tampilan). Mengalahkan semua aturan gaya naskah di bawah bila bertabrakan:
   1. Tiap naskah ditulis dari KERANGKA (`pipeline/paham.py`): inti, dugaan penonton, satu contoh yang diikuti sampai selesai, sebab, arti. Topik

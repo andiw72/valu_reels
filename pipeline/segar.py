@@ -34,7 +34,7 @@ WUJUD = {
 }
 ALUR_JENIS = {"bedah": ("tabrakan", "tebakan", "penyelidikan"),   # urutan kartunya tetap
               "berita": ("tabrakan", "tebakan", "mundur")}        # tanpa tokoh contoh atau motif yang bisa dikarang
-KHUSUS = {"kereta"}     # adegan buatan khusus satu cerita: topik lain tidak memakainya lagi
+KHUSUS = {"kereta", "seratus"}     # adegan buatan khusus satu cerita: topik lain tidak memakainya lagi
 KELUARGA = {"dua_arah": "panah"}  # beda kode, di mata penonton sama: dihitung dan dilarang bersama
 JEDA_KHUSUS = 40        # reel
 JENUH = 0.4             # satu nilai mengisi >= 40% dari 10 reel terakhir = jenuh

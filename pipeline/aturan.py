@@ -32,6 +32,10 @@ DAGING_REG = {"pinjol_setahun", "deposito_riil", "jebakan_dividen"}
 DAGING_PAJAK = {"pajak_dividen", "pajak_jual_rugi", "pajak_reksadana", "pajak_kripto", "pajak_marketplace"}
 # riset harian 25 Des 2026: aturan bursa berkerangka (penjelasan + naskah tetap + sinema 3D), bukan dunia tangga. Pertama: ara_arb_2027.
 ATURAN_SEBAB = {"ara_arb_2027"}
+# 27 Des 2026 (pemilik: kategori lebih banyak). Tiga kategori baru, topiknya ditulis riset harian di daging.py.
+ANGKA_VIRAL = {"juara_judol"}   # infografik atau klaim yang sedang ramai, dihitung ulang dengan pembanding yang adil
+DI_BALIK_HARGA = set()          # dari Rp yang kamu bayar, siapa dapat berapa (kopi, tiket, ongkir, beras, paket data)
+DULU_SEKARANG = set()           # uang yang sama di tahun berbeda, dengan data resmi (gaji, harga, kurs, suku bunga)
 UTANG = {"cicilan_flat", "kpr_tenor", "kartu_kredit"}
 
 
@@ -61,6 +65,9 @@ def segmen(nama):
         return "tren", "tren_harian"
     if nama in DAGING_MAT:
         return "simulasi", "daging_matematika"
+    for himp, sub in ((ANGKA_VIRAL, "angka_viral"), (DI_BALIK_HARGA, "di_balik_harga"), (DULU_SEKARANG, "dulu_sekarang")):
+        if nama in himp:
+            return "data_publik", sub
     if nama in DAGING_PAJAK:
         return "simulasi", "daging_pajak"
     if nama in DAGING_REG:
@@ -115,6 +122,15 @@ ATURAN = {
     "aturan_bursa": {"kalimat": 11, "jawab": 8,
                      "arah": ("Aturan bursa yang baru berubah atau jarang dipahami: angka aturan di kalimat pertama, mekanisme dengan contoh "
                               "sehari-hari, lalu implikasi. Nomor aturan cukup di caption, jangan diucapkan. Kalimat pendek. Ajakan komentar satu kata.")},
+    "angka_viral": {"kalimat": 13, "jawab": 12,
+                    "arah": ("Klaim yang sedang ramai di kalimat pertama, lalu hitung ulang dengan pembanding yang adil dari FAKTA. Bahas cara membaca angkanya, "
+                             "jangan menghakimi warga daerah atau kelompok mana pun. Ajakan komentar: tebak urutan.")},
+    "di_balik_harga": {"kalimat": 12, "jawab": 10,
+                       "arah": ("Satu harga sehari-hari, lalu ikuti uangnya ke tiap pihak dari yang terkecil ke yang terbesar. Belokan: pihak yang bagiannya "
+                                "tidak disangka. Ajakan komentar: tebak siapa yang paling besar.")},
+    "dulu_sekarang": {"kalimat": 12, "jawab": 10,
+                      "arah": ("Satu jumlah uang yang sama di dua tahun berbeda, lalu apa yang bisa dibelinya menurut FAKTA. Belokan: yang justru jadi lebih murah. "
+                               "Ajakan komentar: harga yang paling diingat.")},
     "aturan_sebab": {"kalimat": 11, "jawab": 8,
                      "arah": ("Aturan bursa yang baru diputuskan, diceritakan lewat akibatnya: satu contoh harga diikuti sampai selesai, sebab mekanisme, "
                               "lalu arti. Nomor aturan di caption saja. Ajakan komentar satu kata.")},
@@ -155,6 +171,9 @@ PEMBAWAAN = {
     "daging_data_pasar":    dict(format="reel", visual=['sinema3d'], tokoh=False, suara="ringan", kata=9, pembuka="pola sebagai pertanyaan", penutup="tebak tahun ini", dasar="D3: grafik yang bicara"),
     "kenyataan_pahit":      dict(format="reel", visual=['sinema3d', 'rekaman'], tokoh=True,  suara="penuh",  kata=11, pembuka="janji yang beredar", penutup="pernah ditawari?", dasar="D2 D4"),
     "simulasi_utang":       dict(format="reel", visual=['sinema3d', 'rekaman'], tokoh=True,  suara="penuh",  kata=11, pembuka="total bayar mengejutkan", penutup="tebak angka", dasar="D2 D4"),
+    "angka_viral":          dict(format="reel", visual=['sinema3d'], tokoh=False, suara="penuh", kata=12, pembuka="klaim yang sedang ramai", penutup="tebak urutan", dasar="permintaan pemilik 27 Des 2026"),
+    "di_balik_harga":       dict(format="reel", visual=['sinema3d'], tokoh=False, suara="penuh", kata=12, pembuka="satu harga sehari-hari", penutup="tebak bagian terbesar", dasar="permintaan pemilik 27 Des 2026"),
+    "dulu_sekarang":        dict(format="reel", visual=['sinema3d'], tokoh=False, suara="penuh", kata=12, pembuka="uang sama beda tahun", penutup="harga yang diingat", dasar="permintaan pemilik 27 Des 2026"),
     "aturan_sebab":         dict(format="reel", visual=['sinema3d'], tokoh=False, suara="penuh", kata=12, pembuka="tebakan akibat aturan", penutup="satu kata", dasar="riset 25 Des 2026: aturan baru BEI 2027"),
     "aturan_bursa":         dict(format="reel", visual=['tangga'], tokoh=False, suara="penuh", kata=10, pembuka="angka aturan", penutup="satu kata", dasar="riset 20 Des 2026"),
     "pemula":               dict(format="reel", visual=['sinema3d'], tokoh=True,  suara="ringan", kata=9, pembuka="satu kejutan", penutup="satu kata", dasar="D1 D3"),

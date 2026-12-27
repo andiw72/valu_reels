@@ -25,7 +25,7 @@ SUASANA = {
 URUT_WAKTU = r"tahun|bulan|awal|akhir|naik|turun|setelah|sesudah|sebelum|lalu|kini|sekarang|modal|20\d\d"
 TURUN = r"turun|rugi|hilang|jatuh|anjlok|berkurang|minus|tekor|potong|jebak|pajak|susut|lemah|merosot"
 NAIK = r"naik|untung|tumbuh|laba|melonjak|rekor|menguat|cuan"
-PENUH = {"menara", "potong", "garis", "timbangan", "kereta", "undakan", "rebah", "tabung", "gunung"}
+PENUH = {"menara", "potong", "garis", "timbangan", "kereta", "undakan", "rebah", "tabung", "gunung", "seratus"}
 # Pembuka: kata di naskah menentukan bentuk yang MASUK AKAL, riwayat tayang menentukan mana yang dipakai (26 Des 2026; dulu panah di 5 dari 6 reel).
 PEMBUKA = {
     "panah": TURUN + "|" + NAIK,
@@ -151,6 +151,8 @@ def peristiwa(v, bahan, timing):
     """Bunyi yang jatuh tepat saat benda mendarat atau terpotong (waktu sama dengan data3d.tsx)."""
     out = []
     for i, x in enumerate(v["adegan"][:len(timing)]):
+        if bahan["adegan"][i].get("nyata"):
+            continue  # tertutup foto atau klip nyata
         c = timing[i]["caps"]; n = len(((bahan["adegan"][i].get("data") or {}).get("rows")) or [])
         if x["bentuk"] == "potong":
             t1 = _buka(c, 1, n); out += [(i, 0.35, "dum"), (i, t1 + 0.05, "retak"), (i, t1 + 1.58, "dum")]
