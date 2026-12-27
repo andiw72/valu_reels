@@ -117,3 +117,4 @@ Uji sebelum push: `uji-reel` dengan `suara=uji`, kejelasan minimal 8/10, QA tanp
    kosong: tulis topiknya satu per satu, daftarkan di himpunannya, dan cek angkanya di minimal dua sumber. Jangan menyalahkan warga suatu daerah.
 2. Adegan boleh meminta gambar nyata lewat `nyata` (`jenis` foto atau klip, `cari`, `gaya`, `n`). Lihat frame hasilnya: tempat harus Indonesia bila naskahnya tentang
    Indonesia, tanpa wajah yang bisa dikenali, logo, atau uang asing. Gaya foto bergilir; tambah gaya baru bila satu gaya terlalu sering muncul.
+3. Topik baru yang memakai `nyata`: jalankan workflow `pilih-gambar`, lihat gambarnya, lalu kunci nomor Pixabay-nya lewat `pasti`.

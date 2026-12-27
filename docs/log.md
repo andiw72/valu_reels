@@ -707,3 +707,6 @@ Data `data/diagnosa.md` (16 Des 21:57 WIB) + `data/riwayat.jsonl`:
 - Bentuk 3D baru `seratus` (dua kelompok 100 orang), khusus cerita ini (`segar.KHUSUS`).
 - Kategori baru `data_publik` dengan subjenis `angka_viral`, `di_balik_harga`, `dulu_sekarang` (`aturan.py`).
 - Workflow baru `terbit-nanti`: menunggu jam yang diminta lalu memicu `terbit-rilis`.
+- Uji pertama meloloskan foto keluarga dengan wajah anak dan klip hutan (nomor gambar tertukar di penilaian banyak gambar). Sejak itu tiap foto dan klip diperiksa lagi
+  satu per satu (`video_ai._lolos`: wajah, anak, merek, tempat asing; ragu = ditolak), klip diperiksa dari empat frame. Gambar yang sudah ditinjau dikunci lewat `pasti`.
+  Workflow `pilih-gambar` menampilkan pilihan gambar satu topik dalam beberapa menit tanpa merender.
