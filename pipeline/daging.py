@@ -1059,6 +1059,75 @@ def jatuh_80(rng):
     }
 
 
+def bunga_lps(rng):
+    """Bunga simpanan di atas tingkat bunga penjaminan (TBP) LPS: SELURUH simpanan (pokok dan bunga) tidak dijamin, bukan hanya kelebihan bunganya.
+    Fakta dicek 28 Des 2026 (riset harian):
+    - TBP 1 Des 2026 sampai 31 Jan 2027: bank umum rupiah 4,25%, BPR 6,50%, valas 2,00% (lps.go.id beranda; ANTARA, Kompas, Bisnis 30 Nov 2026; RDK LPS 23 Nov 2026).
+    - Bunga di atas TBP = pihak yang diuntungkan secara tidak wajar, klaim tidak layak bayar; pemberian uang dari bank terkait penghimpunan dana
+      (cashback) diperhitungkan sebagai bunga (PLPS 1/2023 tentang Program Penjaminan Simpanan; FAQ lps.go.id: "tidak dijamin oleh LPS secara keseluruhan
+      (baik pokok maupun bunga)"). Batas Rp2 miliar per nasabah per bank (PLPS 1/2023 Pasal 29).
+    - 20 BPR/BPRS dicabut izin usahanya oleh OJK sepanjang 2026 sampai 18 Des 2026 (CNBC Indonesia 25 Des 2026; Literasi Hukum 27 Des 2026; 19 per 17 Des
+      menurut Warta Ekonomi dan Herald 19 Des 2026).
+    Contoh deposito Rp100 juta bunga 7% di BPR = hitungan sendiri. TBP berlaku sampai 31 Jan 2027: produksi sesudah itu wajib cek ulang angkanya."""
+    m, r, tbp = 100e6, 7.0, 6.5
+    lebih = m * (r - tbp) / 100   # Rp500.000 setahun
+    batas = [{"label": "Bank umum", "nilai": 4.25, "teks": "4,25%", "warna": "biru"},
+             {"label": "BPR", "nilai": 6.5, "teks": "6,5%", "warna": "emas"},
+             {"label": "Bunga yang ditawarkan", "nilai": r, "teks": "7%", "warna": "merah", "sorot": True}]
+    tukar = [{"label": "Tambahan bunga setahun", "nilai": lebih, "teks": rp(lebih), "warna": "hijau"},
+             {"label": "Jaminan yang dilepas", "nilai": m, "teks": rp(m), "warna": "merah", "sorot": True}]
+    return {
+        "topik": "bunga_lps", "judul": "Bunga deposito kelewat tinggi, jaminan LPS hilang semua",
+        "fakta": {"jaminan": "simpanan di bank dijamin LPS paling banyak Rp2 miliar per nasabah per bank",
+                  "batas_bunga": "tingkat bunga penjaminan LPS 1 Desember 2026 sampai 31 Januari 2027: bank umum 4,25%, BPR 6,5% setahun",
+                  "aturan": "bunga di atas batas itu: seluruh simpanan, pokok dan bunga, tidak dijamin LPS, bukan hanya kelebihannya",
+                  "alasan_resmi": "menurut aturan LPS, nasabah yang dapat bunga di atas batas dianggap diuntungkan secara tidak wajar",
+                  "cashback": "cashback atau uang lain dari bank untuk simpanan dihitung sebagai bunga",
+                  "bank_tutup": "20 BPR dicabut izin usahanya oleh OJK sepanjang 2026, sampai 18 Desember",
+                  "contoh": f"deposito Rp100 juta di BPR berbunga 7%, batasnya 6,5%: tambahan bunga 0,5% = {rp(lebih)} setahun, jaminan Rp100 juta lepas",
+                  "sebab": "batas bunga mengikuti bunga pasar; bank yang menawarkan jauh di atasnya sedang berani membayar mahal untuk dana, dan LPS tidak mau ikut menanggung taruhan itu (penjelasan umum, bukan kutipan LPS)"},
+        "penjelasan": {
+            "inti": "Kalau bunga simpananmu melewati batas LPS, seluruh simpanan itu tidak dijamin, bukan cuma kelebihan bunganya.",
+            "dugaan": "Semua uang di bank dijamin LPS sampai Rp2 miliar, jadi pilih bunga paling tinggi saja.",
+            "contoh": f"Deposito Rp100 juta di BPR berbunga 7%, batasnya 6,5%. Tambahannya cuma {rp(lebih)} setahun, tapi kalau banknya tutup, Rp100 juta itu tidak dijamin.",
+            "sebab": "Aturan LPS menganggap bunga di atas batas sebagai keuntungan tidak wajar, jadi simpanan itu keluar dari penjaminan seluruhnya. Cashback juga dihitung sebagai bunga.",
+            "arti": "Bunga di atas batas bukan bonus gratis: itu harga untuk melepas jaminan uangmu. Dan bank kecil yang tutup itu nyata, 20 BPR sepanjang 2026."},
+        "naskah_tetap": {
+            "alur": "tabrakan",
+            "adegan": [
+                ["Uang di bank dijamin LPS sampai **Rp2 miliar**.", "Tapi deposito **Rp100 juta** ini, kalau banknya tutup, **nggak dijamin sama sekali**."],
+                ["Bedanya cuma di **bunganya**.", "Sekarang batas bunga yang masih dijamin **4,25%** di bank umum, dan **6,5%** di BPR.",
+                 "Deposito tadi ada di BPR yang nawarin **7%**."],
+                ["Lewat sedikit aja, yang lepas bukan kelebihannya, tapi **seluruh simpanan**, pokok sama bunganya.",
+                 "Di aturan LPS, bunga segitu dianggap **untung yang nggak wajar**.", "Cashback dari bank pun dihitung **bunga**."],
+                [f"Coba hitung: selisih **0,5%** dari Rp100 juta itu cuma **{rp(lebih)}** setahun.",
+                 f"Jadi kamu nukar jaminan **Rp100 juta** sama tambahan **{rp(lebih)}**."],
+                ["Dan bank tutup itu bukan cerita lama: sepanjang 2026, **20 BPR** dicabut izinnya.",
+                 "Bunga di atas batas itu **bukan bonus**, itu harga buat ngelepas jaminanmu."],
+                ["Punya orang tua yang hobi pindah deposito cari **bunga paling tinggi**? Kirim ini ke mereka."]],
+            "caption": "Deposito Rp100 juta, bunga 7%, eh pas banknya tutup nggak diganti sepeser pun 😶\n"
+                       "Lewat batas bunga LPS dikit aja, yang lepas jaminannya semua, bukan cuma kelebihannya.\n"
+                       "Kamu pernah cek bunga depositomu di bawah batas atau belum?\n\n#deposito #lps #tabungan #valuid",
+            "judul_cover": "Bunga **7%**, jaminan **Rp0**"},
+        "adegan": [
+            {"tpl": "hook", "data": {"kicker": "deposito Rp100 juta", "big": "nggak dijamin", "sub": "padahal di bank"}, "n": 2, "warna": "merah",
+             "s3d": {"suasana": "brankas", "bentuk": "retakan", "kamera": 1}, "arah": "Dijamin sampai Rp2 miliar, tapi deposito Rp100 juta ini tidak dijamin."},
+            {"tpl": "banding", "data": {"judul": "batas bunga yang dijamin", "rows": batas}, "n": 3, "warna": "emas",
+             "s3d": {"suasana": "pilar", "bentuk": "menara"}, "arah": "Batas 4,25% bank umum, 6,5% BPR; tawaran 7% melewati batas."},
+            {"tpl": "hook", "data": {"kicker": "lewat batas sedikit", "big": "lepas semua", "sub": "pokok dan bunganya"}, "n": 3, "warna": "merah",
+             "s3d": {"suasana": "arsip", "bentuk": "gerbang"}, "arah": "Seluruh simpanan keluar dari penjaminan; cashback dihitung bunga."},
+            {"tpl": "banding", "data": {"judul": "yang kamu tukar", "rows": tukar}, "n": 2, "warna": "emas",
+             "s3d": {"suasana": "brankas", "bentuk": "timbangan"}, "arah": f"{rp(lebih)} setahun lawan jaminan Rp100 juta."},
+            {"tpl": "angka", "data": {"label": "BPR dicabut izinnya sepanjang 2026", "nilai": 20, "teks": "20", "fmt": "num", "sub": "sampai 18 Desember"},
+             "n": 2, "warna": "merah", "s3d": {"suasana": "kota", "bentuk": "tabung"}, "arah": "20 BPR ditutup tahun ini; bunga di atas batas bukan bonus."},
+            _cta("Bunga depositomu di bawah batas LPS?", "kirim ke ortu"),
+        ],
+        "sumber": "LPS (lps.go.id, TBP 1 Des 2026-31 Jan 2027; FAQ; PLPS 1/2023); ANTARA, Kompas, Bisnis 30 Nov 2026; CNBC Indonesia 25 Des 2026; Literasi Hukum 27 Des 2026",
+        "hashtag": ["#deposito", "#lps"] + HASHTAG,
+        "izin_kata": ["dijamin"],
+    }
+
+
 def _bungkus(f):
     def g(rng):
         b = f(rng)
@@ -1075,5 +1144,5 @@ _DASAR = {"volatility_drag": volatility_drag, "investor_rugi": investor_rugi, "b
            "pajak_jual_rugi": pajak_jual_rugi, "pajak_reksadana": pajak_reksadana, "pajak_kripto": pajak_kripto,
            "sering_menang": sering_menang, "per_puncak": per_puncak, "laba_buyback": laba_buyback, "obligasi_turun": obligasi_turun,
            "rights_issue": rights_issue, "asing_jual": asing_jual, "pajak_marketplace": pajak_marketplace, "juara_judol": juara_judol, "arisan_terakhir": arisan_terakhir,
-          "jatuh_80": jatuh_80}
+          "jatuh_80": jatuh_80, "bunga_lps": bunga_lps}
 PEMBUAT = {k: _bungkus(v) for k, v in _DASAR.items()}
