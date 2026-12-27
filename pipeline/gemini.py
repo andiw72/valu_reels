@@ -18,6 +18,9 @@ STAT = []  # skill cost-aware-llm-pipeline (20 Des 2026): [model, detik, hasil] 
 LANJUT = {402, 403, 404, 429, 500, 502, 503, 504}  # 402: kredit prabayar habis untuk model ini; 403: model tidak diizinkan; coba model lain
 
 
+MACET = {}
+
+
 def _panggil(model, body, key, tunggu=240):
     req = urllib.request.Request(URL.format(m=model), data=json.dumps(body).encode(), method="POST",
                                  headers={"Content-Type": "application/json", "x-goog-api-key": key})
@@ -38,8 +41,9 @@ def tanya(prompt, as_json=False, models=None, temperature=0.2, gambar=None, medi
             "generationConfig": {"temperature": temperature}}
     if as_json:
         body["generationConfig"]["responseMimeType"] = "application/json"
-    galat = []
-    for m in models or MODELS:
+    galat = []; daftar = models or MODELS
+    segar = [m for m in daftar if MACET.get(m, 0) < time.monotonic()]   # model yang baru saja macet dilewati 10 menit, kecuali semuanya macet
+    for m in segar or daftar:
         for coba in range(2):
             t0 = time.monotonic()
             try:
@@ -63,6 +67,8 @@ def tanya(prompt, as_json=False, models=None, temperature=0.2, gambar=None, medi
             except (urllib.error.URLError, TimeoutError, KeyError, IndexError, ValueError) as e:
                 STAT.append([m, round(time.monotonic() - t0, 1), type(e).__name__])
                 galat.append(f"{m}: {type(e).__name__}"); print("[gemini]", STAT[-1], flush=True)
+                if time.monotonic() - t0 > 100:
+                    MACET[m] = time.monotonic() + 600
                 break
     raise RuntimeError("semua model gagal: " + "; ".join(galat))
 

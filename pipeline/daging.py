@@ -1006,46 +1006,46 @@ def arisan_terakhir(rng):
 
 def jatuh_80(rng):
     """Persen turun dari puncak dihitung dari harga puncak, rugi pembeli dihitung dari harga belinya. Hitungan sendiri: puncak Rp1.000, beli Rp200 (-80%),
-    turun ke Rp100 (-90%) = uang tinggal separuh, turun ke Rp50 (-95%) = tinggal seperempat. Saham dan Budi contoh, bukan emiten nyata."""
-    harga = [{"label": "Harga puncak", "nilai": 1000, "teks": "Rp1.000"}, {"label": "Budi beli", "nilai": 200, "teks": "Rp200", "warna": "emas", "sorot": True}]
-    uang = [{"label": "Modal Budi", "nilai": 10, "teks": "Rp10 juta"}, {"label": "Harga di Rp100", "nilai": 5, "teks": "Rp5 juta", "warna": "merah", "sorot": True}]
+    turun ke Rp100 (-90%) = uang tinggal separuh, turun ke Rp50 (-95%) = tinggal seperempat. Saham dan harganya contoh, bukan emiten nyata."""
+    harga = [{"label": "Harga puncak", "nilai": 1000, "teks": "Rp1.000"}, {"label": "Temanmu beli", "nilai": 200, "teks": "Rp200", "warna": "emas", "sorot": True}]
+    uang = [{"label": "Uang masuk", "nilai": 10, "teks": "Rp10 juta"}, {"label": "Harga di Rp100", "nilai": 5, "teks": "Rp5 juta", "warna": "merah", "sorot": True}]
     lanjut = [{"label": "minus 80%", "nilai": 10, "teks": "Rp10 juta"}, {"label": "minus 90%", "nilai": 5, "teks": "Rp5 juta", "warna": "merah"},
               {"label": "minus 95%", "nilai": 2.5, "teks": "Rp2,5 juta", "warna": "merah", "sorot": True}]
     return {
         "topik": "jatuh_80", "judul": "Beli saham yang sudah jatuh 80%, tetap rugi separuh",
-        "fakta": {"harga_puncak": "Rp1.000 (contoh)", "harga_beli_Budi": "Rp200, sudah turun 80% dari puncak", "modal_Budi": "Rp10 juta",
-                  "turun_ke_Rp100": "minus 90% dari puncak, tambah 10 poin; dari harga beli Budi turun setengah, uang tinggal Rp5 juta",
+        "fakta": {"harga_puncak": "Rp1.000 (contoh)", "harga_beli": "Rp200, sudah turun 80% dari puncak", "modal": "Rp10 juta",
+                  "turun_ke_Rp100": "minus 90% dari puncak, tambah 10 poin; dari harga belinya turun setengah, uang tinggal Rp5 juta",
                   "turun_ke_Rp50": "minus 95% dari puncak, tambah 5 poin lagi; uang kebelah dua lagi, tinggal Rp2,5 juta",
-                  "sebab": "minus 80% dan minus 90% dihitung dari harga puncak Rp1.000 (bukan untung rugi di portofolio), uang Budi dihitung dari harga beli Rp200"},
+                  "sebab": "minus 80% dan minus 90% dihitung dari harga puncak Rp1.000 (bukan untung rugi di portofolio), uangnya dihitung dari harga beli Rp200"},
         "penjelasan": {
             "inti": "Saham yang turun dari minus 80% ke minus 90% itu harganya tinggal separuh, jadi orang yang beli di minus 80% rugi separuh uangnya.",
             "dugaan": "Sudah jatuh 80%, sisa turunnya paling sedikit, jadi risikonya kecil.",
-            "contoh": "Harga puncak Rp1.000, Budi beli di Rp200 dengan Rp10 juta. Harga ke Rp100, uangnya tinggal Rp5 juta. Ke Rp50, tinggal Rp2,5 juta.",
-            "sebab": "Minus 80% dan minus 90% dihitung dari harga puncak, sedangkan rugi Budi dihitung dari harga belinya yang jauh lebih kecil. Karena itu 10 poin dari puncak sama dengan setengah modalnya.",
+            "contoh": "Harga puncak Rp1.000, dia beli di Rp200 dengan Rp10 juta. Harga ke Rp100, uangnya tinggal Rp5 juta. Ke Rp50, tinggal Rp2,5 juta.",
+            "sebab": "Minus 80% dan minus 90% dihitung dari harga puncak, sedangkan ruginya dihitung dari harga belinya yang jauh lebih kecil. Karena itu 10 poin dari puncak sama dengan setengah modalnya.",
             "arti": "Besarnya penurunan tidak menunjukkan di mana dasarnya. Yang perlu dicari adalah alasan harganya jatuh."},
         "naskah_tetap": {
             "alur": "teka_teki",
             "adegan": [
-                ["Temanmu beli saham yang sudah jatuh **80%**, terus uangnya hilang **separuh**.", "Anehnya, kalau dilihat dari harga puncaknya, saham itu cuma turun dari minus 80% ke **minus 90%**."],
-                ["Anggap namanya **Budi**.", "Saham incarannya dulu **Rp1.000**, sekarang tinggal **Rp200**.", "Budi mikir, udah semurah ini, mau turun ke mana lagi?"],
-                ["Dia masuk **Rp10 juta**, lalu harganya turun ke **Rp100**.", "Dari Rp200 ke Rp100 itu **setengahnya**, jadi uang Budi tinggal **Rp5 juta**."],
-                ["Lho, bukannya cuma turun sedikit?", "Sedikit kalau dihitung dari **harga puncak**, yang Rp1.000.", "Tapi Budi kan belinya di **Rp200**."],
-                ["Dan ini bisa **kejadian lagi**, lho.", "Minus 90% jadi **minus 95%** kelihatannya cuma beda tipis, tapi uangnya **kebelah dua lagi**, tinggal **Rp2,5 juta**."],
-                ["Jadi udah jatuh sedalam apa pun, separuh uangmu **masih bisa hilang**.", "Sebelum beli, cari tahu **kenapa** dia jatuh, bukan udah jatuh berapa persen."],
-                ["Punya teman yang hobi **nyerok** saham jatuh? Kirim ini ke dia."]],
+                ["Temanmu beli saham yang udah **diskon 80%**, eh uangnya tetap hilang **separuh**.", "Padahal dari harga puncaknya, saham itu cuma turun **10 persen lagi**."],
+                ["Harganya dulu **Rp1.000**, terus jatuh tinggal **Rp200**.", "Dia mikir, udah semurah ini, mau turun ke mana lagi?"],
+                ["Dia masukin **Rp10 juta**, eh harganya turun ke **Rp100**.", "Uangnya langsung tinggal **Rp5 juta**."],
+                ["Orang ngelihatnya dari **harga puncak**, jadi seratus perak itu kelihatan kecil.", "Tapi dia kan masuknya di **Rp200**, jadi seratus perak itu **setengah** uangnya."],
+                ["Paling nyesek, ini bisa **kejadian lagi**.", "Dari Rp100 ke **Rp50**, turunnya makin sedikit, tapi uangnya **kebelah dua lagi**, tinggal **Rp2,5 juta**."],
+                ["Jadi udah jatuh 80% itu **bukan diskon**.", "Cari tahu dulu **kenapa** dia jatuh, karena separuh berikutnya bisa jadi uangmu."],
+                ["Punya teman yang hobi **nyerok** saham jatuh? Kirim ini sebelum dia nyerok lagi."]],
             "caption": "\"Udah turun 80%, mau turun ke mana lagi?\" Ke setengahnya lagi, bestie 😭\n"
                        "Minus 80% itu dihitung dari puncaknya. Uangmu dihitung dari harga belimu.\nPernah nyerok terus makin dalam? Cerita dong.\n\n#saham #investorpemula #belajarsaham #valuid",
             "judul_cover": "Sudah jatuh 80%, masih bisa **rugi separuh**"},
         "adegan": [
-            {"tpl": "hook", "data": {"kicker": "sudah jatuh 80%", "big": "rugi separuh", "sub": "padahal cuma jadi minus 90%"}, "n": 2, "warna": "merah",
+            {"tpl": "hook", "data": {"kicker": "udah diskon 80%", "big": "tetap rugi separuh", "sub": "padahal cuma turun 10% lagi"}, "n": 2, "warna": "merah",
              "s3d": {"suasana": "kota", "bentuk": "runtuh", "kamera": 2}, "arah": "Beli saham yang sudah jatuh 80%, uangnya hilang separuh."},
-            {"tpl": "banding", "data": {"judul": "harga saham incaran Budi", "rows": harga}, "n": 3, "warna": "emas",
+            {"tpl": "banding", "data": {"judul": "harga sahamnya", "rows": harga}, "n": 3, "warna": "emas",
              "s3d": {"suasana": "bursa", "bentuk": "menara"}, "arah": "Harga dari Rp1.000 tinggal Rp200, terlihat murah."},
-            {"tpl": "banding", "data": {"judul": "uang Budi", "rows": uang}, "n": 2, "warna": "merah",
+            {"tpl": "banding", "data": {"judul": "uang temanmu", "rows": uang}, "n": 2, "warna": "merah",
              "s3d": {"suasana": "brankas", "bentuk": "tabung"}, "arah": "Harga ke Rp100, uang tinggal separuh."},
-            {"tpl": "hook", "data": {"kicker": "minus 90% itu dari", "big": "harga puncak", "sub": "bukan dari harga belimu"}, "n": 3, "warna": "emas",
+            {"tpl": "hook", "data": {"kicker": "Rp100 dari harga beli Rp200", "big": "setengah", "sub": "dari puncak kelihatan kecil"}, "n": 3, "warna": "emas",
              "s3d": {"suasana": "ruang", "bentuk": "lensa"}, "arah": "Titik hitungnya berbeda: puncak lawan harga beli."},
-            {"tpl": "banding", "data": {"judul": "uang Budi di tiap penurunan", "rows": lanjut}, "n": 2, "warna": "merah",
+            {"tpl": "banding", "data": {"judul": "uangnya di tiap penurunan", "rows": lanjut}, "n": 2, "warna": "merah",
              "s3d": {"suasana": "arsip", "bentuk": "undakan"}, "arah": "Setiap kali terlihat beda tipis, uangnya terbelah dua lagi."},
             {"tpl": "hook", "data": {"kicker": "sebelum beli, tanya", "big": "kenapa jatuh?", "sub": "bukan sudah berapa persen"}, "n": 2, "warna": "hijau",
              "nyata": {"jenis": "foto", "gaya": "kliping", "pasti": [5245329, 1863880, 1853262], "maksud": "grafik harga saham di layar atau koran, kaca pembesar, laporan keuangan; tanpa wajah orang",

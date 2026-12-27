@@ -15,7 +15,7 @@ import time
 import gemini
 
 BATAS_DTK = 1500   # paling lama 25 menit per naskah: model gratis sering sibuk, sisanya dilanjutkan run berikutnya
-LULUS, WAJIB, MAKS_BUANG, REVISI = 7, ("pembuka", "temuan", "sebab"), 1, 3
+LULUS, WAJIB, MAKS_BUANG, REVISI = 7, ("pembuka", "dibalik", "temuan", "sebab"), 1, 3   # "dibalik" wajib sejak 27 Des 2026: ciri paling membedakan di patokan luar (85% lawan 44%, z +2,3)
 AUC_MIN, ARENA_MIN = 0.65, 0.6
 TANYA = {
     "pembuka": "kalimat pertama saja sudah membuat orang yang tidak kenal akun ini ingin tahu kelanjutannya, dan langsung bisa dimengerti",
@@ -31,7 +31,8 @@ SUDUT = ["Pembuka: situasi yang pasti pernah dialami penonton, lalu satu hal jan
          "Pembuka: hal yang dikira semua orang benar, langsung dibantah oleh fakta terkuat.",
          "Pembuka: akibat paling mengejutkan disebut dulu tanpa sebabnya; sebabnya baru terungkap menjelang akhir."]
 PERAN = ["orang yang sedang menggulir Instagram sambil menunggu kereta: cepat bosan, tidak peduli siapa pembuatnya",
-         "penyunting naskah yang dibayar untuk menolak naskah biasa-biasa saja"]
+         "penyunting naskah yang dibayar untuk menolak naskah biasa-biasa saja",
+         "pekerja kantoran yang punya aplikasi saham, sudah sering menonton konten keuangan, dan malas mendengar hal yang sudah ia tahu"]
 
 
 class Tolak(RuntimeError):
@@ -70,19 +71,21 @@ JSON: {{"jawab": {{{", ".join(f'"{k}": {{"ya": true/false, "bukti": "kutipan"}}'
 
 
 def nilai(adegan, tanya=None, arena=None):
-    """{lulus, nilai, catatan, juri, arena}."""
-    J = [juri(adegan, p, tanya) for p in PERAN]; cat = []
+    """{lulus, nilai, catatan, juri, arena, ya}. Tiga juri, tiap pertanyaan diputus suara terbanyak: kalimat pembuka yang sama persis pernah dijawab ya lalu
+    tidak pada dua run berturut-turut (27 Des 2026), jadi satu suara tidak boleh menentukan."""
+    J = [juri(adegan, p, tanya) for p in PERAN]; cat = []; banyak = len(J) // 2 + 1
+    ya = {k: sum(j["ya"][k] for j in J) >= banyak for k in TANYA}; skor = sum(ya.values())
     for k, v in TANYA.items():
-        if not all(j["ya"][k] for j in J):
+        if not ya[k]:
             cat.append(f"belum terpenuhi: {v}")
-    buang = sorted(set(J[0]["buang"]) & set(J[1]["buang"])); K = baris(adegan)
+    buang = sorted(n for n in {n for j in J for n in j["buang"]} if sum(n in j["buang"] for j in J) >= banyak); K = baris(adegan)
     cat += [f"kalimat {n} tidak menambah apa pun, hapus atau isi dengan hal baru: {K[n - 1]!r}" for n in buang]
-    cat += [x for j in J for x in j["perbaikan"][:3]]
+    cat += [x for j in J for x in j["perbaikan"][:2]]
     a = arena(adegan) if arena else None
-    ok = all(j["nilai"] >= LULUS and all(j["ya"][k] for k in WAJIB) for j in J) and len(buang) <= MAKS_BUANG
+    ok = skor >= LULUS and all(ya[k] for k in WAJIB) and len(buang) <= MAKS_BUANG
     if a and a.get("syarat") and a["peringkat"] < ARENA_MIN:
         ok = False; cat.insert(0, f"gagasannya kalah menarik dari reel akun lain (mengalahkan {a['peringkat']:.0%}): pertajam temuan dan alasan mengirimnya")
-    return {"lulus": ok, "nilai": round(sum(j["nilai"] for j in J) / 2 + ((a or {}).get("peringkat") or 0) - 0.5 * max(0, len(buang) - MAKS_BUANG), 2), "catatan": cat[:10], "juri": J, "arena": a}
+    return {"lulus": ok, "nilai": round(skor + ((a or {}).get("peringkat") or 0) - 0.5 * max(0, len(buang) - MAKS_BUANG), 2), "catatan": cat[:10], "juri": J, "arena": a, "ya": ya}
 
 
 def gagasan(adegan):
@@ -121,7 +124,8 @@ def pilih(bahan, gaya, playbook, seed, revisi=None):
         if h["lulus"] and tangan:
             break
     putaran = 0
-    while C and not os.environ.get("TANPA_REVISI") and not any(h["lulus"] for h, _ in C) and putaran < REVISI and time.monotonic() - t0 < BATAS_DTK:
+    # naskah tulisan tangan tidak ditulis ulang Gemini: judul, label, dan gambar tiap adegan dibuat untuk kalimat aslinya; penulisnya yang memperbaiki
+    while C and not tangan and not os.environ.get("TANPA_REVISI") and not any(h["lulus"] for h, _ in C) and putaran < REVISI and time.monotonic() - t0 < BATAS_DTK:
         h, nk = max(C, key=lambda x: x[0]["nilai"]); putaran += 1
         try:
             baru = naskah.tulis({k: v for k, v in bahan.items() if k != "naskah_tetap"}, gaya, playbook, coba=4, revisi={"naskah": nk["adegan"], "catatan": h["catatan"]})
@@ -138,7 +142,7 @@ def pilih(bahan, gaya, playbook, seed, revisi=None):
 
 
 def _cetak(nama, h, nk):
-    print(f"[meja] {nama} {'LULUS' if h['lulus'] else 'belum'} {h['nilai']} | juri {[j['nilai'] for j in h['juri']]} | belum: {[sorted(k for k, v in j['ya'].items() if not v) for j in h['juri']]} | "
+    print(f"[meja] {nama} {'LULUS' if h['lulus'] else 'belum'} {h['nilai']} | juri {[j['nilai'] for j in h['juri']]} | belum: {sorted(k for k, v in h['ya'].items() if not v)} | "
           f"arena {h['arena']} | {baris(nk['adegan'])[0]} | diceritakan: {h['juri'][0]['ceritakan']} | dikirim: {h['juri'][0]['kirim_ke']}", flush=True)
     for c in h["catatan"][:8] if not h["lulus"] else []:
         print("[meja]    -", c[:230], flush=True)
