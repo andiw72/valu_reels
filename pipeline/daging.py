@@ -1011,8 +1011,6 @@ def jatuh_80(rng):
     Saham yang sudah dihapus dari bursa tidak ikut, jadi kenyataannya kemungkinan lebih buruk. Naskah v1 sampai v3 (hitungan saja) ditolak juri: bukan temuan."""
     bursa = [{"label": "Pernah jatuh 80%", "nilai": 618, "teks": "618", "warna": "emas"},
              {"label": "Lalu kebelah dua lagi", "nilai": 316, "teks": "316", "warna": "merah", "sorot": True}]
-    sama = [{"label": "Dari", "nilai": 1000, "teks": "Rp1.000"}, {"label": "ke", "nilai": 500, "teks": "Rp500", "warna": "merah"},
-            {"label": "Dari", "nilai": 200, "teks": "Rp200"}, {"label": "ke", "nilai": 100, "teks": "Rp100", "warna": "merah", "sorot": True}]
     uang = [{"label": "Kamu beli", "nilai": 200, "teks": "Rp200", "warna": "emas"}, {"label": "Turun lagi", "nilai": 100, "teks": "Rp100", "warna": "merah"},
             {"label": "Sisa", "nilai": 100, "teks": "Rp100", "warna": "merah", "sorot": True}]
     duluan = [{"label": "Naik dua kali lipat", "nilai": 291, "teks": "291 saham", "warna": "hijau"}, {"label": "Kebelah dua", "nilai": 258, "teks": "258 saham", "warna": "merah", "sorot": True}]
@@ -1034,10 +1032,9 @@ def jatuh_80(rng):
             "adegan": [
                 ["Lebih dari separuh saham yang udah jatuh **80%**, ternyata **kebelah dua lagi**.", "Padahal yang beli pasti mikir, udah segini, mau turun ke mana lagi."],
                 ["Aku cek **914 saham** di bursa kita, dan **618** pernah jatuh sedalam itu.", "Habis itu, **316** di antaranya masih tinggal separuh lagi."],
-                ["Kenapa bisa? Karena harga saham **nggak ingat** puncaknya.", "Turun dari Rp1.000 ke Rp500 itu hilang setengah.", "Dari Rp200 ke **Rp100** juga sama, **hilang setengah** lagi."],
-                ["Kamu beli di **Rp200** karena kelihatannya murah.", "Terus turun seratus perak, dari puncak sih kelihatan receh.", "Tapi buat kamu, itu **setengah uangmu**."],
+                ["Kenapa bisa? Karena harga saham **nggak ingat** puncaknya.", "Kamu beli di **Rp200**, terus turun seratus perak, dari Rp1.000 sih kelihatan receh.", "Tapi buat kamu, itu **setengah uangmu**."],
                 ["Terus yang balik naik ada nggak? Ada, **291 saham** naik dua kali lipat duluan.", "Tapi **258 saham** kebelah dua duluan, jadi hampir kayak **lempar koin**."],
-                ["Makanya jatuh dalam itu **bukan diskon**.", "Sebelum beli, cari tahu **kenapa** dia jatuh, bukan udah jatuh berapa."],
+                ["Makanya jatuh dalam itu **bukan diskon**.", "Kalau kamu nggak tahu **kenapa** dia jatuh, kamu cuma ikut lempar koinnya."],
                 ["Punya teman yang hobi **nyerok** saham jatuh? Kirim ini sebelum dia nyerok lagi."]],
             "caption": "\"Udah turun 80%, mau turun ke mana lagi?\" Ke setengahnya lagi, bestie 😭\n"
                        "Aku cek 914 saham, dan hasilnya hampir kayak lempar koin.\nPernah nyerok terus makin dalam? Cerita dong.\n\n#saham #investorpemula #belajarsaham #valuid",
@@ -1047,8 +1044,6 @@ def jatuh_80(rng):
              "s3d": {"suasana": "kota", "bentuk": "runtuh", "kamera": 2}, "arah": "Lebih dari separuh saham yang sudah jatuh 80% masih jatuh separuh lagi."},
             {"tpl": "banding", "data": {"judul": "dari 914 saham di bursa", "rows": bursa}, "n": 2, "warna": "emas",
              "s3d": {"suasana": "bursa", "bentuk": "tabung"}, "arah": "618 pernah jatuh 80%, 316 di antaranya terbelah dua lagi."},
-            {"tpl": "banding", "data": {"judul": "sama-sama hilang setengah", "rows": sama}, "n": 3, "warna": "merah",
-             "s3d": {"suasana": "ruang", "bentuk": "menara"}, "arah": "Rp1.000 ke Rp500 sama dengan Rp200 ke Rp100: harga tidak mengingat puncaknya."},
             {"tpl": "banding", "data": {"judul": "dulu harganya Rp1.000", "rows": uang}, "n": 3, "warna": "merah",
              "s3d": {"suasana": "brankas", "bentuk": "potong", "bahan": "kaca"}, "arah": "Beli di Rp200, turun Rp100, setengah uang hilang."},
             {"tpl": "banding", "data": {"judul": "mana yang duluan?", "rows": duluan}, "n": 2, "warna": "emas",
