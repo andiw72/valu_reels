@@ -748,3 +748,6 @@ Data `data/diagnosa.md` (16 Des 21:57 WIB) + `data/riwayat.jsonl`:
 - uji-naskah: v1 gagal validasi angka (galat di atas); v2 meja 7,97, pembuka belum; v3 (pembuka langsung kerugian, kalimat pengisi dan cashback dibuang)
   LULUS 8,88, juri 8/8/8, paham 8/10. Masuk `detak.ANTREAN` x4; wajib tayang sebelum 31 Jan 2027 (TBP periode baru bisa berbeda).
 - Jenuh `segar`: bentuk `runtuh` 44% dan visual sinema3d 80%. bunga_lps memakai retakan, menara, gerbang, timbangan, tabung (tanpa runtuh).
+- Temuan data: reel x2 (asing_jual) dan x3 (pajak_marketplace) sudah tayang di Instagram 27 Des 13:45 WIB (Windsor.ai: DhcTvq1z0JU, DhcTppgzGhb), tetapi
+  riwayat masih "draft", sehingga detak akan menilai lalu memposting ulang keduanya 29 dan 31 Des. Riwayat dikoreksi ke "terbit manual"; antrean berikutnya
+  kini x4 bunga_lps (29 Des). Stok antrean lulus tinggal satu: 31 Des jatuh ke harga wajar.
