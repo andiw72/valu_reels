@@ -1125,6 +1125,7 @@ def bunga_lps(rng):
         "sumber": "LPS (lps.go.id, TBP 1 Des 2026-31 Jan 2027; FAQ; PLPS 1/2023); ANTARA, Kompas, Bisnis 30 Nov 2026; CNBC Indonesia 25 Des 2026; Literasi Hukum 27 Des 2026",
         "hashtag": ["#deposito", "#lps"] + HASHTAG,
         "izin_kata": ["dijamin"],
+        "angka_pasti": True,  # 4,25% dan 6,5% adalah batas resmi; dibulatkan jadi 4% dan 7% ceritanya salah
     }
 
 

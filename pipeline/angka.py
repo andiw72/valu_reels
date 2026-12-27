@@ -175,7 +175,11 @@ def bulatkan(teks, harga=False):
 
 
 def bulatkan_bahan(b):
-    """Terapkan bulatkan ke fakta, data adegan (teks), arahan, judul. Nilai numerik grafik tidak diubah."""
+    """Terapkan bulatkan ke fakta, data adegan (teks), arahan, judul. Nilai numerik grafik tidak diubah.
+    `angka_pasti` di bahan (riset harian 28 Des 2026): batas resmi seperti tingkat bunga penjaminan LPS 4,25% dan 6,5% tidak boleh menjadi 4% dan 7%,
+    karena ceritanya justru selisih tipis di atas batas itu. Topik seperti ini tidak dibulatkan sama sekali."""
+    if b.get("angka_pasti"):
+        return b
     harga = b.get("topik") in ("harga_wajar", "bedah_kilat") or str(b.get("topik", "")).startswith("harga_wajar")
 
     def jalan(x):
