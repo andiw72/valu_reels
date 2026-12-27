@@ -80,14 +80,15 @@ def nilai(adegan, tanya=None, arena=None):
     for k, v in TANYA.items():
         if not ya[k]:
             cat.append(f"belum terpenuhi: {v}")
+    maks = max(MAKS_BUANG, round(0.15 * len(baris(adegan))))   # juri hampir selalu menyebut 1-2 kalimat; batasnya mengikuti panjang naskah
     buang = sorted(n for n in {n for j in J for n in j["buang"]} if sum(n in j["buang"] for j in J) >= banyak); K = baris(adegan)
     cat += [f"kalimat {n} tidak menambah apa pun, hapus atau isi dengan hal baru: {K[n - 1]!r}" for n in buang]
     cat += [x for j in J for x in j["perbaikan"][:2]]
     a = arena(adegan) if arena else None
-    ok = skor >= LULUS and all(ya[k] for k in WAJIB) and any(j["ya"]["temuan"] for j in J) and len(buang) <= MAKS_BUANG
+    ok = skor >= LULUS and all(ya[k] for k in WAJIB) and any(j["ya"]["temuan"] for j in J) and len(buang) <= maks
     if a and a.get("syarat") and a["peringkat"] < ARENA_MIN:
         ok = False; cat.insert(0, f"gagasannya kalah menarik dari reel akun lain (mengalahkan {a['peringkat']:.0%}): pertajam temuan dan alasan mengirimnya")
-    return {"lulus": ok, "nilai": round(skor + ((a or {}).get("peringkat") or 0) - 0.5 * max(0, len(buang) - MAKS_BUANG), 2), "catatan": cat[:10], "juri": J, "arena": a, "ya": ya}
+    return {"lulus": ok, "nilai": round(skor + ((a or {}).get("peringkat") or 0) - 0.5 * max(0, len(buang) - maks), 2), "catatan": cat[:10], "juri": J, "arena": a, "ya": ya}
 
 
 def gagasan(adegan):

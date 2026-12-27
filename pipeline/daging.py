@@ -1030,9 +1030,9 @@ def jatuh_80(rng):
         "naskah_tetap": {
             "alur": "penyelidikan",
             "adegan": [
-                ["Lebih dari separuh saham yang udah jatuh **80%**, ternyata **kebelah dua lagi**.", "Padahal yang beli pasti mikir, udah segini, mau turun ke mana lagi."],
+                ["Lebih dari separuh saham yang udah jatuh **80%**, ternyata **kebelah dua lagi**.", "Padahal yang beli pasti mikir, ini udah **paling bawah**."],
                 ["Aku cek **914 saham** di bursa kita, dan **618** pernah jatuh sedalam itu.", "Habis itu, **316** di antaranya masih tinggal separuh lagi."],
-                ["Kenapa bisa? Karena harga saham **nggak ingat** puncaknya.", "Kamu beli di **Rp200**, terus turun seratus perak, dari Rp1.000 sih kelihatan receh.", "Tapi buat kamu, itu **setengah uangmu**."],
+                ["Kenapa bisa? Karena harga saham **nggak ingat** puncaknya.", "Turun dari **Rp200** ke **Rp100** kelihatannya cuma seratus perak.", "Tapi buat kamu yang beli di Rp200, itu **setengah uangmu**."],
                 ["Terus yang balik naik ada nggak? Ada, **291 saham** naik dua kali lipat duluan.", "Tapi **258 saham** kebelah dua duluan, jadi hampir kayak **lempar koin**."],
                 ["Makanya jatuh dalam itu **bukan diskon**.", "Kalau kamu nggak tahu **kenapa** dia jatuh, kamu cuma ikut lempar koinnya."],
                 ["Punya teman yang hobi **nyerok** saham jatuh? Kirim ini sebelum dia nyerok lagi."]],
