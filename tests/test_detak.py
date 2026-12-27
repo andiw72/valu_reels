@@ -66,3 +66,12 @@ def test_di_luar_jam_tayang():
     riw = [X1, {"id": f"{SENIN}-a", "status": "draft"}]
     a = D.putuskan(T(f"{SENIN}T22:00"), riw, {f"{SENIN}-a": {"status": "lulus"}}, 0, boleh_tayang_sekarang=False)
     assert a is None or a[0] != "terbit-rilis.yml"
+
+
+def test_terbit_permintaan_pemilik_jatuh_tempo():
+    import datetime as dt
+    import detak
+    import detak_lama
+    for m in (detak, detak_lama):
+        f = lambda j, mn: [x[2] for x in m.jatuh_tempo(dt.datetime(2026, 12, 28, j, mn, tzinfo=m.WIB)) if x[0] == "terbit-rilis.yml"]
+        assert f(18, 39) == [] and f(18, 41) == [{"id": "2026-12-27-c1", "paksa": "true"}]

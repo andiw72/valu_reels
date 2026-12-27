@@ -732,5 +732,5 @@ Data `data/diagnosa.md` (16 Des 21:57 WIB) + `data/riwayat.jsonl`:
   untuk naskah dengan angka sama dan cirinya tidak membedakan di patokan luar); batas kalimat lemah 15% panjang naskah; naskah tulisan tangan tidak ditulis ulang Gemini.
 - arisan_terakhir v1 sampai v3 ditolak dan tidak dipakai (temuan lemah). jatuh_80 lulus di percobaan ke-8 dengan 7 dari 8; `menahan` belum terpenuhi.
 - hitung_jatuh80.py + workflow `hitung`: hitungan data sendiri. 914 saham terbaca, 618 pernah jatuh 80%, 316 kemudian tinggal separuh lagi; lebih dulu 2x lipat 291, separuh 258.
-- Reel contoh 2026-12-27-c1: draf, tidak masuk antrean, belum diposting; menunggu keputusan pemilik.
+- Reel contoh 2026-12-27-c1: draf, tidak masuk antrean, dijadwalkan tayang 28 Des 18:40 atas permintaan pemilik (daftar TERBIT).
 - Saklar `mode` membatalkan detak yang menunggu juga; detak memakai main.

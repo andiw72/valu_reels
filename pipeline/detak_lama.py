@@ -70,7 +70,8 @@ UJI = [("2026-12-13", 15, 30, {"topik": "berita_makro", "suara": "asli", "voxel"
 PRIORITAS = {"2026-12-12": ["c", "e", "k", "l"]}  # slot rutin menunggu reel prioritas hari itu
 # terbitkan reel yang sudah diproduksi tanpa posting: (tanggal, jam, menit, id reel)
 # 2026-12-12-e (Wapres) TIDAK diterbitkan: suaranya Chirp, pemilik 12 Des 17:56 hanya mau suara Gemini.
-TERBIT = [("2026-12-20", 18, 15, "2026-12-17-r1")]  # repost r1 versi render ulang; ikut mode GAS 20 Des
+TERBIT = [("2026-12-28", 18, 40, "2026-12-27-c1"),   # permintaan pemilik 27 Des 2026 23:20: posting contoh jatuh_80 (reel kedua hari itu)
+          ("2026-12-20", 18, 15, "2026-12-17-r1")]  # repost r1 versi render ulang; ikut mode GAS 20 Des
 # 2026-12-12-l (SIMP suara Chirp) TIDAK diterbitkan: pemilik 20:09 hanya mau suara Orus
 
 
@@ -91,7 +92,7 @@ def jatuh_tempo(now):
     for tgl, jam, mnt, rid in TERBIT:
         t = dt.datetime.combine(dt.date.fromisoformat(tgl), dt.time(jam, mnt), WIB)
         if t <= now and t.date() == hari:
-            out.append(("terbit-rilis.yml", t, {"id": rid}))
+            out.append(("terbit-rilis.yml", t, {"id": rid, "paksa": "true"}))  # daftar ini hanya diisi atas permintaan pemilik
     for tgl, jam, mnt, slot, topik, *tambah in EKSTRA:  # posting tambahan sekali jalan (pengganti reel yang dihapus pemilik)
         t = dt.datetime.combine(dt.date.fromisoformat(tgl), dt.time(jam, mnt), WIB)
         if t <= now and t.date() == hari:
@@ -303,7 +304,7 @@ def main():
                     akhir = terbit_terakhir()
                     if akhir and now - akhir < jarak_min(now):
                         continue
-                    if terbit_hari_ini(now) >= maks_hari(now):
+                    if terbit_hari_ini(now) >= maks_hari(now) and inp.get("paksa") != "true":
                         continue
                 if not sudah_jalan(wf, t, inp):
                     picu(wf, inp)
