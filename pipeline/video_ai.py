@@ -215,12 +215,57 @@ def _calon_foto(cari):
             for h in _http("https://pixabay.com/api/?" + q).get("hits", []) if h.get("largeImageURL")]
 
 
+def _dengan_id(ids, video=False):
+    """Gambar yang sudah dilihat dan dikunci di arahan topik (`pasti`), diambil langsung dari nomornya."""
+    k = (os.environ.get("PIXABAY_API") or "").strip(); out = []
+    for i in ids if k else []:
+        h = (_http(f"https://pixabay.com/api/{'videos/' if video else ''}?" + urllib.parse.urlencode({"key": k, "id": int(i)})).get("hits") or [None])[0]
+        if not h:
+            continue
+        if video:
+            fs = [f for f in h["videos"].values() if f.get("url") and f.get("height", 0) >= 1080]
+            if fs:
+                out.append({"id": f"pixabay:{h['id']}:{h.get('user', '')}", "url": min(fs, key=lambda x: abs(x["height"] - 1920))["url"]})
+        else:
+            out.append({"id": f"pixabay-foto:{h['id']}:{h.get('user', '')}", "url": h["largeImageURL"]})
+    return out
+
+
+def _lolos(jpg, narasi, id_):
+    """Pemeriksaan kedua, satu gambar per panggilan (uji 27 Des 2026: penilaian banyak gambar sekaligus tertukar nomornya, dan meloloskan wajah anak).
+    Ragu atau gagal dibaca = tidak dipakai."""
+    p = f"""Gambar ini calon ilustrasi reel keuangan Indonesia. Narasi: {narasi!r}
+Lihat gambarnya saja, jangan menebak dari narasi. JSON: {{"lihat": "isi gambar, maksimal 12 kata", "wajah": true bila ada wajah orang yang terlihat jelas (siapa pun, juga di latar depan),
+"anak": true bila ada anak, "merek": true bila merek, logo, atau pelat nomor kendaraan terbaca besar, "asing": true bila uang asing atau tempat yang jelas bukan Indonesia,
+"cocok": 0-10 seberapa jelas gambar ini menunjukkan benda atau tempat di narasi}}
+Wajah patung dan gambar pahlawan di uang kertas tidak dihitung wajah."""
+    try:
+        d = json.loads(gemini.tanya(p, as_json=True, gambar=[jpg])[1])
+        ok = all(d.get(k) is False for k in ("wajah", "anak", "merek", "asing")) and float(d.get("cocok") or 0) >= 7
+    except (RuntimeError, ValueError, TypeError, AttributeError) as e:
+        print("[lolos] gagal dibaca", id_, str(e)[:100], flush=True); return False
+    print("[lolos]", "ya" if ok else "TIDAK", id_, json.dumps(d, ensure_ascii=False)[:240], flush=True)
+    return ok
+
+
+def _petak(video):
+    """Empat frame klip dalam satu gambar, supaya isi sepanjang klip ikut diperiksa."""
+    d = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", video], capture_output=True, text=True, check=True).stdout)
+    return subprocess.run(["ffmpeg", "-v", "error", "-i", video, "-vf", f"fps={4 / min(d, 11):.4f},scale=480:-2,tile=2x2", "-frames:v", "1", "-f", "image2", "-c:v", "mjpeg", "-"],
+                          capture_output=True, check=True).stdout
+
+
 FOTO_MIN = 7
 GAYA_FOTO = ("tumpuk", "sobek", "potong", "kliping")  # polaroid jatuh, tiga lajur sobek, potongan penuh berganti, kliping hitam putih (klip.tsx)
 
 
-def foto(cari, narasi, keluar, n=3):
+def foto(cari, narasi, keluar, n=3, pasti=()):
     """Pilih n foto nyata berbeda yang paling cocok dengan narasi. Gemini melihat gambarnya. Kembalikan (nama berkas, sumber)."""
+    if pasti:
+        L = _dengan_id(pasti)
+        if len(L) < 2:
+            raise Gagal("foto yang dikunci tidak ditemukan")
+        return _simpan_foto(L[:n], keluar)
     calon = []
     for q in cari[:5]:
         try:
@@ -247,26 +292,33 @@ JSON: {{"nilai": [angka per foto], "mirip": [[nomor foto yang hampir sama]]}}"""
     d = json.loads(t); v = [float(x) for x in d.get("nilai", [])][:len(layak)]
     urut = sorted(range(len(v)), key=lambda i: -v[i]); pilih, buang = [], set()
     for i in urut:
-        if v[i] < FOTO_MIN or i in buang or len(pilih) == n:
+        if v[i] < FOTO_MIN or i in buang or len(pilih) == n or not _lolos(gbr[i], narasi, layak[i]["id"]):
             continue
         pilih.append(i); buang |= {j for g in d.get("mirip") or [] if isinstance(g, list) and i in g for j in g}
     print("[foto]", [(v[i], layak[i]["id"], layak[i]["tag"][:50]) for i in pilih], flush=True)
     if len(pilih) < 2:
         raise Gagal(f"foto yang cocok hanya {len(pilih)}")
+    return _simpan_foto([layak[i] for i in pilih], keluar)
+
+
+def _simpan_foto(L, keluar):
     out, src = [], []
-    for k, i in enumerate(pilih):
+    for k, c in enumerate(L):
         f = f"{keluar}_{k}.jpg"
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", "-", "-vf", "scale=1280:1280:force_original_aspect_ratio=increase", "-q:v", "3", f],
-                       input=_http(layak[i]["url"], timeout=60, mentah=True), check=True)
-        out.append(os.path.basename(f)); src.append(layak[i]["id"]); _PAKAI.add(layak[i]["id"])
+                       input=_http(c["url"], timeout=60, mentah=True), check=True)
+        out.append(os.path.basename(f)); src.append(c["id"]); _PAKAI.add(c["id"])
     return out, src
 
 
 NILAI_MIN = 8  # cuplikan di bawah ini ditolak: latar bersih lebih baik daripada gambar yang tidak nyambung (24 Des 2026 dinaikkan dari 7) (uji 23 Des 2026: cangkir kopi untuk return investasi)
 
 
-def _stok(cari, detik, mentah, narasi="", tempat=False):
+def _stok(cari, detik, mentah, narasi="", tempat=False, pasti=()):
     """Kumpulkan calon dari beberapa kata kunci, lalu Gemini MELIHAT gambar kecilnya dan menilai kecocokan dengan narasi."""
+    for c in _dengan_id(pasti, video=True):
+        open(mentah, "wb").write(_http(c["url"], timeout=300, mentah=True)); _PAKAI.add(c["id"])
+        return c["id"]
     calon, ada = [], set()
     for q in (cari if isinstance(cari, list) else [cari])[:4]:
         for sumber in (_calon_pixabay,):  # Pexels dilepas 25 Des 2026: API-nya meminta sumber ditampilkan, caption tanpa kredit
@@ -300,12 +352,16 @@ JSON: {{"nilai": [angka per calon], "alasan": "satu kalimat untuk yang terbaik"}
     d = json.loads(t); n = [float(x) for x in d.get("nilai", [])][:len(layak)]
     if not n:
         raise Gagal("penilaian cuplikan kosong")
-    i = max(range(len(n)), key=lambda j: n[j] + (0.5 if layak[j]["potret"] else 0))
-    print(f"[klip] cuplikan terbaik {n[i]}/10 {layak[i]['id']} [{layak[i]['tag'][:60]}] {str(d.get('alasan'))[:160]}", flush=True)
-    if n[i] < (NILAI_MIN - 1 if tempat else NILAI_MIN):  # arahan topik sudah menentukan tempatnya: 7 cukup
-        raise Gagal(f"cuplikan terbaik hanya {n[i]}/10, ditolak")
-    open(mentah, "wb").write(_http(layak[i]["url"], timeout=300, mentah=True)); _PAKAI.add(layak[i]["id"])
-    return layak[i]["id"]
+    batas = NILAI_MIN - 1 if tempat else NILAI_MIN  # arahan topik sudah menentukan tempatnya: 7 cukup
+    urut = sorted(range(len(n)), key=lambda j: -(n[j] + (0.5 if layak[j]["potret"] else 0)))
+    print(f"[klip] nilai {n}, terbaik {layak[urut[0]]['id']} [{layak[urut[0]]['tag'][:60]}] {str(d.get('alasan'))[:160]}", flush=True)
+    for i in [j for j in urut if n[j] >= batas - 1][:6]:  # kelonggaran 1 poin: nomor gambar bisa tertukar, pemeriksaan kedua yang memutuskan
+        if not _lolos(gbr[i], narasi, layak[i]["id"]):
+            continue
+        open(mentah, "wb").write(_http(layak[i]["url"], timeout=300, mentah=True))
+        if _lolos(_petak(mentah), narasi + " (empat frame dari satu klip)", layak[i]["id"] + " isi"):
+            _PAKAI.add(layak[i]["id"]); return layak[i]["id"]
+    raise Gagal(f"tidak ada cuplikan yang lolos pemeriksaan (terbaik {n[urut[0]]}/10)")
 
 
 def _layar_hijau(jpg, tag=""):
@@ -330,7 +386,7 @@ def _siapkan(mentah, keluar, lama):
                     "-g", "15", "-movflags", "+faststart", keluar], check=True)
 
 
-def klip(mesin, prompt, cari, lama, keluar, reel="", narasi="", tempat=False):
+def klip(mesin, prompt, cari, lama, keluar, reel="", narasi="", tempat=False, pasti=()):
     """Buat satu klip `lama` detik. Kembalikan sumber ("muse:...", "seedance:...", "pexels:id:nama"). Gagal -> Gagal."""
     detik = min(8, max(4, math.ceil(lama / 1.35))); mentah = keluar + ".src.mp4"
     if mesin in ("muse", "seedance"):
@@ -342,7 +398,7 @@ def klip(mesin, prompt, cari, lama, keluar, reel="", narasi="", tempat=False):
         if u > BATAS_REEL:
             detik = max(4, int(detik * BATAS_REEL / u))
     src = {"muse": lambda: _muse(prompt, detik, mentah, reel), "seedance": lambda: _seedance(prompt, detik, mentah, reel),
-           "cuplikan": lambda: _stok(cari, lama, mentah, narasi, tempat)}[mesin]()
+           "cuplikan": lambda: _stok(cari, lama, mentah, narasi, tempat, pasti)}[mesin]()
     try:
         _siapkan(mentah, keluar, lama)
     except (subprocess.CalledProcessError, ValueError) as e:
@@ -427,10 +483,11 @@ def pasang(bahan, narasi, timing, pub, rid, seed, jeda=0.25):
             for jenis in dict.fromkeys([x.get("jenis", "foto"), "foto", "klip"]):
                 try:
                     if jenis == "foto":
-                        f, s = foto(cari, maksud, os.path.join(sd, f"f{i}"), x.get("n", 3))
+                        f, s = foto(cari, maksud, os.path.join(sd, f"f{i}"), x.get("n", 3), x.get("pasti") if jenis == x.get("jenis") else ())
                         out.append({"i": i, "foto": f, "gaya": x.get("gaya") or gaya.pop(0), "sumber": ",".join(s)})
                     else:
-                        s = klip("cuplikan", "", cari, timing[i]["dur"] + jeda, os.path.join(sd, f"k{i}.mp4"), rid, maksud, tempat=bool(x.get("cari")))
+                        s = klip("cuplikan", "", cari, timing[i]["dur"] + jeda, os.path.join(sd, f"k{i}.mp4"), rid, maksud, tempat=bool(x.get("cari")),
+                                 pasti=x.get("pasti") if jenis == x.get("jenis") else ())
                         out.append({"i": i, "vid": f"k{i}.mp4", "sumber": s})
                     print(f"[nyata] adegan {i} {jenis} {s}", flush=True); break
                 except (RuntimeError, KeyError, ValueError, TypeError, OSError, subprocess.CalledProcessError) as e:
