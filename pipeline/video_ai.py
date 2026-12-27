@@ -218,7 +218,7 @@ def _calon_foto(cari):
 def _dengan_id(ids, video=False):
     """Gambar yang sudah dilihat dan dikunci di arahan topik (`pasti`), diambil langsung dari nomornya."""
     k = (os.environ.get("PIXABAY_API") or "").strip(); out = []
-    for i in ids if k else []:
+    for i in (ids or ()) if k else ():
         h = (_http(f"https://pixabay.com/api/{'videos/' if video else ''}?" + urllib.parse.urlencode({"key": k, "id": int(i)})).get("hits") or [None])[0]
         if not h:
             continue

@@ -1,0 +1,26 @@
+name: pilih-gambar
+# Uji pilihan foto dan klip nyata satu topik tanpa merender reel (pipeline/pilih_gambar.py). Hasil: prerelease uji-gambar-<run>.
+on:
+  workflow_dispatch:
+    inputs:
+      topik:
+        description: "Nama topik yang adegannya punya arahan `nyata`"
+        required: true
+permissions:
+  contents: write
+jobs:
+  pilih:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      PIXABAY_API: ${{ secrets.PIXABAY_API || secrets.PIXABAY_API_KEY }}
+      GH_TOKEN: ${{ github.token }}
+      TOPIK: ${{ inputs.topik }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q numpy pillow && sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+      - run: python3 pipeline/pilih_gambar.py "$TOPIK" pilih
+      - run: gh release create "uji-gambar-${{ github.run_id }}" pilih/* --prerelease --title "Uji gambar $TOPIK" --notes "Dihapus setelah ditinjau"
