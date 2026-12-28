@@ -753,3 +753,16 @@ Data `data/diagnosa.md` (16 Des 21:57 WIB) + `data/riwayat.jsonl`:
   kini x4 bunga_lps (29 Des). Stok antrean lulus tinggal satu: 31 Des jatuh ke harga wajar.
 - 28 Des 2026: slot 11:45 kosong karena naskah harga wajar AADI ditolak ruang naskah dua kali (nilai 3 dari 8; model Gemini besar sibuk). Sekarang harga wajar yang ditolak dua kali diganti stok antrean dan tidak lagi menghalangi produksi topik lain.
 - 28 Des 2026: AADI hampir dibahas ulang (sudah tayang 13 Des). Sebab: ingatan hanya 12 reel terakhir, sementara ada permintaan AADI yang masuk setelah reelnya tayang. Sekarang emiten yang sudah tayang tidak diulang selama 90 hari (`permintaan.sudah_tayang`), kecuali dipaksa lewat KODE.
+
+## 29 Des 2026 — riset harian: subjenis daging_gaji, topik naik_gaji_ter
+- Data akun 7 hari (Windsor.ai, insight IG): BMRI harga wajar 14.076 views (149 simpan) tetap jauh di atas reel lain (1.194-2.176); jatuh_80 baru 493 views
+  setelah beberapa jam. Aturan boom: hanya dicatat. PostHog dan Firecrawl tidak dipakai run ini (riset cukup dari Parallel Search).
+- Riset: potongan PPh 21 gaji Desember ramai dijelaskan DJP (Kompas 24 Nov 2026, CNBC Indonesia 16 Des 2026). Topik `pph21_desember` (Rp540.000 = jatah Desember
+  Rp155.000 + sisa sebelas bulan Rp385.000) ditolak ruang naskah dua kali (7,82 dan 6,95): temuannya sudah diketahui. Fungsinya dihapus.
+- Pengganti `naik_gaji_ter`: tarif TER bulanan dikali seluruh gaji kotor (Lampiran PP 58/2023 di pajak.go.id; buku DJP Cermat Pemotongan; IAI; kawanpajak.com).
+  Gaji TK/0 Rp12,5 juta (4% = Rp500.000) naik Rp100.000 jadi Rp12,6 juta (5% = Rp630.000): gaji bersih bulanan turun Rp30.000; hitung ulang Desember (PMK 168/2023,
+  tarif Pasal 17): pajak setahun Rp7.500.000 jadi Rp7.680.000, gaji setahun +Rp1.200.000, bersih setahun +Rp1.020.000 (hitungan sendiri, ada assert di kode).
+- uji-naskah: v1 (jejak_uang) 4,55; v2 (penyelidikan, pembuka kejanggalan) LULUS 8,0, juri 4/8/7, paham 7/10 inti dan sebab tertangkap; v3 (kalimat Desember diperjelas)
+  5,7. Juri sangat berubah-ubah untuk naskah yang hampir sama (8,0 lalu 5,7). Naskah dikembalikan ke v2 yang lulus (dac2d37) dan masuk `detak.ANTREAN` x5.
+- Subjenis baru `daging_gaji` (aturan.py: GAJI, ATURAN, PEMBAWAAN, judul 2D "Slip gaji"). Stok antrean lulus: x4 bunga_lps (29 Des), x5 naik_gaji_ter. Masih kurang dari 3.
+- Catatan: varians meja tinggi (selisih 2,3 poin untuk perubahan empat kalimat); patut diukur dengan menilai naskah yang sama 3x sebelum mengubah ambang.
