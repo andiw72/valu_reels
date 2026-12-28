@@ -85,7 +85,7 @@ def pilih(tgl, slot, paksa=None):
         if pengisi:  # antrean request menumpuk: bedah kilat 3 emiten di slot pengisi (pemilik 11 Des 2026)
             try:
                 import permintaan
-                db = topik.emiten_db(); kilat = permintaan.kilat(set(topik.calon_wajar(db)), gg["kode"])
+                db = topik.emiten_db(); kilat = permintaan.kilat(set(topik.calon_wajar(db)), gg["kode"] | set(permintaan.sudah_tayang(riw, tgl)))
             except Exception as e:  # noqa: BLE001
                 print("[permintaan] kilat lewati:", str(e)[:150], flush=True)
         if kilat:
@@ -141,7 +141,7 @@ def pilih(tgl, slot, paksa=None):
     # cerita (tokoh di latar hangat) jadi bawaan; angka gelap hanya eksplorasi 15% (masukan pemilik 10 Des 2026: slot tanpa tokoh terasa turun)
     # sejak 10 Des 2026 malam selalu cerita (pemilik: porsi animasi lebih banyak, slot tanpa tokoh turun kualitasnya)
     kw["visual"] = "cerita"
-    hindari = {r.get("kode") for r in riw[-12:] if r.get("kode")} | rotasi.gugur(riw, tgl)["kode"]  # gugur setelah tayang minggu ini
+    hindari = {r.get("kode") for r in riw[-12:] if r.get("kode")} | set(__import__("permintaan").sudah_tayang(riw, tgl)) | rotasi.gugur(riw, tgl)["kode"]  # gugur setelah tayang minggu ini
     if nama == "harga_wajar":
         kw = {"hindari": hindari, "visual": kw.get("visual", "cerita")}
         urut = None

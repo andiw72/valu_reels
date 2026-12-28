@@ -49,6 +49,23 @@ def alasan_tidak_bisa(d):
     return "data modelnya belum lengkap untuk dihitung"
 
 
+ULANG_HARI = 90  # emiten yang sudah tayang tidak dibahas lagi selama ini (28 Des 2026: AADI hampir terulang setelah 2 minggu)
+
+
+def sudah_tayang(riw=None, tgl=None, hari=ULANG_HARI):
+    """{kode: id reel} emiten yang tayang dalam `hari` terakhir, termasuk bedah berpasangan dan kilat."""
+    if riw is None:
+        with open(os.path.join(ROOT, "data", "riwayat.jsonl")) as f:
+            riw = [json.loads(x) for x in f if x.strip()]
+    batas = ((tgl or dt.date.today()) - dt.timedelta(days=hari)).isoformat(); out = {}
+    for r in riw:
+        if str(r.get("status", "")).startswith("terbit") and str(r.get("tanggal") or r.get("id", ""))[:10] >= batas:
+            for k in [r.get("kode")] + list(r.get("kode_list") or []):
+                if k:
+                    out[k] = r["id"]
+    return out
+
+
 JATAH = 2   # maks slot harga wajar per minggu dari antrean
 KILAT = 6   # antrean valid lebih dari ini: bedah kilat 3 emiten di slot pengisi
 
@@ -62,6 +79,9 @@ def catat(kode, username, comment_id, media, valid, db, suka=0):
         r = {"kode": kode, "username": username, "comment_id": comment_id, "media": media,
              "waktu": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
              "status": "antre" if kode in valid else "tidak_bisa", "suka": int(suka or 0)}
+        reel = sudah_tayang().get(kode)
+        if reel and kode in valid:  # sudah ada reelnya: jangan dijanjikan masuk antrean lagi
+            r.update(status="dibahas", reel=reel)
         if kode not in valid:
             r["alasan"] = alasan_tidak_bisa(db.get(kode, {}))
         rows.append(r); tulis(rows)
