@@ -1142,11 +1142,16 @@ def pph21_desember(rng):
     sebelas = 11 * bulan              # Rp1.320.000
     des = setahun - sebelas           # Rp540.000
     rata = setahun // 12              # Rp155.000
+    kurang = rata - bulan             # Rp35.000 sebulan
+    tunggak = 11 * kurang             # Rp385.000; des = rata + tunggak
     slip = [{"label": "Potongan Januari-November", "nilai": bulan, "teks": rp(bulan), "warna": "biru"},
             {"label": "Potongan Desember", "nilai": des, "teks": rp(des), "warna": "merah", "sorot": True}]
     pecah = [{"label": "Pajak setahun", "nilai": setahun, "teks": rp(setahun), "warna": "emas"},
              {"label": "Sudah dipotong 11 bulan", "nilai": sebelas, "teks": rp(sebelas), "warna": "biru"},
-             {"label": "Sisa di Desember", "nilai": des, "teks": rp(des), "warna": "merah", "sorot": True}]
+             {"label": "Sisa ditagih Desember", "nilai": des, "teks": rp(des), "warna": "merah", "sorot": True}]
+    isi = [{"label": "Potongan Desember", "nilai": des, "teks": rp(des), "warna": "merah"},
+           {"label": "Jatah Desember sendiri", "nilai": rata, "teks": rp(rata), "warna": "emas"},
+           {"label": "Sisa sebelas bulan", "nilai": tunggak, "teks": rp(tunggak), "warna": "merah", "sorot": True}]
     tebak = [{"label": "Dipotong tiap bulan", "nilai": bulan, "teks": rp(bulan), "warna": "biru"},
              {"label": "Pajak sebenarnya per bulan", "nilai": rata, "teks": rp(rata), "warna": "emas", "sorot": True}]
     arah = [{"label": "Gaji tetap tanpa bonus", "nilai": des, "teks": "kurang potong", "warna": "merah"},
@@ -1160,29 +1165,32 @@ def pph21_desember(rng):
                   "sebelas_bulan": f"sebelas bulan x Rp120.000 = {rp(sebelas)}",
                   "desember": f"potongan Desember = Rp1.860.000 - {rp(sebelas)} = {rp(des)}",
                   "rata": f"pajak sebenarnya dibagi rata 12 bulan = {rp(rata)} sebulan",
+                  "kurang": f"tiap bulan kurang terpotong {rp(rata)} - Rp120.000 = {rp(kurang)}; sebelas bulan = {rp(tunggak)}",
+                  "isi_desember": f"potongan Desember {rp(des)} = jatah Desember {rp(rata)} + sisa sebelas bulan {rp(tunggak)}",
+                  "berulang": "selama gaji dan status sama tanpa bonus, hitungan ini sama tiap tahun, jadi Desember selalu lebih besar",
                   "kelebihan": "hasil Desember bisa lebih besar, lebih kecil, atau nihil; kelebihan potong wajib dikembalikan kantor paling lambat akhir Januari",
                   "thr": "bulan THR gaji kotornya melonjak sehingga tarif bulanannya ikut naik; sebagian pegawai jadi kelebihan potong",
                   "bukan_baru": "DJP: tarif bulanan bukan pajak baru atau pajak tambahan, hanya cara menyederhanakan potongan bulanan",
                   "sebab": "tarif bulanan dipotong dari gaji kotor dengan satu angka per rentang gaji, sedangkan pajak sebenarnya dihitung setahun setelah biaya jabatan dan PTKP; untuk gaji ini perkiraan bulanannya lebih rendah"},
         "penjelasan": {
-            "inti": "Potongan pajak gaji Desember yang besar bukan pajak tambahan, melainkan sisa pajak setahun yang belum terpotong selama Januari sampai November.",
+            "inti": "Potongan pajak gaji Desember yang besar adalah sisa pajak yang kurang terpotong tiap bulan sejak Januari, dan untuk gaji tetap tanpa bonus itu terulang tiap tahun.",
             "dugaan": "Gaji Desember kena pajak dobel atau tarifnya naik.",
             "contoh": f"Gaji Rp8 juta dipotong Rp120.000 sebulan, sebelas bulan jadi {rp(sebelas)}. Pajak setahunnya Rp1.860.000, jadi Desember dipotong {rp(des)}.",
             "sebab": "Tarif bulanan hanya perkiraan supaya hitungan tiap bulan gampang. Pajak sebenarnya dihitung setahun di Desember, dan untuk gaji ini perkiraannya kekecilan.",
-            "arti": f"Gaji bersih Januari sampai November sedikit lebih besar dari yang seharusnya; pajak sebenarnya {rp(rata)} sebulan. Yang dapat THR malah bisa kelebihan potong dan uangnya dikembalikan paling lambat akhir Januari."},
+            "arti": f"Potongan Desember {rp(des)} = jatah Desember {rp(rata)} + sisa sebelas bulan {rp(tunggak)}; selama gaji dan status sama, Desember selalu begini. Yang dapat THR malah bisa kelebihan potong dan uangnya dikembalikan paling lambat akhir Januari."},
         "naskah_tetap": {
-            "alur": "jejak_uang",
+            "alur": "mundur",
             "adegan": [
-                ["Buka slip gaji Desember, potongan pajaknya tiba-tiba **jauh lebih gede**.",
-                 "Kita ikuti satu gaji **Rp8 juta**, lajang, tanpa bonus, dari Januari."],
-                ["Januari sampai November, pajaknya dipotong **1,5%**, jadi **Rp120.000** sebulan.",
-                 f"Sebelas bulan, yang udah kepotong **{rp(sebelas)}**."],
-                ["Desember, kantor ngitung ulang pajak setahun penuh, hasilnya **Rp1.860.000**.",
-                 f"Kurangnya **{rp(des)}**, dan itu dipotong sekaligus di gaji Desember."],
-                ["Kenapa bisa kurang? Karena **1,5%** itu cuma **tarif perkiraan**, biar hitungan bulanan gampang.",
-                 f"Kalau dibagi rata, pajak sebenarnya **{rp(rata)}** sebulan, bukan Rp120.000."],
-                ["Jadi Desember itu **bukan pajak tambahan**, cuma sisa yang ketunda sebelas bulan.",
-                 "Sebagian yang dapat THR malah kebalikannya: kelebihan potong, dan wajib **dibalikin** paling lambat akhir Januari."],
+                [f"Slip gaji Desember: pajak kepotong **{rp(des)}**, padahal biasanya **Rp120.000**.",
+                 "Gajinya sama, **Rp8 juta**, nggak ada bonus, nggak ada yang naik."],
+                ["Sebelum itu, kantor ngitung ulang pajak setahun penuh, hasilnya **Rp1.860.000**.",
+                 f"Yang udah kepotong dari Januari baru **{rp(sebelas)}**, sisanya ditagih sekaligus."],
+                ["Pemicunya angka **1,5%** itu: cuma **tarif perkiraan**, biar potongan bulanan gampang.",
+                 f"Pajak sebenarnya **{rp(rata)}** sebulan, jadi tiap bulan kurang kepotong **{rp(kurang)}**."],
+                [f"Jadi **{rp(des)}** itu isinya: **{rp(rata)}** jatah Desember, plus **{rp(tunggak)}** sisa sebelas bulan.",
+                 "Selama gaji, status, dan aturannya sama, Desember **bakal selalu** begini."],
+                ["Kebalikannya, sebagian yang dapat THR malah kelebihan potong.",
+                 "Kelebihannya wajib **dibalikin** kantor paling lambat **akhir Januari**."],
                 ["Ada teman yang ngomel gaji Desembernya kepotong? Kirim ini ke dia."]],
             "caption": "Slip gaji Desember: potongan pajaknya Rp540.000, biasanya cuma Rp120.000 😵\n"
                        "Bukan pajak dobel. Itu sisa yang belum kepotong dari Januari.\n"
@@ -1190,15 +1198,15 @@ def pph21_desember(rng):
             "judul_cover": "Gaji Desember kok **kepotong banyak?**"},
         "adegan": [
             {"tpl": "banding", "data": {"judul": "potongan pajak gaji Rp8 juta", "rows": slip}, "n": 2, "warna": "merah",
-             "s3d": {"suasana": "kota", "bentuk": "rebah", "kamera": 1}, "arah": "Potongan Desember jauh lebih besar dari bulan biasa; ikuti gaji Rp8 juta."},
-            {"tpl": "angka", "data": {"label": "kepotong Januari-November", "nilai": sebelas, "teks": rp(sebelas), "fmt": "rp", "sub": "11 x Rp120.000"},
-             "n": 2, "warna": "biru", "s3d": {"suasana": "brankas", "bentuk": "tabung"}, "arah": f"Rp120.000 sebulan, sebelas bulan {rp(sebelas)}."},
+             "s3d": {"suasana": "kota", "bentuk": "rebah", "kamera": 1}, "arah": "Desember dipotong jauh lebih besar dari bulan biasa, padahal gaji sama."},
             {"tpl": "banding", "data": {"judul": "dihitung ulang setahun", "rows": pecah}, "n": 2, "warna": "emas",
-             "s3d": {"suasana": "pilar", "bentuk": "potong"}, "arah": f"Pajak setahun Rp1.860.000, kurang {rp(des)} dipotong di Desember."},
+             "s3d": {"suasana": "pilar", "bentuk": "menara"}, "arah": f"Pajak setahun Rp1.860.000, baru terpotong {rp(sebelas)}."},
             {"tpl": "banding", "data": {"judul": "tarif bulanan cuma perkiraan", "rows": tebak}, "n": 2, "warna": "emas",
-             "s3d": {"suasana": "arsip", "bentuk": "timbangan"}, "arah": f"Rp120.000 lawan pajak sebenarnya {rp(rata)} sebulan."},
+             "s3d": {"suasana": "arsip", "bentuk": "timbangan"}, "arah": f"Rp120.000 lawan pajak sebenarnya {rp(rata)}: kurang {rp(kurang)} sebulan."},
+            {"tpl": "banding", "data": {"judul": "isi potongan Desember", "rows": isi}, "n": 2, "warna": "merah",
+             "s3d": {"suasana": "brankas", "bentuk": "potong"}, "arah": f"{rp(des)} = {rp(rata)} jatah Desember + {rp(tunggak)} sisa sebelas bulan."},
             {"tpl": "banding", "data": {"judul": "Desember bisa dua arah", "rows": arah}, "n": 2, "warna": "hijau",
-             "s3d": {"suasana": "ruang", "bentuk": "dua_arah"}, "arah": "Bukan pajak tambahan; yang dapat THR bisa kelebihan potong dan dikembalikan akhir Januari."},
+             "s3d": {"suasana": "ruang", "bentuk": "dua_arah"}, "arah": "Yang dapat THR bisa kelebihan potong, dikembalikan paling lambat akhir Januari."},
             _cta("Potongan Desembermu naik atau turun?", "kirim ke temanmu"),
         ],
         "sumber": "DJP lewat Kompas 24 Nov 2026 dan CNBC Indonesia 16 Des 2026 (contoh TK/0 Rp8 juta); PP 58/2023, PMK 168/2023; akuntansimandiri.com 29 Nov 2026",
