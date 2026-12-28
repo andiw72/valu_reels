@@ -2,7 +2,7 @@
  "struktur": {
   "median": {
    "tanya_jawab": 777.5,
-   "kerangka": 1483
+   "kerangka": 1485
   },
   "n": {
    "tanya_jawab": 4,
@@ -23,7 +23,7 @@
  },
  "penutup": {
   "median": {
-   "tanya": 1400.0,
+   "tanya": 1401.0,
    "loop": 1939,
    "rekap": 0
   },
@@ -36,9 +36,9 @@
  },
  "nada": {
   "median": {
-   "lugas": 1447.5,
-   "hangat": 1731.5,
-   "penasaran": 1184
+   "lugas": 1450.5,
+   "hangat": 1732.5,
+   "penasaran": 1189
   },
   "n": {
    "lugas": 6,
@@ -49,7 +49,7 @@
  "belokan": {
   "median": {
    "pelaku_tak_terduga": 1939,
-   "biaya_tersembunyi": 1483
+   "biaya_tersembunyi": 1485
   },
   "n": {
    "pelaku_tak_terduga": 3,
@@ -61,8 +61,8 @@
   "median": {
    "daftar": 2010,
    "satu_cerita": 0,
-   "angka": 741.5,
-   "tanya": 1740.5
+   "angka": 742.5,
+   "tanya": 1742.0
   },
   "n": {
    "daftar": 3,
@@ -73,8 +73,8 @@
  },
  "tempo": {
   "median": {
-   "1.08": 1725.0,
-   "1.12": 1298.0,
+   "1.08": 1727.5,
+   "1.12": 1302.5,
    "1.04": 777.5
   },
   "n": {
@@ -87,7 +87,7 @@
  "musik": {
   "median": {
    "tegang": 0,
-   "minimal": 1968.0,
+   "minimal": 1969.5,
    "tenang": 1555
   },
   "n": {
@@ -100,7 +100,7 @@
  "aksen": {
   "median": {
    "#29E3FF": 1276,
-   "#9B8CFF": 1740.5,
+   "#9B8CFF": 1742.0,
    "#22C38E": 1005.0
   },
   "n": {
@@ -112,8 +112,8 @@
  },
  "tata": {
   "median": {
-   "2": 1524,
-   "1": 706.0,
+   "2": 1526,
+   "1": 708.0,
    "0": 1939
   },
   "n": {
@@ -125,8 +125,8 @@
  },
  "pola": {
   "median": {
-   "1": 1412,
-   "0": 1731.5,
+   "1": 1416,
+   "0": 1732.5,
    "2": 0
   },
   "n": {
@@ -138,7 +138,7 @@
  },
  "kartu": {
   "median": {
-   "0": 1412,
+   "0": 1416,
    "1": 1939
   },
   "n": {
@@ -149,7 +149,7 @@
  },
  "potong": {
   "median": {
-   "1": 1412,
+   "1": 1416,
    "0": 1939
   },
   "n": {
@@ -161,7 +161,7 @@
  "lapis": {
   "median": {
    "tanpa": 1555,
-   "cuplikan": 1447.5
+   "cuplikan": 1450.5
   },
   "n": {
    "tanpa": 5,
@@ -170,7 +170,7 @@
  },
  "papan": {
   "median": {
-   "1": 1412,
+   "1": 1416,
    "0": 1939
   },
   "n": {
