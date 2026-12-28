@@ -77,11 +77,11 @@ def test_terbit_permintaan_pemilik_jatuh_tempo():
         assert f(18, 39) == [] and f(18, 41) == [{"id": "2026-12-27-c1", "paksa": "true"}]
 
 
-def test_harga_wajar_ditolak_tidak_menghalangi_stok():
+def test_harga_wajar_ditolak_tidak_menghalangi_stok(monkeypatch):
     import datetime as dt
     import detak
     n = dt.datetime(2026, 12, 28, 15, 5, tzinfo=detak.WIB)
-    riw = [{"id": f"2026-12-20-{q}", "status": "terbit"} for q, *_ in detak.ANTREAN if q != "x4"]
+    monkeypatch.setattr(detak, "ANTREAN", [("x3", "lama", {}), ("x4", "bunga_lps", {})]); riw = [{"id": "2026-12-20-x3", "status": "terbit"}]
     assert detak.putuskan(n, riw, {}, 0)[1]["slot"] == "a"
     assert detak.putuskan(n, riw, {}, 0, rutin_gagal=True)[1]["slot"] == "x4"
     assert detak.putuskan(n, riw, {}, 1, rutin_gagal=True)[1]["slot"] == "x4"   # hari ini terisi: disiapkan untuk besok
