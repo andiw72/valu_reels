@@ -34,8 +34,8 @@ Prioritas perbaikan: tampilan, hook, materi
 - pembawaan: 0.43
 - materi: 0.36
 - tampilan: 0.49
-- kalimat: 0.42
-- alur: 0.43
+- kalimat: 0.43
+- alur: 0.44
 
 ## Temuan per reel (terbaru dulu)
 ### 2026-12-27-v1 juara_judol [sinema3d] hook:5 pembawaan:5 materi:5 tampilan:4 kalimat:5 alur:5
