@@ -36,6 +36,8 @@ ATURAN_SEBAB = {"ara_arb_2027"}
 ANGKA_VIRAL = {"juara_judol"}   # infografik atau klaim yang sedang ramai, dihitung ulang dengan pembanding yang adil
 DI_BALIK_HARGA = set()          # dari Rp yang kamu bayar, siapa dapat berapa (kopi, tiket, ongkir, beras, paket data)
 DULU_SEKARANG = set()           # uang yang sama di tahun berbeda, dengan data resmi (gaji, harga, kurs, suku bunga)
+# riset harian 29 Des 2026: subjenis daging_gaji (mekanisme potongan di slip gaji: PPh 21 TER, iuran), topik tulisan tangan di daging.py
+GAJI = {"pph21_desember"}
 UTANG = {"cicilan_flat", "kpr_tenor", "kartu_kredit"}
 
 
@@ -68,6 +70,8 @@ def segmen(nama):
     for himp, sub in ((ANGKA_VIRAL, "angka_viral"), (DI_BALIK_HARGA, "di_balik_harga"), (DULU_SEKARANG, "dulu_sekarang")):
         if nama in himp:
             return "data_publik", sub
+    if nama in GAJI:
+        return "simulasi", "daging_gaji"
     if nama in DAGING_PAJAK:
         return "simulasi", "daging_pajak"
     if nama in DAGING_REG:
@@ -114,6 +118,9 @@ ATURAN = {
                      "arah": ("Anggapan pajak yang dipercaya banyak orang di kalimat pertama, dibantah dengan aturan (sebut nomornya sekali) "
                               "dan satu contoh nominal dari FAKTA sebelum detik 10. Belokan: sisi lain aturan yang sama. Penutup implikasi, bukan nasihat. "
                               "Ajakan komentar: tebakan satu kata.")},
+    "daging_gaji": {"kalimat": 12, "jawab": 10,
+                    "arah": ("Mulai dari baris slip gaji yang dikenali semua karyawan, ikuti satu gaji contoh dari FAKTA bulan demi bulan sampai angka yang mengagetkan, "
+                             "lalu sebab mekanismenya. Penutup implikasi untuk slip berikutnya, bukan nasihat. Ajakan komentar: naik/turun/nol satu kata.")},
     "daging_data_pasar": {"kalimat": 12, "jawab": 10, "arah": "Pola data historis sebagai pertanyaan, jawaban per tahun bertahap seperti hitung mundur."},
     "kenyataan_pahit": {"kalimat": 13, "jawab": 10,
                         "arah": ("Bongkar janji yang beredar dengan data, nada lugas tanpa menghakimi penonton. Tiap kalimat satu fakta keras. "
@@ -167,6 +174,7 @@ PEMBAWAAN = {
     "tren_harian":          dict(format="reel", visual=['sinema3d', 'rekaman'], tokoh=True,  suara="ringan", kata=8, pembuka="tren hari ini", penutup="satu kata", dasar="D2 D3"),
     "daging_matematika":    dict(format="reel", visual=['sinema3d', 'dunia'], tokoh=True,  suara="penuh",  kata=11, pembuka="hasil yang terasa salah", penutup="tebak angka", dasar="D2 D4: penjelasan butuh kata"),
     "daging_aturan":        dict(format="reel", visual=['sinema3d', 'dunia', 'rekaman'], tokoh=True,  suara="penuh",  kata=11, pembuka="aturan yang jarang diketahui", penutup="baru tahu?", dasar="D2 D4"),
+    "daging_gaji":          dict(format="reel", visual=['sinema3d', 'rekaman'], tokoh=True,  suara="penuh",  kata=11, pembuka="baris slip gaji yang mengagetkan", penutup="naik, turun, atau nol", dasar="riset harian 29 Des 2026: pembuka situasi yang dikenali (Trender 231.626 reel)"),
     "daging_pajak":         dict(format="reel", visual=['sinema3d', 'rekaman'], tokoh=True,  suara="penuh",  kata=11, pembuka="anggapan pajak yang keliru", penutup="tebak satu kata", dasar="pajak_dividen 22 Des 2026: nyata + mitos_fakta 13x median"),
     "daging_data_pasar":    dict(format="reel", visual=['sinema3d'], tokoh=False, suara="ringan", kata=9, pembuka="pola sebagai pertanyaan", penutup="tebak tahun ini", dasar="D3: grafik yang bicara"),
     "kenyataan_pahit":      dict(format="reel", visual=['sinema3d', 'rekaman'], tokoh=True,  suara="penuh",  kata=11, pembuka="janji yang beredar", penutup="pernah ditawari?", dasar="D2 D4"),
@@ -199,7 +207,7 @@ VISUAL_TANPA_3D = {"sinema3d", "rekaman"}
 TANPA_TOKOH_3D = {"rekaman", "sinema3d"}
 VISUAL_2D = {"ponsel", "terminal", "kapur"}
 JUDUL_2D = {"daging_matematika": "Hitung ulang", "tokoh_publik": "Catatan", "aturan_bursa": "Aturan bursa", "bedah_kilat": "Pindai emiten", "instrumen_volatil": "Pantau harga", "instrumen_pendapatan": "Portofolio", "makro_dampak": "Notifikasi",
-            "aksi_korporasi": "Aksi korporasi", "daging_aturan": "Mutasi rekening", "daging_pajak": "Bukti potong", "daging_data_pasar": "Riwayat IHSG", "kenyataan_pahit": "Bot trading",
+            "aksi_korporasi": "Aksi korporasi", "daging_aturan": "Mutasi rekening", "daging_pajak": "Bukti potong", "daging_gaji": "Slip gaji", "daging_data_pasar": "Riwayat IHSG", "kenyataan_pahit": "Bot trading",
             "simulasi_utang": "Tagihan"}
 SUARA_ARAH = {
     "penuh": "Narasi penuh; kalimat pertama terucap di detik pertama.",

@@ -1128,6 +1128,85 @@ def bunga_lps(rng):
     }
 
 
+def pph21_desember(rng):
+    """Potongan PPh 21 gaji Desember lebih besar: bukan pajak tambahan, melainkan sisa yang tertunda karena tarif bulanan (TER) hanya perkiraan.
+    Fakta dicek 29 Des 2026 (riset harian), minimal dua sumber:
+    - Januari-November dipotong TER x bruto bulanan; Desember dihitung ulang setahun dengan tarif Pasal 17 UU PPh, dikurangi potongan Januari-November
+      (PP 58/2023, PMK 168/2023; DJP Inge Diana Rismawanti di Kompas 24 Nov 2026 dan CNBC Indonesia 16 Des 2026).
+    - Contoh DJP: TK/0, bruto Rp8 juta sebulan, TER 1,5% = Rp120.000 sebulan (Kompas 24 Nov 2026; CNBC Indonesia 16 Des 2026). Gaji tetap Rp8 juta x 12 tanpa THR,
+      bonus, iuran pensiun: PPh 21 setahun Rp1.860.000 (Kompas 24 Nov 2026; sama dengan hitungan sendiri: 96 juta - biaya jabatan 4,8 juta - PTKP 54 juta = PKP 37,2 juta x 5%).
+    - Hasil Desember bisa lebih besar, lebih kecil, atau nihil; lebih potong dikembalikan pemberi kerja paling lambat akhir Januari tahun berikutnya (Kompas 24 Nov 2026;
+      akuntansimandiri.com 29 Nov 2026, contoh K/1 dengan THR lebih potong Rp420.000).
+    Hitungan sendiri: 11 x Rp120.000 = Rp1.320.000; Desember Rp1.860.000 - Rp1.320.000 = Rp540.000; Rp1.860.000 / 12 = Rp155.000."""
+    bulan, setahun = 120_000, 1_860_000
+    sebelas = 11 * bulan              # Rp1.320.000
+    des = setahun - sebelas           # Rp540.000
+    rata = setahun // 12              # Rp155.000
+    slip = [{"label": "Potongan Januari-November", "nilai": bulan, "teks": rp(bulan), "warna": "biru"},
+            {"label": "Potongan Desember", "nilai": des, "teks": rp(des), "warna": "merah", "sorot": True}]
+    pecah = [{"label": "Pajak setahun", "nilai": setahun, "teks": rp(setahun), "warna": "emas"},
+             {"label": "Sudah dipotong 11 bulan", "nilai": sebelas, "teks": rp(sebelas), "warna": "biru"},
+             {"label": "Sisa di Desember", "nilai": des, "teks": rp(des), "warna": "merah", "sorot": True}]
+    tebak = [{"label": "Dipotong tiap bulan", "nilai": bulan, "teks": rp(bulan), "warna": "biru"},
+             {"label": "Pajak sebenarnya per bulan", "nilai": rata, "teks": rp(rata), "warna": "emas", "sorot": True}]
+    arah = [{"label": "Gaji tetap tanpa bonus", "nilai": des, "teks": "kurang potong", "warna": "merah"},
+            {"label": "Sebagian yang dapat THR", "nilai": 420_000, "teks": "kelebihan, dibalikin", "warna": "hijau", "sorot": True}]
+    return {
+        "topik": "pph21_desember", "judul": "Potongan pajak gaji Desember membengkak, ini asalnya",
+        "fakta": {"contoh_djp": "contoh DJP: belum menikah tanpa tanggungan, gaji Rp8 juta sebulan, tarif bulanan 1,5% = Rp120.000 sebulan",
+                  "cara_bulanan": "Januari sampai November pajak gaji dipotong dengan tarif bulanan (TER) dikali gaji kotor",
+                  "cara_desember": "Desember kantor menghitung ulang pajak setahun penuh dengan tarif progresif, lalu dikurangi potongan Januari sampai November",
+                  "setahun": "pajak setahun untuk gaji tetap Rp8 juta tanpa THR, bonus, dan iuran pensiun = Rp1.860.000 (DJP)",
+                  "sebelas_bulan": f"sebelas bulan x Rp120.000 = {rp(sebelas)}",
+                  "desember": f"potongan Desember = Rp1.860.000 - {rp(sebelas)} = {rp(des)}",
+                  "rata": f"pajak sebenarnya dibagi rata 12 bulan = {rp(rata)} sebulan",
+                  "kelebihan": "hasil Desember bisa lebih besar, lebih kecil, atau nihil; kelebihan potong wajib dikembalikan kantor paling lambat akhir Januari",
+                  "thr": "bulan THR gaji kotornya melonjak sehingga tarif bulanannya ikut naik; sebagian pegawai jadi kelebihan potong",
+                  "bukan_baru": "DJP: tarif bulanan bukan pajak baru atau pajak tambahan, hanya cara menyederhanakan potongan bulanan",
+                  "sebab": "tarif bulanan dipotong dari gaji kotor dengan satu angka per rentang gaji, sedangkan pajak sebenarnya dihitung setahun setelah biaya jabatan dan PTKP; untuk gaji ini perkiraan bulanannya lebih rendah"},
+        "penjelasan": {
+            "inti": "Potongan pajak gaji Desember yang besar bukan pajak tambahan, melainkan sisa pajak setahun yang belum terpotong selama Januari sampai November.",
+            "dugaan": "Gaji Desember kena pajak dobel atau tarifnya naik.",
+            "contoh": f"Gaji Rp8 juta dipotong Rp120.000 sebulan, sebelas bulan jadi {rp(sebelas)}. Pajak setahunnya Rp1.860.000, jadi Desember dipotong {rp(des)}.",
+            "sebab": "Tarif bulanan hanya perkiraan supaya hitungan tiap bulan gampang. Pajak sebenarnya dihitung setahun di Desember, dan untuk gaji ini perkiraannya kekecilan.",
+            "arti": f"Gaji bersih Januari sampai November sedikit lebih besar dari yang seharusnya; pajak sebenarnya {rp(rata)} sebulan. Yang dapat THR malah bisa kelebihan potong dan uangnya dikembalikan paling lambat akhir Januari."},
+        "naskah_tetap": {
+            "alur": "jejak_uang",
+            "adegan": [
+                ["Buka slip gaji Desember, potongan pajaknya tiba-tiba **jauh lebih gede**.",
+                 "Kita ikuti satu gaji **Rp8 juta**, lajang, tanpa bonus, dari Januari."],
+                ["Januari sampai November, pajaknya dipotong **1,5%**, jadi **Rp120.000** sebulan.",
+                 f"Sebelas bulan, yang udah kepotong **{rp(sebelas)}**."],
+                ["Desember, kantor ngitung ulang pajak setahun penuh, hasilnya **Rp1.860.000**.",
+                 f"Kurangnya **{rp(des)}**, dan itu dipotong sekaligus di gaji Desember."],
+                ["Kenapa bisa kurang? Karena **1,5%** itu cuma **tarif perkiraan**, biar hitungan bulanan gampang.",
+                 f"Kalau dibagi rata, pajak sebenarnya **{rp(rata)}** sebulan, bukan Rp120.000."],
+                ["Jadi Desember itu **bukan pajak tambahan**, cuma sisa yang ketunda sebelas bulan.",
+                 "Sebagian yang dapat THR malah kebalikannya: kelebihan potong, dan wajib **dibalikin** paling lambat akhir Januari."],
+                ["Ada teman yang ngomel gaji Desembernya kepotong? Kirim ini ke dia."]],
+            "caption": "Slip gaji Desember: potongan pajaknya Rp540.000, biasanya cuma Rp120.000 😵\n"
+                       "Bukan pajak dobel. Itu sisa yang belum kepotong dari Januari.\n"
+                       "Potongan Desembermu tahun ini naik, turun, atau malah nol?\n\n#pph21 #gaji #slipgaji #pajak #valuid",
+            "judul_cover": "Gaji Desember kok **kepotong banyak?**"},
+        "adegan": [
+            {"tpl": "banding", "data": {"judul": "potongan pajak gaji Rp8 juta", "rows": slip}, "n": 2, "warna": "merah",
+             "s3d": {"suasana": "kota", "bentuk": "rebah", "kamera": 1}, "arah": "Potongan Desember jauh lebih besar dari bulan biasa; ikuti gaji Rp8 juta."},
+            {"tpl": "angka", "data": {"label": "kepotong Januari-November", "nilai": sebelas, "teks": rp(sebelas), "fmt": "rp", "sub": "11 x Rp120.000"},
+             "n": 2, "warna": "biru", "s3d": {"suasana": "brankas", "bentuk": "tabung"}, "arah": f"Rp120.000 sebulan, sebelas bulan {rp(sebelas)}."},
+            {"tpl": "banding", "data": {"judul": "dihitung ulang setahun", "rows": pecah}, "n": 2, "warna": "emas",
+             "s3d": {"suasana": "pilar", "bentuk": "potong"}, "arah": f"Pajak setahun Rp1.860.000, kurang {rp(des)} dipotong di Desember."},
+            {"tpl": "banding", "data": {"judul": "tarif bulanan cuma perkiraan", "rows": tebak}, "n": 2, "warna": "emas",
+             "s3d": {"suasana": "arsip", "bentuk": "timbangan"}, "arah": f"Rp120.000 lawan pajak sebenarnya {rp(rata)} sebulan."},
+            {"tpl": "banding", "data": {"judul": "Desember bisa dua arah", "rows": arah}, "n": 2, "warna": "hijau",
+             "s3d": {"suasana": "ruang", "bentuk": "dua_arah"}, "arah": "Bukan pajak tambahan; yang dapat THR bisa kelebihan potong dan dikembalikan akhir Januari."},
+            _cta("Potongan Desembermu naik atau turun?", "kirim ke temanmu"),
+        ],
+        "sumber": "DJP lewat Kompas 24 Nov 2026 dan CNBC Indonesia 16 Des 2026 (contoh TK/0 Rp8 juta); PP 58/2023, PMK 168/2023; akuntansimandiri.com 29 Nov 2026",
+        "hashtag": ["#pph21", "#gaji"] + HASHTAG,
+        "angka_pasti": True,  # 1,5% adalah tarif resmi; dibulatkan jadi 2% hitungannya salah
+    }
+
+
 def _bungkus(f):
     def g(rng):
         b = f(rng)
@@ -1144,5 +1223,6 @@ _DASAR = {"volatility_drag": volatility_drag, "investor_rugi": investor_rugi, "b
            "pajak_jual_rugi": pajak_jual_rugi, "pajak_reksadana": pajak_reksadana, "pajak_kripto": pajak_kripto,
            "sering_menang": sering_menang, "per_puncak": per_puncak, "laba_buyback": laba_buyback, "obligasi_turun": obligasi_turun,
            "rights_issue": rights_issue, "asing_jual": asing_jual, "pajak_marketplace": pajak_marketplace, "juara_judol": juara_judol, "arisan_terakhir": arisan_terakhir,
-          "jatuh_80": jatuh_80, "bunga_lps": bunga_lps}
+          "jatuh_80": jatuh_80, "bunga_lps": bunga_lps,
+          "pph21_desember": pph21_desember}
 PEMBUAT = {k: _bungkus(v) for k, v in _DASAR.items()}
