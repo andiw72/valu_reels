@@ -751,3 +751,4 @@ Data `data/diagnosa.md` (16 Des 21:57 WIB) + `data/riwayat.jsonl`:
 - Temuan data: reel x2 (asing_jual) dan x3 (pajak_marketplace) sudah tayang di Instagram 27 Des 13:45 WIB (Windsor.ai: DhcTvq1z0JU, DhcTppgzGhb), tetapi
   riwayat masih "draft", sehingga detak akan menilai lalu memposting ulang keduanya 29 dan 31 Des. Riwayat dikoreksi ke "terbit manual"; antrean berikutnya
   kini x4 bunga_lps (29 Des). Stok antrean lulus tinggal satu: 31 Des jatuh ke harga wajar.
+- 28 Des 2026: slot 11:45 kosong karena naskah harga wajar AADI ditolak ruang naskah dua kali (nilai 3 dari 8; model Gemini besar sibuk). Sekarang harga wajar yang ditolak dua kali diganti stok antrean dan tidak lagi menghalangi produksi topik lain.

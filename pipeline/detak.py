@@ -234,24 +234,25 @@ def keadaan(akhiran, riw, K):
     return ("baru" if s in (None, "ulang") else s), rid
 
 
-def rencana(now, riw, K, terbit_n):
-    """[(tanggal, jenis, kunci, topik, kw, status, id)] untuk STOK_HARI hari, urut tanggal."""
+def rencana(now, riw, K, terbit_n, rutin_gagal=False):
+    """[(tanggal, jenis, kunci, topik, kw, status, id)] untuk STOK_HARI hari, urut tanggal.
+    rutin_gagal: harga wajar hari ini sudah ditolak dua kali; harinya diisi stok antrean supaya tidak kosong dan tidak menghalangi produksi topik lain (28 Des 2026)."""
     antre = [(q, t, kw, *keadaan(q, riw, K)) for q, t, kw in ANTREAN]
     antre = [x for x in antre if x[3] not in ("terbit", "ditahan")]; out = []
     for d in range(STOK_HARI):
         tgl = now.date() + dt.timedelta(days=d); a = f"{tgl.isoformat()}-a"; sa, ia = keadaan(a, riw, K)
         if d == 0 and terbit_n >= MAKS_HARI:
             continue
-        if sa not in ("ditahan", "terbit") and (tgl.weekday() in HARI_WAJAR or not antre):
+        if sa not in ("ditahan", "terbit") and (tgl.weekday() in HARI_WAJAR or not antre) and not (d == 0 and rutin_gagal and sa is None and antre):
             out.append((tgl, "rutin", "a", None, {}, sa, ia))
         elif antre:
             q, t, kw, s, i = antre.pop(0); out.append((tgl, "antrean", q, t, kw, s, i))
     return out
 
 
-def putuskan(now, riw, K, terbit_n, boleh_tayang_sekarang=True, usang=lambda rid: False):
+def putuskan(now, riw, K, terbit_n, boleh_tayang_sekarang=True, usang=lambda rid: False, rutin_gagal=False):
     """Satu tindakan (workflow, inputs) atau None. Fungsi murni supaya bisa diuji tanpa GitHub."""
-    R = rencana(now, riw, K, terbit_n); hari = now.date()
+    R = rencana(now, riw, K, terbit_n, rutin_gagal); hari = now.date()
     if terbit_n < MAKS_HARI and boleh_tayang_sekarang:
         ini = [x for x in R if x[0] == hari]
         jam = dt.time(*JAM_TAYANG[hari.weekday() in HARI_WAJAR])
@@ -288,14 +289,25 @@ def _gagal_beruntun(wf, now):
     return len(g) >= 2 or any(now - w(r) < dt.timedelta(minutes=60) for r in g)
 
 
+def _rutin_gagal(now):
+    """True bila hari ini hari harga wajar dan produksi sudah gagal dua kali atau lebih sejak 00:00 WIB."""
+    if now.weekday() not in HARI_WAJAR:
+        return False
+    runs, _ = _jalan("produksi.yml"); nol = now.replace(hour=0, minute=0, second=0, microsecond=0)
+    return sum(r.get("conclusion") == "failure" and dt.datetime.fromisoformat(r["created_at"].replace("Z", "+00:00")) >= nol for r in runs) >= 2
+
+
 def harian(now):
     if any(_jalan(w)[1] for w in ("produksi.yml", "kurasi.yml", "render-ulang.yml", "terbit-rilis.yml")):
         return
     import segar
     riw = segar.unik(_riwayat()); hari = now.date().isoformat(); byid = {r.get("id"): r for r in riw}
     akhir = terbit_terakhir()
-    a = putuskan(now, riw, _kurasi(), terbit_hari_ini(now), boleh_tayang(now) and (not akhir or now - akhir >= JARAK_MIN),
-                 lambda rid: rid in byid and segar.perlu_disegarkan(byid[rid], riw, hari))
+    n, rg = terbit_hari_ini(now), _rutin_gagal(now)
+    if rg and any(t == hari and keadaan(i, riw, {})[0] != "terbit" for t, _, _, i in TERBIT):
+        n = max(n, MAKS_HARI)  # harinya sudah terisi reel yang dijadwalkan pemilik (TERBIT); stok dipakai untuk besok
+    a = putuskan(now, riw, _kurasi(), n, boleh_tayang(now) and (not akhir or now - akhir >= JARAK_MIN),
+                 lambda rid: rid in byid and segar.perlu_disegarkan(byid[rid], riw, hari), rg)
     if a and not _gagal_beruntun(a[0], now):
         picu(*a)
 
