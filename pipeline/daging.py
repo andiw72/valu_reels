@@ -1178,15 +1178,15 @@ def naik_gaji_ter(rng):
             "alur": "penyelidikan",
             "adegan": [
                 [f"Gajinya naik **Rp100.000**, eh bulan depannya gaji bersihnya malah **turun {rp(turun)}**.",
-                 "Gajinya **Rp12,5 juta**, lajang, dan nggak ada potongan lain yang berubah."],
+                 "Gajinya **Rp12,5 juta**, lajang tanpa tanggungan, dan potongan lain nggak berubah."],
                 ["Dugaan pertama, HRD salah hitung. Ternyata **nggak salah**.",
                  f"Potongan pajaknya memang lompat dari **{rp(p0)}** ke **{rp(p1)}**."],
                 ["Pajak bulanan itu tarifnya bertingkat, dan tarifnya dikali **seluruh gaji kotor**.",
                  "Lewat dikit dari **Rp12,5 juta**, semua gajinya kena **5%**, bukan **4%** lagi."],
                 ["Jadi naik gaji malah rugi? Tunggu Desember.",
-                 "Di situ kantor ngitung ulang pajak setahun, dan tarif tinggi cuma kena **bagian yang lewat batas**."],
-                [f"Setahun gajinya nambah **{rp(naik_g)}**, pajaknya cuma nambah **{rp(naik_t)}**.",
-                 f"Seratus ribu tadi tetap jadi **{rp(untung)}** setahun, ruginya cuma di slip bulanan."],
+                 "Pajak setahun dihitung ulang, dikurangi yang udah dipotong, dan tarif tinggi cuma kena **bagian yang lewat batas**."],
+                [f"Hasilnya, setahun gajinya nambah **{rp(naik_g)}**, pajak setahunnya cuma nambah **{rp(naik_t)}**.",
+                 f"Turunnya gaji bersih cuma sementara: setahun, seratus ribu tadi tetap jadi **{rp(untung)}**."],
                 ["Punya teman yang takut naik gaji gara-gara pajak? Kirim ini ke dia."]],
             "caption": f"Gaji naik Rp100.000, eh gaji bersihnya malah turun {rp(turun)} 🫠\n"
                        f"Tenang, setahun tetap untung {rp(untung)}. Rahasianya ada di hitungan Desember.\n"
