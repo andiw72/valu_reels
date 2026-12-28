@@ -1184,7 +1184,7 @@ def naik_gaji_ter(rng):
                 ["Pajak bulanan itu tarifnya bertingkat, dan tarifnya dikali **seluruh gaji kotor**.",
                  "Lewat dikit dari **Rp12,5 juta**, semua gajinya kena **5%**, bukan **4%** lagi."],
                 ["Jadi naik gaji malah rugi? Tunggu Desember.",
-                 "Pajak setahun dihitung ulang, dikurangi yang udah dipotong, dan tarif tinggi cuma kena **bagian yang lewat batas**."],
+                 "Di situ pajak setahun dihitung ulang, dan tarif tinggi cuma kena **bagian yang lewat batas**."],
                 [f"Hasilnya, setahun gajinya nambah **{rp(naik_g)}**, pajak setahunnya cuma nambah **{rp(naik_t)}**.",
                  f"Turunnya gaji bersih cuma sementara: setahun, seratus ribu tadi tetap jadi **{rp(untung)}**."],
                 ["Punya teman yang takut naik gaji gara-gara pajak? Kirim ini ke dia."]],
