@@ -10,19 +10,19 @@
   },
   "checklist": {
    "n": 2,
-   "rata": 31.7
+   "rata": 31.5
   },
   "harga_wajar": {
-   "n": 10,
-   "rata": 35.7
+   "n": 13,
+   "rata": 36.8
   },
   "anggaran_503020": {
    "n": 2,
-   "rata": 51.4
+   "rata": 51.0
   },
   "untung_jualan": {
    "n": 1,
-   "rata": 44.6
+   "rata": 44.3
   },
   "harga_waktu": {
    "n": 1,
@@ -33,31 +33,31 @@
    "rata": 17.5
   },
   "rupiah_2027": {
-   "n": 2,
-   "rata": 17.5
+   "n": 3,
+   "rata": 26.1
   },
   "rapikan_2027": {
    "n": 2,
    "rata": 17.5
   },
   "simpanan_timpang": {
-   "n": 2,
-   "rata": 17.5
+   "n": 3,
+   "rata": 28.2
   },
   "andai_nabung": {
    "n": 1,
    "rata": 17.5
   },
   "wapres_lhkpn": {
-   "n": 1,
+   "n": 2,
    "rata": 17.5
   },
   "berita_makro": {
-   "n": 1,
+   "n": 2,
    "rata": 17.5
   },
   "berita_aksi": {
-   "n": 1,
+   "n": 2,
    "rata": 17.5
   },
   "mulai_umur": {
@@ -82,35 +82,71 @@
   },
   "desember_ihsg": {
    "n": 1,
-   "rata": 35.5
+   "rata": 35.4
   },
   "kasta_instrumen": {
    "n": 1,
    "rata": 17.5
+  },
+  "kasta_emiten": {
+   "n": 1,
+   "rata": 17.5
+  },
+  "pajak_dividen": {
+   "n": 1,
+   "rata": 67.2
+  },
+  "pinjol_setahun": {
+   "n": 2,
+   "rata": 17.5
+  },
+  "volatility_drag": {
+   "n": 2,
+   "rata": 47.6
+  },
+  "biaya_kecil": {
+   "n": 1,
+   "rata": 17.5
+  },
+  "pajak_jual_rugi": {
+   "n": 1,
+   "rata": 17.5
+  },
+  "trading_halt": {
+   "n": 1,
+   "rata": 45.6
+  },
+  "investor_rugi": {
+   "n": 1,
+   "rata": 17.5
+  },
+  "jebakan_dividen": {
+   "n": 1,
+   "rata": 47.9
   }
  },
  "gaya": {
   "tanya": {
-   "n": 15,
-   "rata": 32.1
+   "n": 22,
+   "rata": 30.4
   },
   "angka": {
-   "n": 10,
-   "rata": 25.5
+   "n": 13,
+   "rata": 26.4
   },
   "salah": {
-   "n": 4,
-   "rata": 24.3
+   "n": 7,
+   "rata": 25.3
   },
   "kontras": {
-   "n": 7,
-   "rata": 21.9
+   "n": 13,
+   "rata": 32.8
   }
  },
  "suara": {
   "vits-lama": {
    "n": 3,
-   "rata": 38.3
+   "rata": 38.2
   },
   "Puck": {
    "n": 1,
@@ -118,11 +154,11 @@
   },
   "Fenrir": {
    "n": 3,
-   "rata": 50.3
+   "rata": 50.1
   },
   "Orus": {
-   "n": 16,
-   "rata": 23.7
+   "n": 35,
+   "rata": 28.8
   },
   "chirp:Fenrir": {
    "n": 6,
@@ -143,33 +179,33 @@
  },
  "visual": {
   "cerita": {
-   "n": 31,
-   "rata": 24.6
+   "n": 50,
+   "rata": 27.8
   }
  },
  "kategori": {
   "simulasi": {
-   "n": 18,
-   "rata": 27.2
+   "n": 29,
+   "rata": 29.4
   },
   "harga_wajar": {
-   "n": 10,
-   "rata": 35.7
+   "n": 13,
+   "rata": 36.8
   },
   "tren": {
    "n": 1,
    "rata": 17.5
   },
   "makro": {
-   "n": 3,
-   "rata": 17.5
+   "n": 5,
+   "rata": 22.6
   },
   "tokoh": {
-   "n": 1,
+   "n": 2,
    "rata": 17.5
   },
   "aksi": {
-   "n": 1,
+   "n": 2,
    "rata": 17.5
   },
   "instrumen": {
@@ -179,6 +215,10 @@
   "selingan": {
    "n": 1,
    "rata": 17.5
+  },
+  "aturan_main": {
+   "n": 1,
+   "rata": 45.6
   }
  }
 }

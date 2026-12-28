@@ -1,364 +1,590 @@
 {
  "akun": {
   "finansialku_com": {
-   "followers": 406735,
-   "media": 3724,
-   "median_reel": 3.0
+   "followers": 406642,
+   "media": 3730,
+   "median_reel": 6
   },
   "zapfinance": {
-   "followers": 232429,
-   "media": 528,
-   "median_reel": 59
+   "followers": 232354,
+   "media": 529,
+   "median_reel": 63
   },
   "andhika.diskartes": {
-   "followers": 184055,
-   "media": 1192,
+   "followers": 183925,
+   "media": 1193,
    "median_reel": 0
   },
   "finfolkmoney": {
-   "followers": 388948,
-   "media": 4631,
-   "median_reel": 1765.5
+   "followers": 388907,
+   "media": 4644,
+   "median_reel": 1796
   },
   "typemotion.id": {
-   "followers": 47341,
+   "followers": 47140,
+   "media": 35,
+   "median_reel": 228.5
+  },
+  "timothyronaldd": {
+   "followers": 2124468,
    "media": 30,
-   "median_reel": 195.0
+   "median_reel": 17020
+  },
+  "raymondchins": {
+   "followers": 1334662,
+   "media": 455,
+   "median_reel": 3527.0
+  },
+  "kasisolusi": {
+   "followers": 615337,
+   "media": 5802,
+   "median_reel": 224
+  },
+  "ngomonginuang": {
+   "followers": 736247,
+   "media": 3026,
+   "median_reel": 0
+  },
+  "bigalphaid": {
+   "followers": 664450,
+   "media": 9312,
+   "median_reel": 1376
+  },
+  "sahamtalk": {
+   "followers": 936589,
+   "media": 3607,
+   "median_reel": 0
+  },
+  "stockbit": {
+   "followers": 582842,
+   "media": 4258,
+   "median_reel": 291
+  },
+  "bibit.id": {
+   "followers": 649991,
+   "media": 3727,
+   "median_reel": 180.5
+  },
+  "pritaghozie": {
+   "followers": 497729,
+   "media": 1724,
+   "median_reel": 521
+  },
+  "melvin_mumpuni": {
+   "followers": 134266,
+   "media": 1536,
+   "median_reel": 0.0
+  },
+  "reinerrahardja": {
+   "followers": 258087,
+   "media": 385,
+   "median_reel": 2040.0
+  },
+  "dosendeso": {
+   "followers": 240600,
+   "media": 3362,
+   "median_reel": 535.0
+  },
+  "jsxproid": {
+   "followers": 98063,
+   "media": 1773,
+   "median_reel": 87.0
+  },
+  "vanesgd": {
+   "followers": 65314,
+   "media": 108,
+   "median_reel": 799
+  },
+  "financeforindonesia": {
+   "followers": 12441,
+   "media": 104,
+   "median_reel": 0
+  },
+  "mamaber.uang": {
+   "followers": 314191,
+   "media": 1064,
+   "median_reel": 224
+  },
+  "adrianmaulana": {
+   "followers": 824569,
+   "media": 3462,
+   "median_reel": 1131.0
+  },
+  "leonhartono": {
+   "followers": 308138,
+   "media": 50,
+   "median_reel": 1533
+  },
+  "fellexandro": {
+   "followers": 322331,
+   "media": 695,
+   "median_reel": 1611.0
+  },
+  "cnbcindonesia": {
+   "followers": 1314128,
+   "media": 32181,
+   "median_reel": 299.0
+  },
+  "bisniscom": {
+   "followers": 904209,
+   "media": 27315,
+   "median_reel": 37.0
+  },
+  "kontannews": {
+   "followers": 267046,
+   "media": 29263,
+   "median_reel": 0
+  },
+  "katadatacoid": {
+   "followers": 968797,
+   "media": 40357,
+   "median_reel": 1492
+  },
+  "goodstats.id": {
+   "followers": 499527,
+   "media": 6046,
+   "median_reel": 119
+  },
+  "bloombergtechnoz": {
+   "followers": 247720,
+   "media": 13926,
+   "median_reel": 0
+  },
+  "narasinewsroom": {
+   "followers": 1933564,
+   "media": 24765,
+   "median_reel": 193.5
+  },
+  "digitalministry.id": {
+   "followers": 85396,
+   "media": 1387,
+   "median_reel": 757.0
+  },
+  "afutami": {
+   "followers": 107008,
+   "media": 1066,
+   "median_reel": 3412
+  },
+  "usaharealistis": {
+   "followers": 9345,
+   "media": 21,
+   "median_reel": 139.0
   },
   "cedapcedup": {
-   "followers": 2367,
+   "followers": 2336,
    "media": 22,
    "median_reel": 90.5
   },
-  "usaharealistis": {
-   "followers": 9342,
-   "media": 20,
-   "median_reel": 156
-  },
   "harinesia.id": {
-   "followers": 36765,
-   "media": 165,
-   "median_reel": 544.0
+   "followers": 127095,
+   "media": 169,
+   "median_reel": 1231.0
   },
   "pockethero.app": {
-   "followers": 2865,
+   "followers": 4625,
    "media": 36,
-   "median_reel": 107
+   "median_reel": 98.5
   },
   "argusterminal": {
-   "followers": 37181,
-   "media": 49,
-   "median_reel": 208.5
+   "followers": 37377,
+   "media": 51,
+   "median_reel": 185.5
   },
   "bukancumaposting": {
-   "followers": 220258,
-   "media": 756,
-   "median_reel": 113
+   "followers": 220844,
+   "media": 763,
+   "median_reel": 117
+  },
+  "humphreytalks": {
+   "followers": 907033,
+   "media": 539,
+   "median_reel": 1453.5
+  },
+  "herfirst100k": {
+   "followers": 2263096,
+   "media": 4774,
+   "median_reel": 15
+  },
+  "nischa.me": {
+   "followers": 582031,
+   "media": 181,
+   "median_reel": 806.0
+  },
+  "personalfinanceclub": {
+   "followers": 697595,
+   "media": 2206,
+   "median_reel": 669.5
+  },
+  "morningbrew": {
+   "followers": 2309390,
+   "media": 10999,
+   "median_reel": 4925.0
+  },
+  "finimize": {
+   "followers": 325450,
+   "media": 1562,
+   "median_reel": 12
+  },
+  "visualcap": {
+   "followers": 416788,
+   "media": 2778,
+   "median_reel": 51
+  },
+  "marktilbury": {
+   "followers": 2192753,
+   "media": 635,
+   "median_reel": 11612.0
+  },
+  "austinhankwitz": {
+   "followers": 23037,
+   "media": 82,
+   "median_reel": 225.5
+  },
+  "wealthsimple": {
+   "followers": 256891,
+   "media": 223,
+   "median_reel": 274.0
   }
  },
  "reel": [
   {
    "akun": "cedapcedup",
    "hook": "Gimana Kalau Kamu Dapat Rp.1000 Per Detik?",
-   "eng": 344656,
-   "eng_per_1k": 145608.79,
+   "eng": 344492,
+   "eng_per_1k": 147470.89,
    "tgl": "2026-11-30",
    "link": "https://www.instagram.com/reel/DgWZbI1vCAH/",
-   "pengali": 3808.4
+   "pengali": 3806.5
   },
   {
    "akun": "usaharealistis",
    "hook": "Raffi Ahmad diboikot. Tapi pertanyaan bisnisnya: RANS sebenernya hidup dari mana? Gue bongkar prospektusnya 👇",
-   "eng": 260942,
-   "eng_per_1k": 27932.13,
+   "eng": 261895,
+   "eng_per_1k": 28025.15,
    "tgl": "2026-11-02",
    "link": "https://www.instagram.com/reel/DfPap_kSONS/",
-   "pengali": 1672.7
+   "pengali": 1884.1
+  },
+  {
+   "akun": "harinesia.id",
+   "hook": "Tanda persen (%) artinya apa? Dibagi 100, dan cara cepatnya: coret dua nol. Jadi 7% dari 400 = 28, tanpa kalkulator.",
+   "eng": 1327996,
+   "eng_per_1k": 10448.85,
+   "tgl": "2026-12-24",
+   "link": "https://www.instagram.com/reel/DhUpneIsOd2/",
+   "pengali": 1078.8
   },
   {
    "akun": "pockethero.app",
    "hook": "Tips atur finansial pasangan anti ribet! #bebasfinansial #tipsfinansial",
-   "eng": 38428,
-   "eng_per_1k": 13412.91,
+   "eng": 39143,
+   "eng_per_1k": 8463.35,
    "tgl": "2026-12-06",
    "link": "https://www.instagram.com/reel/DgmI_MZRiC2/",
-   "pengali": 359.1
-  },
-  {
-   "akun": "harinesia.id",
-   "hook": "Betis kram tengah malam? Jangan cuma meringkuk: luruskan kaki, pegang jari kaki, tarik ke arah tulang kering. Ototnya lepas lebih cepat.",
-   "eng": 299136,
-   "eng_per_1k": 8136.43,
-   "tgl": "2026-12-12",
-   "link": "https://www.instagram.com/reel/Dg2Fsy3hkqr/",
-   "pengali": 549.9
-  },
-  {
-   "akun": "harinesia.id",
-   "hook": "Huruf L di tuas matic itu buat apa? L = Low: mobil dikunci di gigi paling rendah, tenaganya paling gede di kecepatan pelan, dan mesinnya bis",
-   "eng": 183523,
-   "eng_per_1k": 4991.79,
-   "tgl": "2026-12-13",
-   "link": "https://www.instagram.com/reel/Dg3i1CxhRg6/",
-   "pengali": 337.4
+   "pengali": 397.4
   },
   {
    "akun": "pockethero.app",
    "hook": "Tips atur finansial pasangan anti ribet! #bebasfinansial #tipsfinansial",
-   "eng": 11995,
-   "eng_per_1k": 4186.74,
+   "eng": 33710,
+   "eng_per_1k": 7288.65,
    "tgl": "2026-12-18",
    "link": "https://www.instagram.com/reel/DhF9vxexHmU/",
-   "pengali": 112.1
+   "pengali": 342.2
   },
   {
    "akun": "pockethero.app",
    "hook": "Tips finansial atur pernikahan tanpa ribet! #tipsfinansial #bebasfinansial",
-   "eng": 11378,
-   "eng_per_1k": 3971.38,
+   "eng": 13359,
+   "eng_per_1k": 2888.43,
    "tgl": "2026-12-07",
    "link": "https://www.instagram.com/reel/DgpK2KEx504/",
-   "pengali": 106.3
-  },
-  {
-   "akun": "pockethero.app",
-   "hook": "Tips atur finansial pasangan anti ribet! #bebasfinansial #tipsfinansial",
-   "eng": 7401,
-   "eng_per_1k": 2583.25,
-   "tgl": "2026-12-17",
-   "link": "https://www.instagram.com/reel/DhCTpXkx_ba/",
-   "pengali": 69.2
+   "pengali": 135.6
   },
   {
    "akun": "harinesia.id",
-   "hook": "Nasihat cacing bisa bikin kamu celaka karena nasihat itu cuma bener buat hidup si cacing, bukan buat hidupmu.",
-   "eng": 86697,
-   "eng_per_1k": 2358.14,
-   "tgl": "2026-12-08",
-   "link": "https://www.instagram.com/reel/DgsCCogPmsF/",
-   "pengali": 159.4
+   "hook": "Betis kram tengah malam? Jangan cuma meringkuk: luruskan kaki, pegang jari kaki, tarik ke arah tulang kering. Ototnya lepas lebih cepat.",
+   "eng": 322041,
+   "eng_per_1k": 2533.86,
+   "tgl": "2026-12-12",
+   "link": "https://www.instagram.com/reel/Dg2Fsy3hkqr/",
+   "pengali": 261.6
   },
   {
    "akun": "usaharealistis",
    "hook": "Penasaran ngga kalau jualan es teh itu bisa untung brp?",
-   "eng": 17739,
-   "eng_per_1k": 1898.84,
+   "eng": 17752,
+   "eng_per_1k": 1899.63,
    "tgl": "2026-11-02",
    "link": "https://www.instagram.com/reel/DfO0wqHSz6e/",
-   "pengali": 113.7
+   "pengali": 127.7
+  },
+  {
+   "akun": "pockethero.app",
+   "hook": "Tips atur finansial pasangan anti ribet! #bebasfinansial #tipsfinansial",
+   "eng": 7762,
+   "eng_per_1k": 1678.27,
+   "tgl": "2026-12-17",
+   "link": "https://www.instagram.com/reel/DhCTpXkx_ba/",
+   "pengali": 78.8
+  },
+  {
+   "akun": "harinesia.id",
+   "hook": "Huruf L di tuas matic itu buat apa? L = Low: mobil dikunci di gigi paling rendah, tenaganya paling gede di kecepatan pelan, dan mesinnya bis",
+   "eng": 199778,
+   "eng_per_1k": 1571.88,
+   "tgl": "2026-12-13",
+   "link": "https://www.instagram.com/reel/Dg3i1CxhRg6/",
+   "pengali": 162.3
+  },
+  {
+   "akun": "pockethero.app",
+   "hook": "Tips finansial buat anak! #tipsfinansial #bebasfinansial",
+   "eng": 5361,
+   "eng_per_1k": 1159.14,
+   "tgl": "2026-12-23",
+   "link": "https://www.instagram.com/reel/DhRxPUTA2m_/",
+   "pengali": 54.4
+  },
+  {
+   "akun": "afutami",
+   "hook": "SEMUA PERNYATAAN INI ADALAH OPINI PRIBADI & SEMUA BISA KENA",
+   "eng": 79613,
+   "eng_per_1k": 743.99,
+   "tgl": "2025-11-17",
+   "link": "https://www.instagram.com/reel/DRKdvehE8gU/",
+   "pengali": 23.3
+  },
+  {
+   "akun": "pockethero.app",
+   "hook": "Tips finansial buat anak! #tipsfinansial #bebasfinansial",
+   "eng": 3406,
+   "eng_per_1k": 736.43,
+   "tgl": "2026-12-21",
+   "link": "https://www.instagram.com/reel/DhMytYRg0YM/",
+   "pengali": 34.6
+  },
+  {
+   "akun": "harinesia.id",
+   "hook": "Nasihat cacing bisa bikin kamu celaka karena nasihat itu cuma bener buat hidup si cacing, bukan buat hidupmu.",
+   "eng": 89727,
+   "eng_per_1k": 705.98,
+   "tgl": "2026-12-08",
+   "link": "https://www.instagram.com/reel/DgsCCogPmsF/",
+   "pengali": 72.9
+  },
+  {
+   "akun": "marktilbury",
+   "hook": "1990 VS 2026 McDonald’s Prices",
+   "eng": 1114730,
+   "eng_per_1k": 508.37,
+   "tgl": "2026-10-19",
+   "link": "https://www.instagram.com/reel/Deru4c2ujg-/",
+   "pengali": 96.0
+  },
+  {
+   "akun": "marktilbury",
+   "hook": "The bank just refused to give my money back!",
+   "eng": 1053737,
+   "eng_per_1k": 480.55,
+   "tgl": "2026-10-01",
+   "link": "https://www.instagram.com/reel/Dd9MVAtu4M0/",
+   "pengali": 90.7
+  },
+  {
+   "akun": "afutami",
+   "hook": "Introducing: 178tuntutanrakyat.id, dibuat dan dikelola oleh bijakmemantau.id team.",
+   "eng": 50821,
+   "eng_per_1k": 474.93,
+   "tgl": "2025-09-02",
+   "link": "https://www.instagram.com/reel/DOHDhQ_E8jL/",
+   "pengali": 14.9
   },
   {
    "akun": "harinesia.id",
    "hook": "Kenapa nyamuk lebih suka gigit kamu daripada temanmu? Jawabannya bukan darah manis, tapi bau kulitmu.",
-   "eng": 59822,
-   "eng_per_1k": 1627.15,
+   "eng": 60235,
+   "eng_per_1k": 473.94,
    "tgl": "2026-12-01",
    "link": "https://www.instagram.com/reel/DgZOxICp0tI/",
-   "pengali": 110.0
-  },
-  {
-   "akun": "pockethero.app",
-   "hook": "Kalian tim kos arau tinggal sama ortu? Video ini bisa bantu keputusan finansial kamu 👀 #bebasfinansial #tipsfinansial",
-   "eng": 4491,
-   "eng_per_1k": 1567.54,
-   "tgl": "2026-11-17",
-   "link": "https://www.instagram.com/reel/Df03JFlgVYm/",
-   "pengali": 42.0
-  },
-  {
-   "akun": "harinesia.id",
-   "hook": "Vape atau rokok, mana yang lebih parah? Rokok, jauh. Yang paling ngerusak dari rokok itu bukan nikotinnya, tapi APInya. Tapi vape juga bukan",
-   "eng": 36908,
-   "eng_per_1k": 1003.89,
-   "tgl": "2026-11-28",
-   "link": "https://www.instagram.com/reel/DgR78M2p5i0/",
-   "pengali": 67.8
+   "pengali": 48.9
   },
   {
    "akun": "usaharealistis",
    "hook": "Dari Dokter Gigi jadi konglomerat Indonesia, keren ngga sih?",
-   "eng": 3903,
-   "eng_per_1k": 417.79,
+   "eng": 3901,
+   "eng_per_1k": 417.44,
    "tgl": "2026-11-03",
    "link": "https://www.instagram.com/reel/DfR2oVbS5Ee/",
-   "pengali": 25.0
-  },
-  {
-   "akun": "pockethero.app",
-   "hook": "tips atur duit sama doi anti ribet! #tipsfinansial #bebasfinansial",
-   "eng": 1189,
-   "eng_per_1k": 415.01,
-   "tgl": "2026-12-09",
-   "link": "https://www.instagram.com/reel/Dgt_fCKAfLf/",
-   "pengali": 11.1
-  },
-  {
-   "akun": "pockethero.app",
-   "hook": "Catat semua investasi kamu di PocketHero! Update setiap hari sesuai harga market tanpa harus di utak atik🔥#bebasfinansial #tipsfinansial #ca",
-   "eng": 1124,
-   "eng_per_1k": 392.32,
-   "tgl": "2026-11-21",
-   "link": "https://www.instagram.com/reel/Df_g5WiAeRZ/",
-   "pengali": 10.5
+   "pengali": 28.1
   },
   {
    "akun": "typemotion.id",
    "hook": "Komen STICK, link-nya aku kirim lewat DM (follow dulu supaya sampai) 👇",
-   "eng": 15539,
-   "eng_per_1k": 328.24,
+   "eng": 18799,
+   "eng_per_1k": 398.79,
    "tgl": "2026-12-12",
    "link": "https://www.instagram.com/reel/Dg2JchnyCrO/",
-   "pengali": 79.7
+   "pengali": 82.3
+  },
+  {
+   "akun": "marktilbury",
+   "hook": "How GTA 6 Could Save You $5,000",
+   "eng": 795670,
+   "eng_per_1k": 362.86,
+   "tgl": "2026-10-31",
+   "link": "https://www.instagram.com/reel/DfKxUVlOJ2-/",
+   "pengali": 68.5
   },
   {
    "akun": "usaharealistis",
    "hook": "Inilah kisah Prajogo Pangestu!",
-   "eng": 2929,
-   "eng_per_1k": 313.53,
+   "eng": 2944,
+   "eng_per_1k": 315.03,
    "tgl": "2026-11-01",
    "link": "https://www.instagram.com/reel/DfMF0tAS5t6/",
-   "pengali": 18.8
+   "pengali": 21.2
+  },
+  {
+   "akun": "pockethero.app",
+   "hook": "tips atur duit sama doi anti ribet! #tipsfinansial #bebasfinansial",
+   "eng": 1197,
+   "eng_per_1k": 258.81,
+   "tgl": "2026-12-09",
+   "link": "https://www.instagram.com/reel/Dgt_fCKAfLf/",
+   "pengali": 12.2
   },
   {
    "akun": "argusterminal",
    "hook": "Gold, stocks and Bitcoin are all falling. So where is the money going?",
-   "eng": 9197,
-   "eng_per_1k": 247.36,
+   "eng": 9355,
+   "eng_per_1k": 250.29,
    "tgl": "2026-11-25",
    "link": "https://www.instagram.com/reel/DgLbWYMx3Hz/",
-   "pengali": 44.1
+   "pengali": 50.4
   },
   {
-   "akun": "harinesia.id",
-   "hook": "Kaki goyang sendiri pas duduk itu bukan grogi, apalagi pamali: badanmu lagi jaga aliran darah kaki, dan otakmu yang bosan lagi “manasin” dir",
-   "eng": 8042,
-   "eng_per_1k": 218.74,
-   "tgl": "2026-11-28",
-   "link": "https://www.instagram.com/reel/DgSW2TJP5h3/",
-   "pengali": 14.8
+   "akun": "pockethero.app",
+   "hook": "Catat semua investasi kamu di PocketHero! Update setiap hari sesuai harga market tanpa harus di utak atik🔥#bebasfinansial #tipsfinansial #ca",
+   "eng": 1127,
+   "eng_per_1k": 243.68,
+   "tgl": "2026-11-21",
+   "link": "https://www.instagram.com/reel/Df_g5WiAeRZ/",
+   "pengali": 11.4
   },
   {
    "akun": "cedapcedup",
    "hook": "Penyusup di grup keluarga ",
-   "eng": 512,
-   "eng_per_1k": 216.31,
+   "eng": 511,
+   "eng_per_1k": 218.75,
    "tgl": "2026-12-03",
    "link": "https://www.instagram.com/reel/DgfO2tTJo9i/",
-   "pengali": 5.7
-  },
-  {
-   "akun": "harinesia.id",
-   "hook": "Tidur siang paling pas berapa menit? Tergantung kebutuhanmu: 10–20 menit buat segar cepat, 90 menit buat isi ulang penuh. Yang paling rawan ",
-   "eng": 7550,
-   "eng_per_1k": 205.36,
-   "tgl": "2026-12-03",
-   "link": "https://www.instagram.com/reel/Dgehu0eJA_1/",
-   "pengali": 13.9
+   "pengali": 5.6
   },
   {
    "akun": "argusterminal",
    "hook": "Why did the Fed raise interest rates again, right after the USA lost jobs? (9 December 2026)",
-   "eng": 7552,
-   "eng_per_1k": 203.11,
+   "eng": 7575,
+   "eng_per_1k": 202.66,
    "tgl": "2026-12-09",
    "link": "https://www.instagram.com/reel/DgvSjuBxzxX/",
-   "pengali": 36.2
+   "pengali": 40.8
   },
   {
-   "akun": "argusterminal",
-   "hook": "Gold is falling. So why are central banks buying it by the truckload? 🚚",
-   "eng": 6023,
-   "eng_per_1k": 161.99,
-   "tgl": "2026-11-20",
-   "link": "https://www.instagram.com/reel/Df9pRIiRYPd/",
-   "pengali": 28.9
-  },
-  {
-   "akun": "harinesia.id",
-   "hook": "Yang biasa kita sebut peluru itu ternyata cuma ujungnya: satu butir utuh namanya kartrid, dan isinya beberapa bagian yang kerja bareng dalam",
-   "eng": 5595,
-   "eng_per_1k": 152.18,
-   "tgl": "2026-12-12",
-   "link": "https://www.instagram.com/reel/Dg1RGy4BYNw/",
-   "pengali": 10.3
+   "akun": "mamaber.uang",
+   "hook": "Tag temen lo yang kayak gini! ✨",
+   "eng": 56290,
+   "eng_per_1k": 179.16,
+   "tgl": "2026-12-22",
+   "link": "https://www.instagram.com/reel/DhQMXebS5tV/",
+   "pengali": 251.3
   },
   {
    "akun": "usaharealistis",
    "hook": "Naik gunung Rp30 juta, nggak jalan sama sekali. Porternya dapat berapa?",
    "eng": 1345,
-   "eng_per_1k": 143.97,
+   "eng_per_1k": 143.93,
    "tgl": "2026-11-14",
    "link": "https://www.instagram.com/reel/DfuYY_MSGFC/",
-   "pengali": 8.6
+   "pengali": 9.7
+  },
+  {
+   "akun": "reinerrahardja",
+   "hook": "GUE BIKIN JAGO SINI, ETDAH TURUN GUNUNG NI GUE!",
+   "eng": 34910,
+   "eng_per_1k": 135.26,
+   "tgl": "2026-10-15",
+   "link": "https://www.instagram.com/reel/Deg0HXnhDNN/",
+   "pengali": 17.1
   },
   {
    "akun": "usaharealistis",
    "hook": "Satu ekor ayam Rp40 ribu, di gerobak jadi Rp90 ribu. Terus kenapa yang jualan jarang kaya? 🍗",
-   "eng": 1091,
-   "eng_per_1k": 116.78,
+   "eng": 1089,
+   "eng_per_1k": 116.53,
    "tgl": "2026-11-04",
    "link": "https://www.instagram.com/reel/DfTyF5Qyv5p/",
-   "pengali": 7.0
+   "pengali": 7.8
   },
   {
-   "akun": "pockethero.app",
-   "hook": "Kamu pilih beli motor listrik atau motor bensin? 💸 #bebasfinansial #tipsfinansial",
-   "eng": 249,
-   "eng_per_1k": 86.91,
-   "tgl": "2026-11-20",
-   "link": "https://www.instagram.com/reel/Df87LLkgSpk/",
-   "pengali": 2.3
+   "akun": "afutami",
+   "hook": "Why did you sign up for the job if you hate it so much? Make it make sense.",
+   "eng": 10662,
+   "eng_per_1k": 99.64,
+   "tgl": "2025-12-19",
+   "link": "https://www.instagram.com/reel/DScl607E-0E/",
+   "pengali": 3.1
   },
   {
    "akun": "harinesia.id",
-   "hook": "Bilang “Saya bisa bahasa Melayu” di Kuala Lumpur, yang orang sana dengar: “Saya racun bahasa Melayu.” Ini 4 kata Indonesia yang artinya beda",
-   "eng": 3184,
-   "eng_per_1k": 86.6,
-   "tgl": "2026-12-06",
-   "link": "https://www.instagram.com/reel/DgmgooRyTwx/",
-   "pengali": 5.9
-  },
-  {
-   "akun": "pockethero.app",
-   "hook": "Track portofolio investasi kamu secara otomatis setiap hari di PocketHero! #tipsfinansial #bebasfinansial #saham #investasi",
-   "eng": 239,
-   "eng_per_1k": 83.42,
-   "tgl": "2026-11-23",
-   "link": "https://www.instagram.com/reel/DgEgOflAB-F/",
-   "pengali": 2.2
+   "hook": "Olahraga apa yang paling bikin panjang umur? Di studi Kopenhagen juaranya tenis: pemainnya hidup sekitar 9,7 tahun lebih lama dibanding yang",
+   "eng": 10808,
+   "eng_per_1k": 85.04,
+   "tgl": "2026-12-25",
+   "link": "https://www.instagram.com/reel/DhX-Jrpgwty/",
+   "pengali": 8.8
   },
   {
    "akun": "argusterminal",
    "hook": "Did AI just break Bitcoin? Why Bitcoin fell 13% in a day, and what it means for Satoshi’s coins.",
-   "eng": 2763,
-   "eng_per_1k": 74.31,
+   "eng": 2768,
+   "eng_per_1k": 74.06,
    "tgl": "2026-12-03",
    "link": "https://www.instagram.com/reel/Dgfj0gtAKxY/",
-   "pengali": 13.3
+   "pengali": 14.9
+  },
+  {
+   "akun": "harinesia.id",
+   "hook": "Cara cepat bagi 5 tanpa kalkulator? Kali 2, lalu coret satu nol. Jadi 120 dibagi 5: 240, coret satu nol, 24.",
+   "eng": 9315,
+   "eng_per_1k": 73.29,
+   "tgl": "2026-12-27",
+   "link": "https://www.instagram.com/reel/DhcPEg2Civz/",
+   "pengali": 7.6
   },
   {
    "akun": "usaharealistis",
    "hook": "Satu foto pamer Rubicon bikin bapaknya dipenjara 14 tahun. Ini cara kerja “cuci uang”, dan kenapa tetap ketahuan 👇",
-   "eng": 648,
-   "eng_per_1k": 69.36,
+   "eng": 649,
+   "eng_per_1k": 69.45,
    "tgl": "2026-11-03",
    "link": "https://www.instagram.com/reel/DfRNaUUyNKY/",
-   "pengali": 4.2
+   "pengali": 4.7
   },
   {
-   "akun": "harinesia.id",
-   "hook": "Dibayar Rp1,6 triliun buat ngumpetin satu jarum di Bumi, terus tim terbaik dikasih 30 hari buat nyari: kamu taruh di mana? Tempat yang palin",
-   "eng": 2511,
-   "eng_per_1k": 68.3,
-   "tgl": "2026-12-10",
-   "link": "https://www.instagram.com/reel/Dgw8OloPQ6o/",
-   "pengali": 4.6
+   "akun": "marktilbury",
+   "hook": "Kevin’s Pizza Order Cost THIS Now?!",
+   "eng": 145637,
+   "eng_per_1k": 66.42,
+   "tgl": "2026-08-21",
+   "link": "https://www.instagram.com/reel/DcTKufHOY6t/",
+   "pengali": 12.5
   },
   {
    "akun": "cedapcedup",
    "hook": "Ketukan pintu di jam 3 pagi 🕞",
    "eng": 153,
-   "eng_per_1k": 64.64,
+   "eng_per_1k": 65.5,
    "tgl": "2026-11-24",
    "link": "https://www.instagram.com/reel/DgH6NPzv5kV/",
    "pengali": 1.7
@@ -367,79 +593,151 @@
    "akun": "argusterminal",
    "hook": "Was the biggest market rally since April 2025 really about one man? (23 November 2026)",
    "eng": 2370,
-   "eng_per_1k": 63.74,
+   "eng_per_1k": 63.41,
    "tgl": "2026-11-23",
    "link": "https://www.instagram.com/reel/DgGI9aMRIn8/",
-   "pengali": 11.4
+   "pengali": 12.8
+  },
+  {
+   "akun": "harinesia.id",
+   "hook": "Tidur siang paling pas berapa menit? Tergantung kebutuhanmu: 10–20 menit buat segar cepat, 90 menit buat isi ulang penuh. Yang paling rawan ",
+   "eng": 7694,
+   "eng_per_1k": 60.54,
+   "tgl": "2026-12-03",
+   "link": "https://www.instagram.com/reel/Dgehu0eJA_1/",
+   "pengali": 6.3
+  },
+  {
+   "akun": "pritaghozie",
+   "hook": "Money Playbook buku ke-6 aku dan On-demand Video Learning dgn judul yang sama by zapfinance.academy 😘 sudah rilis!!! Linknya di bio yaa",
+   "eng": 28761,
+   "eng_per_1k": 57.78,
+   "tgl": "2026-11-12",
+   "link": "https://www.instagram.com/reel/Dfo8frizdvA/",
+   "pengali": 55.2
+  },
+  {
+   "akun": "harinesia.id",
+   "hook": "Yang biasa kita sebut peluru itu ternyata cuma ujungnya: satu butir utuh namanya kartrid, dan isinya beberapa bagian yang kerja bareng dalam",
+   "eng": 7109,
+   "eng_per_1k": 55.93,
+   "tgl": "2026-12-12",
+   "link": "https://www.instagram.com/reel/Dg1RGy4BYNw/",
+   "pengali": 5.8
   },
   {
    "akun": "cedapcedup",
    "hook": "Jemuran yang hilang.",
    "eng": 130,
-   "eng_per_1k": 54.92,
+   "eng_per_1k": 55.65,
    "tgl": "2026-11-30",
    "link": "https://www.instagram.com/reel/DgW7RvZPPt1/",
    "pengali": 1.4
   },
   {
+   "akun": "pockethero.app",
+   "hook": "Kamu pilih beli motor listrik atau motor bensin? 💸 #bebasfinansial #tipsfinansial",
+   "eng": 253,
+   "eng_per_1k": 54.7,
+   "tgl": "2026-11-20",
+   "link": "https://www.instagram.com/reel/Df87LLkgSpk/",
+   "pengali": 2.6
+  },
+  {
+   "akun": "pockethero.app",
+   "hook": "Track portofolio investasi kamu secara otomatis setiap hari di PocketHero! #tipsfinansial #bebasfinansial #saham #investasi",
+   "eng": 248,
+   "eng_per_1k": 53.62,
+   "tgl": "2026-11-23",
+   "link": "https://www.instagram.com/reel/DgEgOflAB-F/",
+   "pengali": 2.5
+  },
+  {
    "akun": "cedapcedup",
    "hook": "Ayam yang berisik!!!",
    "eng": 120,
-   "eng_per_1k": 50.7,
+   "eng_per_1k": 51.37,
    "tgl": "2026-12-02",
    "link": "https://www.instagram.com/reel/DgbwffPvdGJ/",
    "pengali": 1.3
   },
   {
-   "akun": "argusterminal",
-   "hook": "The USA just lost jobs. So why is the Fed expected to raise interest rates? (December 2026)",
-   "eng": 1717,
-   "eng_per_1k": 46.18,
-   "tgl": "2026-12-04",
-   "link": "https://www.instagram.com/reel/Dgii8aMOkau/",
-   "pengali": 8.2
+   "akun": "raymondchins",
+   "hook": "mayoritas orang ga sadar data mereka dipake buat training padahal bisa dimatiin, coba check aplikasi AI kalian sekarang...",
+   "eng": 63892,
+   "eng_per_1k": 47.87,
+   "tgl": "2026-12-09",
+   "link": "https://www.instagram.com/reel/DgtsbuLSXRS/",
+   "pengali": 18.1
+  },
+  {
+   "akun": "marktilbury",
+   "hook": "Kid Tries To Scam Me 🤣",
+   "eng": 103767,
+   "eng_per_1k": 47.32,
+   "tgl": "2026-11-27",
+   "link": "https://www.instagram.com/reel/DgQjbSaSDHy/",
+   "pengali": 8.9
   },
   {
    "akun": "cedapcedup",
    "hook": "Bagaimana Kalau Setiap Langkah Kamu Menghasilkan Rp.1000 ",
    "eng": 108,
-   "eng_per_1k": 45.63,
+   "eng_per_1k": 46.23,
    "tgl": "2026-12-05",
    "link": "https://www.instagram.com/reel/Dgj5keeJ16E/",
    "pengali": 1.2
   },
   {
+   "akun": "argusterminal",
+   "hook": "The USA just lost jobs. So why is the Fed expected to raise interest rates? (December 2026)",
+   "eng": 1720,
+   "eng_per_1k": 46.02,
+   "tgl": "2026-12-04",
+   "link": "https://www.instagram.com/reel/Dgii8aMOkau/",
+   "pengali": 9.3
+  },
+  {
    "akun": "cedapcedup",
    "hook": "Awas ada penguntit!!",
    "eng": 107,
-   "eng_per_1k": 45.2,
+   "eng_per_1k": 45.8,
    "tgl": "2026-12-04",
    "link": "https://www.instagram.com/reel/DghOFphJWaa/",
    "pengali": 1.2
   },
   {
+   "akun": "leonhartono",
+   "hook": "",
+   "eng": 13929,
+   "eng_per_1k": 45.2,
+   "tgl": "2026-12-15",
+   "link": "https://www.instagram.com/reel/Dg9fTS7iMg7/",
+   "pengali": 9.1
+  },
+  {
+   "akun": "adrianmaulana",
+   "hook": "Bukan karena saya yang hebat, tapi karena doa orangtua yang mengetuk langit sehingga Allah izinkan saya bisa menyelesaikan S2 Magister Manaj",
+   "eng": 37215,
+   "eng_per_1k": 45.13,
+   "tgl": "2026-12-07",
+   "link": "https://www.instagram.com/reel/DgpNHuQyuLM/",
+   "pengali": 32.9
+  },
+  {
    "akun": "cedapcedup",
    "hook": "Paket misterius yang selalu datang 📦 ",
    "eng": 102,
-   "eng_per_1k": 43.09,
+   "eng_per_1k": 43.66,
    "tgl": "2026-11-23",
    "link": "https://www.instagram.com/reel/DgFUZa4Rita/",
-   "pengali": 1.1
-  },
-  {
-   "akun": "pockethero.app",
-   "hook": "Day 2 perjalanan Reza menuju 1M! Buat day 3 kalian pilih A, B, atau C? Coba komen nanti Reza jalanin di day 3",
-   "eng": 123,
-   "eng_per_1k": 42.93,
-   "tgl": "2026-11-16",
-   "link": "https://www.instagram.com/reel/Dfy80jKAtIj/",
    "pengali": 1.1
   },
   {
    "akun": "cedapcedup",
    "hook": "Nasi yang tak kunjung tanak.",
    "eng": 96,
-   "eng_per_1k": 40.56,
+   "eng_per_1k": 41.1,
    "tgl": "2026-11-23",
    "link": "https://www.instagram.com/reel/DgE8Dp7RL_D/",
    "pengali": 1.1
@@ -448,7 +746,7 @@
    "akun": "cedapcedup",
    "hook": "Piring usang yang ada di meja ",
    "eng": 94,
-   "eng_per_1k": 39.71,
+   "eng_per_1k": 40.24,
    "tgl": "2026-11-23",
    "link": "https://www.instagram.com/reel/DgElhuQRBmY/",
    "pengali": 1.0
@@ -457,133 +755,223 @@
    "akun": "cedapcedup",
    "hook": "Apa jadinya kalau Laki-laki bisa haid seperti Perempuan 🩸?",
    "eng": 93,
-   "eng_per_1k": 39.29,
+   "eng_per_1k": 39.81,
    "tgl": "2026-12-12",
    "link": "https://www.instagram.com/reel/Dg1D88ZPY5_/",
    "pengali": 1.0
   },
   {
-   "akun": "pockethero.app",
-   "hook": "WE NOT BROKE. ",
-   "eng": 107,
-   "eng_per_1k": 37.35,
-   "tgl": "2026-11-22",
-   "link": "https://www.instagram.com/reel/DgCtZlpAraV/",
-   "pengali": 1.0
+   "akun": "austinhankwitz",
+   "hook": "It does not matter who wins the presidency — this stock should do well regardless.",
+   "eng": 914,
+   "eng_per_1k": 39.68,
+   "tgl": "2024-09-25",
+   "link": "https://www.instagram.com/reel/DAWPf4fx9aj/",
+   "pengali": 4.1
   },
   {
    "akun": "cedapcedup",
    "hook": "Apa jadikanya kalau orang kaya menjadi miskin,dan orang miskin menjadi kaya 😨🤔?",
    "eng": 88,
-   "eng_per_1k": 37.18,
+   "eng_per_1k": 37.67,
    "tgl": "2026-12-10",
    "link": "https://www.instagram.com/reel/DgwTQyEPGhq/",
    "pengali": 1.0
   },
   {
-   "akun": "argusterminal",
-   "hook": "America owes $40 trillion. So who is going to pay it? 🇺🇸",
-   "eng": 1367,
-   "eng_per_1k": 36.77,
-   "tgl": "2026-11-21",
-   "link": "https://www.instagram.com/reel/DgAf1CMx7JB/",
-   "pengali": 6.6
+   "akun": "digitalministry.id",
+   "hook": "Semakin dalam pemahaman kita terhadap agama, semakin luas pula rasa toleransi yang tumbuh. Karena inti dari semua ajaran agama adalah kemanu",
+   "eng": 3190,
+   "eng_per_1k": 37.36,
+   "tgl": "2025-04-30",
+   "link": "https://www.instagram.com/reel/DJDScQoTTZL/",
+   "pengali": 4.2
   },
   {
-   "akun": "harinesia.id",
-   "hook": "Nunggu 1 menit, tapi tiap detik 2x lebih lama dari detik sebelumnya: di detik ke-59 kamu udah nunggu ≈18 miliar tahun. Lebih tua dari umur a",
-   "eng": 1329,
-   "eng_per_1k": 36.15,
-   "tgl": "2026-12-07",
-   "link": "https://www.instagram.com/reel/Dgos0XjPpKb/",
-   "pengali": 2.4
+   "akun": "bigalphaid",
+   "hook": "Kepala Badan Komunikasi Pemerintah (Bakom) RI, Syahganda Nainggolan, pernah menyebut keputusan Presiden Prabowo Subianto memilih Gibran Raka",
+   "eng": 24240,
+   "eng_per_1k": 36.48,
+   "tgl": "2026-12-23",
+   "link": "https://www.instagram.com/reel/DhSJyLOheOP/",
+   "pengali": 17.6
   },
   {
    "akun": "argusterminal",
    "hook": "When does it stop: next month, next year, or 2028?",
-   "eng": 1325,
-   "eng_per_1k": 35.64,
+   "eng": 1361,
+   "eng_per_1k": 36.41,
    "tgl": "2026-12-11",
    "link": "https://www.instagram.com/reel/DgzxzREtFxc/",
-   "pengali": 6.4
+   "pengali": 7.3
   },
   {
-   "akun": "harinesia.id",
-   "hook": "Tekuk jari tengah, jari manis nggak bisa diangkat: uratnya disambung pita kecil ke jari tengah dan kelingking, jadi ikut ketahan.",
-   "eng": 1222,
-   "eng_per_1k": 33.24,
-   "tgl": "2026-12-08",
-   "link": "https://www.instagram.com/reel/DgrpCh_vRup/",
+   "akun": "timothyronaldd",
+   "hook": "Nah, i'd win.",
+   "eng": 72709,
+   "eng_per_1k": 34.22,
+   "tgl": "2026-10-28",
+   "link": "https://www.instagram.com/reel/DfCiS5FTwB0/",
+   "pengali": 4.3
+  },
+  {
+   "akun": "timothyronaldd",
+   "hook": "Untuk 65 adik adik mendapatkan kesempatan belajar yang lebih layak dan bisa bermimpi.",
+   "eng": 72458,
+   "eng_per_1k": 34.11,
+   "tgl": "2026-10-21",
+   "link": "https://www.instagram.com/reel/Dev2wU7TLDx/",
+   "pengali": 4.3
+  },
+  {
+   "akun": "typemotion.id",
+   "hook": "Komen STICK, link-nya aku kirim lewat DM (follow dulu supaya sampai) 👇",
+   "eng": 1565,
+   "eng_per_1k": 33.2,
+   "tgl": "2026-12-14",
+   "link": "https://www.instagram.com/reel/Dg61B9dD3gN/",
+   "pengali": 6.8
+  },
+  {
+   "akun": "dosendeso",
+   "hook": "1 bulan trading for living. Waktunya gajian…",
+   "eng": 7956,
+   "eng_per_1k": 33.07,
+   "tgl": "2026-12-15",
+   "link": "https://www.instagram.com/reel/Dg9LSKIzCUj/",
+   "pengali": 14.9
+  },
+  {
+   "akun": "usaharealistis",
+   "hook": "Warmindo jual Indomie 10 ribu. Untungnya bukan dari Indomie 🍜",
+   "eng": 309,
+   "eng_per_1k": 33.07,
+   "tgl": "2026-11-18",
+   "link": "https://www.instagram.com/reel/Df4atOHylz2/",
    "pengali": 2.2
   },
   {
    "akun": "cedapcedup",
    "hook": "Rahasia dibalik panci.",
    "eng": 77,
-   "eng_per_1k": 32.53,
+   "eng_per_1k": 32.96,
    "tgl": "2026-11-26",
    "link": "https://www.instagram.com/reel/DgNH8exPyMX/",
    "pengali": 0.9
   },
   {
-   "akun": "usaharealistis",
-   "hook": "Warmindo jual Indomie 10 ribu. Untungnya bukan dari Indomie 🍜",
-   "eng": 294,
-   "eng_per_1k": 31.47,
-   "tgl": "2026-11-18",
-   "link": "https://www.instagram.com/reel/Df4atOHylz2/",
-   "pengali": 1.9
+   "akun": "katadatacoid",
+   "hook": "Uskup Agung Jakarta, Kardinal Ignatius Suharyo Hardjoatmodjo, meminta pemerintah mereformasi statistik kesejahteraan agar data kemiskinan da",
+   "eng": 31389,
+   "eng_per_1k": 32.4,
+   "tgl": "2026-12-25",
+   "link": "https://www.instagram.com/reel/DhXtpPjzgVT/",
+   "pengali": 21.0
   },
   {
-   "akun": "typemotion.id",
-   "hook": "Komen STICK, link-nya aku kirim lewat DM (follow dulu supaya sampai) 👇",
-   "eng": 1485,
-   "eng_per_1k": 31.37,
-   "tgl": "2026-12-14",
-   "link": "https://www.instagram.com/reel/Dg61B9dD3gN/",
-   "pengali": 7.6
+   "akun": "raymondchins",
+   "hook": "buat lu yang sering pake ChatGPT atau Claude, buka setting kalian sekarang dan matiin opsi 'Training Data', kalo kalian gamau data2 kalian d",
+   "eng": 43019,
+   "eng_per_1k": 32.23,
+   "tgl": "2026-12-08",
+   "link": "https://www.instagram.com/reel/DgsBVonuxvG/",
+   "pengali": 12.2
   },
   {
-   "akun": "pockethero.app",
-   "hook": "Masih mau beli kopi? Atau mending di tabung 😂 #tipsfinansial #bebasfinansial",
-   "eng": 85,
-   "eng_per_1k": 29.67,
-   "tgl": "2026-11-24",
-   "link": "https://www.instagram.com/reel/DgHRxMHg-ty/",
-   "pengali": 0.8
+   "akun": "afutami",
+   "hook": "Sederhana tapi bikin banjir.",
+   "eng": 3412,
+   "eng_per_1k": 31.89,
+   "tgl": "2026-01-23",
+   "link": "https://www.instagram.com/reel/DT2ouCIE0Zk/",
+   "pengali": 1.0
   },
   {
-   "akun": "pockethero.app",
-   "hook": "Capek input manual di excel? 😪 PocketHero bantu kamu catat pengeluaran dan pemasukan secara otomatis! #bebasfinansial #tipsfinansial #aturke",
-   "eng": 83,
-   "eng_per_1k": 28.97,
-   "tgl": "2026-11-25",
-   "link": "https://www.instagram.com/reel/DgJ0KM9guTw/",
-   "pengali": 0.8
+   "akun": "vanesgd",
+   "hook": "Oops forgot something! 🐎",
+   "eng": 2046,
+   "eng_per_1k": 31.33,
+   "tgl": "2025-07-13",
+   "link": "https://www.instagram.com/reel/DMCSKOzyAcL/",
+   "pengali": 2.6
   },
   {
    "akun": "bukancumaposting",
    "hook": "Komen ‘FORMAT’ dan kita kirim 99 format lengkap plus detail",
-   "eng": 6057,
-   "eng_per_1k": 27.5,
+   "eng": 6582,
+   "eng_per_1k": 29.8,
    "tgl": "2026-12-16",
    "link": "https://www.instagram.com/reel/DhAL-l6xvgs/",
-   "pengali": 53.6
+   "pengali": 56.3
+  },
+  {
+   "akun": "fellexandro",
+   "hook": "#CityCheckWithRuby is back! — Ternyata di seluruh dunia lg pada lagi kabur aja dulu. 😁 Coba nonton sampai tuntas, jangan lupa vote 👇",
+   "eng": 9580,
+   "eng_per_1k": 29.72,
+   "tgl": "2026-12-15",
+   "link": "https://www.instagram.com/reel/Dg8wcWyStYb/",
+   "pengali": 5.9
+  },
+  {
+   "akun": "austinhankwitz",
+   "hook": "Uncle Dave says $100/month invested toward retirement equates to $1.2M when you’re 65 — here’s exactly how he came to that conclusion and ho",
+   "eng": 653,
+   "eng_per_1k": 28.35,
+   "tgl": "2023-05-18",
+   "link": "https://www.instagram.com/reel/CsY4StGrqss/",
+   "pengali": 2.9
+  },
+  {
+   "akun": "reinerrahardja",
+   "hook": "NAH SIAP2 INFLUENCER2 KRIPTO KARBITAN DAPET FEEDING, DI COPY DAN MODIF TIPIS DEH DI KANAL MASING2 🤪",
+   "eng": 7034,
+   "eng_per_1k": 27.25,
+   "tgl": "2026-07-12",
+   "link": "https://www.instagram.com/reel/DarKjiePJ6o/",
+   "pengali": 3.4
   },
   {
    "akun": "cedapcedup",
    "hook": "Mobil hitam yang selalu terparkir",
    "eng": 63,
-   "eng_per_1k": 26.62,
+   "eng_per_1k": 26.97,
    "tgl": "2026-12-12",
    "link": "https://www.instagram.com/reel/Dg2C88WvGHs/",
    "pengali": 0.7
   },
   {
+   "akun": "timothyronaldd",
+   "hook": "Great event fortune.idn",
+   "eng": 56177,
+   "eng_per_1k": 26.44,
+   "tgl": "2026-08-29",
+   "link": "https://www.instagram.com/reel/DcoL5hCTEIB/",
+   "pengali": 3.3
+  },
+  {
+   "akun": "harinesia.id",
+   "hook": "Bilang “Saya bisa bahasa Melayu” di Kuala Lumpur, yang orang sana dengar: “Saya racun bahasa Melayu.” Ini 4 kata Indonesia yang artinya beda",
+   "eng": 3334,
+   "eng_per_1k": 26.23,
+   "tgl": "2026-12-06",
+   "link": "https://www.instagram.com/reel/DgmgooRyTwx/",
+   "pengali": 2.7
+  },
+  {
+   "akun": "vanesgd",
+   "hook": "Is Bitcoin a zero-sum game?",
+   "eng": 1626,
+   "eng_per_1k": 24.9,
+   "tgl": "2025-07-18",
+   "link": "https://www.instagram.com/reel/DMP97hEyGu0/",
+   "pengali": 2.0
+  },
+  {
    "akun": "cedapcedup",
    "hook": "Printer yang memecat orang",
    "eng": 58,
-   "eng_per_1k": 24.5,
+   "eng_per_1k": 24.83,
    "tgl": "2026-12-10",
    "link": "https://www.instagram.com/reel/Dgw7gOvTmT-/",
    "pengali": 0.6
@@ -592,79 +980,187 @@
    "akun": "usaharealistis",
    "hook": "Beli ciki seribu, dapat anting emas Rp540 ribu. Pabriknya rugi nggak?",
    "eng": 227,
-   "eng_per_1k": 24.3,
+   "eng_per_1k": 24.29,
    "tgl": "2026-11-15",
    "link": "https://www.instagram.com/reel/DfwiuHKSWFN/",
-   "pengali": 1.5
+   "pengali": 1.6
+  },
+  {
+   "akun": "timothyronaldd",
+   "hook": "Hal terbaik yang bisa dilakukan oleh seorang manusia adalah membantu manusia lain mengetahui lebih banyak.",
+   "eng": 50590,
+   "eng_per_1k": 23.81,
+   "tgl": "2026-08-21",
+   "link": "https://www.instagram.com/reel/DcSwi4RTMiR/",
+   "pengali": 3.0
   },
   {
    "akun": "pockethero.app",
-   "hook": "Masih nyatet pengeluaran pake cara lama? Udah ga jaman! Pake PocketHero biar semua pengeluaran kamu ga ke miss #bebasfinansial #tipsfinansia",
-   "eng": 69,
-   "eng_per_1k": 24.08,
-   "tgl": "2026-11-27",
-   "link": "https://www.instagram.com/reel/DgPvXizACGM/",
-   "pengali": 0.6
+   "hook": "WE NOT BROKE. ",
+   "eng": 107,
+   "eng_per_1k": 23.14,
+   "tgl": "2026-11-22",
+   "link": "https://www.instagram.com/reel/DgCtZlpAraV/",
+   "pengali": 1.1
   },
   {
-   "akun": "pockethero.app",
-   "hook": "Tips finansial kontrak vs KPR! Kamu pilih yang mana? #tipsfinansial #bebasfinansial",
-   "eng": 64,
-   "eng_per_1k": 22.34,
-   "tgl": "2026-12-11",
-   "link": "https://www.instagram.com/reel/Dgy784axoLM/",
-   "pengali": 0.6
-  },
-  {
-   "akun": "harinesia.id",
-   "hook": "Merem, sentuh ujung hidungmu pakai telunjuk: kena, kan? Itu karena badanmu punya indra keenam, namanya propriosepsi.",
-   "eng": 816,
-   "eng_per_1k": 22.2,
-   "tgl": "2026-12-09",
-   "link": "https://www.instagram.com/reel/DguA7udPg32/",
-   "pengali": 1.5
+   "akun": "reinerrahardja",
+   "hook": "BUAT PARA PEMUJA BATANGAN OKSIDASI YANG DULU HINA2 GUE, SINI GUE BISIKIN SESUATU:",
+   "eng": 5912,
+   "eng_per_1k": 22.91,
+   "tgl": "2026-11-03",
+   "link": "https://www.instagram.com/reel/DfTDxfaTeoa/",
+   "pengali": 2.9
   },
   {
    "akun": "cedapcedup",
    "hook": "Harta karun dari 80 Tahun lalu",
-   "eng": 52,
-   "eng_per_1k": 21.97,
+   "eng": 53,
+   "eng_per_1k": 22.69,
    "tgl": "2026-12-07",
    "link": "https://www.instagram.com/reel/DgpR4pYp8EH/",
    "pengali": 0.6
   },
   {
-   "akun": "pockethero.app",
-   "hook": "Uang kamu diem diem bocor! 🤫 #bebasfinansial #tipsfinansial",
-   "eng": 61,
-   "eng_per_1k": 21.29,
-   "tgl": "2026-11-30",
-   "link": "https://www.instagram.com/reel/DgXJHEKAHhz/",
-   "pengali": 0.6
+   "akun": "vanesgd",
+   "hook": "First time EVER opening Pokemon packs and I have no idea what I’m doing 😅",
+   "eng": 1464,
+   "eng_per_1k": 22.41,
+   "tgl": "2026-07-14",
+   "link": "https://www.instagram.com/reel/Daw6HdqJf2Y/",
+   "pengali": 1.8
+  },
+  {
+   "akun": "dosendeso",
+   "hook": "Modal awal sekitar Rp3 jutaan, profit sudah mencapai Rp23,7 JUTA! 🔥",
+   "eng": 5376,
+   "eng_per_1k": 22.34,
+   "tgl": "2026-12-13",
+   "link": "https://www.instagram.com/reel/Dg3krEVTt5k/",
+   "pengali": 10.0
+  },
+  {
+   "akun": "reinerrahardja",
+   "hook": "HIDUP UDA BERAT JANGAN DIPERSULIT DENGAN KETAKUTAN",
+   "eng": 5719,
+   "eng_per_1k": 22.16,
+   "tgl": "2026-11-22",
+   "link": "https://www.instagram.com/reel/DgCA26RRDZG/",
+   "pengali": 2.8
+  },
+  {
+   "akun": "harinesia.id",
+   "hook": "Dibayar Rp1,6 triliun buat ngumpetin satu jarum di Bumi, terus tim terbaik dikasih 30 hari buat nyari: kamu taruh di mana? Tempat yang palin",
+   "eng": 2800,
+   "eng_per_1k": 22.03,
+   "tgl": "2026-12-10",
+   "link": "https://www.instagram.com/reel/Dgw8OloPQ6o/",
+   "pengali": 2.3
+  },
+  {
+   "akun": "adrianmaulana",
+   "hook": "Teman2, saya yakin ngga sedikit yang saat ini sedang merasa capek, kecewa atau bahkan kehilangan harapan. 😔",
+   "eng": 17745,
+   "eng_per_1k": 21.52,
+   "tgl": "2026-12-01",
+   "link": "https://www.instagram.com/reel/DgZzl2TzVzB/",
+   "pengali": 15.7
+  },
+  {
+   "akun": "raymondchins",
+   "hook": "blom main GTA 6, tunggu launch di PC 🫠 coba bikin gw fomo dibawah 👇",
+   "eng": 28211,
+   "eng_per_1k": 21.14,
+   "tgl": "2026-11-26",
+   "link": "https://www.instagram.com/reel/DgMjjsMS26Y/",
+   "pengali": 8.0
+  },
+  {
+   "akun": "marktilbury",
+   "hook": "Son Tries To Trick Millionaire Dad",
+   "eng": 45107,
+   "eng_per_1k": 20.57,
+   "tgl": "2026-11-05",
+   "link": "https://www.instagram.com/reel/DfXQut_u1Ow/",
+   "pengali": 3.9
   },
   {
    "akun": "cedapcedup",
    "hook": "Apa jadinya jika seluruh manusia jadi 17 Tahun 🤯😱??!!",
    "eng": 48,
-   "eng_per_1k": 20.28,
+   "eng_per_1k": 20.55,
    "tgl": "2026-12-10",
    "link": "https://www.instagram.com/reel/DgxNcDqTBHM/",
    "pengali": 0.5
   },
   {
+   "akun": "marktilbury",
+   "hook": "Buying a supercar at EVERY budget… w/ carlhartley1 ",
+   "eng": 45061,
+   "eng_per_1k": 20.55,
+   "tgl": "2026-10-09",
+   "link": "https://www.instagram.com/reel/DeROynOO34B/",
+   "pengali": 3.9
+  },
+  {
+   "akun": "typemotion.id",
+   "hook": "Komen STICK, link-nya aku kirim lewat DM (follow dulu supaya sampai) 👇",
+   "eng": 955,
+   "eng_per_1k": 20.26,
+   "tgl": "2026-12-15",
+   "link": "https://www.instagram.com/reel/Dg9OjRwgR3l/",
+   "pengali": 4.2
+  },
+  {
+   "akun": "austinhankwitz",
+   "hook": "Their stock price is up +2,000% over the last 10 years, and no one is talking about them…",
+   "eng": 454,
+   "eng_per_1k": 19.71,
+   "tgl": "2024-09-17",
+   "link": "https://www.instagram.com/reel/DABibOKuojG/",
+   "pengali": 2.0
+  },
+  {
+   "akun": "dosendeso",
+   "hook": "Modal Rp3,6 juta, profit sudah tembus Rp40 JUTA! 🔥",
+   "eng": 4727,
+   "eng_per_1k": 19.65,
+   "tgl": "2026-12-24",
+   "link": "https://www.instagram.com/reel/DhUSiCyhIbq/",
+   "pengali": 8.8
+  },
+  {
    "akun": "pockethero.app",
-   "hook": "Follow untuk tips bebas finansial lainnya! #bebasfinansial #tipsfinansial",
-   "eng": 56,
-   "eng_per_1k": 19.55,
-   "tgl": "2026-11-18",
-   "link": "https://www.instagram.com/reel/Df3bJpHAVj0/",
-   "pengali": 0.5
+   "hook": "Masih mau beli kopi? Atau mending di tabung 😂 #tipsfinansial #bebasfinansial",
+   "eng": 90,
+   "eng_per_1k": 19.46,
+   "tgl": "2026-11-24",
+   "link": "https://www.instagram.com/reel/DgHRxMHg-ty/",
+   "pengali": 0.9
+  },
+  {
+   "akun": "austinhankwitz",
+   "hook": "How to potentially unlock massive automatic tax savings:",
+   "eng": 446,
+   "eng_per_1k": 19.36,
+   "tgl": "2025-10-14",
+   "link": "https://www.instagram.com/reel/DPzZbpZERRy/",
+   "pengali": 2.0
+  },
+  {
+   "akun": "afutami",
+   "hook": "[DISCLAIMER: The item was provided to yours truly by compost.it.id team for free but I receive no monetary benefit for reviewing this.]",
+   "eng": 2068,
+   "eng_per_1k": 19.33,
+   "tgl": "2025-10-11",
+   "link": "https://www.instagram.com/reel/DPqGRExkxIB/",
+   "pengali": 0.6
   },
   {
    "akun": "cedapcedup",
    "hook": "Gaji sama,nasib berbeda ",
    "eng": 45,
-   "eng_per_1k": 19.01,
+   "eng_per_1k": 19.26,
    "tgl": "2026-12-15",
    "link": "https://www.instagram.com/reel/Dg98qw4zjuJ/",
    "pengali": 0.5
@@ -673,16 +1169,61 @@
    "akun": "usaharealistis",
    "hook": "Toko rame kok ngga untung sih?",
    "eng": 177,
-   "eng_per_1k": 18.95,
+   "eng_per_1k": 18.94,
    "tgl": "2026-11-01",
    "link": "https://www.instagram.com/reel/DfMvoMDSFPX/",
-   "pengali": 1.1
+   "pengali": 1.3
+  },
+  {
+   "akun": "reinerrahardja",
+   "hook": "BULL BEAR BULL BEAR BULL BEAR BAWEL BNER PADA 😂",
+   "eng": 4886,
+   "eng_per_1k": 18.93,
+   "tgl": "2026-08-20",
+   "link": "https://www.instagram.com/reel/DcP3YYJR4Lo/",
+   "pengali": 2.4
+  },
+  {
+   "akun": "raymondchins",
+   "hook": "kasus mike tyson ini beneran jadi reminder banget buat gw pribadi dan makin sadar sama satu hal: expenses are certain, income is not...",
+   "eng": 25140,
+   "eng_per_1k": 18.84,
+   "tgl": "2026-11-13",
+   "link": "https://www.instagram.com/reel/Dfrlx7lmW0_/",
+   "pengali": 7.1
+  },
+  {
+   "akun": "vanesgd",
+   "hook": "wearing knightqueen_equestrian newest collection",
+   "eng": 1218,
+   "eng_per_1k": 18.65,
+   "tgl": "2026-10-24",
+   "link": "https://www.instagram.com/reel/De3CIOSOAnB/",
+   "pengali": 1.5
+  },
+  {
+   "akun": "pockethero.app",
+   "hook": "Tips finansial buat anak! #tipsfinansial #bebasfinansial",
+   "eng": 86,
+   "eng_per_1k": 18.59,
+   "tgl": "2026-12-23",
+   "link": "https://www.instagram.com/reel/DhRxM0bAeqr/",
+   "pengali": 0.9
+  },
+  {
+   "akun": "pockethero.app",
+   "hook": "Capek input manual di excel? 😪 PocketHero bantu kamu catat pengeluaran dan pemasukan secara otomatis! #bebasfinansial #tipsfinansial #aturke",
+   "eng": 86,
+   "eng_per_1k": 18.59,
+   "tgl": "2026-11-25",
+   "link": "https://www.instagram.com/reel/DgJ0KM9guTw/",
+   "pengali": 0.9
   },
   {
    "akun": "cedapcedup",
    "hook": "Aku Merekam dan Menyebarkan Video Penjual Es Teh Yang Tidak Bisa Menghitung",
    "eng": 43,
-   "eng_per_1k": 18.17,
+   "eng_per_1k": 18.41,
    "tgl": "2026-12-15",
    "link": "https://www.instagram.com/reel/Dg9Kl8DPO17/",
    "pengali": 0.5
@@ -690,65 +1231,299 @@
   {
    "akun": "typemotion.id",
    "hook": "Kamu kira video kayak gini dibikin animator? 🎬",
-   "eng": 849,
-   "eng_per_1k": 17.93,
+   "eng": 860,
+   "eng_per_1k": 18.24,
    "tgl": "2026-11-29",
    "link": "https://www.instagram.com/reel/DgU7Hy6B7gG/",
-   "pengali": 4.4
+   "pengali": 3.8
+  },
+  {
+   "akun": "digitalministry.id",
+   "hook": "Pencobaan kita biasa, jangan mengeluh! ",
+   "eng": 1556,
+   "eng_per_1k": 18.22,
+   "tgl": "2025-06-18",
+   "link": "https://www.instagram.com/reel/DLBaq8CT5qP/",
+   "pengali": 2.1
   },
   {
    "akun": "argusterminal",
    "hook": "What the hell is going on with the markets?",
    "eng": 649,
-   "eng_per_1k": 17.46,
+   "eng_per_1k": 17.36,
    "tgl": "2026-12-06",
    "link": "https://www.instagram.com/reel/Dgm4EXPAMjl/",
-   "pengali": 3.1
+   "pengali": 3.5
+  },
+  {
+   "akun": "reinerrahardja",
+   "hook": "INI KAN YANG KALIAN TUNGGU? SESUAI JANJI SAYA AKAN ADA PETUNJUK HEHEHE",
+   "eng": 4467,
+   "eng_per_1k": 17.31,
+   "tgl": "2026-07-02",
+   "link": "https://www.instagram.com/reel/DaRlttjxSf0/",
+   "pengali": 2.2
+  },
+  {
+   "akun": "timothyronaldd",
+   "hook": "Perasaan yang gak bisa dibeli pakai duit.",
+   "eng": 35575,
+   "eng_per_1k": 16.75,
+   "tgl": "2026-09-13",
+   "link": "https://www.instagram.com/reel/DdOX49KT_0_/",
+   "pengali": 2.1
   },
   {
    "akun": "usaharealistis",
    "hook": "Jualan gorengan seribuan, sehari untungnya berapa? Jawabannya ada di gorengan ke-201. 🍤 Kalau hujan seharian, ceritanya lain lagi. ",
    "eng": 156,
-   "eng_per_1k": 16.7,
+   "eng_per_1k": 16.69,
    "tgl": "2026-11-08",
    "link": "https://www.instagram.com/reel/DfeNFqizqzN/",
-   "pengali": 1.0
+   "pengali": 1.1
+  },
+  {
+   "akun": "pockethero.app",
+   "hook": "Masih nyatet pengeluaran pake cara lama? Udah ga jaman! Pake PocketHero biar semua pengeluaran kamu ga ke miss #bebasfinansial #tipsfinansia",
+   "eng": 77,
+   "eng_per_1k": 16.65,
+   "tgl": "2026-11-27",
+   "link": "https://www.instagram.com/reel/DgPvXizACGM/",
+   "pengali": 0.8
+  },
+  {
+   "akun": "leonhartono",
+   "hook": "",
+   "eng": 5065,
+   "eng_per_1k": 16.44,
+   "tgl": "2026-12-10",
+   "link": "https://www.instagram.com/reel/Dgw4QoCmSkN/",
+   "pengali": 3.3
+  },
+  {
+   "akun": "marktilbury",
+   "hook": "The REAL World Cup Winner",
+   "eng": 34952,
+   "eng_per_1k": 15.94,
+   "tgl": "2026-08-05",
+   "link": "https://www.instagram.com/reel/DbqhZeYypWi/",
+   "pengali": 3.0
+  },
+  {
+   "akun": "digitalministry.id",
+   "hook": "Jangan mencari Yesus ditempat yang salah ❤",
+   "eng": 1359,
+   "eng_per_1k": 15.91,
+   "tgl": "2025-06-19",
+   "link": "https://www.instagram.com/reel/DLEEyp9y0z-/",
+   "pengali": 1.8
+  },
+  {
+   "akun": "leonhartono",
+   "hook": "",
+   "eng": 4857,
+   "eng_per_1k": 15.76,
+   "tgl": "2026-12-16",
+   "link": "https://www.instagram.com/reel/DhAKRjamZ5v/",
+   "pengali": 3.2
+  },
+  {
+   "akun": "vanesgd",
+   "hook": "on dnd",
+   "eng": 1024,
+   "eng_per_1k": 15.68,
+   "tgl": "2026-08-25",
+   "link": "https://www.instagram.com/reel/DcdH40lp2mc/",
+   "pengali": 1.3
+  },
+  {
+   "akun": "raymondchins",
+   "hook": "enaknya mau di spill *eh mksdku mau raymondchins banyakin konten tentang apa nih? 🙈👹🙈👹🙈👹 kata gueh si AI yaah, peres dia sebanyak2 nya, dia ",
+   "eng": 20754,
+   "eng_per_1k": 15.55,
+   "tgl": "2026-12-19",
+   "link": "https://www.instagram.com/reel/DhIWdSHSXgR/",
+   "pengali": 5.9
+  },
+  {
+   "akun": "reinerrahardja",
+   "hook": "PENIPUAN & EVENT SCAM BY orchestra__experience.id ",
+   "eng": 3969,
+   "eng_per_1k": 15.38,
+   "tgl": "2026-10-06",
+   "link": "https://www.instagram.com/reel/DeJYZMcxTmI/",
+   "pengali": 1.9
+  },
+  {
+   "akun": "leonhartono",
+   "hook": "",
+   "eng": 4712,
+   "eng_per_1k": 15.29,
+   "tgl": "2026-12-17",
+   "link": "https://www.instagram.com/reel/DhCTIWMgB2m/",
+   "pengali": 3.1
+  },
+  {
+   "akun": "fellexandro",
+   "hook": "First day of our relationship vs. now. A trend worth following. ",
+   "eng": 4895,
+   "eng_per_1k": 15.19,
+   "tgl": "2026-12-19",
+   "link": "https://www.instagram.com/reel/DhHK2yBO8cL/",
+   "pengali": 3.0
+  },
+  {
+   "akun": "pockethero.app",
+   "hook": "Tips finansial kontrak vs KPR! Kamu pilih yang mana? #tipsfinansial #bebasfinansial",
+   "eng": 70,
+   "eng_per_1k": 15.14,
+   "tgl": "2026-12-11",
+   "link": "https://www.instagram.com/reel/Dgy784axoLM/",
+   "pengali": 0.7
+  },
+  {
+   "akun": "pockethero.app",
+   "hook": "Uang kamu diem diem bocor! 🤫 #bebasfinansial #tipsfinansial",
+   "eng": 70,
+   "eng_per_1k": 15.14,
+   "tgl": "2026-11-30",
+   "link": "https://www.instagram.com/reel/DgXJHEKAHhz/",
+   "pengali": 0.7
+  },
+  {
+   "akun": "reinerrahardja",
+   "hook": "MELANJUTKAN DARI “TAKUT APA SIH?”",
+   "eng": 3892,
+   "eng_per_1k": 15.08,
+   "tgl": "2026-11-27",
+   "link": "https://www.instagram.com/reel/DgOuKkdxqbB/",
+   "pengali": 1.9
+  },
+  {
+   "akun": "marktilbury",
+   "hook": "HOW REAL MILLIONAIRES ROLL (in NYC)",
+   "eng": 32923,
+   "eng_per_1k": 15.01,
+   "tgl": "2026-08-12",
+   "link": "https://www.instagram.com/reel/Db8YRq7sK_Z/",
+   "pengali": 2.8
+  },
+  {
+   "akun": "raymondchins",
+   "hook": "btw total biaya token kalo diitung API nya per BULAN!!! bukan hari, aku typooo (lagi dan selalu)👹👹👹👹👹👹 pov punya boss gila AI, baru aja tadi",
+   "eng": 19976,
+   "eng_per_1k": 14.97,
+   "tgl": "2026-12-21",
+   "link": "https://www.instagram.com/reel/DhNpRG4z4Wy/",
+   "pengali": 5.7
   },
   {
    "akun": "harinesia.id",
-   "hook": "Kenapa badan kaget kayak jatuh pas mau tidur? Itu bukan hantu: namanya sentakan hipnik, dan sekitar 7 dari 10 orang pernah ngalamin.",
-   "eng": 593,
-   "eng_per_1k": 16.13,
-   "tgl": "2026-12-05",
-   "link": "https://www.instagram.com/reel/DgkCUaPvmxP/",
-   "pengali": 1.1
+   "hook": "Persen boleh dibalik? Boleh: 8% dari 50 sama persis dengan 50% dari 8, yaitu 4. Tinggal ambil setengah dari 8.",
+   "eng": 1886,
+   "eng_per_1k": 14.84,
+   "tgl": "2026-12-26",
+   "link": "https://www.instagram.com/reel/DhZ_ccOTlVk/",
+   "pengali": 1.5
+  },
+  {
+   "akun": "austinhankwitz",
+   "hook": "Starbucks fired their CEO after only 18-months, and the guy that’s replacing him is getting paid $113M. ",
+   "eng": 340,
+   "eng_per_1k": 14.76,
+   "tgl": "2024-08-26",
+   "link": "https://www.instagram.com/reel/C_Ik95tOenH/",
+   "pengali": 1.5
+  },
+  {
+   "akun": "fellexandro",
+   "hook": "WAJIB! NONTON! — AI & masa depan karir lo dijelasin dengan bahasa bayi. ",
+   "eng": 4623,
+   "eng_per_1k": 14.34,
+   "tgl": "2026-10-08",
+   "link": "https://www.instagram.com/reel/DeOpuZ7O4lj/",
+   "pengali": 2.9
   },
   {
    "akun": "typemotion.id",
    "hook": "Komen STICK, link-nya aku kirim lewat DM (follow dulu supaya sampai) 👇",
-   "eng": 739,
-   "eng_per_1k": 15.61,
+   "eng": 670,
+   "eng_per_1k": 14.21,
+   "tgl": "2026-12-20",
+   "link": "https://www.instagram.com/reel/DhKGh18tuuT/",
+   "pengali": 2.9
+  },
+  {
+   "akun": "afutami",
+   "hook": "MENGIMAJINASIKAN ULANG EKONOMI BARU untuk Indonesia bareng teman-teman core_indonesia di podcast terbaru mereka. Kalau 20th century econs te",
+   "eng": 1495,
+   "eng_per_1k": 13.97,
+   "tgl": "2026-02-09",
+   "link": "https://www.instagram.com/reel/DUiHkevk8Je/",
+   "pengali": 0.4
+  },
+  {
+   "akun": "leonhartono",
+   "hook": "",
+   "eng": 4298,
+   "eng_per_1k": 13.95,
    "tgl": "2026-12-15",
-   "link": "https://www.instagram.com/reel/Dg9OjRwgR3l/",
-   "pengali": 3.8
+   "link": "https://www.instagram.com/reel/Dg9wv0QnBi7/",
+   "pengali": 2.8
   },
   {
-   "akun": "harinesia.id",
-   "hook": "Pencet tombol 1.000 kali = Rp1 triliun, tapi tiap pencetan bikin semua harga naik 1%: ujungnya Rp1 triliunmu cuma senilai ≈Rp47 juta uang ha",
-   "eng": 562,
-   "eng_per_1k": 15.29,
-   "tgl": "2026-12-11",
-   "link": "https://www.instagram.com/reel/DgzBPucyvx9/",
-   "pengali": 1.0
+   "akun": "leonhartono",
+   "hook": "",
+   "eng": 4296,
+   "eng_per_1k": 13.94,
+   "tgl": "2026-12-18",
+   "link": "https://www.instagram.com/reel/DhGNPU8AE_0/",
+   "pengali": 2.8
   },
   {
-   "akun": "harinesia.id",
-   "hook": "Rp1 miliar tunai sekarang, atau Rp10 ribu yang jadi dua kali lipat tiap hari selama 30 hari? Pilih Rp10 ribunya: di hari ke-30 jadi ≈Rp5,4 t",
-   "eng": 526,
-   "eng_per_1k": 14.31,
-   "tgl": "2026-12-04",
-   "link": "https://www.instagram.com/reel/DghbVCvPTU3/",
-   "pengali": 1.0
+   "akun": "timothyronaldd",
+   "hook": "Ide untuk anak di masa depan",
+   "eng": 28615,
+   "eng_per_1k": 13.47,
+   "tgl": "2026-09-14",
+   "link": "https://www.instagram.com/reel/DdQeja6zE1H/",
+   "pengali": 1.7
+  },
+  {
+   "akun": "leonhartono",
+   "hook": "",
+   "eng": 4132,
+   "eng_per_1k": 13.41,
+   "tgl": "2026-12-14",
+   "link": "https://www.instagram.com/reel/Dg7j2g5nGbW/",
+   "pengali": 2.7
+  },
+  {
+   "akun": "vanesgd",
+   "hook": "Is this what he meant??? 🧐",
+   "eng": 873,
+   "eng_per_1k": 13.37,
+   "tgl": "2025-08-17",
+   "link": "https://www.instagram.com/reel/DNcdxXuyVXZ/",
+   "pengali": 1.1
+  },
+  {
+   "akun": "reinerrahardja",
+   "hook": "BUT PLEASE JUST DONT CALL IT FORWARD GUIDANCE 😈",
+   "eng": 3439,
+   "eng_per_1k": 13.32,
+   "tgl": "2026-09-01",
+   "link": "https://www.instagram.com/reel/DcujCravPAG/",
+   "pengali": 1.7
+  },
+  {
+   "akun": "timothyronaldd",
+   "hook": "Coming soon noi.jkt",
+   "eng": 28205,
+   "eng_per_1k": 13.28,
+   "tgl": "2026-09-01",
+   "link": "https://www.instagram.com/reel/Dcu7RiHTxLY/",
+   "pengali": 1.7
   },
   {
    "akun": "usaharealistis",
@@ -757,25 +1532,133 @@
    "eng_per_1k": 13.06,
    "tgl": "2026-11-06",
    "link": "https://www.instagram.com/reel/DfZr_I4SqCn/",
-   "pengali": 0.8
+   "pengali": 0.9
+  },
+  {
+   "akun": "vanesgd",
+   "hook": "what possessed you to ask that 🤡",
+   "eng": 838,
+   "eng_per_1k": 12.83,
+   "tgl": "2026-08-06",
+   "link": "https://www.instagram.com/reel/Dbs50n2p-mc/",
+   "pengali": 1.0
+  },
+  {
+   "akun": "marktilbury",
+   "hook": "How To AVOID Tax (like a billionaire)",
+   "eng": 27989,
+   "eng_per_1k": 12.76,
+   "tgl": "2026-09-20",
+   "link": "https://www.instagram.com/reel/Ddg9wDSKCnt/",
+   "pengali": 2.4
+  },
+  {
+   "akun": "typemotion.id",
+   "hook": "Komen STICK, link-nya aku kirim lewat DM (follow dulu supaya sampai) 👇",
+   "eng": 598,
+   "eng_per_1k": 12.69,
+   "tgl": "2026-12-16",
+   "link": "https://www.instagram.com/reel/Dg_oQaXOvTM/",
+   "pengali": 2.6
+  },
+  {
+   "akun": "morningbrew",
+   "hook": "these definitely bad things that my friends make money off of are actually good ",
+   "eng": 28975,
+   "eng_per_1k": 12.55,
+   "tgl": "2026-12-22",
+   "link": "https://www.instagram.com/reel/DhRGbQ9B0gS/",
+   "pengali": 5.9
+  },
+  {
+   "akun": "vanesgd",
+   "hook": "Mau mulai tapi bingung dari mana? 👀",
+   "eng": 817,
+   "eng_per_1k": 12.51,
+   "tgl": "2026-09-19",
+   "link": "https://www.instagram.com/reel/Ddds5MbTEHz/",
+   "pengali": 1.0
+  },
+  {
+   "akun": "typemotion.id",
+   "hook": "Komen STICK, link-nya aku kirim lewat DM (follow dulu supaya sampai) 👇",
+   "eng": 587,
+   "eng_per_1k": 12.45,
+   "tgl": "2026-12-17",
+   "link": "https://www.instagram.com/reel/DhCw0xJIPya/",
+   "pengali": 2.6
+  },
+  {
+   "akun": "argusterminal",
+   "hook": "Who is paying for Elon Musk’s gift to every child in the USA? (November 2026)",
+   "eng": 465,
+   "eng_per_1k": 12.44,
+   "tgl": "2026-11-28",
+   "link": "https://www.instagram.com/reel/DgR-zvQxIEp/",
+   "pengali": 2.5
+  },
+  {
+   "akun": "austinhankwitz",
+   "hook": "Costco has generated $250B in revenue over the last 12-months — but the company’s $7B in profits didn’t come from selling merchandise…",
+   "eng": 284,
+   "eng_per_1k": 12.33,
+   "tgl": "2024-06-11",
+   "link": "https://www.instagram.com/reel/C8FOmBKu9nA/",
+   "pengali": 1.3
   },
   {
    "akun": "pockethero.app",
-   "hook": "Tips finansial kontrak vs KPR! Kamu pilih yang mana? #tipsfinansial #bebasfinansial",
-   "eng": 35,
-   "eng_per_1k": 12.22,
-   "tgl": "2026-12-11",
-   "link": "https://www.instagram.com/reel/Dgy8Zv8Rb8x/",
-   "pengali": 0.3
+   "hook": "Follow untuk tips bebas finansial lainnya! #bebasfinansial #tipsfinansial",
+   "eng": 57,
+   "eng_per_1k": 12.32,
+   "tgl": "2026-11-18",
+   "link": "https://www.instagram.com/reel/Df3bJpHAVj0/",
+   "pengali": 0.6
+  },
+  {
+   "akun": "vanesgd",
+   "hook": "Get me another bucket for this fool.",
+   "eng": 799,
+   "eng_per_1k": 12.23,
+   "tgl": "2026-08-14",
+   "link": "https://www.instagram.com/reel/DcA4JCTJ09g/",
+   "pengali": 1.0
+  },
+  {
+   "akun": "vanesgd",
+   "hook": "said what i said 🤷🏻‍♀️",
+   "eng": 797,
+   "eng_per_1k": 12.2,
+   "tgl": "2026-08-05",
+   "link": "https://www.instagram.com/reel/DbpZQ2qpuFL/",
+   "pengali": 1.0
+  },
+  {
+   "akun": "digitalministry.id",
+   "hook": "Perasaan kita bisa salah, tapi Tuhan tidak pernah salah. ",
+   "eng": 1030,
+   "eng_per_1k": 12.06,
+   "tgl": "2025-06-17",
+   "link": "https://www.instagram.com/reel/DK-8_9QTJS_/",
+   "pengali": 1.4
+  },
+  {
+   "akun": "raymondchins",
+   "hook": "pake marshmellow buat nge test orang ini sebenernya mental miskin atau mental kaya, tapi kita juga gabisa gitu aja judge orang yang hasil ny",
+   "eng": 16043,
+   "eng_per_1k": 12.02,
+   "tgl": "2026-12-02",
+   "link": "https://www.instagram.com/reel/Dgcf7m-ughP/",
+   "pengali": 4.5
   },
   {
    "akun": "harinesia.id",
-   "hook": "Berapa leluhurmu di tahun 1400? Hitungannya lebih dari 16 juta orang, tapi banyak yang ternyata orang yang SAMA.",
-   "eng": 444,
-   "eng_per_1k": 12.08,
-   "tgl": "2026-12-13",
-   "link": "https://www.instagram.com/reel/Dg48URztMIw/",
-   "pengali": 0.8
+   "hook": "Tekuk jari tengah, jari manis nggak bisa diangkat: uratnya disambung pita kecil ke jari tengah dan kelingking, jadi ikut ketahan.",
+   "eng": 1528,
+   "eng_per_1k": 12.02,
+   "tgl": "2026-12-08",
+   "link": "https://www.instagram.com/reel/DgrpCh_vRup/",
+   "pengali": 1.2
   },
   {
    "akun": "usaharealistis",
@@ -784,43 +1667,115 @@
    "eng_per_1k": 11.88,
    "tgl": "2026-11-17",
    "link": "https://www.instagram.com/reel/Df1ynh1SFQ6/",
-   "pengali": 0.7
+   "pengali": 0.8
   },
   {
-   "akun": "pockethero.app",
-   "hook": "Tips finansial kontrak vs KPR! Kamu pilih yang mana? #tipsfinansial #bebasfinansial",
-   "eng": 32,
-   "eng_per_1k": 11.17,
-   "tgl": "2026-12-11",
-   "link": "https://www.instagram.com/reel/DgzJiImxtoZ/",
-   "pengali": 0.3
+   "akun": "digitalministry.id",
+   "hook": "Tuhan lalui semua rintangan demi kita❤😇",
+   "eng": 1002,
+   "eng_per_1k": 11.73,
+   "tgl": "2025-06-21",
+   "link": "https://www.instagram.com/reel/DLJcsrQToga/",
+   "pengali": 1.3
   },
   {
-   "akun": "typemotion.id",
-   "hook": "Komen STICK, link-nya aku kirim lewat DM (follow dulu supaya sampai) 👇",
-   "eng": 520,
-   "eng_per_1k": 10.98,
+   "akun": "dosendeso",
+   "hook": "Update minggu ke-5 akun sarapan trading for living dosen trader, Alhamdulillah masih dikasih profit dari XAUUSD..",
+   "eng": 2772,
+   "eng_per_1k": 11.52,
    "tgl": "2026-12-20",
-   "link": "https://www.instagram.com/reel/DhKGh18tuuT/",
-   "pengali": 2.7
+   "link": "https://www.instagram.com/reel/DhJ7PhITAe3/",
+   "pengali": 5.2
   },
   {
    "akun": "harinesia.id",
-   "hook": "Karat itu bukan besi yang mati: karat itu besi yang balik ke wujud aslinya di alam, batu besi oksida.",
-   "eng": 395,
-   "eng_per_1k": 10.74,
-   "tgl": "2026-12-04",
-   "link": "https://www.instagram.com/reel/Dgg1T31vnnc/",
-   "pengali": 0.7
+   "hook": "Nunggu 1 menit, tapi tiap detik 2x lebih lama dari detik sebelumnya: di detik ke-59 kamu udah nunggu ≈18 miliar tahun. Lebih tua dari umur a",
+   "eng": 1438,
+   "eng_per_1k": 11.31,
+   "tgl": "2026-12-07",
+   "link": "https://www.instagram.com/reel/Dgos0XjPpKb/",
+   "pengali": 1.2
+  },
+  {
+   "akun": "reinerrahardja",
+   "hook": "SISTEM MEMBUAT BISNIS JALAN, CULTURE MEMBUATNYA BERTAHAN!",
+   "eng": 2858,
+   "eng_per_1k": 11.07,
+   "tgl": "2026-08-24",
+   "link": "https://www.instagram.com/reel/DcaGDsCROeu/",
+   "pengali": 1.4
+  },
+  {
+   "akun": "harinesia.id",
+   "hook": "Berapa leluhurmu di tahun 1400? Hitungannya lebih dari 16 juta orang, tapi banyak yang ternyata orang yang SAMA.",
+   "eng": 1378,
+   "eng_per_1k": 10.84,
+   "tgl": "2026-12-13",
+   "link": "https://www.instagram.com/reel/Dg48URztMIw/",
+   "pengali": 1.1
+  },
+  {
+   "akun": "afutami",
+   "hook": "Been 8 weeks since this mini poodle was rescued by irenetjhai and her friends, and moved to join our little family. Never pegged myself as a",
+   "eng": 1158,
+   "eng_per_1k": 10.82,
+   "tgl": "2025-11-15",
+   "link": "https://www.instagram.com/reel/DRDrpG7k95p/",
+   "pengali": 0.3
+  },
+  {
+   "akun": "pritaghozie",
+   "hook": "Kisi2 punya anak remaja ya Bun. Liat aja, tar nyesel kalo ngerasa lebay. BunZ sih jujur aja tim nyimpen memori digital karna ibu2 peri peri ",
+   "eng": 5245,
+   "eng_per_1k": 10.54,
+   "tgl": "2026-11-24",
+   "link": "https://www.instagram.com/reel/DgHmWzOT3nl/",
+   "pengali": 10.1
+  },
+  {
+   "akun": "narasinewsroom",
+   "hook": "Uskup Agung Jakarta, Kardinal Ignatius Suharyo, menyampaikan pesan khusus dalam perayaan Natal 2026 di Gereja Katedral Jakarta, Jumat (25/12",
+   "eng": 20299,
+   "eng_per_1k": 10.5,
+   "tgl": "2026-12-25",
+   "link": "https://www.instagram.com/reel/DhXWE2jh41J/",
+   "pengali": 104.9
+  },
+  {
+   "akun": "timothyronaldd",
+   "hook": "Full video di youtube",
+   "eng": 22198,
+   "eng_per_1k": 10.45,
+   "tgl": "2026-08-23",
+   "link": "https://www.instagram.com/reel/DcYuFu3TWBr/",
+   "pengali": 1.3
   },
   {
    "akun": "typemotion.id",
    "hook": "Komen STICK, link-nya aku kirim lewat DM (follow dulu supaya sampai) 👇",
-   "eng": 500,
-   "eng_per_1k": 10.56,
-   "tgl": "2026-12-16",
-   "link": "https://www.instagram.com/reel/Dg_oQaXOvTM/",
-   "pengali": 2.6
+   "eng": 492,
+   "eng_per_1k": 10.44,
+   "tgl": "2026-12-22",
+   "link": "https://www.instagram.com/reel/DhQVy41zG1k/",
+   "pengali": 2.2
+  },
+  {
+   "akun": "narasinewsroom",
+   "hook": "Mistiani, ibunda Silva Nur Intania, sempat tak diizinkan masuk ke ruang sidang dugaan perundungan Silva di Pengadilan Negeri Surabaya, Selas",
+   "eng": 20110,
+   "eng_per_1k": 10.4,
+   "tgl": "2026-12-22",
+   "link": "https://www.instagram.com/reel/DhPk2PqBC5T/",
+   "pengali": 103.9
+  },
+  {
+   "akun": "austinhankwitz",
+   "hook": "Your favorite sandals can make you rich this summer — birkenstock is growing worldwide 🌏 ",
+   "eng": 235,
+   "eng_per_1k": 10.2,
+   "tgl": "2024-06-17",
+   "link": "https://www.instagram.com/reel/C8VOecIvXBI/",
+   "pengali": 1.0
   },
   {
    "akun": "usaharealistis",
@@ -829,40 +1784,76 @@
    "eng_per_1k": 10.17,
    "tgl": "2026-11-11",
    "link": "https://www.instagram.com/reel/DfmLly7y5LD/",
-   "pengali": 0.6
+   "pengali": 0.7
   },
   {
-   "akun": "typemotion.id",
-   "hook": "Komen STICK, link-nya aku kirim lewat DM (follow dulu supaya sampai) 👇",
-   "eng": 478,
-   "eng_per_1k": 10.1,
-   "tgl": "2026-12-17",
-   "link": "https://www.instagram.com/reel/DhCw0xJIPya/",
-   "pengali": 2.5
+   "akun": "reinerrahardja",
+   "hook": "WALAU MASI PINCANG TETEP HARUS BELAIN NONTON 🥶 BAGI SAYA FILM INI TETAP BAGUS WALAU ADA KURANGNYA",
+   "eng": 2620,
+   "eng_per_1k": 10.15,
+   "tgl": "2026-12-22",
+   "link": "https://www.instagram.com/reel/DhOzDRXSC_B/",
+   "pengali": 1.3
+  },
+  {
+   "akun": "vanesgd",
+   "hook": "Comment “AI” kalau mau tau gimana AI bisa bantu kamu di market👇",
+   "eng": 652,
+   "eng_per_1k": 9.98,
+   "tgl": "2026-05-28",
+   "link": "https://www.instagram.com/reel/DY3wRxQuEib/",
+   "pengali": 0.8
   },
   {
    "akun": "usaharealistis",
    "hook": "Omzet Rp21 juta sebulan, untungnya cuma Rp3 juta. 3 kebocoran yang bikin laundry ini boncos 👇",
    "eng": 93,
-   "eng_per_1k": 9.96,
+   "eng_per_1k": 9.95,
    "tgl": "2026-11-10",
    "link": "https://www.instagram.com/reel/Dfj7mSxS2Lj/",
-   "pengali": 0.6
+   "pengali": 0.7
   },
   {
-   "akun": "argusterminal",
-   "hook": "Who is paying for Elon Musk’s gift to every child in the USA? (November 2026)",
-   "eng": 367,
-   "eng_per_1k": 9.87,
-   "tgl": "2026-11-28",
-   "link": "https://www.instagram.com/reel/DgR-zvQxIEp/",
-   "pengali": 1.8
+   "akun": "fellexandro",
+   "hook": "Rethink healthy versi gua. 😊✌️ Sejak paham ini jadi ngerasa kendali-nya kembali ke tangan gua. I can get the best out of my body the way I i",
+   "eng": 3201,
+   "eng_per_1k": 9.93,
+   "tgl": "2026-12-21",
+   "link": "https://www.instagram.com/reel/DhMOV0NSPac/",
+   "pengali": 2.0
+  },
+  {
+   "akun": "vanesgd",
+   "hook": "therapy sessions",
+   "eng": 634,
+   "eng_per_1k": 9.71,
+   "tgl": "2026-08-13",
+   "link": "https://www.instagram.com/reel/Db-FzghJrZe/",
+   "pengali": 0.8
+  },
+  {
+   "akun": "dosendeso",
+   "hook": "Day 24 alhamdulillah akun sarapan trading forliving hari ini profit 900 ribu, temen temen di grup juga banyak yang profit",
+   "eng": 2331,
+   "eng_per_1k": 9.69,
+   "tgl": "2026-12-21",
+   "link": "https://www.instagram.com/reel/DhMlGegTkko/",
+   "pengali": 4.4
+  },
+  {
+   "akun": "timothyronaldd",
+   "hook": "Capital market Indo 2045",
+   "eng": 20544,
+   "eng_per_1k": 9.67,
+   "tgl": "2025-12-14",
+   "link": "https://www.instagram.com/reel/DSPjrlyE2Hd/",
+   "pengali": 1.2
   },
   {
    "akun": "cedapcedup",
    "hook": "Kamu Mendapatkan 100 Juta 😱💸 Tapi Harus Habis Sebelum Tengah Malam ( Animasi Full 7 Menit )",
    "eng": 22,
-   "eng_per_1k": 9.29,
+   "eng_per_1k": 9.42,
    "tgl": "2026-12-14",
    "link": "https://www.instagram.com/reel/Dg7H78mPzcm/",
    "pengali": 0.2
@@ -871,19 +1862,100 @@
    "akun": "cedapcedup",
    "hook": "3 Kebohongan",
    "eng": 22,
-   "eng_per_1k": 9.29,
+   "eng_per_1k": 9.42,
    "tgl": "2026-12-11",
    "link": "https://www.instagram.com/reel/Dgy1GNMP8W8/",
    "pengali": 0.2
   },
   {
-   "akun": "harinesia.id",
-   "hook": "Habis berhenti merokok kok malah makin sering batuk? Itu bukan tanda paru-paru makin rusak: itu lendir lama yang akhirnya diusir keluar.",
-   "eng": 327,
-   "eng_per_1k": 8.89,
-   "tgl": "2026-11-28",
-   "link": "https://www.instagram.com/reel/DgRhYidJ4w6/",
-   "pengali": 0.6
+   "akun": "digitalministry.id",
+   "hook": "Jangan menjual waktu demi uang! ",
+   "eng": 801,
+   "eng_per_1k": 9.38,
+   "tgl": "2025-06-20",
+   "link": "https://www.instagram.com/reel/DLGmRTeTRCE/",
+   "pengali": 1.1
+  },
+  {
+   "akun": "austinhankwitz",
+   "hook": "OSB isn’t going anywhere — so here’s how I’m betting on this trend:",
+   "eng": 216,
+   "eng_per_1k": 9.38,
+   "tgl": "2024-10-16",
+   "link": "https://www.instagram.com/reel/DBMFv6luaeI/",
+   "pengali": 1.0
+  },
+  {
+   "akun": "typemotion.id",
+   "hook": "Komen STICK, link-nya aku kirim lewat DM (follow dulu supaya sampai) 👇",
+   "eng": 437,
+   "eng_per_1k": 9.27,
+   "tgl": "2026-12-17",
+   "link": "https://www.instagram.com/reel/DhCYJ6GjYc6/",
+   "pengali": 1.9
+  },
+  {
+   "akun": "timothyronaldd",
+   "hook": "5 Industri masa depan.",
+   "eng": 19536,
+   "eng_per_1k": 9.2,
+   "tgl": "2026-05-14",
+   "link": "https://www.instagram.com/reel/DYTwkGMTX3M/",
+   "pengali": 1.1
+  },
+  {
+   "akun": "reinerrahardja",
+   "hook": "INDONESIA IS NOT A POOR COUNTRY! INDONESIA IS A RICH COUNTRY BUT POORLY MANAGED!",
+   "eng": 2366,
+   "eng_per_1k": 9.17,
+   "tgl": "2026-10-18",
+   "link": "https://www.instagram.com/reel/DeoPmdORwCv/",
+   "pengali": 1.2
+  },
+  {
+   "akun": "reinerrahardja",
+   "hook": "BERTAHAN DAN BERPROGRESLAH TERUS KAWAN!",
+   "eng": 2363,
+   "eng_per_1k": 9.16,
+   "tgl": "2026-09-04",
+   "link": "https://www.instagram.com/reel/Dc2g4liRF2u/",
+   "pengali": 1.2
+  },
+  {
+   "akun": "fellexandro",
+   "hook": "In my defense, a great PT needs a budget in itself, but still, you gotta earn your muscles and reps through sweat and tears. HAHA 😭 ",
+   "eng": 2922,
+   "eng_per_1k": 9.07,
+   "tgl": "2026-10-06",
+   "link": "https://www.instagram.com/reel/DeIfmyGSn_z/",
+   "pengali": 1.8
+  },
+  {
+   "akun": "typemotion.id",
+   "hook": "Komen STICK, link-nya aku kirim lewat DM (follow dulu supaya sampai) 👇",
+   "eng": 426,
+   "eng_per_1k": 9.04,
+   "tgl": "2026-12-21",
+   "link": "https://www.instagram.com/reel/DhMrUwgKOl1/",
+   "pengali": 1.9
+  },
+  {
+   "akun": "timothyronaldd",
+   "hook": "Prediksi BI rate hike bulan lalu",
+   "eng": 18545,
+   "eng_per_1k": 8.73,
+   "tgl": "2026-05-22",
+   "link": "https://www.instagram.com/reel/DYov0D0TTMG/",
+   "pengali": 1.1
+  },
+  {
+   "akun": "reinerrahardja",
+   "hook": "JIR LAH JAGO BANGET NI ORANG HAHAHA THE TRUE FUNDAMENTALIST",
+   "eng": 2242,
+   "eng_per_1k": 8.69,
+   "tgl": "2026-11-04",
+   "link": "https://www.instagram.com/reel/DfVnWIABo6C/",
+   "pengali": 1.1
   },
   {
    "akun": "usaharealistis",
@@ -892,934 +1964,88 @@
    "eng_per_1k": 8.67,
    "tgl": "2026-11-12",
    "link": "https://www.instagram.com/reel/Dfoqy-qyAMz/",
-   "pengali": 0.5
+   "pengali": 0.6
+  },
+  {
+   "akun": "harinesia.id",
+   "hook": "Merem, sentuh ujung hidungmu pakai telunjuk: kena, kan? Itu karena badanmu punya indra keenam, namanya propriosepsi.",
+   "eng": 1084,
+   "eng_per_1k": 8.53,
+   "tgl": "2026-12-09",
+   "link": "https://www.instagram.com/reel/DguA7udPg32/",
+   "pengali": 0.9
   },
   {
    "akun": "argusterminal",
    "hook": "Why was gold sold in the same week the stock market shook? (November 2026)",
    "eng": 319,
-   "eng_per_1k": 8.58,
+   "eng_per_1k": 8.53,
    "tgl": "2026-11-23",
    "link": "https://www.instagram.com/reel/DgF_er3R0QV/",
-   "pengali": 1.5
-  },
-  {
-   "akun": "usaharealistis",
-   "hook": "Nggak digaji tapi gajinya bisa ngalahin UMK?? ",
-   "eng": 77,
-   "eng_per_1k": 8.24,
-   "tgl": "2026-11-10",
-   "link": "https://www.instagram.com/reel/DfjNzXXydzp/",
-   "pengali": 0.5
-  },
-  {
-   "akun": "typemotion.id",
-   "hook": "Komen STICK, link-nya aku kirim lewat DM (follow dulu supaya sampai) 👇",
-   "eng": 385,
-   "eng_per_1k": 8.13,
-   "tgl": "2026-12-17",
-   "link": "https://www.instagram.com/reel/DhCYJ6GjYc6/",
-   "pengali": 2.0
-  },
-  {
-   "akun": "usaharealistis",
-   "hook": "Nggak lulus SMA, modal 750 ribu, jualan ikan. 20 tahun kemudian dia beli pesawat… buat ngangkut lobster. ✈️🦞 ",
-   "eng": 73,
-   "eng_per_1k": 7.81,
-   "tgl": "2026-11-09",
-   "link": "https://www.instagram.com/reel/DfhkQxESAS6/",
-   "pengali": 0.5
-  },
-  {
-   "akun": "argusterminal",
-   "hook": "How did a boy who delivered newspapers end up with $160 billion? (December 2026)",
-   "eng": 276,
-   "eng_per_1k": 7.42,
-   "tgl": "2026-12-02",
-   "link": "https://www.instagram.com/reel/DgdUr7nvyJ1/",
-   "pengali": 1.3
-  },
-  {
-   "akun": "usaharealistis",
-   "hook": "600 ton beras subsidi ketahuan mau disulap jadi premium. Tapi pertanyaan gue lain: kalau besok semua usaha jujur, apa yang terjadi? 👇",
-   "eng": 68,
-   "eng_per_1k": 7.28,
-   "tgl": "2026-11-04",
-   "link": "https://www.instagram.com/reel/DfTTiIkPOME/",
-   "pengali": 0.4
-  },
-  {
-   "akun": "typemotion.id",
-   "hook": "Video kayak gini… cuma dari satu ketikan ⌨️",
-   "eng": 335,
-   "eng_per_1k": 7.08,
-   "tgl": "2026-11-26",
-   "link": "https://www.instagram.com/reel/DgNG6FfBVx8/",
    "pengali": 1.7
   },
   {
-   "akun": "cedapcedup",
-   "hook": "Payung Kuning - Animasi Panjang",
-   "eng": 16,
-   "eng_per_1k": 6.76,
-   "tgl": "2026-12-12",
-   "link": "https://www.instagram.com/reel/Dg3NomgTAG3/",
-   "pengali": 0.2
+   "akun": "austinhankwitz",
+   "hook": "Betting on things that DON’T change — it’s sort of a weird investment strategy, but seems to work in the long-term. ",
+   "eng": 196,
+   "eng_per_1k": 8.51,
+   "tgl": "2025-01-21",
+   "link": "https://www.instagram.com/reel/DFGHvqVxTJL/",
+   "pengali": 0.9
   },
   {
-   "akun": "usaharealistis",
-   "hook": "Cabai rawit sempet tembus 124 ribu sekilo, tapi ayam geprek banyak yang masih 15 ribu. ",
-   "eng": 61,
-   "eng_per_1k": 6.53,
-   "tgl": "2026-11-05",
-   "link": "https://www.instagram.com/reel/DfWdnNTyUdC/",
-   "pengali": 0.4
+   "akun": "dosendeso",
+   "hook": "Day 23 trading for living, akun sarapan hari ini profit 1 juta",
+   "eng": 2045,
+   "eng_per_1k": 8.5,
+   "tgl": "2026-12-17",
+   "link": "https://www.instagram.com/reel/DhCLlZ2zUGB/",
+   "pengali": 3.8
   },
   {
-   "akun": "harinesia.id",
-   "hook": "Diskon 50% + 20% itu bukan 70%: dari harga Rp100 ribu, kamu tetap bayar Rp40 ribu. Total potongannya cuma 60%.",
-   "eng": 240,
-   "eng_per_1k": 6.53,
-   "tgl": "2026-12-05",
-   "link": "https://www.instagram.com/reel/DgjeolqhJ4y/",
-   "pengali": 0.4
+   "akun": "austinhankwitz",
+   "hook": "No idea is too small, too silly, too crazy to explore. Who would have thought chartrecar selling charms made for water bottles would have tu",
+   "eng": 194,
+   "eng_per_1k": 8.42,
+   "tgl": "2025-07-30",
+   "link": "https://www.instagram.com/reel/DMvEk-wuHSI/",
+   "pengali": 0.9
   },
   {
-   "akun": "argusterminal",
-   "hook": "Samsung fell 9.9% in a day. So why did a whole country’s stock market fall with it?",
-   "eng": 239,
-   "eng_per_1k": 6.43,
-   "tgl": "2026-11-26",
-   "link": "https://www.instagram.com/reel/DgNtpANRqxD/",
-   "pengali": 1.1
-  },
-  {
-   "akun": "harinesia.id",
-   "hook": "Kalau 8 miliar orang lompat barengan, Bumi kenapa? Jawabannya: hampir nggak terjadi apa-apa. Bumi memang terdorong, tapi geraknya lebih keci",
-   "eng": 236,
-   "eng_per_1k": 6.42,
-   "tgl": "2026-12-06",
-   "link": "https://www.instagram.com/reel/DgmIIYayRRU/",
-   "pengali": 0.4
-  },
-  {
-   "akun": "typemotion.id",
-   "hook": "Dulu orang dibayar buat dorong troli kosong. Serius 🛒",
-   "eng": 303,
-   "eng_per_1k": 6.4,
-   "tgl": "2026-12-11",
-   "link": "https://www.instagram.com/reel/DgywhFKtJ63/",
-   "pengali": 1.6
-  },
-  {
-   "akun": "pockethero.app",
-   "hook": "1.000+ users dalam seminggu pertama. Makasih banyak! 💚",
-   "eng": 18,
-   "eng_per_1k": 6.28,
-   "tgl": "2026-11-23",
-   "link": "https://www.instagram.com/reel/DgFfQPSAcCI/",
-   "pengali": 0.2
-  },
-  {
-   "akun": "typemotion.id",
-   "hook": "Juaranya naik mobil. Juara aslinya minum racun tikus. Ini Olimpiade beneran 🏃‍♂️🚗",
-   "eng": 291,
-   "eng_per_1k": 6.15,
-   "tgl": "2026-11-27",
-   "link": "https://www.instagram.com/reel/DgP9AaRkUL6/",
-   "pengali": 1.5
-  },
-  {
-   "akun": "argusterminal",
-   "hook": "Four of the world’s biggest economies just made borrowing more expensive in the same ten days. Would you have pressed the button?",
-   "eng": 224,
-   "eng_per_1k": 6.02,
-   "tgl": "2026-12-18",
-   "link": "https://www.instagram.com/reel/DhGC0xDtQUx/",
-   "pengali": 1.1
-  },
-  {
-   "akun": "argusterminal",
-   "hook": "Texas just swapped nearly $500 million of its savings for gold bars. Gold is about a third below its record and the dollar is at a 21-month ",
-   "eng": 214,
-   "eng_per_1k": 5.76,
-   "tgl": "2026-12-12",
-   "link": "https://www.instagram.com/reel/Dg2nn5mNdlw/",
-   "pengali": 1.0
-  },
-  {
-   "akun": "finfolkmoney",
-   "hook": "Lembaga riset China New Employment Forms Research Center memperkirakan pekerja fleksibel, yaitu mereka tanpa kontrak penuh waktu permanen, n",
-   "eng": 2203,
-   "eng_per_1k": 5.66,
+   "akun": "leonhartono",
+   "hook": "",
+   "eng": 2582,
+   "eng_per_1k": 8.38,
    "tgl": "2026-12-16",
-   "link": "https://www.instagram.com/reel/DhAro3mSbUM/",
-   "pengali": 1.2
+   "link": "https://www.instagram.com/reel/DhALuElEm6z/",
+   "pengali": 1.7
   },
   {
-   "akun": "typemotion.id",
-   "hook": "Dia selamat dari Titanic… dan itu bukan kapal celaka pertamanya 🚢",
-   "eng": 268,
-   "eng_per_1k": 5.66,
-   "tgl": "2026-12-05",
-   "link": "https://www.instagram.com/reel/DgkOy9Ah-oe/",
-   "pengali": 1.4
-  },
-  {
-   "akun": "typemotion.id",
-   "hook": "Komen STICK, link-nya aku kirim lewat DM (follow dulu supaya sampai) 👇",
-   "eng": 260,
-   "eng_per_1k": 5.49,
-   "tgl": "2026-12-19",
-   "link": "https://www.instagram.com/reel/DhH825qBSzg/",
-   "pengali": 1.3
-  },
-  {
-   "akun": "argusterminal",
-   "hook": "USA prices rose 3.7% on a year in November, right where forecasters expected. The Fed raised rates yesterday; today’s number changes nothing",
-   "eng": 203,
-   "eng_per_1k": 5.46,
-   "tgl": "2026-12-10",
-   "link": "https://www.instagram.com/reel/DgxSSzLNJ9t/",
-   "pengali": 1.0
-  },
-  {
-   "akun": "harinesia.id",
-   "hook": "Gaji naik dari ≈Rp3 juta ke ≈Rp6 juta, tapi sisa akhir bulan tetap ≈Rp200 ribu (ilustrasi): pengeluaranmu ikut naik secepat gajimu.",
-   "eng": 195,
-   "eng_per_1k": 5.3,
-   "tgl": "2026-12-03",
-   "link": "https://www.instagram.com/reel/DgfAfM0y3p0/",
-   "pengali": 0.4
-  },
-  {
-   "akun": "usaharealistis",
-   "hook": "Nggak digaji tapi gajinya bisa ngalahin UMK?? ",
-   "eng": 49,
-   "eng_per_1k": 5.25,
-   "tgl": "2026-11-10",
-   "link": "https://www.instagram.com/reel/DfjOB1hyY3p/",
-   "pengali": 0.3
-  },
-  {
-   "akun": "typemotion.id",
-   "hook": "Tentara bawa senapan mesin. Lawannya burung. Yang menang… burungnya 🐦",
-   "eng": 244,
-   "eng_per_1k": 5.15,
-   "tgl": "2026-11-27",
-   "link": "https://www.instagram.com/reel/DgPxo4-Ezlm/",
-   "pengali": 1.3
-  },
-  {
-   "akun": "finfolkmoney",
-   "hook": "OpenAI resmi meluncurkan model kecerdasan buatan (AI) terbarunya, GPT-6.3 Astra, pada 11 Desember 2026 dengan kemampuan yang semakin canggih",
-   "eng": 1962,
-   "eng_per_1k": 5.04,
-   "tgl": "2026-12-17",
-   "link": "https://www.instagram.com/reel/DhCvzitS4N6/",
-   "pengali": 1.1
-  },
-  {
-   "akun": "finfolkmoney",
-   "hook": "Ini cara Jepang mengubah umbi beracun jadi mi yang menembus pasar dunia.",
-   "eng": 1896,
-   "eng_per_1k": 4.87,
-   "tgl": "2026-12-09",
-   "link": "https://www.instagram.com/reel/DgtkDjUIgs9/",
-   "pengali": 1.1
-  },
-  {
-   "akun": "finfolkmoney",
-   "hook": "Debbie Bosanek, asisten pribadi Warren Buffett, akan menerima warisan senilai US$3 juta atau sekitar Rp55,2 miliar. Menurut CNBC Indonesia, ",
-   "eng": 1795,
-   "eng_per_1k": 4.62,
-   "tgl": "2026-12-17",
-   "link": "https://www.instagram.com/reel/DhDBlF2y891/",
-   "pengali": 1.0
-  },
-  {
-   "akun": "finfolkmoney",
-   "hook": "Kamu tim Dune atau Doomsday?",
-   "eng": 1778,
-   "eng_per_1k": 4.57,
-   "tgl": "2026-12-15",
-   "link": "https://www.instagram.com/reel/Dg9C5uDSuhp/",
-   "pengali": 1.0
-  },
-  {
-   "akun": "harinesia.id",
-   "hook": "Videonya bikinnya pakai apa? Jawabannya: cuma satu kalimat topik, diketik ke Claude yang sudah dipasang skill Harinesia Motion.",
-   "eng": 168,
-   "eng_per_1k": 4.57,
-   "tgl": "2026-12-01",
-   "link": "https://www.instagram.com/reel/DgaTRR8J1y6/",
-   "pengali": 0.3
-  },
-  {
-   "akun": "argusterminal",
-   "hook": "Why do so many people still trust gold, a third below its record price? (December 2026)",
-   "eng": 168,
-   "eng_per_1k": 4.52,
-   "tgl": "2026-12-04",
-   "link": "https://www.instagram.com/reel/DgiwIPqP5Fb/",
-   "pengali": 0.8
-  },
-  {
-   "akun": "finfolkmoney",
-   "hook": "Peretas mencuri data pemesanan tiket sekitar 1,7 juta penumpang Bandara Changi, Singapura, termasuk informasi paspor.",
-   "eng": 1753,
-   "eng_per_1k": 4.51,
-   "tgl": "2026-12-12",
-   "link": "https://www.instagram.com/reel/Dg16zmWSprn/",
-   "pengali": 1.0
-  },
-  {
-   "akun": "typemotion.id",
-   "hook": "Satu frame video aku, dibongkar 🔧",
-   "eng": 209,
-   "eng_per_1k": 4.41,
-   "tgl": "2026-11-26",
-   "link": "https://www.instagram.com/reel/DgNGPr_udHr/",
-   "pengali": 1.1
-  },
-  {
-   "akun": "harinesia.id",
-   "hook": "Mandi malam bikin rematik? Kata dokter: itu mitos. Malah mandi air hangat 1-2 jam sebelum tidur bikin kamu tertidur sekitar 10 menit lebih c",
-   "eng": 162,
-   "eng_per_1k": 4.41,
-   "tgl": "2026-12-05",
-   "link": "https://www.instagram.com/reel/DgkfYPdSI9c/",
-   "pengali": 0.3
-  },
-  {
-   "akun": "argusterminal",
-   "hook": "Who knew Jensen Huang was coming back to Nvidia?",
-   "eng": 164,
-   "eng_per_1k": 4.41,
-   "tgl": "2026-11-24",
-   "link": "https://www.instagram.com/reel/DgIrgFfxcAl/",
-   "pengali": 0.8
-  },
-  {
-   "akun": "harinesia.id",
-   "hook": "Peluru ditembak mendatar vs peluru yang cuma dijatuhin dari tinggi yang sama, mana yang nyentuh tanah duluan? Jawabannya: barengan. Selisihn",
-   "eng": 160,
-   "eng_per_1k": 4.35,
-   "tgl": "2026-11-30",
-   "link": "https://www.instagram.com/reel/DgWyD5upUkJ/",
-   "pengali": 0.3
-  },
-  {
-   "akun": "finfolkmoney",
-   "hook": "Merasa ditolak di butik mewah justru bisa bikin sebagian pembeli makin tertarik. Reaksi ini lebih mungkin muncul ketika mereka sudah lama me",
-   "eng": 1571,
-   "eng_per_1k": 4.04,
-   "tgl": "2026-12-08",
-   "link": "https://www.instagram.com/reel/DgsD_9NJySg/",
+   "akun": "digitalministry.id",
+   "hook": "Masa down adalah masa persiapan 😇",
+   "eng": 713,
+   "eng_per_1k": 8.35,
+   "tgl": "2025-06-16",
+   "link": "https://www.instagram.com/reel/DK8Q95CTZPA/",
    "pengali": 0.9
   },
   {
-   "akun": "harinesia.id",
-   "hook": "Tidur udah 8 jam tapi mata panda masih ada? Seringnya bukan soal tidur: kulit di sekitar matamu cuma sekitar 0,5 mm, lebih tipis dari kartu ",
-   "eng": 148,
-   "eng_per_1k": 4.03,
-   "tgl": "2026-11-29",
-   "link": "https://www.instagram.com/reel/DgUAZccpXHi/",
-   "pengali": 0.3
-  },
-  {
-   "akun": "bukancumaposting",
-   "hook": "Komen ‘JUAL’ dan kita kirim framework jualan tanpa keliatan maksa ini plus 50 contohnya buat berbagai jenis bisnis, ke DM. Gratis.",
-   "eng": 874,
-   "eng_per_1k": 3.97,
-   "tgl": "2026-12-02",
-   "link": "https://www.instagram.com/reel/Dgcc44_NArI/",
-   "pengali": 7.7
-  },
-  {
-   "akun": "argusterminal",
-   "hook": "Do you trust your government to pay you back?",
-   "eng": 146,
-   "eng_per_1k": 3.93,
-   "tgl": "2026-12-13",
-   "link": "https://www.instagram.com/reel/Dg5QTX3tAu9/",
-   "pengali": 0.7
-  },
-  {
-   "akun": "typemotion.id",
-   "hook": "Komen STICK, link-nya aku kirim lewat DM (follow dulu supaya sampai) 👇",
-   "eng": 181,
-   "eng_per_1k": 3.82,
-   "tgl": "2026-12-15",
-   "link": "https://www.instagram.com/reel/Dg9hdz-xBi2/",
-   "pengali": 0.9
-  },
-  {
-   "akun": "argusterminal",
-   "hook": "What happens to Bitcoin if Satoshi Nakamoto sells every coin? The $50 billion question, explained.",
-   "eng": 134,
-   "eng_per_1k": 3.6,
-   "tgl": "2026-12-04",
-   "link": "https://www.instagram.com/reel/DgijO4hvlOR/",
-   "pengali": 0.6
-  },
-  {
-   "akun": "argusterminal",
-   "hook": "How can Bitcoin lose almost a quarter of its value in a week while the S&P 500 finishes 0.42 points from where it started? The week in marke",
-   "eng": 129,
-   "eng_per_1k": 3.47,
-   "tgl": "2026-12-05",
-   "link": "https://www.instagram.com/reel/DgkDWIxNE3_/",
-   "pengali": 0.6
-  },
-  {
-   "akun": "typemotion.id",
-   "hook": "Dia ngerampok bank tanpa topeng… karena yakin jus lemon bikin mukanya nggak kelihatan CCTV 🍋📹",
-   "eng": 154,
-   "eng_per_1k": 3.25,
-   "tgl": "2026-11-30",
-   "link": "https://www.instagram.com/reel/DgXzF9GBV0h/",
-   "pengali": 0.8
-  },
-  {
-   "akun": "typemotion.id",
-   "hook": "Mesin catur ini ngalahin Napoleon… atau nggak? ♟️",
-   "eng": 153,
-   "eng_per_1k": 3.23,
+   "akun": "reinerrahardja",
+   "hook": "CONGRATZ ENTREPRENEURS! KITA BANTAI LAGI 2027!",
+   "eng": 2132,
+   "eng_per_1k": 8.26,
    "tgl": "2026-12-11",
-   "link": "https://www.instagram.com/reel/DgzkpjtqQ17/",
-   "pengali": 0.8
-  },
-  {
-   "akun": "harinesia.id",
-   "hook": "Kiamat AI paling ngeri versi skenario ini: nggak ada robot, nggak ada laser. AI-nya cukup matiin semua yang bikin kita tetap hidup.",
-   "eng": 111,
-   "eng_per_1k": 3.02,
-   "tgl": "2026-12-07",
-   "link": "https://www.instagram.com/reel/DgpgszDSPWe/",
-   "pengali": 0.2
-  },
-  {
-   "akun": "argusterminal",
-   "hook": "Why does Bitcoin keep falling?",
-   "eng": 111,
-   "eng_per_1k": 2.99,
-   "tgl": "2026-12-07",
-   "link": "https://www.instagram.com/reel/DgqTtdMhbMj/",
-   "pengali": 0.5
-  },
-  {
-   "akun": "finansialku_com",
-   "hook": "Aamiin paling kenceng ini mah 🙏",
-   "eng": 1207,
-   "eng_per_1k": 2.97,
-   "tgl": "2026-12-13",
-   "link": "https://www.instagram.com/reel/Dg48bqdTsLP/",
-   "pengali": 402.3
-  },
-  {
-   "akun": "typemotion.id",
-   "hook": "Piala Dunia pernah dicuri… dan yang nemuin seekor anjing 🐶🏆",
-   "eng": 140,
-   "eng_per_1k": 2.96,
-   "tgl": "2026-12-06",
-   "link": "https://www.instagram.com/reel/DgmzeYpBJ4T/",
-   "pengali": 0.7
-  },
-  {
-   "akun": "harinesia.id",
-   "hook": "Kenapa baca buku di mobil bikin mual? Karena mata dan telingamu lapor dua hal yang bertolak belakang ke otak.",
-   "eng": 109,
-   "eng_per_1k": 2.96,
-   "tgl": "2026-12-03",
-   "link": "https://www.instagram.com/reel/DgeQHZfJ_hJ/",
-   "pengali": 0.2
-  },
-  {
-   "akun": "finansialku_com",
-   "hook": "Ada yang ngalamin juga? Boleh yuk cerita di kolom komen 👇",
-   "eng": 1199,
-   "eng_per_1k": 2.95,
-   "tgl": "2026-12-11",
-   "link": "https://www.instagram.com/reel/DgzQe8WPHIl/",
-   "pengali": 399.7
-  },
-  {
-   "akun": "typemotion.id",
-   "hook": "Komen STICK, link-nya aku kirim lewat DM (follow dulu supaya sampai) 👇",
-   "eng": 132,
-   "eng_per_1k": 2.79,
-   "tgl": "2026-12-15",
-   "link": "https://www.instagram.com/reel/Dg-CGQYGaPI/",
-   "pengali": 0.7
-  },
-  {
-   "akun": "typemotion.id",
-   "hook": "Stasiun kereta ini kepala stasiunnya… seekor kucing 🐱🚉",
-   "eng": 132,
-   "eng_per_1k": 2.79,
-   "tgl": "2026-12-04",
-   "link": "https://www.instagram.com/reel/Dghp6aLIfUx/",
-   "pengali": 0.7
-  },
-  {
-   "akun": "finfolkmoney",
-   "hook": "Tren frozen yoghurt balik lagi, coba spill froyo paling recommended!",
-   "eng": 1083,
-   "eng_per_1k": 2.78,
-   "tgl": "2026-12-13",
-   "link": "https://www.instagram.com/reel/Dg5BcV5SRBt/",
-   "pengali": 0.6
-  },
-  {
-   "akun": "typemotion.id",
-   "hook": "3 kesalahan ini bikin video faceless kamu di-skip ❌",
-   "eng": 127,
-   "eng_per_1k": 2.68,
-   "tgl": "2026-11-26",
-   "link": "https://www.instagram.com/reel/DgNEynbxjTF/",
-   "pengali": 0.7
-  },
-  {
-   "akun": "typemotion.id",
-   "hook": "Jam 3 pagi. Render 99%… error. 8 jam edit, 200 views 🥲",
-   "eng": 111,
-   "eng_per_1k": 2.34,
-   "tgl": "2026-11-26",
-   "link": "https://www.instagram.com/reel/DgNFezwhp1d/",
-   "pengali": 0.6
-  },
-  {
-   "akun": "argusterminal",
-   "hook": "Oil is down. Has the price at your pump moved yet?",
-   "eng": 86,
-   "eng_per_1k": 2.31,
-   "tgl": "2026-12-14",
-   "link": "https://www.instagram.com/reel/Dg748XYNb2L/",
-   "pengali": 0.4
-  },
-  {
-   "akun": "argusterminal",
-   "hook": "Was the FBI hacked, and is America under attack or breaking itself? (November 2026)",
-   "eng": 86,
-   "eng_per_1k": 2.31,
-   "tgl": "2026-11-23",
-   "link": "https://www.instagram.com/reel/DgFMI1VxRZQ/",
-   "pengali": 0.4
-  },
-  {
-   "akun": "argusterminal",
-   "hook": "Eight things happened in world politics in the last 24 hours. Which one will still matter in a year?",
-   "eng": 83,
-   "eng_per_1k": 2.23,
-   "tgl": "2026-12-19",
-   "link": "https://www.instagram.com/reel/DhIzWHntqoy/",
-   "pengali": 0.4
-  },
-  {
-   "akun": "harinesia.id",
-   "hook": "Gimana sih caranya kita batuk? Ternyata batuk itu ledakan kecil yang tubuhmu bikin sendiri, dalam 3 tahap: hirup, tutup, sembur.",
-   "eng": 70,
-   "eng_per_1k": 1.9,
-   "tgl": "2026-11-27",
-   "link": "https://www.instagram.com/reel/DgPI5OQpRpP/",
-   "pengali": 0.1
-  },
-  {
-   "akun": "harinesia.id",
-   "hook": "Kenapa mata tiba-tiba kedutan? Beberapa sel saraf di otot kedipmu nyala sendiri, jadi cuma sepotong kecil otot kelopak yang kedut-kedut.",
-   "eng": 67,
-   "eng_per_1k": 1.82,
-   "tgl": "2026-11-29",
-   "link": "https://www.instagram.com/reel/DgVM-JqpJyd/",
-   "pengali": 0.1
-  },
-  {
-   "akun": "bukancumaposting",
-   "hook": "Komen ‘SALES’ dan kita kirim framework jualan tanpa keliatan",
-   "eng": 370,
-   "eng_per_1k": 1.68,
-   "tgl": "2026-11-28",
-   "link": "https://www.instagram.com/reel/DgSOTRdNeJ0/",
-   "pengali": 3.3
-  },
-  {
-   "akun": "typemotion.id",
-   "hook": "Komen STICK, link-nya aku kirim lewat DM (follow dulu supaya sampai) 👇",
-   "eng": 78,
-   "eng_per_1k": 1.65,
-   "tgl": "2026-12-14",
-   "link": "https://www.instagram.com/reel/Dg7dV5bjxQ_/",
-   "pengali": 0.4
-  },
-  {
-   "akun": "argusterminal",
-   "hook": "Do you believe in AI? If you own an S&P 500 fund, part of your money already does. (December 2026)",
-   "eng": 53,
-   "eng_per_1k": 1.43,
-   "tgl": "2026-12-01",
-   "link": "https://www.instagram.com/reel/Dga1JBqOrw5/",
-   "pengali": 0.3
-  },
-  {
-   "akun": "argusterminal",
-   "hook": "The world’s most famous stock picker wanted no stock picking for his wife’s money. Would you trust an expert, or the simple basket?",
-   "eng": 52,
-   "eng_per_1k": 1.4,
-   "tgl": "2026-12-15",
-   "link": "https://www.instagram.com/reel/Dg-ZZ7ntUIm/",
-   "pengali": 0.2
-  },
-  {
-   "akun": "bukancumaposting",
-   "hook": "Komen “PROMPTS” dan kita kirim prompt tiap gayanya ke DM. Gratis.",
-   "eng": 295,
-   "eng_per_1k": 1.34,
-   "tgl": "2026-11-27",
-   "link": "https://www.instagram.com/reel/DgPqoBqt7ui/",
-   "pengali": 2.6
-  },
-  {
-   "akun": "typemotion.id",
-   "hook": "Mau link-nya? Komen STICK dan follow dulu, aku kirim lewat DM 👇",
-   "eng": 63,
-   "eng_per_1k": 1.33,
-   "tgl": "2026-12-12",
-   "link": "https://www.instagram.com/reel/Dg2CjiION9_/",
-   "pengali": 0.3
-  },
-  {
-   "akun": "argusterminal",
-   "hook": "Eight things happened in world politics in the last 24 hours. Which one worries you most?",
-   "eng": 48,
-   "eng_per_1k": 1.29,
-   "tgl": "2026-12-20",
-   "link": "https://www.instagram.com/reel/DhLhhejtJ37/",
-   "pengali": 0.2
-  },
-  {
-   "akun": "bukancumaposting",
-   "hook": "Fokus gabungin suara dan transisi buat bikin video lo lebih menarik. ",
-   "eng": 284,
-   "eng_per_1k": 1.29,
-   "tgl": "2026-12-04",
-   "link": "https://www.instagram.com/reel/Dghk7W-xZHu/",
-   "pengali": 2.5
-  },
-  {
-   "akun": "bukancumaposting",
-   "hook": "Komen ‘TRIK’ dan kita kirim framework tiga trik retention ini plus contoh penerapannya lintas niche, ke DM. Gratis.",
-   "eng": 285,
-   "eng_per_1k": 1.29,
-   "tgl": "2026-11-30",
-   "link": "https://www.instagram.com/reel/DgXWBrINCpJ/",
-   "pengali": 2.5
-  },
-  {
-   "akun": "bukancumaposting",
-   "hook": "Komen ‘TOOLS’ dan kita kirim panduan cara pake semua tool",
-   "eng": 283,
-   "eng_per_1k": 1.28,
-   "tgl": "2026-12-08",
-   "link": "https://www.instagram.com/reel/Dgr90-XxwTD/",
-   "pengali": 2.5
-  },
-  {
-   "akun": "argusterminal",
-   "hook": "Would you rather save money in Japan or borrow it there?",
-   "eng": 46,
-   "eng_per_1k": 1.24,
-   "tgl": "2026-12-20",
-   "link": "https://www.instagram.com/reel/DhLUiy0NpvL/",
-   "pengali": 0.2
-  },
-  {
-   "akun": "zapfinance",
-   "hook": "Cara biar financial planning berhasil? ",
-   "eng": 272,
-   "eng_per_1k": 1.17,
-   "tgl": "2026-09-08",
-   "link": "https://www.instagram.com/reel/DdBqDYCycAs/",
-   "pengali": 4.6
-  },
-  {
-   "akun": "argusterminal",
-   "hook": "USA workers just produced 4.9% more per hour. Is AI finally showing up in the numbers?",
-   "eng": 40,
-   "eng_per_1k": 1.08,
-   "tgl": "2026-12-08",
-   "link": "https://www.instagram.com/reel/Dgsu_QvBIBo/",
-   "pengali": 0.2
-  },
-  {
-   "akun": "finfolkmoney",
-   "hook": "Presiden Microsoft Brad Smith memperingatkan bahwa agen AI mulai berkomunikasi dengan bahasa yang tidak dimengerti manusia, yang disebut neu",
-   "eng": 412,
-   "eng_per_1k": 1.06,
-   "tgl": "2026-12-20",
-   "link": "https://www.instagram.com/reel/DhKch-RSKpY/",
-   "pengali": 0.2
-  },
-  {
-   "akun": "typemotion.id",
-   "hook": "Topik sama, tiga pembuka. Kamu nonton yang mana? ✈️",
-   "eng": 40,
-   "eng_per_1k": 0.84,
-   "tgl": "2026-11-26",
-   "link": "https://www.instagram.com/reel/DgNEGb-RzN1/",
-   "pengali": 0.2
-  },
-  {
-   "akun": "bukancumaposting",
-   "hook": "Ini dia 10 Format ngonten yang bikin viral.",
-   "eng": 186,
-   "eng_per_1k": 0.84,
-   "tgl": "2026-12-09",
-   "link": "https://www.instagram.com/reel/DgufVA7NahT/",
-   "pengali": 1.6
-  },
-  {
-   "akun": "typemotion.id",
-   "hook": "Komen STICK + follow, nanti link-nya aku kirim ke DM 👇",
-   "eng": 30,
-   "eng_per_1k": 0.63,
-   "tgl": "2026-12-12",
-   "link": "https://www.instagram.com/reel/Dg17pnpqMbP/",
-   "pengali": 0.2
-  },
-  {
-   "akun": "typemotion.id",
-   "hook": "Komen STICK, link-nya aku kirim lewat DM (follow dulu supaya sampai) 👇",
-   "eng": 27,
-   "eng_per_1k": 0.57,
-   "tgl": "2026-12-12",
-   "link": "https://www.instagram.com/reel/Dg2XInIteSR/",
-   "pengali": 0.1
-  },
-  {
-   "akun": "bukancumaposting",
-   "hook": "2027 tinggal beberapa minggu lagi. Strategi konten tim lo udah siap, atau baru mau dipikirin Januari nanti?",
-   "eng": 113,
-   "eng_per_1k": 0.51,
-   "tgl": "2026-12-06",
-   "link": "https://www.instagram.com/reel/Dgl98tXtkTH/",
+   "link": "https://www.instagram.com/reel/DgzqimFxVKS/",
    "pengali": 1.0
   },
   {
-   "akun": "zapfinance",
-   "hook": "Sebelum menentukan war tiket yang mana, ini minZ spill cara ngitungnya buat #Zapfriends V.I.P yang mau nonton konser Bigbang. Semua kamu bis",
-   "eng": 108,
-   "eng_per_1k": 0.46,
-   "tgl": "2026-09-20",
-   "link": "https://www.instagram.com/reel/DdfdBJbTEdS/",
-   "pengali": 1.8
-  },
-  {
-   "akun": "bukancumaposting",
-   "hook": "Bikin konten yang disukai orang tuh gak perlu setup mahal atau editan yang ribet. Banyak yang sibuk mikirin hashtag sama jam posting, padaha",
-   "eng": 80,
-   "eng_per_1k": 0.36,
-   "tgl": "2026-12-06",
-   "link": "https://www.instagram.com/reel/Dgm8EscRQ0V/",
-   "pengali": 0.7
-  },
-  {
-   "akun": "zapfinance",
-   "hook": "Di balik setiap mimpi yang tumbuh, selalu ada guru yang pernah percaya. Di balik setiap langkah, ada pengajar yang tak lelah berbagi ilmu da",
-   "eng": 79,
-   "eng_per_1k": 0.34,
-   "tgl": "2026-11-27",
-   "link": "https://www.instagram.com/reel/DgOqGmHvLno/",
-   "pengali": 1.3
-  },
-  {
-   "akun": "zapfinance",
-   "hook": "Untuk kamu yang mau mulai mengelola keuangan dengan lebih baik, tapi nggak tahu harus belajar dari mana?",
-   "eng": 59,
-   "eng_per_1k": 0.25,
-   "tgl": "2026-12-07",
-   "link": "https://www.instagram.com/reel/DgpKtOdPC_p/",
+   "akun": "timothyronaldd",
+   "hook": "Realita percetakan uang kertas",
+   "eng": 17519,
+   "eng_per_1k": 8.25,
+   "tgl": "2026-05-25",
+   "link": "https://www.instagram.com/reel/DYwlY2Fz8x1/",
    "pengali": 1.0
-  },
-  {
-   "akun": "zapfinance",
-   "hook": "Mau mulai investasi tapi masih bingung? 👀",
-   "eng": 59,
-   "eng_per_1k": 0.25,
-   "tgl": "2026-09-17",
-   "link": "https://www.instagram.com/reel/DdY72zhPsIn/",
-   "pengali": 1.0
-  },
-  {
-   "akun": "typemotion.id",
-   "hook": "Komen STICK ya, follow juga biar DM berisi link-nya bisa masuk 👇",
-   "eng": 11,
-   "eng_per_1k": 0.23,
-   "tgl": "2026-12-12",
-   "link": "https://www.instagram.com/reel/Dg107MCt9My/",
-   "pengali": 0.1
-  },
-  {
-   "akun": "zapfinance",
-   "hook": "Masak apa ya kira-kira? Ada yang bisa tebak #Zapfriends??😉",
-   "eng": 44,
-   "eng_per_1k": 0.19,
-   "tgl": "2026-11-16",
-   "link": "https://www.instagram.com/reel/DfzJDIIPepe/",
-   "pengali": 0.7
-  },
-  {
-   "akun": "bukancumaposting",
-   "hook": "2027 tinggal beberapa minggu lagi. Strategi konten tim lo udah siap, atau baru mau dipikirin Januari nanti?",
-   "eng": 40,
-   "eng_per_1k": 0.18,
-   "tgl": "2026-12-14",
-   "link": "https://www.instagram.com/reel/Dg7a1mLtue4/",
-   "pengali": 0.4
-  },
-  {
-   "akun": "bukancumaposting",
-   "hook": "Komen “WORKSHOP” di kolom komentar kalau lo mau juga kita datengin ke tempat lo🔥",
-   "eng": 40,
-   "eng_per_1k": 0.18,
-   "tgl": "2026-11-26",
-   "link": "https://www.instagram.com/reel/DgM7G-mNfR2/",
-   "pengali": 0.4
-  },
-  {
-   "akun": "zapfinance",
-   "hook": "Downgrading in this economy itu sangat TERHORMAT. ",
-   "eng": 38,
-   "eng_per_1k": 0.16,
-   "tgl": "2026-11-03",
-   "link": "https://www.instagram.com/reel/DfQtwvOvFVQ/",
-   "pengali": 0.6
-  },
-  {
-   "akun": "bukancumaposting",
-   "hook": "Komen 'MAU' dan kita kirim template kalimat jualan buat berbagai produk plus 99 target audiens dan apa yang harus kalian jual ke mereka, ke ",
-   "eng": 34,
-   "eng_per_1k": 0.15,
-   "tgl": "2026-12-19",
-   "link": "https://www.instagram.com/reel/DhIJkkGtVWj/",
-   "pengali": 0.3
-  },
-  {
-   "akun": "typemotion.id",
-   "hook": "Komen STICK, link-nya aku kirim lewat DM (follow dulu supaya sampai) 👇",
-   "eng": 6,
-   "eng_per_1k": 0.13,
-   "tgl": "2026-12-21",
-   "link": "https://www.instagram.com/reel/DhMrUwgKOl1/",
-   "pengali": 0.0
-  },
-  {
-   "akun": "bukancumaposting",
-   "hook": "Seperti biasa, follow bukancumaposting buat lo yang mau tau strategi nemuin winning content secara organik. Karena ngonten? bukan cuma posti",
-   "eng": 12,
-   "eng_per_1k": 0.05,
-   "tgl": "2026-12-17",
-   "link": "https://www.instagram.com/reel/DhDCYYYRhx3/",
-   "pengali": 0.1
-  },
-  {
-   "akun": "finansialku_com",
-   "hook": "Biar nggak panik, Minku kasih saran ya 👇",
-   "eng": 12,
-   "eng_per_1k": 0.03,
-   "tgl": "2026-11-26",
-   "link": "https://www.instagram.com/reel/DgMU9KQvuKQ/",
-   "pengali": 4.0
-  },
-  {
-   "akun": "bukancumaposting",
-   "hook": "Mau bikin orang betah nonton video lo lebih lama?",
-   "eng": 6,
-   "eng_per_1k": 0.03,
-   "tgl": "2026-11-29",
-   "link": "https://www.instagram.com/reel/DgUrY5wt24R/",
-   "pengali": 0.1
-  },
-  {
-   "akun": "finansialku_com",
-   "hook": "Lagi ngejar yang mana nih? 🧐",
-   "eng": 6,
-   "eng_per_1k": 0.01,
-   "tgl": "2026-12-08",
-   "link": "https://www.instagram.com/reel/DgsBB7lTB3v/",
-   "pengali": 2.0
-  },
-  {
-   "akun": "finfolkmoney",
-   "hook": "Not every great idea works in every market. Membangun bisnis bukan cuma soal punya ide yang bagus, tapi juga memahami market dan beradaptasi",
-   "eng": 3,
-   "eng_per_1k": 0.01,
-   "tgl": "2026-12-11",
-   "link": "https://www.instagram.com/reel/DgzSTpDS-6E/",
-   "pengali": 0.0
-  },
-  {
-   "akun": "bukancumaposting",
-   "hook": "Komen VIRAL dan kita kirim strategi lengkapnya plus contoh",
-   "eng": 2,
-   "eng_per_1k": 0.01,
-   "tgl": "2026-12-18",
-   "link": "https://www.instagram.com/reel/DhFnNb7RWPi/",
-   "pengali": 0.0
-  },
-  {
-   "akun": "bukancumaposting",
-   "hook": "Komen ‘STACK’ dan kita kirim daftar lengkap tools produksi",
-   "eng": 3,
-   "eng_per_1k": 0.01,
-   "tgl": "2026-12-10",
-   "link": "https://www.instagram.com/reel/Dgw36V0xCDV/",
-   "pengali": 0.0
-  },
-  {
-   "akun": "finansialku_com",
-   "hook": "Kalau kalian 1 juta tahan berapa lama? ",
-   "eng": 0,
-   "eng_per_1k": 0.0,
-   "tgl": "2026-12-21",
-   "link": "https://www.instagram.com/reel/DhMr9WZT8ei/",
-   "pengali": 0.0
-  },
-  {
-   "akun": "finansialku_com",
-   "hook": "Tahun 2026 rasanya udah kayak roller coaster ya?  Nah, jangan sampai pas masuk 2027 nanti, kamu malah clueless dan cuma mengandalkan “lihat ",
-   "eng": 0,
-   "eng_per_1k": 0.0,
-   "tgl": "2026-12-07",
-   "link": "https://www.instagram.com/reel/DgpU1S3R3va/",
-   "pengali": 0.0
-  },
-  {
-   "akun": "finansialku_com",
-   "hook": "2026 udah penuh tantangan, jangan sampai 2027 kamu dimulai tanpa persiapan 💪",
-   "eng": 0,
-   "eng_per_1k": 0.0,
-   "tgl": "2026-12-05",
-   "link": "https://www.instagram.com/reel/DgkSCOPz6Rc/",
-   "pengali": 0.0
-  },
-  {
-   "akun": "finansialku_com",
-   "hook": "Kalau mimpi kamu besar…",
-   "eng": 0,
-   "eng_per_1k": 0.0,
-   "tgl": "2026-11-28",
-   "link": "https://www.instagram.com/reel/DgST9I5v6en/",
-   "pengali": 0.0
-  },
-  {
-   "akun": "pockethero.app",
-   "hook": "Semoga pusingnya kebeli rumah ya guyss HAHA 🏠🤣",
-   "eng": 0,
-   "eng_per_1k": 0.0,
-   "tgl": "2026-12-10",
-   "link": "https://www.instagram.com/reel/Dgwt0muAbCb/",
-   "pengali": 0.0
   }
  ]
 }
