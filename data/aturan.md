@@ -21,7 +21,7 @@ Reel dinilai: 39, median views akun 1273.
 - struktur: terbaik kerangka (n {'tanya_jawab': 4, 'kerangka': 7})
 - pembuka: terbaik klaim (n {'janji': 3, 'klaim': 3})
 - penutup: terbaik loop (n {'tanya': 4, 'loop': 3, 'rekap': 3})
-- nada: terbaik hangat (n {'lugas': 6, 'hangat': 6, 'penasaran': 3})
+- nada: terbaik - (n {'lugas': 6, 'hangat': 6, 'penasaran': 3})
 - belokan: terbaik pelaku_tak_terduga (n {'pelaku_tak_terduga': 3, 'biaya_tersembunyi': 3})
 - caption: terbaik - (n {'daftar': 3, 'satu_cerita': 3, 'angka': 4, 'tanya': 4})
 - tempo: terbaik 1.08 (n {'1.08': 6, '1.12': 4, '1.04': 6})
@@ -39,11 +39,11 @@ Reel dengan catatan SFX: 16.
 - belum cukup data (minimal 3 reel per kata cari).
 
 # Audit outlier (skill ig-audit)
-Median views 30 reel terakhir: 1241.
+Median views 30 reel terakhir: 1242.
 ## Meledak (>= 3x median)
-- 2026-12-20-d3 pajak_dividen 19.25x | pemicu penasaran | struktur mitos_fakta | hook: Dividen saham kena pajak 10%.
-- 2026-12-11-a harga_wajar 13.93x | pemicu - | struktur - | hook: Kamu tahu BUVA sekarang Rp300?
-- 2026-12-25-a harga_wajar 11.21x | pemicu - | struktur kerangka | hook: Kamu tahu saham BMRI sekarang Rp3.950?
+- 2026-12-20-d3 pajak_dividen 19.23x | pemicu penasaran | struktur mitos_fakta | hook: Dividen saham kena pajak 10%.
+- 2026-12-11-a harga_wajar 13.91x | pemicu - | struktur - | hook: Kamu tahu BUVA sekarang Rp300?
+- 2026-12-25-a harga_wajar 11.2x | pemicu - | struktur kerangka | hook: Kamu tahu saham BMRI sekarang Rp3.950?
 ## Sepi (<= 0,5x median)
 - 2026-12-18-d5 desember_ihsg 0.0x | pemicu - | struktur - | hook: IHSG naik 7 kali di Desember.
 - 2026-12-18-d7 trading_ai 0.0x | pemicu - | struktur - | hook: Coba bayangkan bot untung ribuan dolar.
