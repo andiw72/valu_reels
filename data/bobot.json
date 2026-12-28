@@ -10,19 +10,19 @@
   },
   "checklist": {
    "n": 2,
-   "rata": 31.5
+   "rata": 31.6
   },
   "harga_wajar": {
    "n": 13,
-   "rata": 36.8
+   "rata": 36.9
   },
   "anggaran_503020": {
    "n": 2,
-   "rata": 51.0
+   "rata": 51.2
   },
   "untung_jualan": {
    "n": 1,
-   "rata": 44.3
+   "rata": 44.4
   },
   "harga_waktu": {
    "n": 1,
@@ -53,8 +53,8 @@
    "rata": 17.5
   },
   "berita_makro": {
-   "n": 2,
-   "rata": 17.5
+   "n": 3,
+   "rata": 27.9
   },
   "berita_aksi": {
    "n": 2,
@@ -94,7 +94,7 @@
   },
   "pajak_dividen": {
    "n": 1,
-   "rata": 67.2
+   "rata": 67.1
   },
   "pinjol_setahun": {
    "n": 2,
@@ -114,7 +114,7 @@
   },
   "trading_halt": {
    "n": 1,
-   "rata": 45.6
+   "rata": 45.7
   },
   "investor_rugi": {
    "n": 1,
@@ -127,8 +127,8 @@
  },
  "gaya": {
   "tanya": {
-   "n": 22,
-   "rata": 30.4
+   "n": 23,
+   "rata": 31.2
   },
   "angka": {
    "n": 13,
@@ -136,7 +136,7 @@
   },
   "salah": {
    "n": 7,
-   "rata": 25.3
+   "rata": 25.4
   },
   "kontras": {
    "n": 13,
@@ -154,11 +154,11 @@
   },
   "Fenrir": {
    "n": 3,
-   "rata": 50.1
+   "rata": 50.2
   },
   "Orus": {
-   "n": 35,
-   "rata": 28.8
+   "n": 36,
+   "rata": 29.3
   },
   "chirp:Fenrir": {
    "n": 6,
@@ -179,26 +179,26 @@
  },
  "visual": {
   "cerita": {
-   "n": 50,
-   "rata": 27.8
+   "n": 51,
+   "rata": 28.2
   }
  },
  "kategori": {
   "simulasi": {
    "n": 29,
-   "rata": 29.4
+   "rata": 29.5
   },
   "harga_wajar": {
    "n": 13,
-   "rata": 36.8
+   "rata": 36.9
   },
   "tren": {
    "n": 1,
    "rata": 17.5
   },
   "makro": {
-   "n": 5,
-   "rata": 22.6
+   "n": 6,
+   "rata": 27.0
   },
   "tokoh": {
    "n": 2,
@@ -218,7 +218,7 @@
   },
   "aturan_main": {
    "n": 1,
-   "rata": 45.6
+   "rata": 45.7
   }
  }
 }

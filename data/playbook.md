@@ -1,7 +1,7 @@
 Kalimat pembuka yang paling berhasil (tiru polanya, jangan salin):
-- "Dividen saham kena pajak 10%." (skor 67.2)
+- "Dividen saham kena pajak 10%." (skor 67.1)
 - "Kamu pantau JPFA di Rp1.385?" (skor 55.6)
-- "Kamu kayak Dinda, gaji Rp4 juta selalu habis?" (skor 53.9)
+- "Kamu kayak Dinda, gaji Rp4 juta selalu habis?" (skor 54.0)
 Kalimat pembuka yang paling lemah (hindari polanya):
 - "Kamu cemas Rp334 triliun habis buat bensin?" (skor 17.5)
 - "Kamu jual saham rugi, tapi tetap kena pajak?" (skor 17.5)

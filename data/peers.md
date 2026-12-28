@@ -1,27 +1,27 @@
 # Riset peer: reel outlier (interaksi dibanding median reel akunnya sendiri)
 
-- @cedapcedup (2026-11-30, 3806.5x median, 147470.89/1k): Gimana Kalau Kamu Dapat Rp.1000 Per Detik?
-- @usaharealistis (2026-11-02, 1884.1x median, 28025.15/1k): Raffi Ahmad diboikot. Tapi pertanyaan bisnisnya: RANS sebenernya hidup dari mana? Gue bongkar prospektusnya 👇
-- @harinesia.id (2026-12-24, 1078.8x median, 10448.85/1k): Tanda persen (%) artinya apa? Dibagi 100, dan cara cepatnya: coret dua nol. Jadi 7% dari 400 = 28, tanpa kalkulator.
-- @pockethero.app (2026-12-06, 397.4x median, 8463.35/1k): Tips atur finansial pasangan anti ribet! #bebasfinansial #tipsfinansial
-- @pockethero.app (2026-12-18, 342.2x median, 7288.65/1k): Tips atur finansial pasangan anti ribet! #bebasfinansial #tipsfinansial
-- @pockethero.app (2026-12-07, 135.6x median, 2888.43/1k): Tips finansial atur pernikahan tanpa ribet! #tipsfinansial #bebasfinansial
-- @harinesia.id (2026-12-12, 261.6x median, 2533.86/1k): Betis kram tengah malam? Jangan cuma meringkuk: luruskan kaki, pegang jari kaki, tarik ke arah tulang kering. Ototnya lepas lebih cepat.
-- @usaharealistis (2026-11-02, 127.7x median, 1899.63/1k): Penasaran ngga kalau jualan es teh itu bisa untung brp?
-- @pockethero.app (2026-12-17, 78.8x median, 1678.27/1k): Tips atur finansial pasangan anti ribet! #bebasfinansial #tipsfinansial
-- @harinesia.id (2026-12-13, 162.3x median, 1571.88/1k): Huruf L di tuas matic itu buat apa? L = Low: mobil dikunci di gigi paling rendah, tenaganya paling gede di kecepatan pelan, dan mesinnya bis
-- @pockethero.app (2026-12-23, 54.4x median, 1159.14/1k): Tips finansial buat anak! #tipsfinansial #bebasfinansial
-- @afutami (2025-11-17, 23.3x median, 743.99/1k): SEMUA PERNYATAAN INI ADALAH OPINI PRIBADI & SEMUA BISA KENA
-- @pockethero.app (2026-12-21, 34.6x median, 736.43/1k): Tips finansial buat anak! #tipsfinansial #bebasfinansial
-- @harinesia.id (2026-12-08, 72.9x median, 705.98/1k): Nasihat cacing bisa bikin kamu celaka karena nasihat itu cuma bener buat hidup si cacing, bukan buat hidupmu.
-- @marktilbury (2026-10-19, 96.0x median, 508.37/1k): 1990 VS 2026 McDonald’s Prices
-- @marktilbury (2026-10-01, 90.7x median, 480.55/1k): The bank just refused to give my money back!
-- @afutami (2025-09-02, 14.9x median, 474.93/1k): Introducing: 178tuntutanrakyat.id, dibuat dan dikelola oleh bijakmemantau.id team.
-- @harinesia.id (2026-12-01, 48.9x median, 473.94/1k): Kenapa nyamuk lebih suka gigit kamu daripada temanmu? Jawabannya bukan darah manis, tapi bau kulitmu.
-- @usaharealistis (2026-11-03, 28.1x median, 417.44/1k): Dari Dokter Gigi jadi konglomerat Indonesia, keren ngga sih?
-- @typemotion.id (2026-12-12, 82.3x median, 398.79/1k): Komen STICK, link-nya aku kirim lewat DM (follow dulu supaya sampai) 👇
-- @marktilbury (2026-10-31, 68.5x median, 362.86/1k): How GTA 6 Could Save You $5,000
-- @usaharealistis (2026-11-01, 21.2x median, 315.03/1k): Inilah kisah Prajogo Pangestu!
-- @pockethero.app (2026-12-09, 12.2x median, 258.81/1k): tips atur duit sama doi anti ribet! #tipsfinansial #bebasfinansial
-- @argusterminal (2026-11-25, 50.4x median, 250.29/1k): Gold, stocks and Bitcoin are all falling. So where is the money going?
-- @pockethero.app (2026-11-21, 11.4x median, 243.68/1k): Catat semua investasi kamu di PocketHero! Update setiap hari sesuai harga market tanpa harus di utak atik🔥#bebasfinansial #tipsfinansial #ca
+- @cedapcedup (2026-11-30, 3806.7x median, 147666.95/1k): Gimana Kalau Kamu Dapat Rp.1000 Per Detik?
+- @usaharealistis (2026-11-02, 2146.8x median, 28029.43/1k): Raffi Ahmad diboikot. Tapi pertanyaan bisnisnya: RANS sebenernya hidup dari mana? Gue bongkar prospektusnya 👇
+- @harinesia.id (2026-12-24, 1143.3x median, 10882.52/1k): Tanda persen (%) artinya apa? Dibagi 100, dan cara cepatnya: coret dua nol. Jadi 7% dari 400 = 28, tanpa kalkulator.
+- @pockethero.app (2026-12-06, 444.9x median, 8430.23/1k): Tips atur finansial pasangan anti ribet! #bebasfinansial #tipsfinansial
+- @pockethero.app (2026-12-18, 388.3x median, 7357.24/1k): Tips atur finansial pasangan anti ribet! #bebasfinansial #tipsfinansial
+- @pockethero.app (2026-12-07, 152.6x median, 2890.83/1k): Tips finansial atur pernikahan tanpa ribet! #tipsfinansial #bebasfinansial
+- @harinesia.id (2026-12-12, 260.0x median, 2474.88/1k): Betis kram tengah malam? Jangan cuma meringkuk: luruskan kaki, pegang jari kaki, tarik ke arah tulang kering. Ototnya lepas lebih cepat.
+- @usaharealistis (2026-11-02, 145.5x median, 1899.72/1k): Penasaran ngga kalau jualan es teh itu bisa untung brp?
+- @pockethero.app (2026-12-17, 88.2x median, 1671.4/1k): Tips atur finansial pasangan anti ribet! #bebasfinansial #tipsfinansial
+- @harinesia.id (2026-12-13, 161.2x median, 1534.64/1k): Huruf L di tuas matic itu buat apa? L = Low: mobil dikunci di gigi paling rendah, tenaganya paling gede di kecepatan pelan, dan mesinnya bis
+- @pockethero.app (2026-12-23, 61.0x median, 1156.76/1k): Tips finansial buat anak! #tipsfinansial #bebasfinansial
+- @afutami (2025-11-17, 23.3x median, 744.0/1k): SEMUA PERNYATAAN INI ADALAH OPINI PRIBADI & SEMUA BISA KENA
+- @pockethero.app (2026-12-21, 38.9x median, 737.73/1k): Tips finansial buat anak! #tipsfinansial #bebasfinansial
+- @harinesia.id (2026-12-08, 72.3x median, 688.53/1k): Nasihat cacing bisa bikin kamu celaka karena nasihat itu cuma bener buat hidup si cacing, bukan buat hidupmu.
+- @marktilbury (2026-10-19, 96.2x median, 509.51/1k): 1990 VS 2026 McDonald’s Prices
+- @marktilbury (2026-10-01, 90.9x median, 481.27/1k): The bank just refused to give my money back!
+- @afutami (2025-09-02, 14.9x median, 474.94/1k): Introducing: 178tuntutanrakyat.id, dibuat dan dikelola oleh bijakmemantau.id team.
+- @harinesia.id (2026-12-01, 48.5x median, 461.88/1k): Kenapa nyamuk lebih suka gigit kamu daripada temanmu? Jawabannya bukan darah manis, tapi bau kulitmu.
+- @usaharealistis (2026-11-03, 32.0x median, 417.49/1k): Dari Dokter Gigi jadi konglomerat Indonesia, keren ngga sih?
+- @typemotion.id (2026-12-12, 89.4x median, 401.07/1k): Komen STICK, link-nya aku kirim lewat DM (follow dulu supaya sampai) 👇
+- @marktilbury (2026-10-31, 68.5x median, 363.0/1k): How GTA 6 Could Save You $5,000
+- @usaharealistis (2026-11-01, 24.1x median, 315.07/1k): Inilah kisah Prajogo Pangestu!
+- @pockethero.app (2026-12-09, 13.6x median, 257.97/1k): tips atur duit sama doi anti ribet! #tipsfinansial #bebasfinansial
+- @argusterminal (2026-11-25, 49.8x median, 250.33/1k): Gold, stocks and Bitcoin are all falling. So where is the money going?
+- @cedapcedup (2026-12-03, 5.6x median, 219.03/1k): Penyusup di grup keluarga 
