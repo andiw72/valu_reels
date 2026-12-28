@@ -37,7 +37,7 @@ ANGKA_VIRAL = {"juara_judol"}   # infografik atau klaim yang sedang ramai, dihit
 DI_BALIK_HARGA = set()          # dari Rp yang kamu bayar, siapa dapat berapa (kopi, tiket, ongkir, beras, paket data)
 DULU_SEKARANG = set()           # uang yang sama di tahun berbeda, dengan data resmi (gaji, harga, kurs, suku bunga)
 # riset harian 29 Des 2026: subjenis daging_gaji (mekanisme potongan di slip gaji: PPh 21 TER, iuran), topik tulisan tangan di daging.py
-GAJI = {"pph21_desember"}
+GAJI = {"naik_gaji_ter"}
 UTANG = {"cicilan_flat", "kpr_tenor", "kartu_kredit"}
 
 
