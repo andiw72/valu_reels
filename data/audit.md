@@ -1,14 +1,13 @@
 # Audit ideal reel (pipeline/audit.py)
 
-Reel teraudit: 58. Skor rata-rata 20 terakhir (1-5): hook 3.7, pembawaan 4, materi 3.9, tampilan 3.4, kalimat 4.05, alur 3.95
-Prioritas perbaikan: tampilan, hook, materi
+Reel teraudit: 59. Skor rata-rata 20 terakhir (1-5): hook 3.8, pembawaan 4.05, materi 4, tampilan 3.4, kalimat 4.1, alur 4
+Prioritas perbaikan: tampilan, hook, alur
 
 ## Keputusan yang dipasang otomatis
 - Pelajaran naskah (masuk prompt): Gunakan perbandingan yang lebih membumi untuk angka valuasi ekstrem agar langsung masuk akal di 3 detik pertama.; Gunakan perbandingan analogi sehari-hari yang sangat dekat dengan penonton pada 3 detik pertama untuk mempercepat pemahaman.; Gunakan tanggal atau skenario nyata masa lalu untuk membangun urgensi yang instan pada 3 detik pertama.; Pertahankan format penjelasan berbasis data matematis yang kontraintuitif seperti ini untuk menjaga retensi penonton.
-- Dijeda dari pilihan: {"struktur": ["kerangka"], "penutup": ["tanya"], "belokan": ["anggapan_terbalik"], "visual": ["sinema3d", "clay"]}
+- Dijeda dari pilihan: {"struktur": ["kerangka"], "visual": ["sinema3d", "clay"]}
 
 ## Backlog visual/audio (dikerjakan riset harian)
-- Pastikan posisi teks subtitle selalu berada di area aman (safe zone) dan kontras dengan latar belakang agar tidak terpotong.
 - Jaga jarak teks subtitle bawah agar tidak terlalu mepet dengan batas bawah layar Reels.
 - Tampilkan grafik data pasar atau visualisasi perbandingan alih-alih mempertahankan latar karakter statis sepanjang video.
 - Pastikan frame pertama memuat teks hook/headline utama di area atas yang langsung terbaca saat video mulai berputar.
@@ -18,26 +17,30 @@ Prioritas perbaikan: tampilan, hook, materi
 - Gunakan latar musik yang bernada netral atau sedikit serius untuk topik kerugian matematika investasi.
 - Pastikan visual angka perbandingan utama (seperti selisih 97%) dibuat lebih kontras dan menonjol agar langsung terbaca.
 - Atur hierarki tata letak agar kartu informasi atau teks pop-up tidak menutupi wajah atau badan karakter utama.
+- Pastikan elemen grafik infografis tidak menutupi karakter atau terlalu dekat dengan batas tepi layar.
 
 ## Variasi
-- struktur: 'kerangka' dipakai 9/14 reel terakhir
-- penutup: 'tanya' dipakai 4/6 reel terakhir
-- belokan: 'anggapan_terbalik' dipakai 3/6 reel terakhir
-- visual: 'sinema3d' dipakai 7/14 reel terakhir
-- kategori: 'simulasi' dipakai 7/14 reel terakhir
+- struktur: 'kerangka' dipakai 11/14 reel terakhir
+- struktur: 'kerangka' 3 reel berturut-turut
+- visual: 'sinema3d' dipakai 9/14 reel terakhir
+- visual: 'sinema3d' 3 reel berturut-turut
+- kategori: 'simulasi' dipakai 9/14 reel terakhir
+- kategori: 'simulasi' 3 reel berturut-turut
 
-## QC dan skor vs views (Spearman, n=49)
-- lufs: 0.09
-- durasi: -0.03
+## QC dan skor vs views (Spearman, n=50)
+- lufs: 0.1
+- durasi: -0.02
 - avg_watch: 0.55
 - hook: 0.31
-- pembawaan: 0.43
+- pembawaan: 0.42
 - materi: 0.36
-- tampilan: 0.49
-- kalimat: 0.43
-- alur: 0.44
+- tampilan: 0.48
+- kalimat: 0.42
+- alur: 0.43
 
 ## Temuan per reel (terbaru dulu)
+### 2026-12-27-c1 jatuh_80 [sinema3d] hook:5 pembawaan:5 materi:5 tampilan:4 kalimat:5 alur:5
+- tampilan: Badge keterangan di atas bar merah pada frame 7 memiliki kontras sangat rendah (teks abu-abu/putih di atas awan terang) sehingga sulit terbaca dibanding badge hitam di bar hijau.
 ### 2026-12-27-v1 juara_judol [sinema3d] hook:5 pembawaan:5 materi:5 tampilan:4 kalimat:5 alur:5
 - tampilan: Ada beberapa teks di bagian bawah yang agak terlalu dekat dengan batas aman layar.
 - tampilan: Visual ilustrasi kerumunan pada adegan perbandingan proporsi agak kecil dan kurang tajam.
@@ -155,13 +158,4 @@ Prioritas perbaikan: tampilan, hook, materi
 - kalimat: Rata-rata pasar menilai 5 tahun ke belakang Rp11.143.
 - kalimat: Nah, bagian ini penting karena keduanya saling terkait.
 - kalimat: Cara ini melindungimu dari ilusi keuntungan semu.
-- CACAT TAMPILAN BERAT
-### 2026-12-21-d4 biaya_kecil [blueprint] hook:4 pembawaan:4 materi:5 tampilan:2 kalimat:4 alur:4
-- hook: Kalimat pertama cukup kuat dengan mempertanyakan biaya 3%, namun frame pertama terlalu lambat menampilkan teks secara utuh.
-- pembawaan: Gaya visual blueprint sudah pas dengan tema keuangan, tetapi pergantian kartu data terasa agak monoton sepanjang durasi.
-- tampilan: Banyak kartu teks di bagian atas yang terlalu mepet dengan batas aman dan terpotong secara visual.
-- tampilan: Beberapa teks di bagian bawah tertumpuk dengan latar belakang blueprint sehingga kontrasnya kurang optimal.
-- kalimat: Transisi kalimat dari penjelasan angka ke daftar biaya di bagian akhir terasa sedikit terburu-buru.
-- alur: Alur dari simulasi angka ke poin-poin biaya di akhir agak melompat dari narasi kuantitatif ke kualitatif.
-- kalimat: Bunga majemuk justru berbalik merugikan uangmu.
 - CACAT TAMPILAN BERAT

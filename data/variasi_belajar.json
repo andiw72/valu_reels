@@ -2,11 +2,11 @@
  "struktur": {
   "median": {
    "tanya_jawab": 777.5,
-   "kerangka": 1489
+   "kerangka": 1456.0
   },
   "n": {
    "tanya_jawab": 4,
-   "kerangka": 7
+   "kerangka": 8
   },
   "terbaik": "kerangka"
  },
@@ -37,12 +37,12 @@
  "nada": {
   "median": {
    "lugas": 1456.0,
-   "hangat": 1736.0,
+   "hangat": 1533,
    "penasaran": 1197
   },
   "n": {
    "lugas": 6,
-   "hangat": 6,
+   "hangat": 7,
    "penasaran": 3
   }
  },
@@ -61,13 +61,13 @@
   "median": {
    "daftar": 2010,
    "satu_cerita": 0,
-   "angka": 744.5,
+   "angka": 866,
    "tanya": 1744.5
   },
   "n": {
    "daftar": 3,
    "satu_cerita": 3,
-   "angka": 4,
+   "angka": 5,
    "tanya": 4
   }
  },
@@ -75,24 +75,24 @@
   "median": {
    "1.08": 1733.5,
    "1.12": 1310.0,
-   "1.04": 777.5
+   "1.04": 866
   },
   "n": {
    "1.08": 6,
    "1.12": 4,
-   "1.04": 6
+   "1.04": 7
   },
   "terbaik": 1.08
  },
  "musik": {
   "median": {
    "tegang": 0,
-   "minimal": 1972.0,
+   "minimal": 1934,
    "tenang": 1555
   },
   "n": {
    "tegang": 5,
-   "minimal": 4,
+   "minimal": 5,
    "tenang": 5
   },
   "terbaik": "minimal"
@@ -100,24 +100,24 @@
  "aksen": {
   "median": {
    "#29E3FF": 1276,
-   "#9B8CFF": 1744.5,
+   "#9B8CFF": 1555,
    "#22C38E": 1005.0
   },
   "n": {
    "#29E3FF": 3,
-   "#9B8CFF": 4,
+   "#9B8CFF": 5,
    "#22C38E": 4
   },
   "terbaik": "#9B8CFF"
  },
  "tata": {
   "median": {
-   "2": 1533,
+   "2": 1511.0,
    "1": 711.5,
    "0": 1939
   },
   "n": {
-   "2": 7,
+   "2": 8,
    "1": 6,
    "0": 3
   },
@@ -127,55 +127,55 @@
   "median": {
    "1": 1423,
    "0": 1736.0,
-   "2": 0
+   "2": 433.0
   },
   "n": {
    "1": 5,
    "0": 6,
-   "2": 5
+   "2": 6
   },
   "terbaik": 0
  },
  "kartu": {
   "median": {
    "0": 1423,
-   "1": 1939
+   "1": 1736.0
   },
   "n": {
    "0": 9,
-   "1": 7
+   "1": 8
   },
   "terbaik": 1
  },
  "potong": {
   "median": {
    "1": 1423,
-   "0": 1939
+   "0": 1736.0
   },
   "n": {
    "1": 9,
-   "0": 7
+   "0": 8
   },
   "terbaik": 0
  },
  "lapis": {
   "median": {
    "tanpa": 1555,
-   "cuplikan": 1456.0
+   "cuplikan": 1423
   },
   "n": {
    "tanpa": 5,
-   "cuplikan": 4
+   "cuplikan": 5
   }
  },
  "papan": {
   "median": {
    "1": 1423,
-   "0": 1939
+   "0": 1736.0
   },
   "n": {
    "1": 9,
-   "0": 7
+   "0": 8
   },
   "terbaik": 0
  }

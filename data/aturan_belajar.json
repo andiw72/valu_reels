@@ -48,11 +48,12 @@
  },
  "daging_matematika": {
   "basis": 12,
-  "n": 3,
-  "views_median": 1939,
-  "tonton_median": 0.382,
-  "durasi_median": 58.6,
-  "kalimat": 12
+  "n": 4,
+  "views_median": 1402.5,
+  "tonton_median": 0.343,
+  "durasi_median": 57.7,
+  "kalimat": 11,
+  "catatan": "reel ramai lebih pendek (46 vs 58 dtk); terbaik asing_jual 2184 views pada 59 dtk."
  },
  "daging_pajak": {
   "basis": 11,
