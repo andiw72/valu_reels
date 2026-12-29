@@ -772,3 +772,17 @@ Data `data/diagnosa.md` (16 Des 21:57 WIB) + `data/riwayat.jsonl`:
 - Reel c1 (jatuh_80) tayang 28 Des 19:00 WIB, tetapi run mati di batas 20 menit (pasang ffmpeg 18 menit) sebelum mencatat riwayat, komentar arahan, dan TikTok. Riwayat dilengkapi.
 - Perbaikan: batas run 40 menit, ffmpeg dibatasi 5 menit, terbit yang mati diulang, dan caption yang sudah tayang tidak diposting dua kali (`ig.sudah_tayang`).
 - 12:49 WIB: juri naskah dinyalakan lagi di aturan 2 per hari sebagai perbaikan (revisi sampai 3 kali), bukan penghalang; tidak lulus = calon nilai tertinggi dipakai (`meja.pilih(wajib=True)`).
+
+## 30 Des 2026 — riset harian: bentuk 3D `iris`, topik pajak_undian
+- Data akun 7 hari (Windsor.ai, insight IG): BMRI harga wajar 14.334 views (151 simpan, tonton 29 dtk) dan WIFI 2.064 (tonton 23 dtk) tetap teratas;
+  bunga_lps 1.428 views dalam sehari dengan 9 bagikan (rasio bagikan tertinggi setelah BMRI); jatuh_80 terendah (1.073, tonton 13 dtk). Tidak ada perubahan aturan dari data.
+  PostHog dan Firecrawl tidak dipakai run ini (riset cukup dari Parallel Search).
+- `segar`: alur `penyelidikan` 4 dari 10 reel terakhir, visual sinema3d 70% (jenuh). Topik baru memakai alur `jejak_uang` (paling lama tidak dipakai) dan bentuk baru `iris`.
+- Topik `pajak_undian` (daging_pajak): hadiah Rp20 juta dari undian dipotong PPh final 25% (Rp5.000.000), dipotong sebelum hadiah diserahkan, barang dinilai harga pasar
+  (PP 132/2000 dan penjelasannya; PER-11/PJ/2015 Pasal 3; Buku Saku DJP Hadiah Undian 2023, pajak.go.id). Hadiah lomba orang pribadi: PPh 21 tarif Pasal 17 x bruto,
+  lapisan pertama 5% = Rp1.000.000 (PER-11/PJ/2015; PMK 168/2023; DDTCNews 27 Okt 2026; kawanpajak.com 26 Des 2026; Taxnow 8 Des 2026). Hitungan sendiri dengan assert.
+- uji-naskah (run 52599332057): LULUS meja 7,73, juri 8/7/6 (belum: temuan), paham 8/10 inti dan sebab tertangkap. Masuk `detak.ANTREAN` x6. Stok lulus: x5, x6.
+- Inovasi Rabu (gaya visual): bentuk 3D `iris` di data3d.tsx + sinema3d.py: dua balok sama besar (`data.utuh`), pisau memotong lapisan setebal potongannya, lapisan
+  jatuh ke depan, label di atas sisa balok, bunyi retak/tuk. Dipilih otomatis untuk banding 2 baris yang membawa `utuh`.
+- QC: py_compile ok, pytest 14 lulus, tsc ok, still lokal 6 frame (versi pertama: potongan keluar layar dan label menimpa balok, diperbaiki), uji-reel suara=uji
+  (run 52599392501) QA tanpa kesalahan (53,5 dtk, flicker 0, klik 0, -14 LUFS), frame video dicek: iris terbaca jelas.

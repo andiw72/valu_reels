@@ -63,6 +63,9 @@ ANTREAN = [
     # riset harian 29 Des 2026: naik gaji Rp100.000 di batas TER Rp12,5 juta, gaji bersih bulanan -Rp30.000, setahun +Rp1.020.000 (PP 58/2023).
     # Lulus meja 8,0 (juri 4/8/7) dengan naskah dac2d37; paham 7/10 (inti dan sebab tertangkap). Tidak terikat tanggal; PPh 21 DTP 2027 (bila terbit) hanya untuk gaji <= Rp10 juta.
     ("x5", "naik_gaji_ter", {"visual": "sinema3d"}),
+    # riset harian 30 Des 2026: hadiah Rp20 juta, undian 25% (Rp5.000.000) lawan lomba 5% (Rp1.000.000), PP 132/2000 dan PER-11/PJ/2015.
+    # Lulus meja 7,73 (juri 8/7/6), paham 8/10. Cocok musim doorprize tahun baru; tidak terikat tanggal. Bentuk 3D baru `iris`.
+    ("x6", "pajak_undian", {"visual": "sinema3d"}),
 ]
 # draf untuk direvisi pemilik (tidak diposting): workflow uji-reel suara Gemini, hasil di prerelease uji-*
 UJI = [("2026-12-13", 15, 30, {"topik": "berita_makro", "suara": "asli", "voxel": "0",
