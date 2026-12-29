@@ -6,7 +6,6 @@
   "Pertahankan format penjelasan berbasis data matematis yang kontraintuitif seperti ini untuk menjaga retensi penonton."
  ],
  "backlog_visual_audio": [
-  "Jaga jarak teks subtitle bawah agar tidak terlalu mepet dengan batas bawah layar Reels.",
   "Tampilkan grafik data pasar atau visualisasi perbandingan alih-alih mempertahankan latar karakter statis sepanjang video.",
   "Pastikan frame pertama memuat teks hook/headline utama di area atas yang langsung terbaca saat video mulai berputar.",
   "Isi ruang visual utama di detik pertama dengan grafis data atau perbandingan kontras agar frame awal tidak tampak kosong.",
@@ -15,7 +14,8 @@
   "Gunakan latar musik yang bernada netral atau sedikit serius untuk topik kerugian matematika investasi.",
   "Pastikan visual angka perbandingan utama (seperti selisih 97%) dibuat lebih kontras dan menonjol agar langsung terbaca.",
   "Atur hierarki tata letak agar kartu informasi atau teks pop-up tidak menutupi wajah atau badan karakter utama.",
-  "Pastikan elemen grafik infografis tidak menutupi karakter atau terlalu dekat dengan batas tepi layar."
+  "Pastikan elemen grafik infografis tidak menutupi karakter atau terlalu dekat dengan batas tepi layar.",
+  "Pastikan ukuran teks penjelas dan rumus memiliki kontras yang tinggi dan ukuran yang terbaca di layar ponsel."
  ],
  "larang": {
   "struktur": [
@@ -35,12 +35,12 @@
   "alur"
  ],
  "skor_rata": {
-  "hook": 3.8,
-  "pembawaan": 4.05,
-  "materi": 4,
-  "tampilan": 3.4,
-  "kalimat": 4.1,
-  "alur": 4
+  "hook": 3.9,
+  "pembawaan": 4.1,
+  "materi": 4.05,
+  "tampilan": 3.45,
+  "kalimat": 4.15,
+  "alur": 4.05
  },
  "korelasi_views": {
   "lufs": 0.1,
@@ -48,13 +48,13 @@
   "durasi": -0.02,
   "avg_watch": 0.55,
   "hook": 0.31,
-  "pembawaan": 0.42,
+  "pembawaan": 0.43,
   "materi": 0.36,
-  "tampilan": 0.48,
+  "tampilan": 0.49,
   "kalimat": 0.42,
   "alur": 0.43
  },
- "n_korelasi": 50,
+ "n_korelasi": 51,
  "variasi": [
   "struktur: 'kerangka' dipakai 11/14 reel terakhir",
   "nada: 'hangat' dipakai 7/14 reel terakhir",

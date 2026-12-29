@@ -32,10 +32,10 @@
  },
  "daging_aturan": {
   "basis": 12,
-  "n": 2,
-  "views_median": 875.5,
-  "tonton_median": 0.366,
-  "durasi_median": 49.4,
+  "n": 3,
+  "views_median": 1407,
+  "tonton_median": 0.362,
+  "durasi_median": 52.8,
   "kalimat": 12
  },
  "daging_data_pasar": {

@@ -2,11 +2,11 @@
  "struktur": {
   "median": {
    "tanya_jawab": 777.5,
-   "kerangka": 1457.0
+   "kerangka": 1425
   },
   "n": {
    "tanya_jawab": 4,
-   "kerangka": 8
+   "kerangka": 9
   },
   "terbaik": "kerangka"
  },
@@ -23,7 +23,7 @@
  },
  "penutup": {
   "median": {
-   "tanya": 1406.5,
+   "tanya": 1407.0,
    "loop": 1939,
    "rekap": 0
   },
@@ -37,13 +37,13 @@
  "nada": {
   "median": {
    "lugas": 1457.0,
-   "hangat": 1537,
-   "penasaran": 1199
+   "hangat": 1538,
+   "penasaran": 1303.0
   },
   "n": {
    "lugas": 6,
    "hangat": 7,
-   "penasaran": 3
+   "penasaran": 4
   }
  },
  "belokan": {
@@ -61,37 +61,38 @@
   "median": {
    "daftar": 2010,
    "satu_cerita": 0,
-   "angka": 1067,
-   "tanya": 1744.5
+   "angka": 1073,
+   "tanya": 1744.5,
+   "reaksi": 1407
   },
   "n": {
    "daftar": 3,
    "satu_cerita": 3,
    "angka": 5,
-   "tanya": 4
+   "tanya": 4,
+   "reaksi": 3
   }
  },
  "tempo": {
   "median": {
-   "1.08": 1735.5,
+   "1.08": 1538,
    "1.12": 1312.0,
-   "1.04": 1067
+   "1.04": 1073
   },
   "n": {
-   "1.08": 6,
+   "1.08": 7,
    "1.12": 4,
    "1.04": 7
-  },
-  "terbaik": 1.08
+  }
  },
  "musik": {
   "median": {
-   "tegang": 0,
+   "tegang": 638.0,
    "minimal": 1934,
    "tenang": 1555
   },
   "n": {
-   "tegang": 5,
+   "tegang": 6,
    "minimal": 5,
    "tenang": 5
   },
@@ -101,36 +102,34 @@
   "median": {
    "#29E3FF": 1276,
    "#9B8CFF": 1555,
-   "#22C38E": 1005.0
+   "#22C38E": 1407
   },
   "n": {
    "#29E3FF": 3,
    "#9B8CFF": 5,
-   "#22C38E": 4
-  },
-  "terbaik": "#9B8CFF"
+   "#22C38E": 5
+  }
  },
  "tata": {
   "median": {
-   "2": 1513.0,
+   "2": 1513.5,
    "1": 712.5,
-   "0": 1939
+   "0": 1673.0
   },
   "n": {
    "2": 8,
    "1": 6,
-   "0": 3
-  },
-  "terbaik": 0
+   "0": 4
+  }
  },
  "pola": {
   "median": {
-   "1": 1425,
-   "0": 1738.0,
-   "2": 533.5
+   "1": 1416.0,
+   "0": 1738.5,
+   "2": 536.5
   },
   "n": {
-   "1": 5,
+   "1": 6,
    "0": 6,
    "2": 6
   },
@@ -138,43 +137,43 @@
  },
  "kartu": {
   "median": {
-   "0": 1425,
-   "1": 1738.0
+   "0": 1416.0,
+   "1": 1738.5
   },
   "n": {
-   "0": 9,
+   "0": 10,
    "1": 8
   },
   "terbaik": 1
  },
  "potong": {
   "median": {
-   "1": 1425,
-   "0": 1738.0
+   "1": 1416.0,
+   "0": 1738.5
   },
   "n": {
-   "1": 9,
+   "1": 10,
    "0": 8
   },
   "terbaik": 0
  },
  "lapis": {
   "median": {
-   "tanpa": 1555,
+   "tanpa": 1546.5,
    "cuplikan": 1425
   },
   "n": {
-   "tanpa": 5,
+   "tanpa": 6,
    "cuplikan": 5
   }
  },
  "papan": {
   "median": {
-   "1": 1425,
-   "0": 1738.0
+   "1": 1416.0,
+   "0": 1738.5
   },
   "n": {
-   "1": 9,
+   "1": 10,
    "0": 8
   },
   "terbaik": 0

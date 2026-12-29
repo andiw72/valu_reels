@@ -1,6 +1,6 @@
 # Audit ideal reel (pipeline/audit.py)
 
-Reel teraudit: 59. Skor rata-rata 20 terakhir (1-5): hook 3.8, pembawaan 4.05, materi 4, tampilan 3.4, kalimat 4.1, alur 4
+Reel teraudit: 60. Skor rata-rata 20 terakhir (1-5): hook 3.9, pembawaan 4.1, materi 4.05, tampilan 3.45, kalimat 4.15, alur 4.05
 Prioritas perbaikan: tampilan, hook, alur
 
 ## Keputusan yang dipasang otomatis
@@ -8,7 +8,6 @@ Prioritas perbaikan: tampilan, hook, alur
 - Dijeda dari pilihan: {"struktur": ["kerangka"], "nada": ["hangat"], "visual": ["sinema3d", "clay"]}
 
 ## Backlog visual/audio (dikerjakan riset harian)
-- Jaga jarak teks subtitle bawah agar tidak terlalu mepet dengan batas bawah layar Reels.
 - Tampilkan grafik data pasar atau visualisasi perbandingan alih-alih mempertahankan latar karakter statis sepanjang video.
 - Pastikan frame pertama memuat teks hook/headline utama di area atas yang langsung terbaca saat video mulai berputar.
 - Isi ruang visual utama di detik pertama dengan grafis data atau perbandingan kontras agar frame awal tidak tampak kosong.
@@ -18,6 +17,7 @@ Prioritas perbaikan: tampilan, hook, alur
 - Pastikan visual angka perbandingan utama (seperti selisih 97%) dibuat lebih kontras dan menonjol agar langsung terbaca.
 - Atur hierarki tata letak agar kartu informasi atau teks pop-up tidak menutupi wajah atau badan karakter utama.
 - Pastikan elemen grafik infografis tidak menutupi karakter atau terlalu dekat dengan batas tepi layar.
+- Pastikan ukuran teks penjelas dan rumus memiliki kontras yang tinggi dan ukuran yang terbaca di layar ponsel.
 
 ## Variasi
 - struktur: 'kerangka' dipakai 11/14 reel terakhir
@@ -26,18 +26,20 @@ Prioritas perbaikan: tampilan, hook, alur
 - kategori: 'simulasi' dipakai 10/14 reel terakhir
 - kategori: 'simulasi' 3 reel berturut-turut
 
-## QC dan skor vs views (Spearman, n=50)
+## QC dan skor vs views (Spearman, n=51)
 - lufs: 0.1
 - durasi: -0.02
 - avg_watch: 0.55
 - hook: 0.31
-- pembawaan: 0.42
+- pembawaan: 0.43
 - materi: 0.36
-- tampilan: 0.48
+- tampilan: 0.49
 - kalimat: 0.42
 - alur: 0.43
 
 ## Temuan per reel (terbaru dulu)
+### 2026-12-28-x4 bunga_lps [sinema3d] hook:5 pembawaan:5 materi:5 tampilan:4 kalimat:5 alur:5
+- tampilan: Teks pada frame terakhir tampak sedikit mepet dengan batas bawah sehingga kurang nyaman dibaca.
 ### 2026-12-27-c1 jatuh_80 [sinema3d] hook:5 pembawaan:5 materi:5 tampilan:4 kalimat:5 alur:5
 - tampilan: Badge keterangan di atas bar merah pada frame 7 memiliki kontras sangat rendah (teks abu-abu/putih di atas awan terang) sehingga sulit terbaca dibanding badge hitam di bar hijau.
 ### 2026-12-27-v1 juara_judol [sinema3d] hook:5 pembawaan:5 materi:5 tampilan:4 kalimat:5 alur:5
@@ -141,20 +143,3 @@ Prioritas perbaikan: tampilan, hook, alur
 - kalimat: Di APBN itu mengalokasikan Rp334 triliun.
 - kalimat: Harga batu bara di USD136/ton mempengaruhi energi.
 - kalimat: Setuju tidak dengan anggaran ini, tulis di komen.
-### 2026-12-22-a harga_wajar [clay] hook:2 pembawaan:3 materi:3 tampilan:2 kalimat:3 alur:3
-- hook: Kalimat pembuka 'Rp3.300. Itu harga saham RATU.' hanya menyebut angka datar di atas visual rumah clay generik tanpa konflik atau pertanyaan yang menahan jempol di 3 detik pertama.
-- hook: Taruhan bagi penonton baru disinggung di akhir adegan 6 ('Guncangan di anak usaha bisa menggoyang induknya'), terlalu lambat untuk membangun rasa penasaran awal.
-- pembawaan: Nada suara 'hangat' dan visual rumah clay yang imut bertabrakan dengan musik latar 'tegang' serta topik valuasi bisnis migas.
-- pembawaan: Durasi 90,11 detik terasa bertele-tele karena pengulangan pembacaan daftar angka yang sama untuk dua emiten.
-- materi: Adegan 6 dan 7 jatuh ke nasihat normatif ('Pantau arus kas operasional', 'Coba bandingkan kas masuk') alih-alih membedah mekanisme konkret kenapa kas RATU hanya 0,3 kali laba.
-- materi: Konten lebih banyak membacakan daftar metrik valuasi secara berurutan tanpa menjelaskan secara tajam fakta berlawanan intuisi antara harga pasar dan arus kasnya.
-- tampilan: Pada frame 5, kartu 'KONDISI RATU' dan 'RAJA, DATA 21 DES 2026' saling tumpang tindih sehingga teks bertumpuk dan sulit dibaca.
-- tampilan: Subteks di dalam kartu (seperti 'sekitar biasanya, 1,42 kali laba normal' pada frame 4 dan 7) terlalu kecil dengan kontras rendah, sementara frame 1, 2, 8, dan 9 hanya menampilkan desa clay tanpa penunjang informasi.
-- kalimat: Adegan 2-5 terlalu padat angka dan istilah tanpa konteks singkat (seperti 'laba normalnya' dan 'pasar menilai 5 tahun ke belakang'), ditambah rujukan kabur seperti 'bagian ini' dan 'Cara ini'.
-- kalimat: Analogi melompat dari 'warung induk' (adegan 1) ke 'kontrakan premium' (adegan 2), serta terdapat frasa mubazir 'ilusi keuntungan semu' di adegan 7.
-- alur: Alur terasa seperti membacakan dua kartu data terpisah (RATU lalu RAJA) dengan pola metrik berulang, bukan bergerak dari taruhan menuju puncak jawaban.
-- alur: Narasi tidak sepenuhnya sinkron dengan layar: kartu 'KONDISI RAJA' di frame 7 menampilkan poin 'Kemampuan bayar utang', tetapi poin tersebut tidak pernah disebut dalam suara.
-- kalimat: Rata-rata pasar menilai 5 tahun ke belakang Rp11.143.
-- kalimat: Nah, bagian ini penting karena keduanya saling terkait.
-- kalimat: Cara ini melindungimu dari ilusi keuntungan semu.
-- CACAT TAMPILAN BERAT
