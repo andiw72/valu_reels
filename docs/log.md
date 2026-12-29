@@ -771,3 +771,4 @@ Data `data/diagnosa.md` (16 Des 21:57 WIB) + `data/riwayat.jsonl`:
 - `data/mode.json` = lama. Eksperimen 3 reel (Selasa, Kamis, Sabtu) dihentikan. Antrean x4 dan x5 dipakai bersama lewat `detak.ANTREAN`.
 - Reel c1 (jatuh_80) tayang 28 Des 19:00 WIB, tetapi run mati di batas 20 menit (pasang ffmpeg 18 menit) sebelum mencatat riwayat, komentar arahan, dan TikTok. Riwayat dilengkapi.
 - Perbaikan: batas run 40 menit, ffmpeg dibatasi 5 menit, terbit yang mati diulang, dan caption yang sudah tayang tidak diposting dua kali (`ig.sudah_tayang`).
+- 12:49 WIB: juri naskah dinyalakan lagi di aturan 2 per hari sebagai perbaikan (revisi sampai 3 kali), bukan penghalang; tidak lulus = calon nilai tertinggi dipakai (`meja.pilih(wajib=True)`).

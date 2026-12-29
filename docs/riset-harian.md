@@ -120,7 +120,7 @@ Uji sebelum push: `uji-reel` dengan `suara=uji`, kejelasan minimal 8/10, QA tanp
 3. Topik baru yang memakai `nyata`: jalankan workflow `pilih-gambar`, lihat gambarnya, lalu kunci nomor Pixabay-nya lewat `pasti`.
 
 ## Aturan boom: tugas utama riset harian adalah satu naskah yang kuat (pemilik 27 Des 2026)
-1. Bila `data/mode.json` = boom: tiap run menulis SATU topik tulisan tangan di `daging.py` (`penjelasan` + `naskah_tetap`), bukan beberapa yang setengah jadi. Mulai dari
+1. Di kedua aturan (boom dan lama): tiap run menulis SATU topik tulisan tangan di `daging.py` (`penjelasan` + `naskah_tetap`), bukan beberapa yang setengah jadi. Mulai dari
    situasi yang dikenal semua orang, satu temuan yang belum diketahui, sebabnya, dan orang yang akan dikirimi.
 2. Jalankan workflow `uji-naskah`. Belum lulus ruang naskah = perbaiki sesuai catatan juri sampai lulus; jangan menurunkan ambang supaya lulus.
 3. Masukkan ke `detak.ANTREAN` hanya setelah lulus. Stok yang sehat: 3 sampai 4 topik lulus di depan.

@@ -312,8 +312,14 @@ def main():
     if boom:  # naskah dibereskan di sini, sebelum suara dan render; tidak lulus = tidak diproduksi
         import meja
         nk = meja.pilih(bahan, gaya, belajar.playbook(), seed, rev)
-    else:
-        nk = naskah.tulis(bahan, gaya, "\n".join(x for x in (belajar.playbook(), audit.pelajaran()) if x))
+    else:  # 2 reel per hari: juri menilai dan meminta revisi, tetapi slot tidak pernah dikosongkan (pemilik 29 Des 2026 12:49)
+        import meja
+        cat = "\n".join(x for x in (belajar.playbook(), audit.pelajaran()) if x)
+        try:
+            nk = meja.pilih(bahan, gaya, cat, seed, wajib=True)
+        except Exception as e:  # noqa: BLE001  juri tidak tersedia (kuota atau model sibuk): penulis biasa dengan pemeriksaan bakunya
+            print("[meja] lewati juri:", str(e)[:200], flush=True)
+            nk = naskah.tulis(bahan, gaya, cat)
     tahap("naskah")
     if nama in ("harga_wajar", "bedah_kilat"):  # penutup 3-5 dtk ke aplikasi/web (pemilik 12 Des 2026 21:08); kalimat tetap, bukan Gemini
         nk["adegan"].append(["Mau cek harga wajar saham lain **sendiri**? Buka **valu.id**, link ada di komentar."])

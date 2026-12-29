@@ -109,8 +109,8 @@ def _arena(seed):
     return f
 
 
-def pilih(bahan, gaya, playbook, seed, revisi=None):
-    """Naskah terbaik yang lulus; Tolak bila tidak ada. Harga wajar memakai struktur tetap: hanya satu calon, lalu revisi."""
+def pilih(bahan, gaya, playbook, seed, revisi=None, wajib=False):
+    """Naskah terbaik yang lulus; Tolak bila tidak ada, kecuali `wajib` (2 reel per hari, pemilik 29 Des 2026): calon dengan nilai tertinggi tetap dipakai. Harga wajar memakai struktur tetap: hanya satu calon, lalu revisi."""
     import adu
     import naskah
     ar = _arena(seed); tangan = bool(bahan.get("naskah_tetap")) and not revisi; tetap = bahan["topik"] in ("harga_wajar", "bedah_kilat"); C = []
@@ -136,11 +136,13 @@ def pilih(bahan, gaya, playbook, seed, revisi=None):
             print(f"[meja] revisi {putaran} gagal:", str(e)[:200], flush=True); continue
         hb = nilai(baru["adegan"], arena=ar); C.append((hb, baru)); _cetak(f"revisi {putaran}", hb, baru)
     L = [x for x in C if x[0]["lulus"]]
+    if not L and wajib and C:
+        L = C; print("[meja] tidak ada yang lulus: dipakai calon dengan nilai tertinggi supaya slot tetap terisi", flush=True)
     if not L:
         h = max((x[0] for x in C), key=lambda x: x["nilai"], default=None)
         raise Tolak(f"naskah {bahan['topik']} belum cukup kuat ({h['nilai'] if h else 0}): " + "; ".join((h or {}).get("catatan", [])[:3]))
     h, nk = max(L, key=lambda x: x[0]["nilai"])
-    nk["meja"] = {"nilai": h["nilai"], "calon": len(C), "revisi": putaran, "arena": h["arena"], "kirim_ke": [j["kirim_ke"] for j in h["juri"]], "ceritakan": [j["ceritakan"] for j in h["juri"]]}
+    nk["meja"] = {"nilai": h["nilai"], "lulus": bool(h["lulus"]), "calon": len(C), "revisi": putaran, "arena": h["arena"], "kirim_ke": [j["kirim_ke"] for j in h["juri"]], "ceritakan": [j["ceritakan"] for j in h["juri"]]}
     return nk
 
 
