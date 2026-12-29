@@ -1,4 +1,4 @@
-# Diagnosa views (2026-12-30 00:43 WIB)
+# Diagnosa views (2026-12-30 00:54 WIB)
 
 Pembanding = reel lain pada umur yang sama. Turun = views < 60% median pembanding.
 
@@ -31,25 +31,25 @@ Pembanding = reel lain pada umur yang sama. Turun = views < 60% median pembandin
 | 2026-12-18-d7 | trading_ai | 49 | 95 | 1441 (31) | 54% | 18% | 0.6% | TURUN |
 | 2026-12-20-d1 | pinjol_setahun | 22 | 205 | 1178 (38) | 45% | 40% | 0.0% | TURUN |
 | 2026-12-20-d2 | volatility_drag | 221 | 2074 | 1521 (12) | 47% | 40% | 0.4% | normal |
-| 2026-12-20-d3 | pajak_dividen | 222 | 48452 | 1521 (12) | 44% | 64% | 3.2% | normal |
-| 2026-12-20-r7 | rupiah_2027 | 222 | 1365 | 1574 (12) | 44% | 37% | 0.0% | normal |
+| 2026-12-20-d3 | pajak_dividen | 222 | 48470 | 1521 (12) | 44% | 64% | 3.3% | normal |
+| 2026-12-20-r7 | rupiah_2027 | 223 | 1365 | 1574 (12) | 44% | 37% | 0.0% | normal |
 | 2026-12-20-r8 | wapres_lhkpn | 35 | 211 | 1344 (35) | 44% | 34% | 1.3% | TURUN |
 | 2026-12-21-d4 | biaya_kecil | 6 | 369 | 279 (39) | 43% | 28% | 0.3% | normal |
 | 2026-12-21-r10 | berita_makro | 12 | 167 | 678 (41) | 62% | 25% | 0.0% | TURUN |
 | 2026-12-21-r9 | berita_aksi | 10 | 188 | 458 (41) | 47% | 33% | 0.7% | TURUN |
 | 2026-12-22-a | harga_wajar | 54 | 761 | 1444 (31) | 38% | 20% | 0.5% | TURUN |
-| 2026-12-23-a | harga_wajar | 155 | 2064 | 1576 (16) | 43% | 24% | 2.4% | normal |
-| 2026-12-24-a | trading_halt | 126 | 1560 | 1606 (17) | 49% | 45% | 0.3% | normal |
+| 2026-12-23-a | harga_wajar | 156 | 2064 | 1576 (16) | 43% | 24% | 2.4% | normal |
+| 2026-12-24-a | trading_halt | 127 | 1560 | 1606 (17) | 49% | 45% | 0.3% | normal |
 | 2026-12-24-d6c | jebakan_dividen | 90 | 1939 | 1555 (19) | 46% | 33% | 1.0% | normal |
 | 2026-12-24-x1 | investor_rugi | 51 | 298 | 1442 (31) | 47% | 30% | 0.0% | TURUN |
-| 2026-12-25-a | harga_wajar | 109 | 14316 | 1572 (18) | 44% | 40% | 1.6% | normal |
-| 2026-12-26-a | berita_makro | 83 | 1489 | 1593 (19) | 38% | 42% | 0.3% | normal |
+| 2026-12-25-a | harga_wajar | 109 | 14319 | 1572 (18) | 44% | 40% | 1.6% | normal |
+| 2026-12-26-a | berita_makro | 84 | 1489 | 1593 (19) | 38% | 42% | 0.3% | normal |
 | 2026-12-26-x2 | asing_jual | 59 | 2199 | 1425 (31) | 39% | 38% | 0.4% | normal |
 | 2026-12-27-a | gocap_hilang | 59 | 1538 | 1425 (31) | 38% | 40% | 0.2% | normal |
 | 2026-12-27-c1 | jatuh_80 | 30 | 1073 | 1331 (36) | 40% | 24% | 0.4% | normal |
 | 2026-12-27-v1 | juara_judol | 55 | 1425 | 1445 (31) | 38% | 34% | 0.5% | normal |
-| 2026-12-27-x3 | pajak_marketplace | 59 | 1199 | 1451 (31) | 43% | 41% | 1.4% | normal |
-| 2026-12-28-x4 | bunga_lps | 12 | 1407 | 629 (41) | 38% | 36% | 1.4% | normal |
+| 2026-12-27-x3 | pajak_marketplace | 59 | 1199 | 1452 (31) | 43% | 41% | 1.4% | normal |
+| 2026-12-28-x4 | bunga_lps | 12 | 1410 | 727 (40) | 38% | 36% | 1.4% | normal |
 
 ## Akar masalah dan hal baik per reel
 - 2026-12-09-a (harga_wajar): BURUK hook: skip 3 detik 53% vs median 44%; BAIK retensi: ditonton 48% durasi vs median 31%; BAIK nilai: simpan+bagikan 2.5% reach vs median 0.5%
@@ -78,7 +78,7 @@ Pembanding = reel lain pada umur yang sama. Turun = views < 60% median pembandin
 - 2026-12-18-d7 (trading_ai): BURUK hook: skip 3 detik 54% vs median 44%; BURUK retensi: ditonton 19% durasi vs median 33%
 - 2026-12-20-d1 (pinjol_setahun): BURUK nilai: simpan+bagikan 0.0% reach vs median 0.5%; BAIK retensi: ditonton 40% durasi vs median 31%
 - 2026-12-20-d2 (volatility_drag): BAIK retensi: ditonton 40% durasi vs median 31%
-- 2026-12-20-d3 (pajak_dividen): BAIK retensi: ditonton 64% durasi vs median 31%; BAIK nilai: simpan+bagikan 3.2% reach vs median 0.5%
+- 2026-12-20-d3 (pajak_dividen): BAIK retensi: ditonton 64% durasi vs median 31%; BAIK nilai: simpan+bagikan 3.3% reach vs median 0.5%
 - 2026-12-20-r7 (rupiah_2027): BURUK nilai: simpan+bagikan 0.0% reach vs median 0.5%
 - 2026-12-20-r8 (wapres_lhkpn): BURUK distribusi: hook, retensi, dan nilai normal tapi views rendah: topik wapres_lhkpn, jam 19:00, judul/cover; BAIK nilai: simpan+bagikan 1.3% reach vs median 0.5%
 - 2026-12-21-r10 (berita_makro): BURUK hook: skip 3 detik 62% vs median 44%; BURUK nilai: simpan+bagikan 0.0% reach vs median 0.5%
