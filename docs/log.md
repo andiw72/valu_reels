@@ -766,3 +766,8 @@ Data `data/diagnosa.md` (16 Des 21:57 WIB) + `data/riwayat.jsonl`:
   5,7. Juri sangat berubah-ubah untuk naskah yang hampir sama (8,0 lalu 5,7). Naskah dikembalikan ke v2 yang lulus (dac2d37) dan masuk `detak.ANTREAN` x5.
 - Subjenis baru `daging_gaji` (aturan.py: GAJI, ATURAN, PEMBAWAAN, judul 2D "Slip gaji"). Stok antrean lulus: x4 bunga_lps (29 Des), x5 naik_gaji_ter. Masih kurang dari 3.
 - Catatan: varians meja tinggi (selisih 2,3 poin untuk perubahan empat kalimat); patut diukur dengan menilai naskah yang sama 3x sebelum mengubah ambang.
+
+## 29 Des 2026 12:17 WIB — balik ke 2 reel per hari (pemilik)
+- `data/mode.json` = lama. Eksperimen 3 reel (Selasa, Kamis, Sabtu) dihentikan. Antrean x4 dan x5 dipakai bersama lewat `detak.ANTREAN`.
+- Reel c1 (jatuh_80) tayang 28 Des 19:00 WIB, tetapi run mati di batas 20 menit (pasang ffmpeg 18 menit) sebelum mencatat riwayat, komentar arahan, dan TikTok. Riwayat dilengkapi.
+- Perbaikan: batas run 40 menit, ffmpeg dibatasi 5 menit, terbit yang mati diulang, dan caption yang sudah tayang tidak diposting dua kali (`ig.sudah_tayang`).

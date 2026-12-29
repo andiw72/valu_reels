@@ -72,6 +72,17 @@ def akun():
     return _req("GET", "me", {"fields": "user_id,username"})
 
 
+def sudah_tayang(caption, jam=72):
+    """(media_id, permalink, waktu) bila caption yang sama sudah terbit dalam `jam` terakhir. Mencegah reel ganda bila run sebelumnya mati setelah posting."""
+    import datetime as dt
+    rata = lambda t: " ".join((t or "").split())
+    for m in _req("GET", f"{akun()['user_id']}/media", {"fields": "id,caption,permalink,timestamp", "limit": "15"}).get("data", []):
+        t = dt.datetime.strptime(m["timestamp"], "%Y-%m-%dT%H:%M:%S%z")
+        if rata(m.get("caption")) == rata(caption) and dt.datetime.now(dt.timezone.utc) - t <= dt.timedelta(hours=jam):
+            return m["id"], m.get("permalink"), t.isoformat(timespec="seconds")
+    return None
+
+
 def posting_reel(video_url, caption, cover_ms=1200, cover_url=None):
     """Buat container REELS, tunggu FINISHED (maks 10 menit), terbitkan. Kembalikan (media_id, permalink)."""
     me = akun(); uid = me["user_id"]

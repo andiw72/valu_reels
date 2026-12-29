@@ -114,8 +114,9 @@ def main(od):
     print("rilis:", rec["rilis"])
     if tayang:
         url, cover = url_media(od, meta)
-        mid, link = ig.posting_reel(url, open(os.path.join(od, "caption.txt")).read().strip(), cover_url=cover)
-        rec.update(media_id=mid, permalink=link, terbit=dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"), status="terbit")
+        cap = open(os.path.join(od, "caption.txt")).read().strip(); ada = ig.sudah_tayang(cap)
+        mid, link = ada[:2] if ada else ig.posting_reel(url, cap, cover_url=cover)
+        rec.update(media_id=mid, permalink=link, terbit=ada[2] if ada else dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"), status="terbit")
         print("terbit di Instagram:", link)
         try:  # komentar arahan cek mandiri (pemilik 12 Des 2026 21:08); link hanya di komentar, bukan caption
             saham = meta.get("topik_dasar") in ("harga_wajar", "bedah_kilat") or meta.get("kode") or meta.get("kode_list")

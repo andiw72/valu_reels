@@ -180,6 +180,10 @@ def _riwayat_ids():
 def sudah_jalan(wf, sejak, inputs=None):
     runs = json.loads(gh(f"repos/{REPO}/actions/workflows/{wf}/runs?per_page=20"))["workflow_runs"]
     baru = [r for r in runs if dt.datetime.fromisoformat(r["created_at"].replace("Z", "+00:00")) >= sejak - dt.timedelta(minutes=2)]
+    if wf == "terbit-rilis.yml" and inputs:  # run yang mati sebelum mencatat hasil diulang (28 Des 2026), paling banyak 3 kali
+        if any(r.get("id") == inputs["id"] and str(r.get("status", "")).startswith("terbit") for r in _riwayat()) or any(r["status"] != "completed" for r in runs):
+            return True
+        return len(baru) >= 3
     if wf != "produksi.yml":
         return bool(baru)
     # produksi per slot: selesai bila id slot sudah ada di riwayat. Bila belum: tunggu run yang masih jalan,

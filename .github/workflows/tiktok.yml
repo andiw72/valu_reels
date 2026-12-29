@@ -15,7 +15,7 @@ concurrency:
 jobs:
   tiktok:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 40
     env:
       TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
       TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
@@ -26,7 +26,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - name: Pasang ffmpeg (cover TikTok)
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+        run: command -v ffmpeg > /dev/null || timeout 300 sudo sh -c "apt-get update -qq && apt-get install -y -qq ffmpeg > /dev/null" || echo "ffmpeg tidak terpasang, lanjut tanpa cover TikTok"
       - name: Unduh rilis
         run: mkdir -p "out/${{ inputs.id }}" && gh release download "reel-${{ inputs.id }}" -D "out/${{ inputs.id }}" -R "$GITHUB_REPOSITORY" --clobber
       - name: Posting TikTok

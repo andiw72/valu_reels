@@ -32,6 +32,7 @@ Claude dipakai manual untuk mengembangkan visual, audio, template, dan topik (ke
   bersumber, benda memperagakan sebab) dan JEDA wujudnya (alur, pembuka, adegan utama). Jangan menaikkan frekuensi atau bobot karena pujian.
   Penjaganya kode, bukan ingatan: `pipeline/segar.py` memilih alur dan bentuk yang paling lama tidak dipakai, melarang adegan khusus dipakai cerita lain,
   dan melaporkan kejenuhan ke `data/segar.md`.
+- ATURAN SEKARANG = LAMA (pemilik 29 Des 2026 12:17: "balikin ke 2 per hari"): dua reel per hari, setiap hari, tanpa hari 3 reel. Aturan boom di bawah hanya berlaku bila `data/mode.json` = boom.
 - ATURAN BOOM (pemilik 27 Des 2026 19:09), mengalahkan butir jadwal dan belajar yang lebih lama: satu reel per hari; naskah harus lulus `pipeline/meja.py` SEBELUM suara dan
   render, tidak lulus = tidak diproduksi, tidak ada yang lulus = hari itu kosong. Patokan naskah dari akun lain (`pipeline/patokan.py`), bukan dari performa reel
   valu.id. Tampilan, variasi, dan suara dipertahankan seperti sekarang. Bila pemilik berkata "balikin": jalankan workflow `mode` dengan `aturan=lama`

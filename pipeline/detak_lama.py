@@ -29,36 +29,8 @@ EKSTRA = [("2026-12-11", 15, 10, "c", "harga_waktu"),
 # Antrean pemilik (12 Des 2026 20:15), berurutan, semua standar sinematik + suara Orus. Diproduksi satu per satu tanpa posting
 # kapan pun kuota ada (malam pun boleh), lalu diterbitkan berurutan di jam tayang dengan jarak minimal 2,5 jam. Selama antrean belum
 # habis, slot rutin a/b tidak dipicu. Setelah semua terbit, jadwal rutin berjalan lagi.
-ANTREAN = [
-    # 16 Des 2026 23:13 (pemilik): standar clay + tokoh clay, tanpa label teks. r1 dana_darurat (terbit 17 Des).
-    # 17 Des 2026 16:44 (pemilik): konten terlalu normatif. Draf repost topik pemula r2-r5 (andai_nabung, rapikan_2027, mulai_umur, inflasi)
-    # DIBATALKAN, diganti topik "daging" (pipeline/daging.py) berselang-seling dengan repost berita r6-r10 (diproduksi dengan prompt baru).
-    ("r1", "dana_darurat", {}),
-    ("d7", "trading_ai", {}),  # permintaan pemilik 17 Des 2026 16:55: kenyataan trading pakai AI
-    ("d5", "desember_ihsg", {}),  # sebelum Desember berakhir
-    ("r6", "simpanan_timpang", {}),
-    ("r7", "rupiah_2027", {}),
-    ("d3", "pajak_dividen", {}),  # sebelum batas investasi dividen 31 Maret
-    ("r8", "wapres_lhkpn", {}),
-    ("d2", "volatility_drag", {}),
-    ("d1", "pinjol_setahun", {"visual": "dunia"}),  # 20 Des 18:10: draf kertas 50 dtk diganti dunia gerak tumpuk
-    ("r9", "berita_aksi", {}),
-    ("d4", "biaya_kecil", {}),
-    ("r10", "berita_makro", {"berita_link": "https://www.cnbcindonesia.com/news/20261211164840-4-793403/sudah-terserap-98-anggaran-subsidi-bbm-bisa-bengkak-ke-rp800-t"}),
-    # 23 Des 2026 malam: draf d6 dan d8 ditarik (naskah lama sulit dipahami, keluhan pemilik), dibuat ulang dengan penulis berkerangka
-    # 24 Des 2026: d6b dan d8b (latar polos) ditarik juga, dibuat ulang dengan panggung 2D
-    # d8b: suara dan naskah baru, gambar dirender ulang ke panggung 2D. d6b tidak ditayangkan: satu kalimatnya mencampur cum-ex dengan perkiraan laba.
-    ("d8b", "pajak_jual_rugi", {"visual": "sinema3d"}),
-    # 24 Des 2026 13:39: contoh rata_rata_semu boleh tayang tetapi idenya diganti; rata_rata_semu keluar rotasi
-    ("x1", "investor_rugi", {"visual": "sinema3d"}),
-    ("d6c", "jebakan_dividen", {}),
-    # riset harian 25 Des 2026: aturan ARB 2027 resmi 23 Des (Kep-00186/BEI/12-2026), tayang sebelum berlaku 1 Januari 2027
-    ("a1", "ara_arb_2027", {"visual": "sinema3d"}),
-    # riset harian 26 Des 2026: net sell asing 2026 dari sisi pembeli (data s.d. 11 Des 2026), tayang sebelum tutup tahun
-    ("x2", "asing_jual", {"visual": "sinema3d"}),
-    # riset harian 27 Des 2026: surat pernyataan omzet marketplace wajib dikirim lagi tiap awal tahun pajak (PMK 37/2025 Pasal 6 ayat 5a), tayang sebelum Januari
-    ("x3", "pajak_marketplace", {"visual": "sinema3d"}),
-]
+import detak as _d  # noqa: E402
+ANTREAN = _d.ANTREAN  # satu daftar antrean untuk kedua aturan (29 Des 2026)
 ANTREAN_PER_HARI = 1
 # draf untuk direvisi pemilik (tidak diposting): workflow uji-reel suara Gemini, hasil di prerelease uji-*
 UJI = [("2026-12-13", 15, 30, {"topik": "berita_makro", "suara": "asli", "voxel": "0",
@@ -70,8 +42,7 @@ UJI = [("2026-12-13", 15, 30, {"topik": "berita_makro", "suara": "asli", "voxel"
 PRIORITAS = {"2026-12-12": ["c", "e", "k", "l"]}  # slot rutin menunggu reel prioritas hari itu
 # terbitkan reel yang sudah diproduksi tanpa posting: (tanggal, jam, menit, id reel)
 # 2026-12-12-e (Wapres) TIDAK diterbitkan: suaranya Chirp, pemilik 12 Des 17:56 hanya mau suara Gemini.
-TERBIT = [("2026-12-28", 18, 40, "2026-12-27-c1"),   # permintaan pemilik 27 Des 2026 23:20: posting contoh jatuh_80 (reel kedua hari itu)
-          ("2026-12-20", 18, 15, "2026-12-17-r1")]  # repost r1 versi render ulang; ikut mode GAS 20 Des
+TERBIT = _d.TERBIT
 # 2026-12-12-l (SIMP suara Chirp) TIDAK diterbitkan: pemilik 20:09 hanya mau suara Orus
 
 
@@ -129,7 +100,8 @@ MAKS_HARI = 2  # maksimal posting per hari WIB (diagnosa 16 Des 2026: 14 Des ter
 # bercampur topik, jadi diuji terkendali: hari Selasa/Kamis/Sabtu 21 Des 2026-3 Jan 2027 boleh 3 reel (slot c 15:17), hari lain tetap 2.
 # Evaluasi 4 Jan 2027 (riset harian): bandingkan median views per reel dan total views per hari antara hari 3 dan hari 2;
 # pertahankan bila median per reel tidak turun > 20% dan total per hari naik, kalau tidak kembalikan ke 2.
-UJI_FREKUENSI = (dt.date(2026, 12, 21), dt.date(2027, 1, 3), {1, 3, 5})
+# DIHENTIKAN 29 Des 2026 12:17 (pemilik: "balikin ke 2 per hari"): semua hari maksimal 2.
+UJI_FREKUENSI = (dt.date(2026, 12, 21), dt.date(2026, 12, 28), {1, 3, 5})
 
 
 def uji_frekuensi(hari):
@@ -194,6 +166,10 @@ def _riwayat_ids():
 def sudah_jalan(wf, sejak, inputs=None):
     runs = json.loads(gh(f"repos/{REPO}/actions/workflows/{wf}/runs?per_page=20"))["workflow_runs"]
     baru = [r for r in runs if dt.datetime.fromisoformat(r["created_at"].replace("Z", "+00:00")) >= sejak - dt.timedelta(minutes=2)]
+    if wf == "terbit-rilis.yml" and inputs:  # run yang mati sebelum mencatat hasil diulang (28 Des 2026), paling banyak 3 kali
+        if any(r.get("id") == inputs["id"] and str(r.get("status", "")).startswith("terbit") for r in _riwayat()) or any(r["status"] != "completed" for r in runs):
+            return True
+        return len(baru) >= 3
     if wf != "produksi.yml":
         return bool(baru)
     # produksi per slot: selesai bila id slot sudah ada di riwayat. Bila belum: tunggu run yang masih jalan,
