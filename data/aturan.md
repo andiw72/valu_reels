@@ -8,7 +8,7 @@ Reel dinilai: 40, median views akun 1241.
 - bedah_tunggal: tidak ada data baru (n 9), maks kalimat None
 - daging_aturan: tidak ada data baru (n 2), maks kalimat 12
 - daging_data_pasar: tidak ada data baru (n 1), maks kalimat 12
-- daging_matematika: n 4, views median 1402, ditonton 34%, durasi 57.7 dtk, maks kalimat 12 -> 11 (reel ramai lebih pendek (46 vs 58 dtk); terbaik asing_jual 2184 views pada 59 dtk.)
+- daging_matematika: tidak ada data baru (n 4), maks kalimat 11
 - daging_pajak: tidak ada data baru (n 2), maks kalimat 11
 - instrumen_volatil: tidak ada data baru (n 1), maks kalimat 11
 - kenyataan_pahit: tidak ada data baru (n 1), maks kalimat 13
