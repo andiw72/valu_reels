@@ -1,4 +1,4 @@
-# Diagnosa views (2026-12-29 15:53 WIB)
+# Diagnosa views (2026-12-29 18:53 WIB)
 
 Pembanding = reel lain pada umur yang sama. Turun = views < 60% median pembanding.
 
@@ -22,78 +22,78 @@ Pembanding = reel lain pada umur yang sama. Turun = views < 60% median pembandin
 | 2026-12-14-q7 | rupiah_2027 | 49 | 166 | 1441 (31) | 74% | 11% | 0.0% | TURUN |
 | 2026-12-14-q8 | berita_makro | 39 | 97 | 1384 (34) | 75% | 9% | 0.0% | TURUN |
 | 2026-12-15-a | berita_aksi | 34 | 208 | 1382 (34) | 49% | 22% | 1.2% | TURUN |
-| 2026-12-15-b | mulai_umur | 26 | 122 | 1277 (37) | 69% | 46% | 0.0% | TURUN |
-| 2026-12-16-a | harga_wajar | 316 | 1159 | 1651 (8) | 49% | 30% | 1.9% | normal |
+| 2026-12-15-b | mulai_umur | 26 | 122 | 1268 (38) | 69% | 46% | 0.0% | TURUN |
+| 2026-12-16-a | harga_wajar | 319 | 1159 | 1653 (8) | 49% | 30% | 1.9% | normal |
 | 2026-12-17-a | inst_crypto | 67 | 190 | 1507 (24) | 44% | 28% | 1.3% | TURUN |
 | 2026-12-17-r1 | dana_darurat | 10 | 217 | 416 (40) | 29% | 44% | 1.1% | TURUN |
-| 2026-12-17-r6 | simpanan_timpang | 225 | 1314 | 1575 (12) | 35% | 45% | 0.3% | normal |
-| 2026-12-18-d5 | desember_ihsg | 59 | 512 | 1470 (30) | 42% | 34% | 0.0% | TURUN |
+| 2026-12-17-r6 | simpanan_timpang | 228 | 1314 | 1578 (12) | 35% | 45% | 0.3% | normal |
+| 2026-12-18-d5 | desember_ihsg | 59 | 512 | 1452 (31) | 42% | 34% | 0.0% | TURUN |
 | 2026-12-18-d7 | trading_ai | 49 | 95 | 1441 (31) | 54% | 18% | 0.6% | TURUN |
 | 2026-12-20-d1 | pinjol_setahun | 22 | 205 | 1178 (38) | 45% | 40% | 0.0% | TURUN |
-| 2026-12-20-d2 | volatility_drag | 212 | 2071 | 1518 (13) | 47% | 40% | 0.4% | normal |
-| 2026-12-20-d3 | pajak_dividen | 213 | 47885 | 1519 (13) | 44% | 64% | 3.2% | normal |
-| 2026-12-20-r7 | rupiah_2027 | 214 | 1365 | 1625 (13) | 44% | 37% | 0.0% | normal |
+| 2026-12-20-d2 | volatility_drag | 215 | 2071 | 1519 (13) | 47% | 40% | 0.4% | normal |
+| 2026-12-20-d3 | pajak_dividen | 216 | 48059 | 1519 (12) | 44% | 64% | 3.2% | normal |
+| 2026-12-20-r7 | rupiah_2027 | 216 | 1365 | 1573 (12) | 44% | 37% | 0.0% | normal |
 | 2026-12-20-r8 | wapres_lhkpn | 35 | 211 | 1383 (34) | 44% | 34% | 1.3% | TURUN |
-| 2026-12-21-d4 | biaya_kecil | 6 | 369 | 278 (38) | 43% | 28% | 0.3% | normal |
+| 2026-12-21-d4 | biaya_kecil | 6 | 369 | 279 (39) | 43% | 28% | 0.3% | normal |
 | 2026-12-21-r10 | berita_makro | 12 | 167 | 634 (40) | 62% | 25% | 0.0% | TURUN |
 | 2026-12-21-r9 | berita_aksi | 10 | 188 | 414 (40) | 47% | 33% | 0.7% | TURUN |
 | 2026-12-22-a | harga_wajar | 54 | 761 | 1444 (31) | 38% | 20% | 0.5% | TURUN |
-| 2026-12-23-a | harga_wajar | 147 | 2059 | 1575 (16) | 43% | 24% | 2.4% | normal |
-| 2026-12-24-a | trading_halt | 118 | 1560 | 1587 (17) | 49% | 45% | 0.3% | normal |
-| 2026-12-24-d6c | jebakan_dividen | 81 | 1934 | 1544 (20) | 46% | 33% | 1.0% | normal |
+| 2026-12-23-a | harga_wajar | 150 | 2059 | 1575 (16) | 43% | 24% | 2.4% | normal |
+| 2026-12-24-a | trading_halt | 121 | 1560 | 1602 (17) | 49% | 45% | 0.3% | normal |
+| 2026-12-24-d6c | jebakan_dividen | 84 | 1937 | 1555 (19) | 46% | 33% | 1.0% | normal |
 | 2026-12-24-x1 | investor_rugi | 51 | 298 | 1442 (31) | 47% | 30% | 0.0% | TURUN |
-| 2026-12-25-a | harga_wajar | 100 | 14199 | 1581 (18) | 44% | 40% | 1.7% | normal |
-| 2026-12-26-a | berita_makro | 75 | 1489 | 1555 (21) | 38% | 42% | 0.3% | normal |
-| 2026-12-26-x2 | asing_jual | 50 | 2187 | 1423 (31) | 39% | 38% | 0.4% | normal |
-| 2026-12-27-a | gocap_hilang | 50 | 1535 | 1423 (31) | 38% | 41% | 0.2% | normal |
-| 2026-12-27-c1 | jatuh_80 | 21 | 950 | 1143 (38) | 40% | 24% | 0.5% | normal |
-| 2026-12-27-v1 | juara_judol | 46 | 1423 | 1394 (32) | 38% | 35% | 0.4% | normal |
-| 2026-12-27-x3 | pajak_marketplace | 50 | 1197 | 1442 (31) | 43% | 41% | 1.4% | normal |
-| 2026-12-28-x4 | bunga_lps | 3 | 618 | 209 (40) | 38% | 35% | 1.0% | normal |
+| 2026-12-25-a | harga_wajar | 103 | 14212 | 1584 (18) | 44% | 40% | 1.7% | normal |
+| 2026-12-26-a | berita_makro | 78 | 1489 | 1555 (21) | 38% | 42% | 0.3% | normal |
+| 2026-12-26-x2 | asing_jual | 53 | 2189 | 1424 (31) | 39% | 38% | 0.4% | normal |
+| 2026-12-27-a | gocap_hilang | 53 | 1535 | 1424 (31) | 38% | 41% | 0.2% | normal |
+| 2026-12-27-c1 | jatuh_80 | 24 | 1057 | 1221 (38) | 40% | 24% | 0.4% | normal |
+| 2026-12-27-v1 | juara_judol | 49 | 1424 | 1441 (31) | 38% | 35% | 0.4% | normal |
+| 2026-12-27-x3 | pajak_marketplace | 53 | 1198 | 1443 (31) | 43% | 41% | 1.4% | normal |
+| 2026-12-28-x4 | bunga_lps | 6 | 974 | 324 (39) | 36% | 36% | 1.1% | normal |
 
 ## Akar masalah dan hal baik per reel
-- 2026-12-09-a (harga_wajar): BURUK hook: skip 3 detik 53% vs median 44%; BAIK retensi: ditonton 48% durasi vs median 31%; BAIK nilai: simpan+bagikan 2.5% reach vs median 0.5%
-- 2026-12-09-manual-1 (target_tabungan): BAIK nilai: simpan+bagikan 1.6% reach vs median 0.5%
-- 2026-12-09-manual-3 (checklist): BURUK hook: skip 3 detik 55% vs median 44%; BURUK retensi: ditonton 22% durasi vs median 33%; BAIK nilai: simpan+bagikan 2.2% reach vs median 0.5%
-- 2026-12-10-a (anggaran_503020): BAIK nilai: simpan+bagikan 2.3% reach vs median 0.5%
-- 2026-12-11-a (harga_wajar): BAIK nilai: simpan+bagikan 2.1% reach vs median 0.5%
-- 2026-12-11-b (tren): BURUK retensi: ditonton 19% durasi vs median 33%; BAIK nilai: simpan+bagikan 1.0% reach vs median 0.5%
+- 2026-12-09-a (harga_wajar): BURUK hook: skip 3 detik 53% vs median 44%; BAIK retensi: ditonton 48% durasi vs median 31%; BAIK nilai: simpan+bagikan 2.5% reach vs median 0.4%
+- 2026-12-09-manual-1 (target_tabungan): BAIK nilai: simpan+bagikan 1.6% reach vs median 0.4%
+- 2026-12-09-manual-3 (checklist): BURUK hook: skip 3 detik 55% vs median 44%; BURUK retensi: ditonton 22% durasi vs median 33%; BAIK nilai: simpan+bagikan 2.2% reach vs median 0.4%
+- 2026-12-10-a (anggaran_503020): BAIK nilai: simpan+bagikan 2.3% reach vs median 0.4%
+- 2026-12-11-a (harga_wajar): BAIK nilai: simpan+bagikan 2.1% reach vs median 0.4%
+- 2026-12-11-b (tren): BURUK retensi: ditonton 19% durasi vs median 33%; BAIK nilai: simpan+bagikan 1.0% reach vs median 0.4%
 - 2026-12-11-c (harga_waktu): BURUK retensi: ditonton 18% durasi vs median 33%; BURUK nilai: simpan+bagikan 0.0% reach vs median 0.5%
-- 2026-12-11-d (anggaran_503020): BAIK hook: skip 3 detik 36% vs median 45%; BAIK nilai: simpan+bagikan 0.7% reach vs median 0.5%
+- 2026-12-11-d (anggaran_503020): BAIK hook: skip 3 detik 36% vs median 45%; BAIK nilai: simpan+bagikan 0.7% reach vs median 0.4%
 - 2026-12-12-a (checklist): BURUK nilai: simpan+bagikan 0.0% reach vs median 0.5%
-- 2026-12-13-q1d (harga_wajar): BAIK nilai: simpan+bagikan 0.9% reach vs median 0.5%
-- 2026-12-14-a (harga_wajar): BAIK nilai: simpan+bagikan 1.6% reach vs median 0.5%
-- 2026-12-14-q2 (andai_nabung): BURUK hook: skip 3 detik 58% vs median 44%; BAIK nilai: simpan+bagikan 1.9% reach vs median 0.5%
-- 2026-12-14-q3 (harga_wajar): BURUK hook: skip 3 detik 55% vs median 44%; BURUK retensi: ditonton 24% durasi vs median 33%; BAIK nilai: simpan+bagikan 1.3% reach vs median 0.5%
+- 2026-12-13-q1d (harga_wajar): BAIK nilai: simpan+bagikan 0.9% reach vs median 0.4%
+- 2026-12-14-a (harga_wajar): BAIK nilai: simpan+bagikan 1.6% reach vs median 0.4%
+- 2026-12-14-q2 (andai_nabung): BURUK hook: skip 3 detik 58% vs median 44%; BAIK nilai: simpan+bagikan 1.9% reach vs median 0.4%
+- 2026-12-14-q3 (harga_wajar): BURUK hook: skip 3 detik 55% vs median 44%; BURUK retensi: ditonton 24% durasi vs median 33%; BAIK nilai: simpan+bagikan 1.3% reach vs median 0.4%
 - 2026-12-14-q5 (rapikan_2027): BURUK hook: skip 3 detik 75% vs median 44%; BURUK retensi: ditonton 13% durasi vs median 33%; BURUK nilai: simpan+bagikan 0.0% reach vs median 0.5%
 - 2026-12-14-q7 (rupiah_2027): BURUK hook: skip 3 detik 74% vs median 44%; BURUK retensi: ditonton 11% durasi vs median 33%; BURUK nilai: simpan+bagikan 0.0% reach vs median 0.5%
 - 2026-12-14-q8 (berita_makro): BURUK hook: skip 3 detik 75% vs median 44%; BURUK retensi: ditonton 9% durasi vs median 33%; BURUK nilai: simpan+bagikan 0.0% reach vs median 0.5%
-- 2026-12-15-a (berita_aksi): BURUK retensi: ditonton 22% durasi vs median 33%; BAIK nilai: simpan+bagikan 1.2% reach vs median 0.5%
+- 2026-12-15-a (berita_aksi): BURUK retensi: ditonton 22% durasi vs median 33%; BAIK nilai: simpan+bagikan 1.2% reach vs median 0.4%
 - 2026-12-15-b (mulai_umur): BURUK hook: skip 3 detik 69% vs median 44%; BURUK nilai: simpan+bagikan 0.0% reach vs median 0.5%; BAIK retensi: ditonton 46% durasi vs median 31%
-- 2026-12-16-a (harga_wajar): BAIK nilai: simpan+bagikan 1.9% reach vs median 0.5%
-- 2026-12-17-a (inst_crypto): BURUK distribusi: hook, retensi, dan nilai normal tapi views rendah: topik inst_crypto, jam 15:00, judul/cover; BAIK nilai: simpan+bagikan 1.3% reach vs median 0.5%
-- 2026-12-17-r1 (dana_darurat): BURUK distribusi: hook, retensi, dan nilai normal tapi views rendah: topik dana_darurat, jam 7:00, judul/cover; BAIK hook: skip 3 detik 29% vs median 45%; BAIK retensi: ditonton 44% durasi vs median 31%; BAIK nilai: simpan+bagikan 1.1% reach vs median 0.5%
+- 2026-12-16-a (harga_wajar): BAIK nilai: simpan+bagikan 1.9% reach vs median 0.4%
+- 2026-12-17-a (inst_crypto): BURUK distribusi: hook, retensi, dan nilai normal tapi views rendah: topik inst_crypto, jam 15:00, judul/cover; BAIK nilai: simpan+bagikan 1.3% reach vs median 0.4%
+- 2026-12-17-r1 (dana_darurat): BURUK distribusi: hook, retensi, dan nilai normal tapi views rendah: topik dana_darurat, jam 7:00, judul/cover; BAIK hook: skip 3 detik 29% vs median 45%; BAIK retensi: ditonton 44% durasi vs median 31%; BAIK nilai: simpan+bagikan 1.1% reach vs median 0.4%
 - 2026-12-17-r6 (simpanan_timpang): BAIK hook: skip 3 detik 35% vs median 45%; BAIK retensi: ditonton 45% durasi vs median 31%
 - 2026-12-18-d5 (desember_ihsg): BURUK nilai: simpan+bagikan 0.0% reach vs median 0.5%
 - 2026-12-18-d7 (trading_ai): BURUK hook: skip 3 detik 54% vs median 44%; BURUK retensi: ditonton 19% durasi vs median 33%
 - 2026-12-20-d1 (pinjol_setahun): BURUK nilai: simpan+bagikan 0.0% reach vs median 0.5%; BAIK retensi: ditonton 40% durasi vs median 31%
 - 2026-12-20-d2 (volatility_drag): BAIK retensi: ditonton 40% durasi vs median 31%
-- 2026-12-20-d3 (pajak_dividen): BAIK retensi: ditonton 64% durasi vs median 31%; BAIK nilai: simpan+bagikan 3.2% reach vs median 0.5%
+- 2026-12-20-d3 (pajak_dividen): BAIK retensi: ditonton 64% durasi vs median 31%; BAIK nilai: simpan+bagikan 3.2% reach vs median 0.4%
 - 2026-12-20-r7 (rupiah_2027): BURUK nilai: simpan+bagikan 0.0% reach vs median 0.5%
-- 2026-12-20-r8 (wapres_lhkpn): BURUK distribusi: hook, retensi, dan nilai normal tapi views rendah: topik wapres_lhkpn, jam 19:00, judul/cover; BAIK nilai: simpan+bagikan 1.3% reach vs median 0.5%
+- 2026-12-20-r8 (wapres_lhkpn): BURUK distribusi: hook, retensi, dan nilai normal tapi views rendah: topik wapres_lhkpn, jam 19:00, judul/cover; BAIK nilai: simpan+bagikan 1.3% reach vs median 0.4%
 - 2026-12-21-r10 (berita_makro): BURUK hook: skip 3 detik 62% vs median 44%; BURUK nilai: simpan+bagikan 0.0% reach vs median 0.5%
-- 2026-12-21-r9 (berita_aksi): BURUK distribusi: hook, retensi, dan nilai normal tapi views rendah: topik berita_aksi, jam 8:00, judul/cover; BAIK nilai: simpan+bagikan 0.7% reach vs median 0.5%
+- 2026-12-21-r9 (berita_aksi): BURUK distribusi: hook, retensi, dan nilai normal tapi views rendah: topik berita_aksi, jam 8:00, judul/cover; BAIK nilai: simpan+bagikan 0.7% reach vs median 0.4%
 - 2026-12-22-a (harga_wajar): BURUK retensi: ditonton 20% durasi vs median 33%
-- 2026-12-23-a (harga_wajar): BURUK retensi: ditonton 24% durasi vs median 33%; BAIK nilai: simpan+bagikan 2.4% reach vs median 0.5%
+- 2026-12-23-a (harga_wajar): BURUK retensi: ditonton 24% durasi vs median 33%; BAIK nilai: simpan+bagikan 2.4% reach vs median 0.4%
 - 2026-12-24-a (trading_halt): BAIK retensi: ditonton 45% durasi vs median 31%
-- 2026-12-24-d6c (jebakan_dividen): BAIK nilai: simpan+bagikan 1.0% reach vs median 0.5%
+- 2026-12-24-d6c (jebakan_dividen): BAIK nilai: simpan+bagikan 1.0% reach vs median 0.4%
 - 2026-12-24-x1 (investor_rugi): BURUK nilai: simpan+bagikan 0.0% reach vs median 0.5%
-- 2026-12-25-a (harga_wajar): BAIK retensi: ditonton 40% durasi vs median 31%; BAIK nilai: simpan+bagikan 1.7% reach vs median 0.5%
+- 2026-12-25-a (harga_wajar): BAIK retensi: ditonton 40% durasi vs median 31%; BAIK nilai: simpan+bagikan 1.7% reach vs median 0.4%
 - 2026-12-26-a (berita_makro): BAIK retensi: ditonton 42% durasi vs median 31%
 - 2026-12-27-a (gocap_hilang): BURUK nilai: simpan+bagikan 0.2% reach vs median 0.5%; BAIK retensi: ditonton 41% durasi vs median 31%
-- 2026-12-27-c1 (jatuh_80): BURUK retensi: ditonton 23% durasi vs median 33%
-- 2026-12-27-x3 (pajak_marketplace): BAIK retensi: ditonton 41% durasi vs median 31%; BAIK nilai: simpan+bagikan 1.4% reach vs median 0.5%
-- 2026-12-28-x4 (bunga_lps): BAIK nilai: simpan+bagikan 1.0% reach vs median 0.5%
+- 2026-12-27-c1 (jatuh_80): BURUK retensi: ditonton 24% durasi vs median 33%
+- 2026-12-27-x3 (pajak_marketplace): BAIK retensi: ditonton 41% durasi vs median 31%; BAIK nilai: simpan+bagikan 1.4% reach vs median 0.4%
+- 2026-12-28-x4 (bunga_lps): BAIK hook: skip 3 detik 36% vs median 45%; BAIK nilai: simpan+bagikan 1.1% reach vs median 0.4%
 
 ## Tindakan aktif (otomatis, kedaluwarsa 7 hari)
 - Kalimat pertama maks 10 kata; kalimat lain maks 16 kata.
