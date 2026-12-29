@@ -13,6 +13,7 @@ import {Cap, FONT, VW, Z, fit, prog, revealAt} from './kit';
 
 export type DSuasana = 'ruang' | 'brankas' | 'bursa' | 'kota' | 'pilar' | 'kilang' | 'pelabuhan' | 'arsip' | 'gudang' | 'langit';
 export type DBentuk = 'menara' | 'potong' | 'garis' | 'timbangan' | 'panah' | 'runtuh' | 'lempeng' | 'panel' | 'kereta' | 'dua_arah' | 'undakan'
+  | 'iris' // dua balok sama besar dipotong beda tebal (30 Des 2026)
   | 'jam_pasir' | 'retakan' | 'gerbang' | 'domino' | 'pusaran' | 'pendulum' | 'lensa' | 'gelembung' // pembuka (26 Des 2026)
   | 'rebah' | 'tabung' | 'gunung' // data (26 Des 2026)
   | 'lingkaran' // 12 orang melingkar, uang berpindah (arisan, 27 Des 2026)
@@ -167,6 +168,20 @@ const bangun = (a: DAdegan, d: any, caps: Cap[], t: number, dur: number): Hasil 
     if (t > t1 + 0.35) L.push({p: [xb, yb + hb + 0.16, 0], teks: B.teks, sub: B.label, c: wr(B.warna), o: prog(t, t1 + 0.35, t1 + 0.65)});
     return {isi: <group><Menara x={xs} h={hs * naik} w={0.86} c={c0} b={a.bahan} nyala={t > t2 ? 0.12 : 0} /><group position={[xb, yb * naik, 0]} rotation={[0, 0, -0.16 * lepas * (1 - jatuh)]}><Menara x={0} h={hb * naik} w={0.86} c={t < t1 ? c0 : wr('merah')} b={a.bahan} nyala={0.35 * lepas} /></group>
       {t > t1 && t < t1 + 0.5 && <mesh position={[xs, hs, 0.1]} scale={[1.9 * prog(t, t1, t1 + 0.12), 1, 1]}><boxGeometry args={[1, 0.02, 0.9]} /><meshBasicMaterial color="#FFF3D6" transparent opacity={1 - prog(t, t1 + 0.12, t1 + 0.5)} /></mesh>}</group>, label: L};
+  }
+  if (a.bentuk === 'iris' && n === 2) { // riset harian 30 Des 2026: dua balok sama besar (d.utuh), pisau datar memotong lapisan atas setebal nilai/utuh, lapisan meluncur keluar lalu jatuh
+    const utuh = Math.max(Number(d?.utuh) || 0, max); const H0 = HMAX * 0.92; const muncul = pantul(t, 0.1); const xs = [-0.62, 0.62]; let sorot: V3 | null = null; let besar = -1;
+    const isi = R.map((r, i) => { const ta = revealAt(caps, i, n) + 0.2; const tb = H0 * Math.min(1, Math.abs(r.nilai) / utuh); const sisa = H0 - tb; const sx = i ? 1 : -1;
+      const pisau = prog(t, ta, ta + 0.32, Easing.inOut(Easing.cubic)); const geser = prog(t, ta + 0.38, ta + 0.9, Easing.out(Easing.cubic)); const jatuh = prog(t, ta + 0.9, ta + 1.3, Easing.in(Easing.quad));
+      const lx = xs[i] + sx * (0.08 * pisau + 0.5 * geser); const ly = sisa * (1 - jatuh) + 0.004 + 0.03 * pisau * (1 - jatuh); const miring = sx * 0.22 * geser * (1 - jatuh);
+      if (r.nilai > (besar < 0 ? -Infinity : R[besar].nilai)) besar = i;
+      if (t > ta + 0.4) L.push({p: [xs[i], sisa * muncul + 0.2, 0], teks: r.teks, sub: r.label, c: wr(r.warna), o: prog(t, ta + 0.4, ta + 0.7), lebar: 400}); // label di atas sisa balok, potongan jatuh ke depan
+      if (i === besar && t > ta) sorot = [lx, ly + tb / 2, 0.8];
+      return <group key={i}><Menara x={xs[i]} h={sisa * muncul} w={0.86} c={t > ta ? '#C9D2E0' : wr('biru')} b={a.bahan} nyala={0.04} />
+        <group position={[lx, ly * muncul, 0.8 * jatuh]} rotation={[0, 0, miring]}><Menara x={0} h={tb * muncul} w={0.86} c={t > ta ? wr(r.warna || 'merah') : wr('biru')} b={a.bahan} nyala={0.3 * pisau} /></group>
+        {pisau > 0 && pisau < 1 && <mesh position={[xs[i] - sx * 0.6 + sx * 1.2 * pisau, sisa, 0.02]}><boxGeometry args={[0.5, 0.012, 1]} /><meshStandardMaterial color="#E8EEF6" metalness={1} roughness={0.12} emissive="#FFF3D6" emissiveIntensity={0.5} /></mesh>}
+        {t > ta + 0.15 && t < ta + 0.6 && <mesh position={[xs[i], sisa + 0.004, 0.1]} scale={[1.6 * prog(t, ta + 0.15, ta + 0.3), 1, 1]}><boxGeometry args={[1, 0.016, 0.9]} /><meshBasicMaterial color="#FFF3D6" transparent opacity={1 - prog(t, ta + 0.3, ta + 0.6)} /></mesh>}</group>; });
+    return {isi: <group>{isi}{sorot && <pointLight position={sorot} intensity={2.6} distance={2.6} color="#FF6A4A" />}</group>, label: L};
   }
   if (a.bentuk === 'garis' && n >= 2) {
     const mn = Math.min(...R.map((r) => r.nilai)); const X = (i: number) => -1.18 + (2.36 * i) / (n - 1), Y = (r: any) => 0.35 + 1.2 * ((r.nilai - mn) / Math.max(1e-9, max - mn)); const seg: React.ReactNode[] = []; let kep: V3 = [X(0), Y(R[0]), 0]; let turun = false;
@@ -349,7 +364,7 @@ export const Data3DLayer: React.FC<{v: DSpec; scenes: {tpl: string; data: any; c
     return <AbsoluteFill key={i} style={{opacity: o}}><AdeganD a={a} d={scenes[i]?.data} caps={(scenes[i]?.caps ?? []) as Cap[]} t={Math.max(0, tl)} dur={durs[i]} i={i} /></AbsoluteFill>; })}</AbsoluteFill>);
 
 /** true = data sudah digambar sebagai benda 3D, panel tidak perlu */
-export const DATA3D_PENUH = new Set<DBentuk>(['menara', 'potong', 'garis', 'timbangan', 'kereta', 'undakan', 'rebah', 'tabung', 'gunung', 'seratus']);
+export const DATA3D_PENUH = new Set<DBentuk>(['menara', 'iris', 'potong', 'garis', 'timbangan', 'kereta', 'undakan', 'rebah', 'tabung', 'gunung', 'seratus']);
 
 /** Poin daftar sebagai lempeng kaca yang berdiri di ruang, bukan daftar centang. */
 export const Lempeng: React.FC<{d: any; caps: Cap[]; t: number; accent: string}> = ({d, caps, t, accent}) => { const I = (d.items ?? []) as any[]; const n = I.length; const rh = Math.min(200, 640 / Math.max(1, n)); return <AbsoluteFill style={{perspective: 1500}}>

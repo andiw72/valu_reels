@@ -1210,6 +1210,73 @@ def naik_gaji_ter(rng):
         "angka_pasti": True,  # tarif 4% dan 5%, Rp12,5 juta: batas resmi
     }
 
+
+def pajak_undian(rng):
+    """Hadiah Rp20 juta: dari undian dipotong 25% (Rp5.000.000), dari lomba 5% (Rp1.000.000). Menang karena beruntung dipajaki lima kali lipat.
+    Fakta dicek 30 Des 2026 (riset harian), minimal dua sumber:
+    - Hadiah undian dalam bentuk apa pun: PPh final 25% dari jumlah bruto; hadiah barang (natura, misalnya mobil) dinilai dengan nilai pasar; wajib dipotong
+      penyelenggara (PP 132/2000 Pasal 1-3 dan penjelasannya, pajak.go.id; PER-11/PJ/2015 Pasal 3 ayat 1). Pemotongan wajib dilakukan SEBELUM hadiah diserahkan
+      (Buku Saku DJP "Petunjuk Pengenaan PPh bagi Penyelenggara Hadiah Undian", pajak.go.id 2023). Doorprize dan giveaway acak = undian (DDTCNews 27 Okt 2026; Taxnow 8 Des 2026).
+    - Hadiah perlombaan untuk orang pribadi dalam negeri (bukan pegawai tetap penyelenggara): PPh 21 tarif Pasal 17 x jumlah bruto, tanpa PTKP; lapisan pertama
+      sampai Rp60 juta 5% (PER-11/PJ/2015 Pasal 3 ayat 2a; PMK 168/2023; DDTCNews; kawanpajak.com 26 Des 2026). Tidak final: jadi kredit pajak di SPT Tahunan.
+    Hitungan sendiri: Rp20 juta x 25% = Rp5.000.000; Rp20 juta x 5% = Rp1.000.000. Motor seharga Rp20 juta = contoh ilustrasi, bukan harga merek tertentu."""
+    h = 20_000_000
+    undian, lomba = h * 25 // 100, h * 5 // 100      # Rp5.000.000, Rp1.000.000
+    assert (undian, lomba, undian // lomba) == (5_000_000, 1_000_000, 5)
+    iris = [{"label": "Menang undian", "nilai": undian, "teks": rp(undian), "warna": "merah", "sorot": True},
+            {"label": "Menang lomba", "nilai": lomba, "teks": rp(lomba), "warna": "hijau"}]
+    return {
+        "topik": "pajak_undian", "judul": "Menang undian Rp20 juta, pajaknya lima kali hadiah lomba",
+        "fakta": {"contoh": "menang doorprize motor seharga Rp20 juta (ilustrasi)",
+                  "undian": f"hadiah undian, termasuk doorprize dan giveaway acak, kena pajak final 25% dari nilai penuh hadiah: Rp20 juta x 25% = {rp(undian)}",
+                  "barang": "hadiah berupa barang dinilai dengan harga pasarnya; pajaknya wajib dipotong penyelenggara sebelum hadiah diserahkan",
+                  "tunai": "motor tidak bisa dipotong seperempat, jadi pajaknya harus dibayar tunai oleh pemenang, kecuali penyelenggara menanggungnya; itu biasanya tertulis di syarat undian",
+                  "lomba": f"hadiah lomba untuk orang pribadi dipotong tarif bertingkat mulai 5% untuk Rp60 juta pertama: Rp20 juta x 5% = {rp(lomba)}",
+                  "selisih": f"uang hadiahnya sama Rp20 juta, pajak undian {rp(undian)} lawan lomba {rp(lomba)}: lima kali lipat",
+                  "final": "pajak undian bersifat final: sekali potong selesai, tidak dihitung ulang di SPT Tahunan",
+                  "sebab": "aturan memisahkan keduanya: hadiah undian kena tarif rata 25%, hadiah lomba ikut tarif bertingkat seperti penghasilan lain"},
+        "penjelasan": {
+            "inti": "Hadiah yang sama besar dipajaki lima kali lebih berat kalau didapat dari undian daripada dari lomba.",
+            "dugaan": "Hadiah ya hadiah, pajaknya sama; atau hadiah gratis tidak ada pajaknya.",
+            "contoh": f"Motor Rp20 juta dari doorprize: pajak 25% = {rp(undian)}, disetor sebelum kunci diserahkan. Rp20 juta dari menang lomba: pajak 5% = {rp(lomba)}.",
+            "sebab": "Hadiah undian kena tarif rata 25% yang final, sedangkan hadiah lomba ikut tarif bertingkat yang lapisan pertamanya 5%.",
+            "arti": "Menang karena beruntung dipajaki lebih mahal daripada menang karena jago, dan kalau hadiahnya barang, pemenang harus siap uang tunai kecuali penyelenggara menanggung pajaknya."},
+        "naskah_tetap": {
+            "alur": "jejak_uang",
+            "adegan": [
+                ["Menang doorprize motor **Rp20 juta**, malah disuruh setor **Rp5 juta**.",
+                 "Itu bukan pungli kalau penyelenggaranya resmi, itu **pajak hadiahnya**."],
+                ["Hadiah undian kena pajak **25%** dari nilai penuhnya, dan wajib dipotong **sebelum** hadiahnya diserahkan.",
+                 "Motor nggak bisa dipotong seperempat, jadi **Rp5 juta** itu harus tunai, kecuali penyelenggara yang nanggung."],
+                ["Sekarang bayangin **Rp20 juta** yang sama, tapi kamu dapat dari **menang lomba**.",
+                 f"Pajaknya cuma **5%**, jadi **{rp(lomba)}**."],
+                ["Uang hadiahnya sama, pajaknya beda **lima kali**.",
+                 "Hadiah undian kena tarif rata **25%**, hadiah lomba ikut tarif bertingkat yang mulai dari **5%**."],
+                ["Jadi yang menang karena **beruntung** bayar lebih mahal daripada yang menang karena **jago**.",
+                 "Makanya di syarat undian selalu ada satu baris kecil: pajak ditanggung **pemenang** atau **penyelenggara**."],
+                ["Punya teman yang baru menang doorprize tahun baru? Kirim ini ke dia."]],
+            "caption": "Menang doorprize motor, eh disuruh setor Rp5 juta dulu sebelum dapat kuncinya 🏍️\n"
+                       f"Itu pajak undian 25%. Kalau Rp20 juta yang sama didapat dari lomba, pajaknya cuma {rp(lomba)}.\n"
+                       "Kamu pernah menang doorprize apa?\n\n#doorprize #pajak #hadiah #valuid",
+            "judul_cover": "Menang undian, pajaknya **5x** lomba"},
+        "adegan": [
+            {"tpl": "hook", "data": {"kicker": "menang motor Rp20 juta", "big": "setor Rp5 juta", "sub": "sebelum kunci diserahkan"}, "n": 2, "warna": "merah",
+             "s3d": {"suasana": "ruang", "kamera": 1}, "arah": "Hadiah motor Rp20 juta, pemenang diminta setor Rp5 juta dulu: itu pajaknya."},
+            {"tpl": "angka", "data": {"label": "pajak hadiah undian", "nilai": 25, "teks": "25%", "fmt": "num", "sub": "dari nilai penuh, sebelum diserahkan"},
+             "n": 2, "warna": "merah", "s3d": {"suasana": "pilar"}, "arah": "25% dari nilai penuh, dipotong sebelum hadiah diserahkan; barang berarti bayar tunai."},
+            {"tpl": "angka", "data": {"label": "Rp20 juta dari menang lomba", "nilai": lomba, "teks": rp(lomba), "fmt": "rp", "sub": "pajak 5%"},
+             "n": 2, "warna": "hijau", "s3d": {"suasana": "kota"}, "arah": f"Rp20 juta yang sama dari lomba: pajak 5% = {rp(lomba)}."},
+            {"tpl": "banding", "data": {"judul": "hadiah sama Rp20 juta, pajaknya", "rows": iris, "utuh": h}, "n": 2, "warna": "emas",
+             "s3d": {"suasana": "brankas", "bentuk": "iris"}, "arah": f"Dua hadiah Rp20 juta dipotong: undian {rp(undian)}, lomba {rp(lomba)}, lima kali lipat."},
+            {"tpl": "hook", "data": {"kicker": "beruntung lawan jago", "big": "cek syaratnya", "sub": "pajak ditanggung siapa"}, "n": 2, "warna": "emas",
+             "s3d": {"suasana": "arsip"}, "arah": "Yang beruntung bayar lebih mahal; syarat undian menentukan siapa menanggung pajak."},
+            _cta("Kamu pernah menang doorprize apa?", "kirim ke temanmu"),
+        ],
+        "sumber": "PP 132/2000 dan penjelasannya (pajak.go.id); PER-11/PJ/2015; Buku Saku DJP Pajak atas Hadiah Undian (2023); PMK 168/2023; DDTCNews 27 Okt 2026; kawanpajak.com 26 Des 2026; Taxnow 8 Des 2026; hitungan sendiri",
+        "hashtag": ["#doorprize", "#pajak"] + HASHTAG,
+        "angka_pasti": True,  # tarif resmi 25% dan 5%
+    }
+
 def _bungkus(f):
     def g(rng):
         b = f(rng)
@@ -1227,5 +1294,5 @@ _DASAR = {"volatility_drag": volatility_drag, "investor_rugi": investor_rugi, "b
            "sering_menang": sering_menang, "per_puncak": per_puncak, "laba_buyback": laba_buyback, "obligasi_turun": obligasi_turun,
            "rights_issue": rights_issue, "asing_jual": asing_jual, "pajak_marketplace": pajak_marketplace, "juara_judol": juara_judol, "arisan_terakhir": arisan_terakhir,
           "jatuh_80": jatuh_80, "bunga_lps": bunga_lps,
-          "naik_gaji_ter": naik_gaji_ter}
+          "naik_gaji_ter": naik_gaji_ter, "pajak_undian": pajak_undian}
 PEMBUAT = {k: _bungkus(v) for k, v in _DASAR.items()}

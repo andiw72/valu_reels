@@ -25,7 +25,7 @@ SUASANA = {
 URUT_WAKTU = r"tahun|bulan|awal|akhir|naik|turun|setelah|sesudah|sebelum|lalu|kini|sekarang|modal|20\d\d"
 TURUN = r"turun|rugi|hilang|jatuh|anjlok|berkurang|minus|tekor|potong|jebak|pajak|susut|lemah|merosot"
 NAIK = r"naik|untung|tumbuh|laba|melonjak|rekor|menguat|cuan"
-PENUH = {"menara", "potong", "garis", "timbangan", "kereta", "undakan", "rebah", "tabung", "gunung", "seratus"}
+PENUH = {"menara", "iris", "potong", "garis", "timbangan", "kereta", "undakan", "rebah", "tabung", "gunung", "seratus"}
 # Pembuka: kata di naskah menentukan bentuk yang MASUK AKAL, riwayat tayang menentukan mana yang dipakai (26 Des 2026; dulu panah di 5 dari 6 reel).
 PEMBUKA = {
     "panah": TURUN + "|" + NAIK,
@@ -113,6 +113,8 @@ def rencana(bahan, narasi, seed, riwayat=None):
             label = " ".join(str(r.get("label", "")) for r in rows).lower()
             if _potong(rows):
                 calon = ["potong"]
+            elif n == 2 and d.get("utuh"):
+                calon = ["iris"]  # dua potongan dari jumlah yang sama besar (30 Des 2026)
             elif n == 2:
                 calon = ["timbangan", "menara", "tabung", "rebah"]
             elif 3 <= n <= 5 and sum(bool(re.search(LANGKAH, str(r.get("label", "")).lower())) for r in rows) >= n - 1:
@@ -156,6 +158,8 @@ def peristiwa(v, bahan, timing):
         c = timing[i]["caps"]; n = len(((bahan["adegan"][i].get("data") or {}).get("rows")) or [])
         if x["bentuk"] == "potong":
             t1 = _buka(c, 1, n); out += [(i, 0.35, "dum"), (i, t1 + 0.05, "retak"), (i, t1 + 1.58, "dum")]
+        elif x["bentuk"] == "iris":
+            out += [(i, _buka(c, q, n) + 0.2, "retak") for q in range(n)] + [(i, _buka(c, q, n) + 1.3, "tuk") for q in range(n)]
         elif x["bentuk"] == "timbangan":
             out += [(i, _buka(c, q, n) + 0.34, "dum") for q in range(n)]
         elif x["bentuk"] in ("menara", "gunung", "rebah", "tabung"):
