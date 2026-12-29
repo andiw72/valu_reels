@@ -5,7 +5,7 @@ Prioritas perbaikan: tampilan, hook, alur
 
 ## Keputusan yang dipasang otomatis
 - Pelajaran naskah (masuk prompt): Gunakan perbandingan yang lebih membumi untuk angka valuasi ekstrem agar langsung masuk akal di 3 detik pertama.; Gunakan perbandingan analogi sehari-hari yang sangat dekat dengan penonton pada 3 detik pertama untuk mempercepat pemahaman.; Gunakan tanggal atau skenario nyata masa lalu untuk membangun urgensi yang instan pada 3 detik pertama.; Pertahankan format penjelasan berbasis data matematis yang kontraintuitif seperti ini untuk menjaga retensi penonton.
-- Dijeda dari pilihan: {"struktur": ["kerangka"], "visual": ["sinema3d", "clay"]}
+- Dijeda dari pilihan: {"struktur": ["kerangka"], "nada": ["hangat"], "visual": ["sinema3d", "clay"]}
 
 ## Backlog visual/audio (dikerjakan riset harian)
 - Jaga jarak teks subtitle bawah agar tidak terlalu mepet dengan batas bawah layar Reels.
@@ -21,10 +21,9 @@ Prioritas perbaikan: tampilan, hook, alur
 
 ## Variasi
 - struktur: 'kerangka' dipakai 11/14 reel terakhir
-- struktur: 'kerangka' 3 reel berturut-turut
+- nada: 'hangat' dipakai 7/14 reel terakhir
 - visual: 'sinema3d' dipakai 9/14 reel terakhir
-- visual: 'sinema3d' 3 reel berturut-turut
-- kategori: 'simulasi' dipakai 9/14 reel terakhir
+- kategori: 'simulasi' dipakai 10/14 reel terakhir
 - kategori: 'simulasi' 3 reel berturut-turut
 
 ## QC dan skor vs views (Spearman, n=50)

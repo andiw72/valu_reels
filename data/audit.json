@@ -1,9 +1,9 @@
 {
- "median": 1242.5,
+ "median": 1204.0,
  "meledak": [
   {
    "id": "2026-12-20-d3",
-   "kali": 19.23,
+   "kali": 19.84,
    "topik": "pajak_dividen",
    "hook": "Dividen saham kena pajak 10%.",
    "variasi": {
@@ -28,7 +28,7 @@
   },
   {
    "id": "2026-12-25-a",
-   "kali": 11.2,
+   "kali": 11.55,
    "topik": "harga_wajar",
    "hook": "Kamu tahu saham BMRI sekarang Rp3.950?",
    "variasi": {

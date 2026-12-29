@@ -21,6 +21,9 @@
   "struktur": [
    "kerangka"
   ],
+  "nada": [
+   "hangat"
+  ],
   "visual": [
    "sinema3d",
    "clay"
@@ -54,10 +57,9 @@
  "n_korelasi": 50,
  "variasi": [
   "struktur: 'kerangka' dipakai 11/14 reel terakhir",
-  "struktur: 'kerangka' 3 reel berturut-turut",
+  "nada: 'hangat' dipakai 7/14 reel terakhir",
   "visual: 'sinema3d' dipakai 9/14 reel terakhir",
-  "visual: 'sinema3d' 3 reel berturut-turut",
-  "kategori: 'simulasi' dipakai 9/14 reel terakhir",
+  "kategori: 'simulasi' dipakai 10/14 reel terakhir",
   "kategori: 'simulasi' 3 reel berturut-turut"
  ]
 }
