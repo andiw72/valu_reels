@@ -1,6 +1,6 @@
 # Audit ideal reel (pipeline/audit.py)
 
-Reel teraudit: 61. Skor rata-rata 20 terakhir (1-5): hook 3.95, pembawaan 4.15, materi 4.15, tampilan 3.45, kalimat 4.15, alur 4.1
+Reel teraudit: 62. Skor rata-rata 20 terakhir (1-5): hook 3.95, pembawaan 4.15, materi 4.2, tampilan 3.45, kalimat 4.1, alur 4.1
 Prioritas perbaikan: tampilan, hook, alur
 
 ## Keputusan yang dipasang otomatis
@@ -8,7 +8,6 @@ Prioritas perbaikan: tampilan, hook, alur
 - Dijeda dari pilihan: {"struktur": ["kerangka"], "visual": ["sinema3d", "clay"]}
 
 ## Backlog visual/audio (dikerjakan riset harian)
-- Pastikan frame pertama memuat teks hook/headline utama di area atas yang langsung terbaca saat video mulai berputar.
 - Isi ruang visual utama di detik pertama dengan grafis data atau perbandingan kontras agar frame awal tidak tampak kosong.
 - Pastikan tidak ada teks latar transparan yang bertumpuk dengan teks utama agar tetap bersih dibaca.
 - Gunakan visualisasi data progresif yang konsisten untuk memperjelas konsep matematika keuangan yang kompleks.
@@ -18,24 +17,37 @@ Prioritas perbaikan: tampilan, hook, alur
 - Pastikan elemen grafik infografis tidak menutupi karakter atau terlalu dekat dengan batas tepi layar.
 - Pastikan ukuran teks penjelas dan rumus memiliki kontras yang tinggi dan ukuran yang terbaca di layar ponsel.
 - Optimalkan pembagian ruang vertikal 9:16 agar tidak meninggalkan area kosong besar di antara grafik dan teks subtitle.
+- Pastikan semua elemen kartu dan teks utama berada di dalam area aman (safe zone) agar tidak terpotong.
 
 ## Variasi
 - struktur: 'kerangka' dipakai 12/14 reel terakhir
 - visual: 'sinema3d' dipakai 11/14 reel terakhir
 - kategori: 'simulasi' dipakai 10/14 reel terakhir
 
-## QC dan skor vs views (Spearman, n=51)
-- lufs: 0.1
-- durasi: -0.01
-- avg_watch: 0.56
+## QC dan skor vs views (Spearman, n=52)
+- lufs: 0.11
+- durasi: -0.02
+- avg_watch: 0.55
 - hook: 0.32
 - pembawaan: 0.43
 - materi: 0.37
 - tampilan: 0.49
-- kalimat: 0.43
+- kalimat: 0.42
 - alur: 0.44
 
 ## Temuan per reel (terbaru dulu)
+### 2026-12-29-x5 naik_gaji_ter [sinema3d] hook:4 pembawaan:4 materi:5 tampilan:3 kalimat:3 alur:4
+- hook: Kalimat pembuka tentang gaji naik Rp100.000 tetapi bersihnya turun Rp30.000 sangat memancing rasa penasaran, namun teks judul atas di frame 1-2 hanya terbaca "gaji naik Rp100.000, bersihnya" tanpa lanjutan penurunan Rp30.000.
+- pembawaan: Gaya visual 3D, nada serius, tempo 1,12, serta musik dan efek suara minimal sudah serasi, hanya kartu penutup di frame 8-9 terlihat agak polos dan statis dibanding adegan sebelumnya.
+- tampilan: Teks judul di frame 1-2 ("gaji naik Rp100.000, bersihnya") terpotong maknanya, sementara ujung batang grafik di frame 2 menyentuh tepi kanan layar.
+- tampilan: Label "Lewat Rp12,5 juta 5% dari semuanya" di frame 6 dan "Gaji setahun nambah Rp1.200.000" di frame 7 menempel terlalu dekat ke tepi kiri-kanan area aman.
+- kalimat: Tambahan pajak Rp180.000 dari kenaikan gaji Rp1.200.000 (15%) muncul tanpa menjelaskan perubahan acuan dari tarif bulanan 4%-5% ke tarif progresif tahunan.
+- kalimat: Frasa "Seratus ribu tadi tetap jadi Rp1.020.000 setahun" kurang lugas karena menyamakan nominal bulanan langsung dengan hasil bersih tahunan.
+- alur: Pergantian visual mendahului narasi: frame 7 sudah menampilkan angka Rp1.200.000 dan Rp180.000 saat narasi masih di "dan tarif tinggi", lalu frame 8 sudah memunculkan Rp1.020.000 saat narasi masih menyebut "pajaknya cuma".
+- kalimat: Di situ kantor ngitung ulang pajak setahun, dan tarif tinggi cuma kena **bagian yang lewat batas**.
+- kalimat: Setahun gajinya nambah **Rp1.200.000**, pajaknya cuma nambah **Rp180.000**.
+- kalimat: Seratus ribu tadi tetap jadi **Rp1.020.000** setahun, ruginya cuma di slip bulanan.
+- heuristik: terlalu padat angka (3): Lewat dikit dari **Rp12,5 juta**, semua gajinya kena **5%**, bukan **4%** lagi.
 ### 2026-12-29-a fraksi_harga [tangga] hook:3 pembawaan:4 materi:4 tampilan:3 kalimat:4 alur:4
 - hook: Kalimat pembuka 'Kamu tahu saham Rp2.000?' kurang memberikan taruhan atau rasa penasaran yang kuat bagi audiens yang sudah paham dasar investasi.
 - tampilan: Ada elemen teks latar belakang yang bertumpuk dengan visual angka (misal pada frame 'Rp1.990' di belakang teks 'Kamu tahu saham'), membuat pembacaan agak terganggu.
@@ -127,7 +139,3 @@ Prioritas perbaikan: tampilan, hook, alur
 - heuristik: terlalu padat angka (4): Kamu beli **Rp10.000.000**, lalu **jual** **Rp8.000.000** dan **rugi** **Rp2.000.000**, tapi tetap **dipotong** **Rp8.000**.
 - heuristik: terlalu padat angka (3): Kalau kamu **jual** **Rp12.000.000** dan **untung** **Rp2.000.000**, potongannya cuma **Rp12.000**.
 - CACAT TAMPILAN BERAT
-### 2026-12-23-a harga_wajar [clay] hook:4 pembawaan:4 materi:5 tampilan:5 kalimat:5 alur:5
-- hook: Pertanyaan 'pantasnya berapa' pada adegan pertama sudah bagus, namun bisa lebih tajam dengan langsung menyebutkan diskon harga untuk memancing rasa penasaran instan.
-- pembawaan: Transisi visual dan efek suara sudah mendukung, tetapi variasi tempo suara pembawa bisa dibuat sedikit lebih dinamis pada bagian penyebutan angka agar tidak monoton.
-- kalimat: Saham telko WIFI Rp745, pantasnya berapa?

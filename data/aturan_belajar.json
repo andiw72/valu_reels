@@ -46,6 +46,14 @@
   "durasi_median": 34.8,
   "kalimat": 12
  },
+ "daging_gaji": {
+  "basis": 12,
+  "n": 1,
+  "views_median": 1213,
+  "tonton_median": 0.269,
+  "durasi_median": 53.0,
+  "kalimat": 12
+ },
  "daging_matematika": {
   "basis": 12,
   "n": 4,
