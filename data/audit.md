@@ -1,14 +1,13 @@
 # Audit ideal reel (pipeline/audit.py)
 
-Reel teraudit: 62. Skor rata-rata 20 terakhir (1-5): hook 3.95, pembawaan 4.15, materi 4.2, tampilan 3.45, kalimat 4.1, alur 4.1
-Prioritas perbaikan: tampilan, hook, alur
+Reel teraudit: 63. Skor rata-rata 20 terakhir (1-5): hook 3.95, pembawaan 4.1, materi 4.25, tampilan 3.4, kalimat 4.15, alur 4.15
+Prioritas perbaikan: tampilan, hook, pembawaan
 
 ## Keputusan yang dipasang otomatis
 - Pelajaran naskah (masuk prompt): Gunakan perbandingan yang lebih membumi untuk angka valuasi ekstrem agar langsung masuk akal di 3 detik pertama.; Gunakan hook berupa fakta mengejutkan atau pertanyaan provokatif yang menantang asumsi umum, bukan sekadar masalah keuangan dasar.; Gunakan perbandingan analogi sehari-hari yang sangat dekat dengan penonton pada 3 detik pertama untuk mempercepat pemahaman.; Gunakan tanggal atau skenario nyata masa lalu untuk membangun urgensi yang instan pada 3 detik pertama.; Pertahankan format penjelasan berbasis data matematis yang kontraintuitif seperti ini untuk menjaga retensi penonton.
 - Dijeda dari pilihan: {"struktur": ["kerangka"], "visual": ["sinema3d", "clay"]}
 
 ## Backlog visual/audio (dikerjakan riset harian)
-- Isi ruang visual utama di detik pertama dengan grafis data atau perbandingan kontras agar frame awal tidak tampak kosong.
 - Pastikan tidak ada teks latar transparan yang bertumpuk dengan teks utama agar tetap bersih dibaca.
 - Gunakan visualisasi data progresif yang konsisten untuk memperjelas konsep matematika keuangan yang kompleks.
 - Gunakan latar musik yang bernada netral atau sedikit serius untuk topik kerugian matematika investasi.
@@ -18,24 +17,42 @@ Prioritas perbaikan: tampilan, hook, alur
 - Pastikan ukuran teks penjelas dan rumus memiliki kontras yang tinggi dan ukuran yang terbaca di layar ponsel.
 - Optimalkan pembagian ruang vertikal 9:16 agar tidak meninggalkan area kosong besar di antara grafik dan teks subtitle.
 - Pastikan semua elemen kartu dan teks utama berada di dalam area aman (safe zone) agar tidak terpotong.
+- Hindari transisi yang membuat dua kartu data bertumpuk, jaga kontras subteks, dan pastikan semua poin di layar ikut dibahas di narasi.
 
 ## Variasi
 - struktur: 'kerangka' dipakai 12/14 reel terakhir
 - visual: 'sinema3d' dipakai 11/14 reel terakhir
 - kategori: 'simulasi' dipakai 10/14 reel terakhir
 
-## QC dan skor vs views (Spearman, n=52)
+## QC dan skor vs views (Spearman, n=53)
 - lufs: 0.11
-- durasi: -0.02
-- avg_watch: 0.55
-- hook: 0.32
-- pembawaan: 0.43
-- materi: 0.37
-- tampilan: 0.49
-- kalimat: 0.42
-- alur: 0.44
+- durasi: 0.02
+- avg_watch: 0.56
+- hook: 0.3
+- pembawaan: 0.41
+- materi: 0.34
+- tampilan: 0.45
+- kalimat: 0.4
+- alur: 0.41
 
 ## Temuan per reel (terbaru dulu)
+### 2026-12-30-a harga_wajar [sinema3d] hook:3 pembawaan:3 materi:3 tampilan:2 kalimat:3 alur:3
+- hook: Kalimat pembuka 'Saham ADRO sekarang Rp2.370. Tapi pantasnya berapa?' terlalu datar dan generik, belum memunculkan ketegangan atau anomali yang bikin penonton berhenti menggulir.
+- hook: Frame 1 hanya menampilkan harga Rp2.370 dengan kaca pembesar tanpa kontras atau petunjuk selisih nilai yang memancing rasa penasaran.
+- pembawaan: Musik latar bertipe 'tegang' kurang menyatu dengan gaya naskah yang lugas seperti tutorial berhitung rumus modal dan laba.
+- pembawaan: Transisi antaradegan pada frame 7 berjalan terlalu lambat sehingga elemen kartu lama bertabrakan dengan visual pusaran uang adegan dividen.
+- materi: Materi lebih banyak berisi kalkulasi valuasi standar tanpa menjelaskan fakta berlawanan intuisi atau penyebab pasar menghargai ADRO 29% di bawah nilai wajarnya.
+- materi: Hubungan antara laba 17%, target investor 15%, dan modal Rp3.222 untuk menghasilkan Rp3.856 melompati mekanisme hitungannya sehingga penonton bisa bingung.
+- tampilan: Pada frame 7 terjadi tumpang tindih berat antara kartu '2 Uang masuk nyata kas dari usaha 0,9 kali laba bersih' yang memudar dengan judul baru 'Bagikan dividen Rp 223,3' dan pusaran uang.
+- tampilan: Label 'Rp3.327.' di frame 5 memakai warna hijau gelap di atas latar gelap sehingga kontrasnya rendah, serta pemenggalan 'Rp' dan '223,3' terpisah baris di frame 7-8.
+- kalimat: Kalimat 'Hitungan itu wajar karena laba tercatat 0,76 kali dari biasanya' rancu karena laba yang lebih rendah dari biasanya justru bukan alasan yang memperkuat angka valuasi tinggi.
+- kalimat: Teks layar di frame 6 bertuliskan 'sekitar biasanya, 0,76 kali laba normal' yang terasa janggal secara tata bahasa.
+- alur: Adegan kabar dividen interim Rp223,3 muncul mendadak setelah pembahasan kualitas laba tanpa dijelaskan kaitannya terhadap penurunan harga saham atau valuasi.
+- alur: Penutup terasa terlalu panjang (durasi 83,67 detik) dan dipecah oleh dua ajakan berturut-turut di akhir ('tulis di komen!' lalu 'Buka valu.id').
+- kalimat: Hitungan itu wajar karena laba tercatat 0,76 kali dari biasanya.
+- kalimat: Karena investor biasanya meminta minimal 15%, harganya pantas di Rp3.856.
+- kalimat: Ditambah uang masuk nyata dari usaha mencapai 0,9 kali laba bersih.
+- CACAT TAMPILAN BERAT
 ### 2026-12-29-x5 naik_gaji_ter [sinema3d] hook:4 pembawaan:4 materi:5 tampilan:3 kalimat:3 alur:4
 - hook: Kalimat pembuka tentang gaji naik Rp100.000 tetapi bersihnya turun Rp30.000 sangat memancing rasa penasaran, namun teks judul atas di frame 1-2 hanya terbaca "gaji naik Rp100.000, bersihnya" tanpa lanjutan penurunan Rp30.000.
 - pembawaan: Gaya visual 3D, nada serius, tempo 1,12, serta musik dan efek suara minimal sudah serasi, hanya kartu penutup di frame 8-9 terlihat agak polos dan statis dibanding adegan sebelumnya.
@@ -130,12 +147,3 @@ Prioritas perbaikan: tampilan, hook, alur
 - pembawaan: Transisi visual antar frame terasa agak monoton karena hanya mengandalkan pergerakan objek tangga yang serupa.
 - tampilan: Teks subtitle di bagian bawah terkadang terlalu rapat dengan batas aman bawah layar.
 - heuristik: terlalu padat angka (3): Lebih dari **15 persen** berhenti **30 menit lagi**, lalu lebih dari **20 persen** terkena **suspensi**.
-### 2026-12-24-d8b pajak_jual_rugi [panggung] hook:5 pembawaan:4 materi:5 tampilan:2 kalimat:4 alur:5
-- pembawaan: Musik latar tegang mendukung suasana, namun variasi visual statis pada beberapa frame membuat dinamika kurang maksimal.
-- tampilan: Terjadi tumpang tindih teks yang cukup parah pada frame akhir di bagian bawah (kata 'untung' menimpa kotak dan teks 'dasarnya tetap').
-- tampilan: Terdapat teks terpotong atau penempatan elemen teks yang terlalu dekat dengan batas bawah frame sehingga mengganggu kenyamanan membaca.
-- kalimat: Penggunaan kata sambung 'lalu' yang berdiri sendiri di frame ketiga terasa menggantung dan kurang efektif secara visual.
-- kalimat: Kamu kira pajak saham dihitung dari apa, tulis di komen.
-- heuristik: terlalu padat angka (4): Kamu beli **Rp10.000.000**, lalu **jual** **Rp8.000.000** dan **rugi** **Rp2.000.000**, tapi tetap **dipotong** **Rp8.000**.
-- heuristik: terlalu padat angka (3): Kalau kamu **jual** **Rp12.000.000** dan **untung** **Rp2.000.000**, potongannya cuma **Rp12.000**.
-- CACAT TAMPILAN BERAT

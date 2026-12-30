@@ -7,7 +7,6 @@
   "Pertahankan format penjelasan berbasis data matematis yang kontraintuitif seperti ini untuk menjaga retensi penonton."
  ],
  "backlog_visual_audio": [
-  "Isi ruang visual utama di detik pertama dengan grafis data atau perbandingan kontras agar frame awal tidak tampak kosong.",
   "Pastikan tidak ada teks latar transparan yang bertumpuk dengan teks utama agar tetap bersih dibaca.",
   "Gunakan visualisasi data progresif yang konsisten untuk memperjelas konsep matematika keuangan yang kompleks.",
   "Gunakan latar musik yang bernada netral atau sedikit serius untuk topik kerugian matematika investasi.",
@@ -16,7 +15,8 @@
   "Pastikan elemen grafik infografis tidak menutupi karakter atau terlalu dekat dengan batas tepi layar.",
   "Pastikan ukuran teks penjelas dan rumus memiliki kontras yang tinggi dan ukuran yang terbaca di layar ponsel.",
   "Optimalkan pembagian ruang vertikal 9:16 agar tidak meninggalkan area kosong besar di antara grafik dan teks subtitle.",
-  "Pastikan semua elemen kartu dan teks utama berada di dalam area aman (safe zone) agar tidak terpotong."
+  "Pastikan semua elemen kartu dan teks utama berada di dalam area aman (safe zone) agar tidak terpotong.",
+  "Hindari transisi yang membuat dua kartu data bertumpuk, jaga kontras subteks, dan pastikan semua poin di layar ikut dibahas di narasi."
  ],
  "larang": {
   "struktur": [
@@ -30,29 +30,29 @@
  "prioritas": [
   "tampilan",
   "hook",
-  "alur"
+  "pembawaan"
  ],
  "skor_rata": {
   "hook": 3.95,
-  "pembawaan": 4.15,
-  "materi": 4.2,
-  "tampilan": 3.45,
-  "kalimat": 4.1,
-  "alur": 4.1
+  "pembawaan": 4.1,
+  "materi": 4.25,
+  "tampilan": 3.4,
+  "kalimat": 4.15,
+  "alur": 4.15
  },
  "korelasi_views": {
   "lufs": 0.11,
   "asr": null,
-  "durasi": -0.02,
-  "avg_watch": 0.55,
-  "hook": 0.32,
-  "pembawaan": 0.43,
-  "materi": 0.37,
-  "tampilan": 0.49,
-  "kalimat": 0.42,
-  "alur": 0.44
+  "durasi": 0.02,
+  "avg_watch": 0.56,
+  "hook": 0.3,
+  "pembawaan": 0.41,
+  "materi": 0.34,
+  "tampilan": 0.45,
+  "kalimat": 0.4,
+  "alur": 0.41
  },
- "n_korelasi": 52,
+ "n_korelasi": 53,
  "variasi": [
   "struktur: 'kerangka' dipakai 12/14 reel terakhir",
   "visual: 'sinema3d' dipakai 11/14 reel terakhir",
