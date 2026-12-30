@@ -20,10 +20,9 @@ Prioritas perbaikan: tampilan, hook, alur
 - Optimalkan pembagian ruang vertikal 9:16 agar tidak meninggalkan area kosong besar di antara grafik dan teks subtitle.
 
 ## Variasi
-- struktur: 'kerangka' dipakai 11/14 reel terakhir
-- visual: 'sinema3d' dipakai 10/14 reel terakhir
+- struktur: 'kerangka' dipakai 12/14 reel terakhir
+- visual: 'sinema3d' dipakai 11/14 reel terakhir
 - kategori: 'simulasi' dipakai 10/14 reel terakhir
-- kategori: 'simulasi' 3 reel berturut-turut
 
 ## QC dan skor vs views (Spearman, n=51)
 - lufs: 0.1
