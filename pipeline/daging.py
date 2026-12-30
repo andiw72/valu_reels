@@ -1278,74 +1278,80 @@ def pajak_undian(rng):
     }
 
 def tarif_transjakarta(rng):
-    """Tarif Transjakarta naik 43% (Rp3.500 jadi Rp5.000), tetapi diukur dengan menit kerja upah minimum bebannya tinggal seperenam dibanding 2005.
+    """Tarif Transjakarta naik 43% (Rp3.500 jadi Rp5.000), tetapi diukur dengan menit kerja upah minimum bebannya hanya kembali ke tahun 2020,
+    dan masih seperenam dibanding 2005. Tarif yang dikunci 21 tahun diam-diam makin ringan tiap UMP naik.
     Fakta dicek 31 Des 2026 (riset harian), minimal dua sumber:
     - Tarif Rp3.500 berlaku sejak 2005 (SK Gubernur DKI 1912/2005; Kompas.id 30 Sep 2026; kliping BPK Perwakilan DKI 3 Des 2026; CNN Indonesia 29 Des 2026).
       Mulai 1 Januari 2027 maksimal Rp5.000 untuk perjalanan sampai 3 jam termasuk pindah BRT, non-BRT, Mikrotrans; terasa 2 Januari karena 1 Januari tarif Rp1
       (Pergub DKI 31/2026; Dishub DKI 26 Des 2026; Kompas.com 28 Des 2026; CNN Indonesia 26 Des 2026).
-    - Biaya layanan sekitar Rp13.200 per penumpang, penumpang bayar Rp3.500, sekitar Rp9.700 ditanggung subsidi Pemprov (Kompas.id 30 Sep 2026; kliping BPK DKI
-      27 Apr 2026: biaya operasional sekitar Rp13.000 per perjalanan, subsidi Rp9.000 sampai lebih dari Rp10.000).
     - UMP DKI 2005 Rp711.843 (BPS, Indikator Tingkat Hidup Pekerja 2006-2007 tabel 3.2; detikNews 1 Nov 2005; Tempo 1 Nov 2005).
-      UMP DKI 2027 Rp6.136.941 (Kepgub DKI 1270/2026; siaran pers Pemprov DKI 20 Nov 2026; Antara 20 Nov 2026).
+      UMP DKI 2020 Rp4.276.349 (Pergub DKI 121/2019; CNBC Indonesia 1 Nov 2019; CNN Indonesia 31 Okt 2020).
+      UMP DKI 2026 Rp5.729.876 dan 2027 Rp6.136.941 (Kepgub DKI 1270/2026; siaran pers Pemprov DKI 20 Nov 2026; Antara 20 Nov 2026).
     - Upah sejam = 1/173 x upah sebulan (PP 35/2021 Pasal 32 ayat 2).
-    Hitungan sendiri: 3.500 x 173 / 711.843 = 51,0 menit; 5.000 x 173 / 6.136.941 = 8,5 menit; UMP naik 8,6 kali, tarif 1,4 kali; 51,0 / 8,5 = 6 (seperenam)."""
-    t0, t1, u0, u1, biaya = 3_500, 5_000, 711_843, 6_136_941, 13_200
-    m0, m1 = t0 * 173 * 60 / u0, t1 * 173 * 60 / u1            # menit kerja per tiket
-    naik_t, naik_u = t1 / t0, u1 / u0
-    assert (round(m0), round(m1, 1), round(naik_u, 1), round(naik_t, 1), round(m0 / m1), round((t1 / t0 - 1) * 100)) == (51, 8.5, 8.6, 1.4, 6, 43)
-    assert biaya - t0 == 9_700
-    menit = [{"label": "2005, tiket Rp3.500", "nilai": round(m0, 1), "teks": "51 menit", "warna": "merah"},
-             {"label": "2027, tiket Rp5.000", "nilai": round(m1, 1), "teks": "8,5 menit", "warna": "hijau"}]
+    Hitungan sendiri (menit = tarif x 173 x 60 / UMP): 2005 51,0; 2020 8,5; 2026 6,3; 2027 8,5. 51,0 / 8,5 = 6 (seperenam). Dulu biaya layanan sekitar
+    Rp13.200 per penumpang (Kompas.id) disimpan di fakta saja; juri menilai kalimat subsidi tidak menambah apa pun (uji-naskah 31 Des 2026, v1 4,68)."""
+    tarif = {2005: 3_500, 2020: 3_500, 2026: 3_500, 2027: 5_000}
+    ump = {2005: 711_843, 2020: 4_276_349, 2026: 5_729_876, 2027: 6_136_941}
+    mnt = {y: tarif[y] * 173 * 60 / ump[y] for y in tarif}            # menit kerja upah minimum per tiket
+    assert [round(mnt[y], 1) for y in (2005, 2020, 2026, 2027)] == [51.0, 8.5, 6.3, 8.5]
+    assert round(mnt[2005] / mnt[2027]) == 6 and round((5_000 / 3_500 - 1) * 100) == 43
+    teks = {2005: "51 menit", 2020: "8,5 menit", 2026: "6,3 menit", 2027: "8,5 menit"}
+    sama = [{"label": "2020, tiket Rp3.500", "nilai": round(mnt[2020], 1), "teks": teks[2020], "warna": "emas"},
+            {"label": "2027, tiket Rp5.000", "nilai": round(mnt[2027], 1), "teks": teks[2027], "warna": "emas"}]
+    jauh = [{"label": "2005, tiket Rp3.500", "nilai": round(mnt[2005], 1), "teks": teks[2005], "warna": "merah"},
+            {"label": "2026, tiket Rp3.500", "nilai": round(mnt[2026], 1), "teks": teks[2026], "warna": "hijau"}]
     return {
-        "topik": "tarif_transjakarta", "judul": "Transjakarta naik 43%, tapi bebannya tinggal seperenam",
-        "fakta": {"tarif_lama": "tarif Transjakarta Rp3.500 bertahan sejak 2005, sekitar 21 tahun",
+        "topik": "tarif_transjakarta", "judul": "Transjakarta naik 43%, bebannya cuma balik ke 2020",
+        "fakta": {"tarif_lama": "tarif Transjakarta Rp3.500 dikunci sejak 2005, sekitar 21 tahun",
                   "tarif_baru": "mulai 2 Januari 2027 tarifnya maksimal Rp5.000, naik 43%, sudah termasuk pindah bus sampai 3 jam",
-                  "pemprov": "Pemprov Jakarta yang menetapkan tarif dan menanggung selisihnya lewat subsidi anggaran daerah",
-                  "biaya": "biaya layanan sebenarnya sekitar Rp13.200 per penumpang; penumpang bayar Rp3.500, sekitar Rp9.700 ditanggung subsidi",
                   "jam_kerja": "upah sejam dihitung sebagai upah sebulan dibagi 173, sesuai aturan pengupahan",
-                  "ump_2005": "upah minimum Jakarta 2005 Rp711.843, jadi tiket Rp3.500 setara 51 menit kerja",
-                  "ump_2027": "upah minimum Jakarta 2027 Rp6.136.941, jadi tiket Rp5.000 setara 8,5 menit kerja",
-                  "sebab": "sejak 2005 upah minimum naik 8,6 kali, tarifnya hanya naik 1,4 kali",
-                  "hasil": "diukur dengan menit kerja upah minimum, tiket 2027 tinggal seperenam beratnya dibanding 2005"},
+                  "menit_2027": "upah minimum Jakarta 2027 Rp6.136.941, jadi tiket Rp5.000 setara 8,5 menit kerja",
+                  "menit_2020": "upah minimum Jakarta 2020 Rp4.276.349, jadi tiket Rp3.500 waktu itu juga setara 8,5 menit kerja",
+                  "menit_2026": "upah minimum Jakarta 2026 Rp5.729.876, jadi tiket Rp3.500 setara 6,3 menit kerja",
+                  "menit_2005": "upah minimum Jakarta 2005 Rp711.843, jadi tiket Rp3.500 setara 51 menit kerja",
+                  "sebab": "tarif dikunci di angka yang sama sementara upah minimum naik tiap tahun, jadi tiket makin ringan tiap tahun",
+                  "hasil": "kenaikan 43% hanya mengembalikan beban tiket ke tingkat tahun 2020; dibanding 2005 masih seperenam",
+                  "biaya": "biaya layanan sebenarnya sekitar Rp13.200 per penumpang, selisihnya ditanggung subsidi Pemprov"},
         "penjelasan": {
-            "inti": "Tarif Transjakarta naik 43%, tetapi diukur dengan menit kerja upah minimum, beban tiketnya tinggal seperenam dibanding 2005.",
-            "dugaan": "Tarif naik berarti naik bus jadi lebih berat bagi pekerja.",
-            "contoh": "Tahun 2005 tiket Rp3.500 setara 51 menit kerja upah minimum Rp711.843. Tahun 2027 tiket Rp5.000 setara 8,5 menit kerja upah minimum Rp6.136.941.",
-            "sebab": "Tarif ditahan 21 tahun sementara upah minimum naik 8,6 kali; kenaikan tarif 1,4 kali jauh tertinggal.",
-            "arti": "Angka tarifnya naik, bebannya bagi pekerja upah minimum justru turun jauh; selisih biaya selama ini ditutup subsidi daerah."},
+            "inti": "Kenaikan tarif Transjakarta 43% hanya mengembalikan beban tiket, diukur dengan menit kerja upah minimum, ke tingkat tahun 2020.",
+            "dugaan": "Tarif naik 43% berarti naik bus jauh lebih berat bagi pekerja dibanding sebelumnya.",
+            "contoh": "Tiket Rp5.000 dengan UMP 2027 Rp6.136.941 = 8,5 menit kerja; tiket Rp3.500 dengan UMP 2020 Rp4.276.349 juga 8,5 menit. Tahun 2026 6,3 menit, tahun 2005 51 menit.",
+            "sebab": "Tarif dikunci di Rp3.500 selama 21 tahun sementara upah minimum naik tiap tahun, jadi tiket diam-diam makin ringan; kenaikan ini mengambil balik sebagian.",
+            "arti": "Dibanding tahun lalu memang lebih berat, tetapi bebannya hanya balik ke 2020, dan masih seperenam dibanding 2005."},
         "naskah_tetap": {
-            "alur": "sisi_lain",
+            "alur": "mundur",
             "adegan": [
-                ["Pemprov Jakarta menahan tarif Transjakarta di **Rp3.500** selama **21 tahun**.",
-                 "Mulai **2 Januari 2027**, tarifnya jadi **Rp5.000**, naik **43%**."],
-                ["Alasannya, biaya sebenarnya satu penumpang sekitar **Rp13.200**.",
-                 "Penumpang bayar **Rp3.500**, sisanya sekitar **Rp9.700** ditanggung anggaran daerah."],
-                ["Tapi coba ukur tiketnya pakai menit kerja, bukan rupiah.",
-                 "Tahun 2005, upah minimum Jakarta **Rp711.843**, jadi satu tiket setara **51 menit** kerja."],
-                ["Tahun 2027, upah minimumnya **Rp6.136.941**.",
-                 "Tiket **Rp5.000** cuma setara **8,5 menit** kerja."],
-                ["Sebabnya, sejak 2005 upah minimum naik **8,6 kali**, tarifnya cuma naik **1,4 kali**.",
-                 "Jadi sesudah naik pun, bebannya tinggal **seperenam** dibanding tahun 2005."],
-                ["Kamu ingat dulu pertama kali naik Transjakarta bayar berapa?"]],
-            "caption": "Transjakarta naik jadi Rp5.000, tapi coba hitung pakai menit kerja 🚌\n"
-                       "2005: satu tiket = 51 menit kerja UMP. 2027: cuma 8,5 menit.\n"
+                ["Mulai **2 Januari**, tarif Transjakarta naik **43%**, dari **Rp3.500** jadi **Rp5.000**.",
+                 "Tapi kalau diukur pakai menit kerja, bebannya cuma balik ke tahun **2020**."],
+                ["Dengan upah minimum 2027, tiket **Rp5.000** setara **8,5 menit** kerja.",
+                 "Tahun 2020, tiket **Rp3.500** dengan upah minimum waktu itu juga **8,5 menit**."],
+                ["Sebelum naik, tahun 2026 satu tiket cuma **6,3 menit** kerja.",
+                 "Mundur lagi ke awal tarif ini, tahun **2005**, satu tiket sama dengan **51 menit** kerja."],
+                ["Pemicunya, tarif dikunci di **Rp3.500** selama **21 tahun**, sementara upah minimum naik tiap tahun.",
+                 "Jadi tiap upah naik, tiketnya diam-diam makin ringan."],
+                ["Kenaikan **43%** ini cuma mengambil balik sebagian dari yang sudah turun.",
+                 "Dibanding tahun 2005, bebannya masih tinggal **seperenam**."],
+                ["Kirim ke temanmu yang tiap hari naik Transjakarta."]],
+            "caption": "Transjakarta naik jadi Rp5.000, tapi coba hitung pakai menit kerja UMP 🚌\n"
+                       "2027: 8,5 menit. 2020: juga 8,5 menit. 2005: 51 menit.\n"
                        "Kamu dulu pertama naik Transjakarta bayar berapa?\n\n#transjakarta #ump #jakarta #valuid",
-            "judul_cover": "Naik 43%, bebannya tinggal **1/6**"},
+            "judul_cover": "Naik 43%, bebannya **balik ke 2020**"},
         "adegan": [
-            {"tpl": "hook", "data": {"kicker": "tarif Transjakarta sejak 2005", "big": "Rp3.500", "sub": "jadi Rp5.000, naik 43%"}, "n": 2, "warna": "emas",
-             "s3d": {"suasana": "kota", "bentuk": "gerbang"}, "arah": "Pemprov menahan tarif Rp3.500 selama 21 tahun; mulai 2 Januari 2027 jadi Rp5.000."},
-            {"tpl": "angka", "data": {"label": "ditanggung subsidi per penumpang", "nilai": 9_700, "teks": "Rp9.700", "fmt": "rp", "sub": "dari biaya sekitar Rp13.200"},
-             "n": 2, "warna": "merah", "s3d": {"suasana": "pilar"}, "arah": "Biaya sebenarnya sekitar Rp13.200; penumpang bayar Rp3.500, sisanya Rp9.700 subsidi."},
-            {"tpl": "angka", "data": {"label": "tiket 2005 = menit kerja UMP", "nilai": 51, "teks": "51 menit", "fmt": "num", "sub": "UMP Rp711.843"},
-             "n": 2, "warna": "merah", "s3d": {"suasana": "arsip"}, "arah": "Ukur tiket dengan menit kerja: 2005 satu tiket 51 menit kerja upah minimum."},
-            {"tpl": "banding", "data": {"judul": "satu tiket = berapa menit kerja UMP", "rows": menit, "satuan": "menit", "penuh": 60}, "n": 2, "warna": "hijau",
-             "s3d": {"suasana": "ruang", "bentuk": "pasir"}, "arah": "Dua jam pasir: 2005 51 menit, 2027 8,5 menit."},
-            {"tpl": "hook", "data": {"kicker": "sejak 2005", "big": "UMP 8,6x", "sub": "tarif cuma 1,4x"}, "n": 2, "warna": "emas",
-             "s3d": {"suasana": "langit"}, "arah": "Upah naik 8,6 kali, tarif 1,4 kali: beban tinggal seperenam."},
-            _cta("Kamu dulu pertama naik Transjakarta bayar berapa?", "tulis tarifnya"),
+            {"tpl": "hook", "data": {"kicker": "tarif Transjakarta mulai 2 Januari", "big": "naik 43%", "sub": "Rp3.500 jadi Rp5.000"}, "n": 2, "warna": "merah",
+             "s3d": {"suasana": "kota", "bentuk": "gerbang"}, "arah": "Naik 43%, tapi diukur dengan menit kerja hanya balik ke 2020."},
+            {"tpl": "banding", "data": {"judul": "satu tiket = menit kerja UMP", "rows": sama}, "n": 2, "warna": "emas",
+             "s3d": {"suasana": "pilar", "bentuk": "timbangan"}, "arah": "2027 dan 2020 sama: 8,5 menit kerja; timbangan seimbang."},
+            {"tpl": "banding", "data": {"judul": "satu tiket = menit kerja UMP", "rows": jauh, "satuan": "menit", "penuh": 60}, "n": 2, "warna": "hijau",
+             "s3d": {"suasana": "arsip", "bentuk": "pasir"}, "arah": "Mundur: 2026 6,3 menit, 2005 51 menit; dua jam pasir."},
+            {"tpl": "hook", "data": {"kicker": "tarif dikunci 21 tahun", "big": "Rp3.500", "sub": "upah minimum naik tiap tahun"}, "n": 2, "warna": "emas",
+             "s3d": {"suasana": "ruang"}, "arah": "Tarif tetap, upah naik: tiket diam-diam makin ringan."},
+            {"tpl": "hook", "data": {"kicker": "dibanding 2005", "big": "1/6", "sub": "beban tiket sekarang"}, "n": 2, "warna": "hijau",
+             "s3d": {"suasana": "langit"}, "arah": "Kenaikan mengambil balik sebagian; masih seperenam dibanding 2005."},
+            _cta("Kirim ke temanmu yang tiap hari naik Transjakarta.", "kirim ke teman"),
         ],
-        "sumber": "Pergub DKI 31/2026; Dishub DKI 26 Des 2026; Kompas.id 30 Sep 2026; Kompas.com 28 Des 2026; CNN Indonesia 26 dan 29 Des 2026; kliping BPK DKI 27 Apr dan 3 Des 2026; "
-                  "BPS Indikator Tingkat Hidup Pekerja 2006-2007; detikNews dan Tempo 1 Nov 2005; Kepgub DKI 1270/2026; PP 35/2021 Pasal 32; hitungan sendiri",
+        "sumber": "Pergub DKI 31/2026; Dishub DKI 26 Des 2026; Kompas.id 30 Sep 2026; Kompas.com 28 Des 2026; CNN Indonesia 26 dan 29 Des 2026; kliping BPK DKI 3 Des 2026; "
+                  "BPS Indikator Tingkat Hidup Pekerja 2006-2007; detikNews dan Tempo 1 Nov 2005; Pergub DKI 121/2019; CNBC Indonesia 1 Nov 2019; Kepgub DKI 1270/2026; "
+                  "Antara 20 Nov 2026; PP 35/2021 Pasal 32; hitungan sendiri",
         "hashtag": ["#transjakarta", "#ump"] + HASHTAG,
         "angka_pasti": True,  # tarif dan UMP resmi, tidak dibulatkan
     }
