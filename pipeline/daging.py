@@ -1321,7 +1321,7 @@ def tarif_transjakarta(rng):
         "naskah_tetap": {
             "alur": "tabrakan",
             "adegan": [
-                ["Tarif Transjakarta **21 tahun** nggak naik, tapi diam-diam harganya turun tiap tahun, kok bisa?"],
+                ["Tarif Transjakarta **21 tahun** nggak naik, tapi harganya turun terus.", "Kok bisa?"],
                 ["Ukurannya menit kerja: harga tiket dibagi upah minimum Jakarta per menit."],
                 ["Tahun 2005 satu tiket makan **51 menit** kerja, tahun 2026 cuma **6,3 menit**."],
                 ["Tarifnya diam, upah minimum naik tiap tahun, jadi menit kerja buat satu tiket makin sedikit."],
