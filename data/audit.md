@@ -28,12 +28,12 @@ Prioritas perbaikan: tampilan, hook, alur
 - lufs: 0.1
 - durasi: -0.02
 - avg_watch: 0.55
-- hook: 0.31
+- hook: 0.32
 - pembawaan: 0.43
-- materi: 0.36
+- materi: 0.37
 - tampilan: 0.49
-- kalimat: 0.42
-- alur: 0.43
+- kalimat: 0.43
+- alur: 0.44
 
 ## Temuan per reel (terbaru dulu)
 ### 2026-12-29-a fraksi_harga [tangga] hook:3 pembawaan:4 materi:4 tampilan:3 kalimat:4 alur:4
