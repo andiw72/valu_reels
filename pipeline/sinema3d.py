@@ -25,7 +25,7 @@ SUASANA = {
 URUT_WAKTU = r"tahun|bulan|awal|akhir|naik|turun|setelah|sesudah|sebelum|lalu|kini|sekarang|modal|20\d\d"
 TURUN = r"turun|rugi|hilang|jatuh|anjlok|berkurang|minus|tekor|potong|jebak|pajak|susut|lemah|merosot"
 NAIK = r"naik|untung|tumbuh|laba|melonjak|rekor|menguat|cuan"
-PENUH = {"menara", "iris", "potong", "garis", "timbangan", "kereta", "undakan", "rebah", "tabung", "gunung", "seratus"}
+PENUH = {"menara", "iris", "pasir", "potong", "garis", "timbangan", "kereta", "undakan", "rebah", "tabung", "gunung", "seratus"}
 # Pembuka: kata di naskah menentukan bentuk yang MASUK AKAL, riwayat tayang menentukan mana yang dipakai (26 Des 2026; dulu panah di 5 dari 6 reel).
 PEMBUKA = {
     "panah": TURUN + "|" + NAIK,
@@ -104,7 +104,8 @@ def rencana(bahan, narasi, seed, riwayat=None):
     lama = [r["sinema3d"] for r in (riwayat or []) if isinstance(r.get("sinema3d"), dict)][-3:]
     awal = {x.get("awal") for x in lama[-2:]}; terakhir = set((lama[-1].get("bentuk") if lama else None) or []); pakai = segar.bentuk_terpakai(riwayat)
     jenuh = segar.bentuk_jenuh(riwayat) | segar.bentuk_jenuh(riwayat, hanya_terbit=True)
-    out, sudah, lalu = [], [], None; kam = rng.randrange(4)
+    out, lalu = [], None; kam = rng.randrange(4)
+    sudah = ["jam_pasir"] if any((a.get("data") or {}).get("satuan") == "menit" for a in bahan["adegan"]) else []  # jam pasir data sudah ada
     for i, a in enumerate(bahan["adegan"][:len(narasi)]):
         d = a.get("data") or {}; t = _teks(narasi[i]); s = _suasana(i, narasi, judul, lalu, awal, rng, [q["suasana"] for q in out]); lalu = s
         x = {"suasana": s, "bentuk": "panel", "bahan": _bahan(s, d, t + " " + judul), "kamera": (kam + i) % 4}
@@ -113,6 +114,8 @@ def rencana(bahan, narasi, seed, riwayat=None):
             label = " ".join(str(r.get("label", "")) for r in rows).lower()
             if _potong(rows):
                 calon = ["potong"]
+            elif n == 2 and d.get("satuan") == "menit":
+                calon = ["pasir"]  # menit kerja per harga, dua jam pasir (31 Des 2026)
             elif n == 2 and d.get("utuh"):
                 calon = ["iris"]  # dua potongan dari jumlah yang sama besar (30 Des 2026)
             elif n == 2:
@@ -160,6 +163,8 @@ def peristiwa(v, bahan, timing):
             t1 = _buka(c, 1, n); out += [(i, 0.35, "dum"), (i, t1 + 0.05, "retak"), (i, t1 + 1.58, "dum")]
         elif x["bentuk"] == "iris":
             out += [(i, _buka(c, q, n) + 0.2, "retak") for q in range(n)] + [(i, _buka(c, q, n) + 1.3, "tuk") for q in range(n)]
+        elif x["bentuk"] == "pasir":  # pasir mulai mengalir lalu habis (sama dengan data3d.tsx)
+            out += [(i, _buka(c, q, n) + 0.4, "tuk") for q in range(n)]
         elif x["bentuk"] == "timbangan":
             out += [(i, _buka(c, q, n) + 0.34, "dum") for q in range(n)]
         elif x["bentuk"] in ("menara", "gunung", "rebah", "tabung"):

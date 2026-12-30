@@ -14,6 +14,7 @@ import {Cap, FONT, VW, Z, fit, prog, revealAt} from './kit';
 export type DSuasana = 'ruang' | 'brankas' | 'bursa' | 'kota' | 'pilar' | 'kilang' | 'pelabuhan' | 'arsip' | 'gudang' | 'langit';
 export type DBentuk = 'menara' | 'potong' | 'garis' | 'timbangan' | 'panah' | 'runtuh' | 'lempeng' | 'panel' | 'kereta' | 'dua_arah' | 'undakan'
   | 'iris' // dua balok sama besar dipotong beda tebal (30 Des 2026)
+  | 'pasir' // dua jam pasir: menit kerja per harga, dulu dan sekarang (31 Des 2026)
   | 'jam_pasir' | 'retakan' | 'gerbang' | 'domino' | 'pusaran' | 'pendulum' | 'lensa' | 'gelembung' // pembuka (26 Des 2026)
   | 'rebah' | 'tabung' | 'gunung' // data (26 Des 2026)
   | 'lingkaran' // 12 orang melingkar, uang berpindah (arisan, 27 Des 2026)
@@ -182,6 +183,23 @@ const bangun = (a: DAdegan, d: any, caps: Cap[], t: number, dur: number): Hasil 
         {pisau > 0 && pisau < 1 && <mesh position={[xs[i] - sx * 0.6 + sx * 1.2 * pisau, sisa, 0.02]}><boxGeometry args={[0.5, 0.012, 1]} /><meshStandardMaterial color="#E8EEF6" metalness={1} roughness={0.12} emissive="#FFF3D6" emissiveIntensity={0.5} /></mesh>}
         {t > ta + 0.15 && t < ta + 0.6 && <mesh position={[xs[i], sisa + 0.004, 0.1]} scale={[1.6 * prog(t, ta + 0.15, ta + 0.3), 1, 1]}><boxGeometry args={[1, 0.016, 0.9]} /><meshBasicMaterial color="#FFF3D6" transparent opacity={1 - prog(t, ta + 0.3, ta + 0.6)} /></mesh>}</group>; });
     return {isi: <group>{isi}{sorot && <pointLight position={sorot} intensity={2.6} distance={2.6} color="#FF6A4A" />}</group>, label: L};
+  }
+  if (a.bentuk === 'pasir' && n === 2) { // riset harian 31 Des 2026: dua jam pasir berkapasitas sama (d.penuh menit), pasir setinggi nilai/penuh turun ke bawah saat barisnya diucapkan
+    const penuh = Math.max(Number(d?.penuh) || 60, max); const xs = [-0.66, 0.66]; const muncul = pantul(t, 0.1); const HB = 0.78, RB = 0.4, LH = 0.04, y0 = 0.09, leher = y0 + HB; let sorot: V3 | null = null;
+    const kaca = (y: number, atas: boolean) => <mesh position={[0, y, 0]} rotation={[atas ? 0 : Math.PI, 0, 0]}><cylinderGeometry args={[RB + 0.02, LH, HB, 40, 1, true]} /><meshStandardMaterial color="#CFE6FF" transparent opacity={0.18} roughness={0.05} metalness={0.2} side={THREE.DoubleSide} depthWrite={false} /></mesh>;
+    const isi = R.map((r, i) => { const ta = revealAt(caps, i, n) + 0.15; const f = Math.min(1, Math.abs(r.nilai) / penuh); const alir = prog(t, ta + 0.25, ta + 0.25 + 0.6 + 1.4 * f, Easing.inOut(Easing.sin));
+      const hu = HB * f * (1 - alir), hp = HB * f * alir; const c = wr(r.warna || 'emas'); const jalan = alir > 0.001 && alir < 0.999;
+      const lebar = (h: number) => LH + (RB - LH) * (h / HB); // jari-jari kaca pada ketinggian h dari leher
+      if (t > ta) L.push({p: [xs[i], y0 + 2 * HB + 0.32, 0], teks: r.teks, sub: r.label, c, o: prog(t, ta, ta + 0.3), lebar: 400});
+      if (t > ta && f >= 0.5) sorot = [xs[i], leher, 0.9];
+      return <group key={i} position={[xs[i], 0, 0]} scale={[muncul, muncul, muncul]} rotation={[0, 0.25 * Math.sin(t * 0.4 + i), 0]}>
+        {[0.04, y0 + 2 * HB + 0.05].map((y) => <mesh key={y} position={[0, y, 0]} castShadow receiveShadow><cylinderGeometry args={[0.5, 0.53, 0.08, 40]} /><Mat c="#6B4A2E" r={0.55} m={0.2} /></mesh>)}
+        {[0, 1, 2].map((k) => <mesh key={k} position={[0.47 * Math.cos(k * 2.094 + 0.4), leher, 0.47 * Math.sin(k * 2.094 + 0.4)]} castShadow><cylinderGeometry args={[0.025, 0.025, 2 * HB + 0.06, 10]} /><Mat c="#8A6440" r={0.45} m={0.3} /></mesh>)}
+        {hu > 0.004 && <mesh position={[0, leher + hu / 2, 0]}><cylinderGeometry args={[lebar(hu) - 0.015, LH, hu, 36]} /><Mat c={c} r={0.95} m={0} e={0.22} /></mesh>}
+        {hp > 0.004 && <mesh position={[0, y0 + hp / 2, 0]}><cylinderGeometry args={[Math.max(0.02, RB - (RB - LH) * (hp / HB) - 0.015), RB - 0.015, hp, 36]} /><Mat c={c} r={0.95} m={0} e={0.22} /></mesh>}
+        {jalan && <mesh position={[0, y0 + hp + (leher - y0 - hp) / 2, 0]}><cylinderGeometry args={[0.012, 0.012, Math.max(0.01, leher - y0 - hp), 6]} /><meshBasicMaterial color={c} /></mesh>}
+        {kaca(leher + HB / 2, true)}{kaca(y0 + HB / 2, false)}</group>; });
+    return {isi: <group>{isi}{sorot && <pointLight position={sorot} intensity={2.4} distance={2.6} color="#FFB060" />}</group>, label: L};
   }
   if (a.bentuk === 'garis' && n >= 2) {
     const mn = Math.min(...R.map((r) => r.nilai)); const X = (i: number) => -1.18 + (2.36 * i) / (n - 1), Y = (r: any) => 0.35 + 1.2 * ((r.nilai - mn) / Math.max(1e-9, max - mn)); const seg: React.ReactNode[] = []; let kep: V3 = [X(0), Y(R[0]), 0]; let turun = false;
@@ -364,7 +382,7 @@ export const Data3DLayer: React.FC<{v: DSpec; scenes: {tpl: string; data: any; c
     return <AbsoluteFill key={i} style={{opacity: o}}><AdeganD a={a} d={scenes[i]?.data} caps={(scenes[i]?.caps ?? []) as Cap[]} t={Math.max(0, tl)} dur={durs[i]} i={i} /></AbsoluteFill>; })}</AbsoluteFill>);
 
 /** true = data sudah digambar sebagai benda 3D, panel tidak perlu */
-export const DATA3D_PENUH = new Set<DBentuk>(['menara', 'iris', 'potong', 'garis', 'timbangan', 'kereta', 'undakan', 'rebah', 'tabung', 'gunung', 'seratus']);
+export const DATA3D_PENUH = new Set<DBentuk>(['menara', 'iris', 'pasir', 'potong', 'garis', 'timbangan', 'kereta', 'undakan', 'rebah', 'tabung', 'gunung', 'seratus']);
 
 /** Poin daftar sebagai lempeng kaca yang berdiri di ruang, bukan daftar centang. */
 export const Lempeng: React.FC<{d: any; caps: Cap[]; t: number; accent: string}> = ({d, caps, t, accent}) => { const I = (d.items ?? []) as any[]; const n = I.length; const rh = Math.min(200, 640 / Math.max(1, n)); return <AbsoluteFill style={{perspective: 1500}}>
