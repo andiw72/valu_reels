@@ -1,4 +1,4 @@
-# Diagnosa views (2026-12-30 06:53 WIB)
+# Diagnosa views (2026-12-30 07:05 WIB)
 
 Pembanding = reel lain pada umur yang sama. Turun = views < 60% median pembanding.
 
@@ -31,8 +31,8 @@ Pembanding = reel lain pada umur yang sama. Turun = views < 60% median pembandin
 | 2026-12-18-d7 | trading_ai | 49 | 95 | 1441 (31) | 54% | 18% | 0.6% | TURUN |
 | 2026-12-20-d1 | pinjol_setahun | 22 | 205 | 1179 (39) | 45% | 40% | 0.0% | TURUN |
 | 2026-12-20-d2 | volatility_drag | 227 | 2074 | 1525 (12) | 47% | 40% | 0.4% | normal |
-| 2026-12-20-d3 | pajak_dividen | 228 | 48708 | 1526 (12) | 44% | 64% | 3.3% | normal |
-| 2026-12-20-r7 | rupiah_2027 | 228 | 1365 | 1579 (12) | 44% | 37% | 0.0% | normal |
+| 2026-12-20-d3 | pajak_dividen | 228 | 48718 | 1526 (12) | 44% | 64% | 3.3% | normal |
+| 2026-12-20-r7 | rupiah_2027 | 229 | 1365 | 1579 (12) | 44% | 37% | 0.0% | normal |
 | 2026-12-20-r8 | wapres_lhkpn | 35 | 211 | 1344 (35) | 44% | 34% | 1.3% | TURUN |
 | 2026-12-21-d4 | biaya_kecil | 6 | 369 | 279 (39) | 43% | 28% | 0.3% | normal |
 | 2026-12-21-r10 | berita_makro | 12 | 167 | 678 (41) | 62% | 25% | 0.0% | TURUN |
@@ -49,7 +49,7 @@ Pembanding = reel lain pada umur yang sama. Turun = views < 60% median pembandin
 | 2026-12-27-c1 | jatuh_80 | 36 | 1073 | 1345 (35) | 40% | 24% | 0.4% | normal |
 | 2026-12-27-v1 | juara_judol | 61 | 1425 | 1456 (31) | 38% | 34% | 0.5% | normal |
 | 2026-12-27-x3 | pajak_marketplace | 65 | 1199 | 1506 (28) | 43% | 41% | 1.4% | normal |
-| 2026-12-28-x4 | bunga_lps | 18 | 1449 | 952 (39) | 38% | 36% | 1.4% | normal |
+| 2026-12-28-x4 | bunga_lps | 19 | 1451 | 959 (39) | 38% | 36% | 1.4% | normal |
 
 ## Akar masalah dan hal baik per reel
 - 2026-12-09-a (harga_wajar): BURUK hook: skip 3 detik 53% vs median 44%; BAIK retensi: ditonton 48% durasi vs median 31%; BAIK nilai: simpan+bagikan 2.5% reach vs median 0.5%
@@ -101,4 +101,4 @@ Pembanding = reel lain pada umur yang sama. Turun = views < 60% median pembandin
 - Penonton pergi di tengah: sebut keanehannya di dua kalimat pertama, lalu tiap adegan menjawab satu langkah sebab-akibat, tanpa pengulangan dan tanpa kalimat pengisi.
 - Jarang disimpan/dibagikan: penutup merangkum sebabnya dalam satu kalimat yang bisa diceritakan ulang ke teman.
 - Reach rendah walau isi bertahan: ganti sudut topik dan judul cover yang lebih dekat dengan masalah sehari-hari.
-- Topik dijeda: berita_aksi (sampai 2027-01-05), dana_darurat (sampai 2027-01-05), inst_crypto (sampai 2027-01-05), wapres_lhkpn (sampai 2027-01-05)
+- Topik dijeda: berita_aksi (sampai 2027-01-06), dana_darurat (sampai 2027-01-06), inst_crypto (sampai 2027-01-06), wapres_lhkpn (sampai 2027-01-06)
