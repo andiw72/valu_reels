@@ -1313,20 +1313,21 @@ def tarif_transjakarta(rng):
                   "hasil": "kenaikan 43% hanya mengembalikan beban tiket ke tingkat tahun 2020; dibanding 2005 masih seperenam",
                   "biaya": "biaya layanan sebenarnya sekitar Rp13.200 per penumpang, selisihnya ditanggung subsidi Pemprov"},
         "penjelasan": {
-            "inti": "Kenaikan tarif Transjakarta 43% hanya mengembalikan beban tiket, diukur dengan menit kerja upah minimum, ke tingkat tahun 2020.",
+            "inti": "Harga yang tidak naik sebenarnya turun bila diukur menit kerja upah minimum: tiket Transjakarta dari 51 menit (2005) jadi 6,3 menit (2026), dan kenaikan ke Rp5.000 hanya balik ke 8,5 menit seperti 2020.",
             "dugaan": "Tarif naik 43% berarti naik bus jauh lebih berat bagi pekerja dibanding sebelumnya.",
             "contoh": "Tiket Rp5.000 dengan UMP 2027 Rp6.136.941 = 8,5 menit kerja; tiket Rp3.500 dengan UMP 2020 Rp4.276.349 juga 8,5 menit. Tahun 2026 6,3 menit, tahun 2005 51 menit.",
             "sebab": "Tarif dikunci di Rp3.500 selama 21 tahun sementara upah minimum naik tiap tahun, jadi tiket diam-diam makin ringan; kenaikan ini mengambil balik sebagian.",
-            "arti": "Dibanding tahun lalu memang lebih berat, tetapi bebannya hanya balik ke 2020, dan masih seperenam dibanding 2005."},
+            "arti": "Dibanding 2026 memang lebih berat, tetapi bebannya hanya balik ke 2020; uang yang didiamkan mengalami hal yang sama, nilainya turun terhadap upah."},
         "naskah_tetap": {
             "alur": "tabrakan",
             "adegan": [
-                ["Tarif Transjakarta **21 tahun** nggak naik, tapi harganya turun terus.", "Kok bisa?"],
-                ["Ukurannya menit kerja: harga tiket dibagi upah minimum Jakarta per menit."],
+                ["Tarif Transjakarta **21 tahun** nggak naik, tapi harganya turun terus."],
+                ["Hitungnya simpel: harga tiket dibagi upah minimum Jakarta per menit kerja."],
                 ["Tahun 2005 satu tiket makan **51 menit** kerja, tahun 2026 cuma **6,3 menit**."],
                 ["Tarifnya diam, upah minimum naik tiap tahun, jadi menit kerja buat satu tiket makin sedikit."],
                 ["Mulai **2 Januari**, **Rp5.000** itu **8,5 menit** kerja, sama persis kayak tiket tahun **2020**."],
-                ["Bedanya, **Rp5.000** sekarang sudah termasuk pindah bus sampai **3 jam**."],
+                ["Bedanya, **Rp5.000** sekarang sudah termasuk pindah bus sampai **3 jam**.",
+                 "Uang yang didiamkan juga begitu: nilainya ikut turun kalau diukur menit kerja."],
                 ["Kirim ke temanmu yang tiap hari naik Transjakarta."]],
             "caption": "Transjakarta naik jadi Rp5.000, tapi coba hitung pakai menit kerja UMP 🚌\n"
                        "2005: 51 menit. 2026: 6,3 menit. 2027: 8,5 menit, sama persis dengan 2020.\n"
@@ -1343,8 +1344,8 @@ def tarif_transjakarta(rng):
              "s3d": {"suasana": "ruang"}, "arah": "Tarif tetap, upah naik: tiket makin ringan."},
             {"tpl": "banding", "data": {"judul": "satu tiket = menit kerja UMP", "rows": sama}, "n": 1, "warna": "emas",
              "s3d": {"suasana": "bursa", "bentuk": "timbangan"}, "arah": "2027 dan 2020 sama: 8,5 menit kerja; timbangan seimbang."},
-            {"tpl": "hook", "data": {"kicker": "Rp5.000 sekarang", "big": "3 jam", "sub": "termasuk pindah bus"}, "n": 1, "warna": "hijau",
-             "s3d": {"suasana": "langit"}, "arah": "Bedanya, Rp5.000 sudah termasuk pindah bus sampai 3 jam."},
+            {"tpl": "hook", "data": {"kicker": "Rp5.000 sekarang", "big": "3 jam", "sub": "termasuk pindah bus"}, "n": 2, "warna": "hijau",
+             "s3d": {"suasana": "langit"}, "arah": "Rp5.000 sudah termasuk pindah bus 3 jam; uang yang didiamkan juga turun nilainya diukur menit kerja."},
             _cta("Kirim ke temanmu yang tiap hari naik Transjakarta.", "kirim ke teman"),
         ],
         "sumber": "Pergub DKI 31/2026; Dishub DKI 26 Des 2026; Kompas.id 30 Sep 2026; Kompas.com 28 Des 2026; CNN Indonesia 26 dan 29 Des 2026; kliping BPK DKI 3 Des 2026; "
