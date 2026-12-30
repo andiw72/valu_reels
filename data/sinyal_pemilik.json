@@ -251,11 +251,16 @@
    "visual": "tangga",
    "kategori": "simulasi",
    "media_id": "18006649650022839"
+  },
+  "2026-12-29-x5": {
+   "tanggal": "2026-12-30",
+   "topik": "naik_gaji_ter",
+   "visual": "sinema3d",
+   "kategori": "simulasi",
+   "media_id": "18118262024624323"
   }
  },
- "curiga": {
-  "2026-12-29-x5": 1
- },
+ "curiga": {},
  "balasan_dihapus": [
   {
    "reply_id": "18116046791352036",
