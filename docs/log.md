@@ -786,3 +786,24 @@ Data `data/diagnosa.md` (16 Des 21:57 WIB) + `data/riwayat.jsonl`:
   jatuh ke depan, label di atas sisa balok, bunyi retak/tuk. Dipilih otomatis untuk banding 2 baris yang membawa `utuh`.
 - QC: py_compile ok, pytest 14 lulus, tsc ok, still lokal 6 frame (versi pertama: potongan keluar layar dan label menimpa balok, diperbaiki), uji-reel suara=uji
   (run 52599392501) QA tanpa kesalahan (53,5 dtk, flicker 0, klik 0, -14 LUFS), frame video dicek: iris terbaca jelas.
+
+## 31 Des 2026 — riset harian: bentuk 3D `pasir`, topik tarif_transjakarta (belum lulus meja)
+- Data akun 10 hari (Windsor.ai, insight IG): BMRI harga wajar 14.532 views (152 simpan, tonton 29 dtk) tetap teratas; ADRO harga wajar 3.711 views dalam sehari
+  (58 simpan, 124 suka, dari permintaan komentar); asing_jual 2.220; WIFI 2.087. Terendah jatuh_80 1.103 (tonton 13 dtk) dan pajak_marketplace 1.212. Pola sama dengan
+  kemarin (bedah saham unggul jauh), kuota harga wajar sudah 3/minggu: tidak ada perubahan aturan. ADRO 83,7 dtk, masih di atas sasaran 60 dtk (prioritas audit 1).
+  PostHog tidak dipakai run ini; Firecrawl tidak dipakai (riset cukup dari Parallel Search).
+- `segar`: visual sinema3d 80% dari 10 reel (jenuh). Jawaban: bentuk data baru `pasir` (lihat bawah). Alur terlama: sisi_lain, lalu mundur.
+- Riset: tarif Transjakarta Rp3.500 (sejak 2005, SK Gubernur 1912/2005) jadi maksimal Rp5.000 per 3 jam mulai 2 Januari 2027 (Pergub DKI 31/2026; Dishub DKI 26 Des;
+  Kompas.com 28 Des; CNN Indonesia 26 dan 29 Des 2026). UMP DKI 2005 Rp711.843 (BPS; detikNews dan Tempo 1 Nov 2005), 2020 Rp4.276.349 (Pergub 121/2019; CNBC Indonesia),
+  2026 Rp5.729.876 dan 2027 Rp6.136.941 (Kepgub 1270/2026; siaran pers Pemprov 20 Nov 2026; Antara). Upah sejam = 1/173 upah sebulan (PP 35/2021 Pasal 32 ayat 2).
+  Hitungan sendiri (assert di kode): satu tiket = 51,0 menit kerja UMP (2005), 8,5 (2020), 6,3 (2026), 8,5 (2027).
+- Topik `tarif_transjakarta` (subjenis dulu_sekarang, pertama kali terisi): tarif yang tidak naik sebenarnya turun terhadap upah; kenaikan 43% hanya balik ke beban 2020.
+  uji-naskah 8 kali: v1 sisi_lain 4,68; v2 mundur 5,6; v3 tebakan 6,38; v4 3,4; v5 tabrakan 6,42; v6b 7,62 (juri 7/7/7); v7 6,75; v8 7,45 (juri 6/7/7, paham 9/10 inti dan
+  sebab tertangkap). Satu-satunya syarat yang tetap gagal: "temuan yang belum diketahui pekerja 23-40 tahun pemilik aplikasi saham"; juri menilai topik ini trivia
+  transportasi, bukan temuan keuangan. TIDAK dimasukkan ke `detak.ANTREAN`. Topik tetap terdaftar (bisa dipilih rotasi simulasi, juri merevisi saat produksi).
+  Pelajaran: topik dulu_sekarang perlu mekanisme keuangan yang terasa ke dompet investor (bunga, pajak, kurs), bukan hanya harga layanan publik.
+- Inovasi Kamis (dunia gerak di sinema 3D): bentuk `pasir` di data3d.tsx + sinema3d.py: dua jam pasir berkapasitas sama, pasir setinggi nilai/penuh mengalir ke bawah saat
+  barisnya diucapkan, sorot hangat ke yang terberat, bunyi tuk. Dipilih otomatis untuk banding 2 baris `satuan: menit`; pembuka `jam_pasir` dihindari di reel yang sama.
+- QC: py_compile ok, pytest 14 lulus, tsc ok, still lokal 4 frame (Chromium Playwright), uji-reel suara=uji (run 52825914595, naskah v1) QA tanpa kesalahan
+  (43,9 dtk, flicker 0, klik 0, -14 LUFS), frame video dicek: dua jam pasir terbaca, label tidak bertabrakan.
+- Stok antrean lulus tinggal x6 (pajak_undian). Di bawah 3: run berikutnya wajib mendahulukan satu topik daging yang lulus meja.
