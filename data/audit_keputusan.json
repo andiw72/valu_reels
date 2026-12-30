@@ -1,12 +1,12 @@
 {
  "pelajaran": [
   "Gunakan perbandingan yang lebih membumi untuk angka valuasi ekstrem agar langsung masuk akal di 3 detik pertama.",
+  "Gunakan hook berupa fakta mengejutkan atau pertanyaan provokatif yang menantang asumsi umum, bukan sekadar masalah keuangan dasar.",
   "Gunakan perbandingan analogi sehari-hari yang sangat dekat dengan penonton pada 3 detik pertama untuk mempercepat pemahaman.",
   "Gunakan tanggal atau skenario nyata masa lalu untuk membangun urgensi yang instan pada 3 detik pertama.",
   "Pertahankan format penjelasan berbasis data matematis yang kontraintuitif seperti ini untuk menjaga retensi penonton."
  ],
  "backlog_visual_audio": [
-  "Tampilkan grafik data pasar atau visualisasi perbandingan alih-alih mempertahankan latar karakter statis sepanjang video.",
   "Pastikan frame pertama memuat teks hook/headline utama di area atas yang langsung terbaca saat video mulai berputar.",
   "Isi ruang visual utama di detik pertama dengan grafis data atau perbandingan kontras agar frame awal tidak tampak kosong.",
   "Pastikan tidak ada teks latar transparan yang bertumpuk dengan teks utama agar tetap bersih dibaca.",
@@ -15,14 +15,12 @@
   "Pastikan visual angka perbandingan utama (seperti selisih 97%) dibuat lebih kontras dan menonjol agar langsung terbaca.",
   "Atur hierarki tata letak agar kartu informasi atau teks pop-up tidak menutupi wajah atau badan karakter utama.",
   "Pastikan elemen grafik infografis tidak menutupi karakter atau terlalu dekat dengan batas tepi layar.",
-  "Pastikan ukuran teks penjelas dan rumus memiliki kontras yang tinggi dan ukuran yang terbaca di layar ponsel."
+  "Pastikan ukuran teks penjelas dan rumus memiliki kontras yang tinggi dan ukuran yang terbaca di layar ponsel.",
+  "Optimalkan pembagian ruang vertikal 9:16 agar tidak meninggalkan area kosong besar di antara grafik dan teks subtitle."
  ],
  "larang": {
   "struktur": [
    "kerangka"
-  ],
-  "nada": [
-   "hangat"
   ],
   "visual": [
    "sinema3d",
@@ -35,12 +33,12 @@
   "alur"
  ],
  "skor_rata": {
-  "hook": 3.9,
-  "pembawaan": 4.1,
-  "materi": 4.05,
+  "hook": 3.95,
+  "pembawaan": 4.15,
+  "materi": 4.15,
   "tampilan": 3.45,
   "kalimat": 4.15,
-  "alur": 4.05
+  "alur": 4.1
  },
  "korelasi_views": {
   "lufs": 0.1,
@@ -57,8 +55,7 @@
  "n_korelasi": 51,
  "variasi": [
   "struktur: 'kerangka' dipakai 11/14 reel terakhir",
-  "nada: 'hangat' dipakai 7/14 reel terakhir",
-  "visual: 'sinema3d' dipakai 9/14 reel terakhir",
+  "visual: 'sinema3d' dipakai 10/14 reel terakhir",
   "kategori: 'simulasi' dipakai 10/14 reel terakhir",
   "kategori: 'simulasi' 3 reel berturut-turut"
  ]

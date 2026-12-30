@@ -1,14 +1,13 @@
 # Audit ideal reel (pipeline/audit.py)
 
-Reel teraudit: 60. Skor rata-rata 20 terakhir (1-5): hook 3.9, pembawaan 4.1, materi 4.05, tampilan 3.45, kalimat 4.15, alur 4.05
+Reel teraudit: 61. Skor rata-rata 20 terakhir (1-5): hook 3.95, pembawaan 4.15, materi 4.15, tampilan 3.45, kalimat 4.15, alur 4.1
 Prioritas perbaikan: tampilan, hook, alur
 
 ## Keputusan yang dipasang otomatis
-- Pelajaran naskah (masuk prompt): Gunakan perbandingan yang lebih membumi untuk angka valuasi ekstrem agar langsung masuk akal di 3 detik pertama.; Gunakan perbandingan analogi sehari-hari yang sangat dekat dengan penonton pada 3 detik pertama untuk mempercepat pemahaman.; Gunakan tanggal atau skenario nyata masa lalu untuk membangun urgensi yang instan pada 3 detik pertama.; Pertahankan format penjelasan berbasis data matematis yang kontraintuitif seperti ini untuk menjaga retensi penonton.
-- Dijeda dari pilihan: {"struktur": ["kerangka"], "nada": ["hangat"], "visual": ["sinema3d", "clay"]}
+- Pelajaran naskah (masuk prompt): Gunakan perbandingan yang lebih membumi untuk angka valuasi ekstrem agar langsung masuk akal di 3 detik pertama.; Gunakan hook berupa fakta mengejutkan atau pertanyaan provokatif yang menantang asumsi umum, bukan sekadar masalah keuangan dasar.; Gunakan perbandingan analogi sehari-hari yang sangat dekat dengan penonton pada 3 detik pertama untuk mempercepat pemahaman.; Gunakan tanggal atau skenario nyata masa lalu untuk membangun urgensi yang instan pada 3 detik pertama.; Pertahankan format penjelasan berbasis data matematis yang kontraintuitif seperti ini untuk menjaga retensi penonton.
+- Dijeda dari pilihan: {"struktur": ["kerangka"], "visual": ["sinema3d", "clay"]}
 
 ## Backlog visual/audio (dikerjakan riset harian)
-- Tampilkan grafik data pasar atau visualisasi perbandingan alih-alih mempertahankan latar karakter statis sepanjang video.
 - Pastikan frame pertama memuat teks hook/headline utama di area atas yang langsung terbaca saat video mulai berputar.
 - Isi ruang visual utama di detik pertama dengan grafis data atau perbandingan kontras agar frame awal tidak tampak kosong.
 - Pastikan tidak ada teks latar transparan yang bertumpuk dengan teks utama agar tetap bersih dibaca.
@@ -18,11 +17,11 @@ Prioritas perbaikan: tampilan, hook, alur
 - Atur hierarki tata letak agar kartu informasi atau teks pop-up tidak menutupi wajah atau badan karakter utama.
 - Pastikan elemen grafik infografis tidak menutupi karakter atau terlalu dekat dengan batas tepi layar.
 - Pastikan ukuran teks penjelas dan rumus memiliki kontras yang tinggi dan ukuran yang terbaca di layar ponsel.
+- Optimalkan pembagian ruang vertikal 9:16 agar tidak meninggalkan area kosong besar di antara grafik dan teks subtitle.
 
 ## Variasi
 - struktur: 'kerangka' dipakai 11/14 reel terakhir
-- nada: 'hangat' dipakai 7/14 reel terakhir
-- visual: 'sinema3d' dipakai 9/14 reel terakhir
+- visual: 'sinema3d' dipakai 10/14 reel terakhir
 - kategori: 'simulasi' dipakai 10/14 reel terakhir
 - kategori: 'simulasi' 3 reel berturut-turut
 
@@ -38,6 +37,11 @@ Prioritas perbaikan: tampilan, hook, alur
 - alur: 0.43
 
 ## Temuan per reel (terbaru dulu)
+### 2026-12-29-a fraksi_harga [tangga] hook:3 pembawaan:4 materi:4 tampilan:3 kalimat:4 alur:4
+- hook: Kalimat pembuka 'Kamu tahu saham Rp2.000?' kurang memberikan taruhan atau rasa penasaran yang kuat bagi audiens yang sudah paham dasar investasi.
+- tampilan: Ada elemen teks latar belakang yang bertumpuk dengan visual angka (misal pada frame 'Rp1.990' di belakang teks 'Kamu tahu saham'), membuat pembacaan agak terganggu.
+- tampilan: Beberapa frame terasa kosong secara visual dan monoton dalam penggunaan warna gelap.
+- kalimat: Kamu tahu saham **Rp2.000**?
 ### 2026-12-28-x4 bunga_lps [sinema3d] hook:5 pembawaan:5 materi:5 tampilan:4 kalimat:5 alur:5
 - tampilan: Teks pada frame terakhir tampak sedikit mepet dengan batas bawah sehingga kurang nyaman dibaca.
 ### 2026-12-27-c1 jatuh_80 [sinema3d] hook:5 pembawaan:5 materi:5 tampilan:4 kalimat:5 alur:5
@@ -128,18 +132,3 @@ Prioritas perbaikan: tampilan, hook, alur
 - hook: Pertanyaan 'pantasnya berapa' pada adegan pertama sudah bagus, namun bisa lebih tajam dengan langsung menyebutkan diskon harga untuk memancing rasa penasaran instan.
 - pembawaan: Transisi visual dan efek suara sudah mendukung, tetapi variasi tempo suara pembawa bisa dibuat sedikit lebih dinamis pada bagian penyebutan angka agar tidak monoton.
 - kalimat: Saham telko WIFI Rp745, pantasnya berapa?
-### 2026-12-21-r10 berita_makro [ponsel] hook:3 pembawaan:3 materi:2 tampilan:3 kalimat:2 alur:2
-- hook: Kalimat pembuka 'Kamu cemas Rp334 triliun habis buat bensin?' kurang kuat menghentikan guliran karena belum langsung memunculkan kontras angka Rp800 triliun atau taruhan konkretnya.
-- hook: Frame 1-2 hanya menampilkan mockup ponsel statis berisi teks angka tanpa elemen visual pemancing rasa penasaran.
-- pembawaan: Penggunaan suara bergaya 'ringan' bertabrakan dengan setelan nada 'serius' dan musik latar 'tegang' pada isu pembengkakan anggaran subsidi.
-- materi: Menyebut banyak angka terpisah (Rp800 triliun, Rp500 triliun, BI-Rate 6%, batu bara USD136/ton, kurs Rp18.400) tanpa menjelaskan mekanisme sebab-akibat bagaimana angka tersebut membengkakkan subsidi BBM.
-- materi: Tidak ada penjelasan dampak nyata pembengkakan beban fiskal tersebut terhadap pasar atau ekonomi bagi penonton yang sudah paham dasar investasi.
-- tampilan: Di Frame 3 bagian atas bingkai ponsel ('07:00' dan 'Notifikasi') terpotong tepi atas, sedangkan Frame 5 menyisakan ruang kosong di bawah ikon kutip saat subtitle 'Rp334 triliun.' sudah muncul.
-- tampilan: Label subteks pada Frame 3 dan 4 sama-sama tertulis 'Realisasi anggaran subsidi BBM' tepat di bawah angka estimasi Rp800 triliun dan simulasi Rp500 triliun sehingga maknanya membingungkan.
-- kalimat: Kalimat 'Di APBN itu mengalokasikan Rp334 triliun.' rancu secara struktur karena mencampurkan keterangan 'Di APBN itu' dengan verba aktif 'mengalokasikan'.
-- kalimat: Kalimat 'Harga batu bara di USD136/ton mempengaruhi energi.' terlalu kabur tanpa menjelaskan dampak spesifiknya ke beban subsidi atau biaya listrik.
-- alur: Setelah menyebut estimasi Rp800 triliun dan Rp500 triliun, narasi kembali mundur mengulang Rp334 triliun di adegan 4 lalu melompat ke BI-Rate, batu bara, dan kurs JISDOR tanpa transisi kausal.
-- alur: Layar 'RANTAI DAMPAKNYA' pada Frame 7-9 menampilkan daftar generik yang tidak sinkron dengan narasi BI-Rate dan kurs, serta penutupnya tidak menjawab hook awal.
-- kalimat: Di APBN itu mengalokasikan Rp334 triliun.
-- kalimat: Harga batu bara di USD136/ton mempengaruhi energi.
-- kalimat: Setuju tidak dengan anggaran ini, tulis di komen.

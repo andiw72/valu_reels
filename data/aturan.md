@@ -28,11 +28,11 @@ Reel dinilai: 41, median views akun 1273.
 - musik: terbaik minimal (n {'tegang': 6, 'minimal': 5, 'tenang': 5})
 - aksen: terbaik - (n {'#29E3FF': 3, '#9B8CFF': 5, '#22C38E': 5})
 - tata: terbaik - (n {'2': 8, '1': 6, '0': 4})
-- pola: terbaik 0 (n {'1': 6, '0': 6, '2': 6})
-- kartu: terbaik 1 (n {'0': 10, '1': 8})
-- potong: terbaik 0 (n {'1': 10, '0': 8})
+- pola: terbaik - (n {'1': 6, '0': 6, '2': 6})
+- kartu: terbaik - (n {'0': 10, '1': 8})
+- potong: terbaik - (n {'1': 10, '0': 8})
 - lapis: terbaik - (n {'tanpa': 6, 'cuplikan': 5})
-- papan: terbaik 0 (n {'1': 10, '0': 8})
+- papan: terbaik - (n {'1': 10, '0': 8})
 
 # Efek suara: belajar dari data
 Reel dengan catatan SFX: 18.
