@@ -817,3 +817,9 @@ Data `data/diagnosa.md` (16 Des 21:57 WIB) + `data/riwayat.jsonl`:
   dipakai lewat aturan 2 per hari. Tiga kalimat itu dipertahankan karena diminta pemilik atau menjaga akurasi.
 - QA: 68,05 dtk (di atas sasaran 35-45 dtk), flicker 0, klik 0, -14,5 LUFS.
 - Bila daftar perusahaan terbit: cek ulang angka, pertimbangkan reel lanjutan.
+
+## 31 Des 2026 15:12 WIB — revisi pemilik untuk reel PMK 95 (`2026-12-31-p2`)
+- Koreksi pemilik: jangan membuka dengan AADI, langsung kebijakan barunya; jangan kebanyakan angka, harus mudah dipahami.
+- v2: buka dari aturannya, contoh gorengan tanpa nominal (laris, gede, tipis), emiten baru disebut setelah mekanismenya. 11 kalimat, 47,7 dtk (v1 68 dtk).
+- Penonton uji 7/10, inti dan sebab tertangkap, tanpa salah makna. Juri naskah 5,45 (pembuka dinilai kurang memancing); tetap dipakai karena permintaan pemilik.
+- Unggah Release gagal setelah render lolos QA: `terbit.rilis` kini mencoba sampai 4 kali, dan workflow `pulihkan-rilis` memulihkan hasil tanpa render ulang.
