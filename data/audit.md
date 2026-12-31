@@ -1,16 +1,13 @@
 # Audit ideal reel (pipeline/audit.py)
 
-Reel teraudit: 65. Skor rata-rata 20 terakhir (1-5): hook 4, pembawaan 4.15, materi 4.2, tampilan 3.6, kalimat 4.15, alur 4.2
+Reel teraudit: 67. Skor rata-rata 20 terakhir (1-5): hook 4.05, pembawaan 4.2, materi 4.2, tampilan 3.55, kalimat 4.2, alur 4.25
 Prioritas perbaikan: tampilan, hook, pembawaan
 
 ## Keputusan yang dipasang otomatis
-- Pelajaran naskah (masuk prompt): Gunakan perbandingan yang lebih membumi untuk angka valuasi ekstrem agar langsung masuk akal di 3 detik pertama.; Gunakan hook berupa fakta mengejutkan atau pertanyaan provokatif yang menantang asumsi umum, bukan sekadar masalah keuangan dasar.; Gunakan perbandingan analogi sehari-hari yang sangat dekat dengan penonton pada 3 detik pertama untuk mempercepat pemahaman.; Gunakan tanggal atau skenario nyata masa lalu untuk membangun urgensi yang instan pada 3 detik pertama.; Pertahankan format penjelasan berbasis data matematis yang kontraintuitif seperti ini untuk menjaga retensi penonton.
+- Pelajaran naskah (masuk prompt): Gunakan hook berupa fakta mengejutkan atau pertanyaan provokatif yang menantang asumsi umum, bukan sekadar masalah keuangan dasar.; Gunakan perbandingan analogi sehari-hari yang sangat dekat dengan penonton pada 3 detik pertama untuk mempercepat pemahaman.; Gunakan tanggal atau skenario nyata masa lalu untuk membangun urgensi yang instan pada 3 detik pertama.; Pertahankan format penjelasan berbasis data matematis yang kontraintuitif seperti ini untuk menjaga retensi penonton.
 - Dijeda dari pilihan: {"struktur": ["kerangka"], "visual": ["sinema3d", "clay"]}
 
 ## Backlog visual/audio (dikerjakan riset harian)
-- Gunakan latar musik yang bernada netral atau sedikit serius untuk topik kerugian matematika investasi.
-- Pastikan teks transparan di latar belakang tidak mengganggu kejelasan teks utama.
-- Pastikan visual angka perbandingan utama (seperti selisih 97%) dibuat lebih kontras dan menonjol agar langsung terbaca.
 - Atur hierarki tata letak agar kartu informasi atau teks pop-up tidak menutupi wajah atau badan karakter utama.
 - Pastikan elemen grafik infografis tidak menutupi karakter atau terlalu dekat dengan batas tepi layar.
 - Pastikan ukuran teks penjelas dan rumus memiliki kontras yang tinggi dan ukuran yang terbaca di layar ponsel.
@@ -18,6 +15,9 @@ Prioritas perbaikan: tampilan, hook, pembawaan
 - Pastikan semua elemen kartu dan teks utama berada di dalam area aman (safe zone) agar tidak terpotong.
 - Hindari transisi yang membuat dua kartu data bertumpuk, jaga kontras subteks, dan pastikan semua poin di layar ikut dibahas di narasi.
 - Pastikan teks di dalam layar sinkron dengan kalimat narasi saat itu serta cek batas atas frame agar komponen antarmuka tidak terpotong.
+- Pastikan teks sorotan utama pada kartu data memiliki kontras maksimal agar langsung terbaca dalam sekali tonton.
+- Selalu lakukan pengecekan akhir pada layout teks untuk memastikan tidak ada elemen teks yang bertumpuk atau keluar dari area aman.
+- Pastikan jarak teks subtitle memiliki ruang yang cukup dari tepi bawah layar untuk kenyamanan membaca.
 
 ## Variasi
 - struktur: 'kerangka' dipakai 11/14 reel terakhir
@@ -25,18 +25,38 @@ Prioritas perbaikan: tampilan, hook, pembawaan
 - kategori: 'simulasi' dipakai 11/14 reel terakhir
 - kategori: 'simulasi' 3 reel berturut-turut
 
-## QC dan skor vs views (Spearman, n=54)
+## QC dan skor vs views (Spearman, n=55)
 - lufs: 0.12
 - durasi: 0.03
 - avg_watch: 0.56
 - hook: 0.3
-- pembawaan: 0.4
-- materi: 0.34
+- pembawaan: 0.39
+- materi: 0.33
 - tampilan: 0.44
-- kalimat: 0.4
-- alur: 0.41
+- kalimat: 0.39
+- alur: 0.4
 
 ## Temuan per reel (terbaru dulu)
+### 2026-12-31-p2 pnbp_tambang [sinema3d] hook:4 pembawaan:5 materi:5 tampilan:4 kalimat:5 alur:5
+- hook: Kalimat pertama cukup kuat, namun frame awal pintu tertutup kurang langsung memicu rasa penasaran visual yang kuat.
+- tampilan: Ada beberapa teks di bagian atas (seperti pada frame 3 dan 6) yang posisinya terlalu dekat dengan batas aman atas.
+- kalimat: Padahal daftar yang kena belum keluar, dan Menteri ESDM ngaku belum baca aturannya.
+### 2026-12-31-p1 pnbp_tambang [sinema3d] hook:4 pembawaan:3 materi:2 tampilan:3 kalimat:3 alur:3
+- hook: Kalimat pembuka sudah memancing rasa ingin tahu dengan saham AADI anjlok 7% dan Menteri ESDM belum baca, namun frame 1 hanya menampilkan tumpukan balok statis dengan subtitel 'Saham AADI' sebelum taruhannya terasa.
+- pembawaan: Topik berisiko tinggi dan bernada serius soal aturan yang menghabiskan untung bertabrakan dengan suara 'ringan' dan musik 'tenang', membuat tensi terasa datar sepanjang 68 detik.
+- pembawaan: Visual 3D di akhir seperti kotak kaca pecah (frame 8) dan pusaran uang (frame 9) terlalu abstrak dan kurang memperkuat penjelasan mekanisme hitung ulang laba.
+- materi: Matematika analogi gorengan tidak konsisten: setor awal Rp15 ribu dari untung Rp30 ribu (50%), tetapi saat modal diakui turun jadi Rp50 ribu (untung diakui Rp50 ribu) malah ditagih 'Rp15 ribu lagi' tanpa dasar persentase yang jelas.
+- materi: Aturan yang dibahas tidak pernah dinamai (apakah pajak, royalti, atau PNBP) sehingga mekanisme pemangkasan laba AADI 16% hingga 77% dan potensi nombok PTBA terasa mengambang bagi penonton yang paham investasi.
+- tampilan: Frame 6 dan 7 memiliki terlalu banyak ruang gelap kosong di bagian atas sementara batang data 16% dan 77% menumpuk kecil di bagian bawah dekat subtitel.
+- tampilan: Pada frame 3 dan 4, visual menggabungkan modal dan setoran menjadi satu balok 'Modal dan setoran Rp85 ribu' yang langsung muncul saat narasi baru menyebut 'dihitung ulang', sehingga membingungkan alih-alih memperjelas angka.
+- kalimat: Kalimat analogi gorengan terlalu padat dengan empat angka sekaligus dan memakai rujukan kabur seperti 'dihitung dari situ' tanpa menjelaskan tarif potongannya.
+- kalimat: Frasa 'aturan ini' dan 'hitungan satu sekuritas' tidak spesifik karena jenis regulasi maupun konteks hitungannya tidak dijelaskan.
+- alur: Bagian akhir melebar ke terlalu banyak isu—dari dampak ke AADI (adegan 4), PTBA 'pindah kantong' (adegan 5), hingga 'daftar belum keluar' dan 'nambah pekerja' (adegan 6)—sehingga fokus cerita pecah dan durasi memanjang ke 68 detik.
+- alur: Visual 'jualan gorengan' dan balok 'Rp85 ribu' sudah tampil di frame 3 saat narasi baru memasuki kalimat 'untungnya dihitung ulang dulu' di adegan 2.
+- kalimat: Contohnya jualan gorengan, laku Rp100 ribu, modal Rp70 ribu, setor Rp15 ribu, untung Rp15 ribu.
+- kalimat: Jatah negara dihitung dari situ, jadi kamu ditagih Rp15 ribu lagi, dan untungmu habis.
+- kalimat: Di tambang juga begitu, hitungan satu sekuritas, laba AADI bisa kepotong 16% sampai 77%.
+- heuristik: terlalu padat angka (4): Contohnya jualan gorengan, laku **Rp100 ribu**, modal **Rp70 ribu**, setor **Rp15 ribu**, untung **Rp15 ribu**.
 ### 2026-12-31-a trading_halt [tangga] hook:2 pembawaan:3 materi:2 tampilan:3 kalimat:2 alur:3
 - hook: Menggunakan tanggal masa depan (16 Oktober 2026) dengan nada lampau ('mendadak beku') membuat penonton bingung apakah ini berita hoaks atau fiksi alih-alih memicu rasa penasaran.
 - hook: Frame awal hanya menampilkan teks 'TOMBOL DARURAT' dan bola 0% yang statis tanpa visual bahaya yang nyata.
@@ -136,21 +156,3 @@ Prioritas perbaikan: tampilan, hook, pembawaan
 - kalimat: Kenaikan **BI-Rate** ke 6% juga makin menekan biaya energi.
 - kalimat: Harga energi dunia yang tinggi memicu **selisih** harga ini.
 - kalimat: Bagaimana kamu mengatur anggaran BBM bulan ini, tulis di **komen**?
-### 2026-12-24-d6c jebakan_dividen [sinema3d] hook:4 pembawaan:5 materi:5 tampilan:4 kalimat:5 alur:5
-- hook: Kalimat pertama cukup menarik perhatian, namun visual 3D panah hijau kurang langsung menaikkan rasa penasaran penonton tingkat lanjut.
-- tampilan: Beberapa teks di bagian bawah agak terlalu dekat dengan batas aman layar sehingga rentan tertutup antarmuka platform.
-### 2026-12-25-a harga_wajar [sinema3d] hook:3 pembawaan:4 materi:3 tampilan:3 kalimat:3 alur:3
-- hook: Kalimat pembuka 'Tapi hitungan harga wajarnya berapa?' di adegan 1 terlalu datar dan kurang memunculkan taruhan atau kontradiksi untuk menghentikan guliran.
-- hook: Visual frame 1 dengan panah merah turun sudah cukup jelas, tetapi tidak dipasangkan dengan ketegangan yang membuat penonton penasaran apakah harga Rp3.950 ini diskon atau jebakan.
-- pembawaan: Musik 'tenang' dan efek suara yang hanya berupa whoosh lembut serta click di durasi 73,58 detik membuat ritme terasa datar tanpa penekanan saat masuk ke angka puncak atau belokan.
-- materi: Adegan 5 bertanya 'Kenapa bisa di bawah hitungan?' namun justru menjawab dengan 'laba stabil dan dividen Rp495', yang merupakan alasan harga seharusnya tinggi, bukan penjelasan penyebab harga pasar terdiskon.
-- materi: Adegan 6 hanya menempelkan kabar 'pembagi dividen akhir tahun' tanpa menjelaskan dampaknya terhadap hitungan valuasi yang sudah dibangun.
-- tampilan: Pada frame 8, teks biru tua 'Mandiri bagikan dividen akhir tahun' di atas latar brankas gelap memiliki kontras rendah sehingga agak sulit terbaca sekilas.
-- tampilan: Pada frame 5 (transisi) judul 'harga dan hitungannya' bertumpuk dengan kartu 'CARA 2: UANG YANG BISA DIBAGIKAN', dan pada frame 7 teks isi poin 1-2 ('laba stabil', 'Rp495 per saham setahun') berukuran terlalu kecil.
-- kalimat: Frasa 'Karena pemilik minta 15%' di adegan 2 membingungkan karena mengesankan pemilik perusahaan meminta setoran, padahal maksudnya tingkat imbal hasil wajar yang diminta investor.
-- kalimat: Istilah 'dikurangi modal kredit' pada adegan 3 terasa kabur dan teknis tanpa penjelasan singkat bagaimana pos itu mengurangi uang yang bisa dibagikan.
-- alur: Alur penyelidikan terputus di tengah: adegan 5 menanyakan penyebab diskon tetapi tidak terjawab, lalu adegan 6 melompat ke kabar dividen akhir tahun yang kurang terhubung ke kesimpulan 'kelanjutan laba' di adegan 7.
-- alur: Penutup terasa panjang karena ada dua CTA terpisah di akhir (adegan 8 ajakan komentar dan adegan 9 ajakan ke valu.id) dalam video berdurasi 73,58 detik.
-- kalimat: Karena pemilik minta 15%, harganya pantas di Rp4.457.
-- kalimat: Hasilnya sekitar Rp5.131 per saham setelah dikurangi modal kredit.
-- kalimat: Kabar terbarunya, Bank Mandiri masuk daftar pembagi dividen akhir tahun.
