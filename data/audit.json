@@ -48,6 +48,30 @@
     "tinggi": 0.99,
     "alur": "penyelidikan"
    }
+  },
+  {
+   "id": "2026-12-30-a",
+   "kali": 3.66,
+   "topik": "harga_wajar",
+   "hook": "Saham ADRO sekarang Rp2.370.",
+   "variasi": {
+    "struktur": "kerangka",
+    "nada": "lugas",
+    "caption": "satu_cerita",
+    "tempo": 1.04,
+    "musik": "tegang",
+    "aksen": "#FF9A3C",
+    "tata": 0,
+    "pola": 0,
+    "kartu": 0,
+    "potong": 1,
+    "lapis": "tanpa",
+    "papan": 1,
+    "tebak": 1,
+    "fov": 30.1,
+    "tinggi": 1.14,
+    "alur": "tebakan"
+   }
   }
  ],
  "sepi": [

@@ -20,16 +20,14 @@ Prioritas perbaikan: tampilan, hook, pembawaan
 - Hindari transisi yang membuat dua kartu data bertumpuk, jaga kontras subteks, dan pastikan semua poin di layar ikut dibahas di narasi.
 
 ## Variasi
-- struktur: 'kerangka' dipakai 12/14 reel terakhir
-- struktur: 'kerangka' 3 reel berturut-turut
-- visual: 'sinema3d' dipakai 11/14 reel terakhir
-- visual: 'sinema3d' 3 reel berturut-turut
-- kategori: 'simulasi' dipakai 10/14 reel terakhir
+- struktur: 'kerangka' dipakai 11/14 reel terakhir
+- visual: 'sinema3d' dipakai 10/14 reel terakhir
+- kategori: 'simulasi' dipakai 11/14 reel terakhir
 
 ## QC dan skor vs views (Spearman, n=53)
 - lufs: 0.11
-- durasi: 0.02
-- avg_watch: 0.56
+- durasi: 0.03
+- avg_watch: 0.57
 - hook: 0.3
 - pembawaan: 0.41
 - materi: 0.34
