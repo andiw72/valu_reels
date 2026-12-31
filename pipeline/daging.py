@@ -1481,15 +1481,14 @@ def dua_saham_ihsg(rng):
             "alur": "mundur",
             "adegan": [
                 ["Portofoliomu merah, terus kamu mikir: wajar, IHSG aja minus **40%**.",
-                 "Padahal seperenam turunnya IHSG cuma datang dari **dua saham**."],
-                ["Pemicunya kelihatan kalau dihitung: IHSG setahun hilang **3.495 poin**.",
-                 "Dua saham raksasa, **DSSA** dan **BREN**, saja menyumbang **596 poin**."],
+                 "Masalahnya, minus 40% itu sebenarnya nasib siapa?"],
+                ["Pemicunya cuma dua saham, **DSSA** dan **BREN**: mereka berdua menyumbang sekitar **seperenam** turunnya IHSG."],
                 ["Tambah delapan saham lagi, sepuluh saham itu menyumbang **hampir separuh**.",
-                 "**511 saham** lainnya cuma berbagi separuh sisanya."],
-                ["Awalnya di cara hitung IHSG: bobot saham sebesar **harganya dikali jumlah lembarnya**.",
-                 "Akhir 2025 **BREN** terbesar di bursa dan **DSSA** nomor tiga, lalu harga keduanya jatuh dalam."],
+                 "Padahal isi IHSG ada **521 saham**."],
+                ["Kenapa segelintir saham bisa seberat itu? Di IHSG, suara tiap saham sebesar **nilainya di pasar**.",
+                 "Akhir 2025 **BREN** saham paling gede di bursa, **DSSA** nomor tiga, lalu harga keduanya jatuh dalam."],
                 ["Indeks yang isinya beda, misalnya **20 saham** rajin bagi dividen, cuma turun **17,43%**.",
-                 "Minus **40%** itu terutama cerita saham raksasa, bukan ukuran portofoliomu."],
+                 "Jadi minus **40%** itu terutama nasib pemegang saham raksasa, bukan ukuran portofoliomu."],
                 ["Punya teman yang bilang 'pantes rugi, IHSG aja minus 40%'? Kirim ini ke dia."]],
             "caption": "IHSG 2026 turun 40%, tapi seperenamnya cuma dari dua saham 👀\n"
                        "Sepuluh saham nyumbang hampir separuh. Sisanya dibagi 511 saham lain.\n"
