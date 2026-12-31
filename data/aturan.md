@@ -24,7 +24,7 @@ Reel dinilai: 44, median views akun 1274.
 - penutup: terbaik loop (n {'tanya': 4, 'loop': 3, 'rekap': 3})
 - nada: terbaik - (n {'lugas': 7, 'hangat': 7, 'penasaran': 5})
 - belokan: terbaik pelaku_tak_terduga (n {'pelaku_tak_terduga': 3, 'biaya_tersembunyi': 3})
-- caption: terbaik - (n {'daftar': 3, 'satu_cerita': 4, 'angka': 7, 'tanya': 4, 'reaksi': 3})
+- caption: terbaik satu_cerita (n {'daftar': 3, 'satu_cerita': 4, 'angka': 7, 'tanya': 4, 'reaksi': 3})
 - tempo: terbaik - (n {'1.08': 7, '1.12': 5, '1.04': 9})
 - musik: terbaik - (n {'tegang': 8, 'minimal': 6, 'tenang': 5})
 - aksen: terbaik - (n {'#29E3FF': 3, '#9B8CFF': 6, '#22C38E': 5})
@@ -45,7 +45,7 @@ Median views 30 reel terakhir: 1204.
 ## Meledak (>= 3x median)
 - 2026-12-20-d3 pajak_dividen 19.84x | pemicu penasaran | struktur mitos_fakta | hook: Dividen saham kena pajak 10%.
 - 2026-12-25-a harga_wajar 11.55x | pemicu - | struktur kerangka | hook: Kamu tahu saham BMRI sekarang Rp3.950?
-- 2026-12-30-a harga_wajar 3.99x | pemicu - | struktur kerangka | hook: Saham ADRO sekarang Rp2.370.
+- 2026-12-30-a harga_wajar 4.01x | pemicu - | struktur kerangka | hook: Saham ADRO sekarang Rp2.370.
 ## Sepi (<= 0,5x median)
 - 2026-12-18-d5 desember_ihsg 0.0x | pemicu - | struktur - | hook: IHSG naik 7 kali di Desember.
 - 2026-12-18-d7 trading_ai 0.0x | pemicu - | struktur - | hook: Coba bayangkan bot untung ribuan dolar.
