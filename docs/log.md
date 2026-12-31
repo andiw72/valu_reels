@@ -807,3 +807,13 @@ Data `data/diagnosa.md` (16 Des 21:57 WIB) + `data/riwayat.jsonl`:
 - QC: py_compile ok, pytest 14 lulus, tsc ok, still lokal 4 frame (Chromium Playwright), uji-reel suara=uji (run 52825914595, naskah v1) QA tanpa kesalahan
   (43,9 dtk, flicker 0, klik 0, -14 LUFS), frame video dicek: dua jam pasir terbaca, label tidak bertabrakan.
 - Stok antrean lulus tinggal x6 (pajak_undian). Di bawah 3: run berikutnya wajib mendahulukan satu topik daging yang lulus meja.
+
+## 31 Des 2026 sore — reel PMK 95/2026 atas permintaan pemilik (`pnbp_tambang`)
+- Reel ketiga hari itu, `2026-12-31-p1`, tayang di Instagram (DhmwsdnsHhw) dan masuk inbox TikTok. Permintaan: kaitkan ke emiten, pekerja, dan rakyat.
+- Mekanisme: biaya tambang hanya diakui sampai 50% penjualan, sisanya dianggap untung (contoh jualan gorengan, hitungan sendiri dengan assert).
+  AADI 16-77% dan PTBA sampai 156% dari simulasi Stockbit 29 Des 2026; belum ada daftar resmi perusahaan yang kena.
+- Naskah menyajikan dua sisi (kas negara bertambah, investasi dan pekerja taruhannya), tanpa menyebut PHK karena tidak ada sumbernya, dan tanpa vonis ke pemerintah.
+- uji-naskah: 2,78, gagal validasi, 4,1, lalu 8,12 (8 dari 8 syarat; tertahan karena tiga kalimat dinilai bisa dibuang). Saat produksi 7,27, tidak lulus penuh,
+  dipakai lewat aturan 2 per hari. Tiga kalimat itu dipertahankan karena diminta pemilik atau menjaga akurasi.
+- QA: 68,05 dtk (di atas sasaran 35-45 dtk), flicker 0, klik 0, -14,5 LUFS.
+- Bila daftar perusahaan terbit: cek ulang angka, pertimbangkan reel lanjutan.
