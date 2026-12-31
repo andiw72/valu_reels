@@ -258,10 +258,17 @@
    "visual": "sinema3d",
    "kategori": "simulasi",
    "media_id": "18118262024624323"
+  },
+  "2026-12-31-a": {
+   "tanggal": "2026-12-31",
+   "topik": "trading_halt",
+   "visual": "tangga",
+   "kategori": "simulasi",
+   "media_id": "18124013993012645"
   }
  },
  "curiga": {
-  "2026-12-31-a": 1
+  "2026-12-31-p1": 1
  },
  "balasan_dihapus": [
   {
