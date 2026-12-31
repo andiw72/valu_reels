@@ -1400,7 +1400,8 @@ def pnbp_tambang(rng):
         "naskah_tetap": {
             "alur": "tabrakan",
             "adegan": [
-                ["Saham AADI anjlok **7%** sehari, gara-gara aturan yang Menteri ESDM sendiri ngaku **belum baca**."],
+                ["Saham AADI anjlok **7%** sehari gara-gara satu aturan baru.",
+                 "Besoknya ditanya wartawan, Menteri ESDM ngaku **belum baca** aturannya."],
                 ["Bayangin kamu jualan gorengan, laku **Rp100 ribu**, modalnya **Rp70 ribu**.",
                  "Udah setor ke negara **Rp15 ribu**, untungmu tinggal **Rp15 ribu**."],
                 ["Tiba-tiba ada aturan, modal yang diakui cuma **Rp50 ribu**, sisanya dianggap **untung**.",
@@ -1417,7 +1418,7 @@ def pnbp_tambang(rng):
                        "Hasil tambang memang harus balik ke rakyat. Tapi cara hitungnya, menurutmu adil atau kebablasan?\n\n#tambang #aadi #ptba #valuid",
             "judul_cover": "AADI anjlok 7%, aturannya **belum dibaca**"},
         "adegan": [
-            {"tpl": "hook", "data": {"kicker": "saham AADI sehari", "big": "-7%", "sub": "gara-gara satu aturan"}, "n": 1, "warna": "merah",
+            {"tpl": "hook", "data": {"kicker": "saham AADI sehari", "big": "-7%", "sub": "gara-gara satu aturan"}, "n": 2, "warna": "merah",
              "s3d": {"suasana": "bursa", "bentuk": "runtuh"}, "arah": "AADI turun 7% karena aturan yang Menteri ESDM mengaku belum baca."},
             {"tpl": "banding", "data": {"judul": "jualan gorengan", "rows": dagang}, "n": 2, "warna": "emas",
              "s3d": {"suasana": "ruang", "bentuk": "potong"}, "arah": "Laku Rp100 ribu, modal dan setoran Rp85 ribu, untung Rp15 ribu."},
