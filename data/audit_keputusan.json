@@ -7,9 +7,9 @@
   "Pertahankan format penjelasan berbasis data matematis yang kontraintuitif seperti ini untuk menjaga retensi penonton."
  ],
  "backlog_visual_audio": [
-  "Pastikan tidak ada teks latar transparan yang bertumpuk dengan teks utama agar tetap bersih dibaca.",
   "Gunakan visualisasi data progresif yang konsisten untuk memperjelas konsep matematika keuangan yang kompleks.",
   "Gunakan latar musik yang bernada netral atau sedikit serius untuk topik kerugian matematika investasi.",
+  "Pastikan teks transparan di latar belakang tidak mengganggu kejelasan teks utama.",
   "Pastikan visual angka perbandingan utama (seperti selisih 97%) dibuat lebih kontras dan menonjol agar langsung terbaca.",
   "Atur hierarki tata letak agar kartu informasi atau teks pop-up tidak menutupi wajah atau badan karakter utama.",
   "Pastikan elemen grafik infografis tidak menutupi karakter atau terlalu dekat dengan batas tepi layar.",
@@ -33,26 +33,26 @@
   "pembawaan"
  ],
  "skor_rata": {
-  "hook": 3.95,
-  "pembawaan": 4.1,
+  "hook": 4,
+  "pembawaan": 4.15,
   "materi": 4.25,
-  "tampilan": 3.4,
-  "kalimat": 4.15,
-  "alur": 4.15
+  "tampilan": 3.55,
+  "kalimat": 4.2,
+  "alur": 4.2
  },
  "korelasi_views": {
-  "lufs": 0.11,
+  "lufs": 0.12,
   "asr": null,
   "durasi": 0.03,
-  "avg_watch": 0.57,
+  "avg_watch": 0.56,
   "hook": 0.3,
-  "pembawaan": 0.41,
+  "pembawaan": 0.4,
   "materi": 0.34,
-  "tampilan": 0.45,
+  "tampilan": 0.44,
   "kalimat": 0.4,
   "alur": 0.41
  },
- "n_korelasi": 53,
+ "n_korelasi": 54,
  "variasi": [
   "struktur: 'kerangka' dipakai 11/14 reel terakhir",
   "visual: 'sinema3d' dipakai 10/14 reel terakhir",

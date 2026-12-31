@@ -1,6 +1,6 @@
 # Audit ideal reel (pipeline/audit.py)
 
-Reel teraudit: 63. Skor rata-rata 20 terakhir (1-5): hook 3.95, pembawaan 4.1, materi 4.25, tampilan 3.4, kalimat 4.15, alur 4.15
+Reel teraudit: 64. Skor rata-rata 20 terakhir (1-5): hook 4, pembawaan 4.15, materi 4.25, tampilan 3.55, kalimat 4.2, alur 4.2
 Prioritas perbaikan: tampilan, hook, pembawaan
 
 ## Keputusan yang dipasang otomatis
@@ -8,9 +8,9 @@ Prioritas perbaikan: tampilan, hook, pembawaan
 - Dijeda dari pilihan: {"struktur": ["kerangka"], "visual": ["sinema3d", "clay"]}
 
 ## Backlog visual/audio (dikerjakan riset harian)
-- Pastikan tidak ada teks latar transparan yang bertumpuk dengan teks utama agar tetap bersih dibaca.
 - Gunakan visualisasi data progresif yang konsisten untuk memperjelas konsep matematika keuangan yang kompleks.
 - Gunakan latar musik yang bernada netral atau sedikit serius untuk topik kerugian matematika investasi.
+- Pastikan teks transparan di latar belakang tidak mengganggu kejelasan teks utama.
 - Pastikan visual angka perbandingan utama (seperti selisih 97%) dibuat lebih kontras dan menonjol agar langsung terbaca.
 - Atur hierarki tata letak agar kartu informasi atau teks pop-up tidak menutupi wajah atau badan karakter utama.
 - Pastikan elemen grafik infografis tidak menutupi karakter atau terlalu dekat dengan batas tepi layar.
@@ -25,18 +25,19 @@ Prioritas perbaikan: tampilan, hook, pembawaan
 - kategori: 'simulasi' dipakai 11/14 reel terakhir
 - kategori: 'simulasi' 3 reel berturut-turut
 
-## QC dan skor vs views (Spearman, n=53)
-- lufs: 0.11
+## QC dan skor vs views (Spearman, n=54)
+- lufs: 0.12
 - durasi: 0.03
-- avg_watch: 0.57
+- avg_watch: 0.56
 - hook: 0.3
-- pembawaan: 0.41
+- pembawaan: 0.4
 - materi: 0.34
-- tampilan: 0.45
+- tampilan: 0.44
 - kalimat: 0.4
 - alur: 0.41
 
 ## Temuan per reel (terbaru dulu)
+### 2026-12-30-x6 pajak_undian [sinema3d] hook:5 pembawaan:5 materi:5 tampilan:5 kalimat:5 alur:5
 ### 2026-12-30-a harga_wajar [sinema3d] hook:3 pembawaan:3 materi:3 tampilan:2 kalimat:3 alur:3
 - hook: Kalimat pembuka 'Saham ADRO sekarang Rp2.370. Tapi pantasnya berapa?' terlalu datar dan generik, belum memunculkan ketegangan atau anomali yang bikin penonton berhenti menggulir.
 - hook: Frame 1 hanya menampilkan harga Rp2.370 dengan kaca pembesar tanpa kontras atau petunjuk selisih nilai yang memancing rasa penasaran.
@@ -143,8 +144,3 @@ Prioritas perbaikan: tampilan, hook, pembawaan
 - tampilan: Pada frame pertama, terdapat teks latar belakang tabel angka yang agak bertumpuk dengan teks utama "Reksa dana ini", sedikit mengganggu kenyamanan baca sekilas.
 - heuristik: terlalu padat angka (3): Bayangkan kamu punya **Rp10.000.000**, naik 80%, untungnya **Rp8.000.000**.
 - heuristik: terlalu padat angka (3): Karena percaya diri, kamu tambah **Rp100.000.000**. Lalu turun 48%, hilang sekitar **Rp57.000.000**.
-### 2026-12-24-a trading_halt [tangga] hook:4 pembawaan:4 materi:5 tampilan:4 kalimat:5 alur:5
-- hook: Tanggal 16 Oktober 2026 di masa depan sedikit membingungkan sebagai hook, sebaiknya gunakan kejadian masa lalu atau pertanyaan yang lebih tajam.
-- pembawaan: Transisi visual antar frame terasa agak monoton karena hanya mengandalkan pergerakan objek tangga yang serupa.
-- tampilan: Teks subtitle di bagian bawah terkadang terlalu rapat dengan batas aman bawah layar.
-- heuristik: terlalu padat angka (3): Lebih dari **15 persen** berhenti **30 menit lagi**, lalu lebih dari **20 persen** terkena **suspensi**.

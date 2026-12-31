@@ -65,10 +65,10 @@
  },
  "daging_pajak": {
   "basis": 11,
-  "n": 2,
-  "views_median": 12524.0,
-  "tonton_median": 0.529,
-  "durasi_median": 49.0,
+  "n": 3,
+  "views_median": 1296,
+  "tonton_median": 0.41,
+  "durasi_median": 60.0,
   "kalimat": 11
  },
  "instrumen_volatil": {
