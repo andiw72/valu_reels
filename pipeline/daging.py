@@ -1435,6 +1435,86 @@ def pnbp_tambang(rng):
     }
 
 
+def dua_saham_ihsg(rng):
+    """IHSG 2026 hilang 3.495,45 poin (-40,42%); dua saham dari 521 menyumbang 595,73 poin (17%), sepuluh saham 1.656,65 poin (47,40%).
+    Fakta dicek 1 Jan 2027 (riset harian), minimal dua sumber:
+    - IHSG 8.646,94 (akhir 2025) ke 5.151,49 (30 Des 2026), turun 3.495,45 poin atau 40,42% (Okezone/RTI 30 Des 2026; Bareksa 30 Des 2026; CNBC Indonesia 31 Des 2026).
+    - DSSA -301,09 poin dan BREN -294,64 poin terhadap IHSG sepanjang 2026, sekitar 17% penurunan (CNBC Indonesia Research 31 Des 2026; Bareksa dari IDX Daily
+      Statistics 30 Des 2026; chatnews.id 31 Des 2026). Sepuluh penekan terbesar 1.656,65 poin = 47,40% (Bareksa; demokratis.co.id 31 Des 2026). Data Stockbit
+      (Investor Daily) sedikit berbeda (302,4 dan 295,7 poin): naskah memakai angka BEI olahan Bareksa.
+    - 521 saham konstituen IHSG (Bareksa). Metodologi IHSG: Capped Free Float Adjusted Market Capitalization Weighted, cap 9% (Panduan Indeks COMPOSITE,
+      idx.co.id; Peng-00201/BEI.POP/10-2026).
+    - Akhir 2025 (30 Des 2025): BREN kapitalisasi terbesar Rp1.298 triliun (8,19% bursa), BBCA kedua, DSSA ketiga Rp778 triliun (4,91%) (IDX Daily Statistics
+      30 Des 2025; Kontan 11 Jan dan 13 Jul 2026).
+    - IDX High Dividend 20 turun 17,43% sepanjang 2026, koreksi paling dangkal di antara indeks utama (Bareksa; Katadata Databoks 31 Des 2026).
+    Hitungan sendiri: 301,09 + 294,64 = 595,73; 595,73 / 3.495,45 = 17%; 1.656,65 - 595,73 = 1.060,92 (delapan saham berikutnya); 3.495,45 - 1.656,65 = 1.838,80."""
+    total, dssa, bren, sepuluh = 349_545, 30_109, 29_464, 165_665     # dalam 0,01 poin
+    dua = dssa + bren; delapan = sepuluh - dua; sisa = total - sepuluh
+    assert (dua, delapan, sisa, round(100 * dua / total), round(10000 * sepuluh / total)) == (59_573, 106_092, 183_880, 17, 4739)
+    iris = [{"label": "DSSA", "nilai": 301.09, "teks": "301 poin", "warna": "merah", "sorot": True},
+            {"label": "BREN", "nilai": 294.64, "teks": "295 poin", "warna": "merah"}]
+    potong = [{"label": "IHSG hilang setahun", "nilai": 3495.45, "teks": "3.495 poin", "warna": "emas"},
+              {"label": "Dari 10 saham", "nilai": 1656.65, "teks": "1.657 poin", "warna": "merah", "sorot": True},
+              {"label": "Dari 511 saham lain", "nilai": 1838.80, "teks": "1.839 poin", "warna": "biru"}]
+    bobot = [{"label": "BREN, terbesar", "nilai": 8.19, "teks": "8,19% nilai bursa", "warna": "merah", "sorot": True},
+             {"label": "DSSA, nomor tiga", "nilai": 4.91, "teks": "4,91% nilai bursa", "warna": "merah"}]
+    indeks = [{"label": "IHSG", "nilai": 40.42, "teks": "-40,42%", "warna": "merah"},
+              {"label": "20 saham rajin dividen", "nilai": 17.43, "teks": "-17,43%", "warna": "hijau", "sorot": True}]
+    return {
+        "topik": "dua_saham_ihsg", "judul": "IHSG turun 40%, seperenamnya dari dua saham",
+        "fakta": {"ihsg": "IHSG akhir 2025 di 8.646,94, ditutup 30 Desember 2026 di 5.151,49: turun 40,42% atau 40%, hilang 3.495,45 poin (sekitar 3.495 poin)",
+                  "isi": "IHSG berisi 521 saham",
+                  "dua_saham": "dua saham, DSSA dan BREN, menyumbang 301,09 poin dan 294,64 poin, jumlahnya 595,73 poin (sekitar 596 poin), 17% dari seluruh penurunan, sekitar seperenam",
+                  "sepuluh_saham": "sepuluh saham penekan terbesar menyumbang 1.656,65 poin (sekitar 1.657 poin), 47,40% atau hampir separuh penurunan; delapan saham sesudah DSSA dan BREN 1.060,92 poin",
+                  "sisanya": "511 saham lainnya bersama-sama 1.838,80 poin (sekitar 1.839 poin), separuh lebih sedikit",
+                  "cara_hitung": "bobot tiap saham di IHSG sebesar nilai sahamnya yang beredar di publik, dibatasi paling tinggi 9%; saham bernilai besar menggerakkan indeks jauh lebih kuat",
+                  "raksasa": "akhir 2025 BREN saham dengan nilai terbesar di bursa (8,19% nilai seluruh bursa), DSSA nomor tiga (4,91%); sepanjang 2026 harga keduanya jatuh dalam",
+                  "pembanding": "indeks 20 saham yang rajin membagi dividen tunai (IDX High Dividend 20) turun 17,43% sepanjang 2026, paling dangkal di antara indeks utama",
+                  "sebab": "IHSG ditimbang dengan nilai saham, jadi beberapa saham raksasa yang jatuh dalam menentukan sebagian besar angka indeks"},
+        "penjelasan": {
+            "inti": "Turun 40% IHSG tahun 2026 sebagian besar datang dari segelintir saham raksasa: dua saham saja seperenam, sepuluh saham hampir separuh.",
+            "dugaan": "IHSG turun 40% berarti hampir semua saham turun sekitar 40%, jadi semua investor saham rugi sebesar itu.",
+            "contoh": "IHSG hilang 3.495 poin. DSSA dan BREN menyumbang 596 poin, sekitar 17%. Sepuluh saham menyumbang 1.657 poin, 511 saham lainnya bersama-sama 1.839 poin.",
+            "sebab": "Bobot tiap saham di IHSG sebesar nilai sahamnya di pasar. Akhir 2025 BREN saham terbesar di bursa dan DSSA nomor tiga, jadi saat harganya jatuh dalam, indeks ikut terseret.",
+            "arti": "Angka 40% itu terutama cerita saham raksasa; indeks 20 saham rajin dividen hanya turun 17,43%, jadi hasil tiap portofolio bisa jauh dari angka IHSG."},
+        "naskah_tetap": {
+            "alur": "mundur",
+            "adegan": [
+                ["IHSG tutup 2026 turun **40%**, hilang **3.495 poin**.",
+                 "Kedengarannya semua saham ambruk bareng, padahal nggak gitu."],
+                ["Kita mundur satu langkah: poin itu hilang dari mana?",
+                 "Dua saham saja, **DSSA** dan **BREN**, menyumbang **596 poin**, sekitar **seperenam**."],
+                ["Sebelum itu, tambah delapan saham lagi: sepuluh saham menyumbang **hampir separuh**.",
+                 "Sisa **511 saham** lainnya cuma berbagi separuh sisanya."],
+                ["Pemicunya ada di cara IHSG dihitung: bobot tiap saham sebesar **nilai sahamnya** di pasar.",
+                 "Akhir 2025 **BREN** terbesar di bursa dan **DSSA** nomor tiga, lalu harga keduanya jatuh dalam."],
+                ["Makanya indeks **20 saham** yang rajin bagi dividen cuma turun **17,43%**.",
+                 "Angka **40%** itu terutama cerita saham raksasa, bukan nasib semua portofolio."],
+                ["Portofoliomu tahun ini lebih dalam atau lebih dangkal dari IHSG?"]],
+            "caption": "IHSG 2026 turun 40%, tapi seperenamnya cuma dari dua saham 👀\n"
+                       "Sepuluh saham nyumbang hampir separuh. Sisanya dibagi 511 saham lain.\n"
+                       "Portofoliomu tahun ini lebih dalam atau lebih dangkal dari IHSG?\n\n#ihsg #saham #bursaefekindonesia #investasi #valuid",
+            "judul_cover": "IHSG -40%, **seperenamnya** dua saham"},
+        "adegan": [
+            {"tpl": "hook", "data": {"kicker": "IHSG 2026", "big": "-40%", "sub": "hilang 3.495 poin"}, "n": 2, "warna": "merah",
+             "s3d": {"suasana": "bursa", "kamera": 1}, "arah": "IHSG 2026 turun 40%, hilang 3.495 poin; kesannya semua saham ambruk."},
+            {"tpl": "banding", "data": {"judul": "dua saham, dari 3.495 poin", "rows": iris, "utuh": 3495.45}, "n": 2, "warna": "merah",
+             "s3d": {"suasana": "arsip", "bentuk": "iris"}, "arah": "Dua irisan dari 3.495 poin: DSSA 301, BREN 295, bersama seperenam."},
+            {"tpl": "banding", "data": {"judul": "10 saham lawan 511 saham", "rows": potong}, "n": 2, "warna": "emas",
+             "s3d": {"suasana": "kota", "bentuk": "potong"}, "arah": "3.495 poin dipotong dua: 10 saham 1.657 poin, 511 saham lain 1.839 poin."},
+            {"tpl": "banding", "data": {"judul": "nilai di bursa, akhir 2025", "rows": bobot}, "n": 2, "warna": "merah",
+             "s3d": {"suasana": "pilar", "bentuk": "menara"}, "arah": "Bobot sebesar nilai saham: BREN 8,19% nilai bursa, DSSA 4,91%."},
+            {"tpl": "banding", "data": {"judul": "turun sepanjang 2026", "rows": indeks}, "n": 2, "warna": "hijau",
+             "s3d": {"suasana": "brankas", "bentuk": "timbangan"}, "arah": "IHSG -40,42% lawan indeks 20 saham rajin dividen -17,43%."},
+            _cta("Portofoliomu lebih dalam atau lebih dangkal dari IHSG?", "dalam / dangkal"),
+        ],
+        "sumber": "Okezone/RTI 30 Des 2026; Bareksa 30 Des 2026 (IDX Daily Statistics); CNBC Indonesia Research 31 Des 2026; Katadata Databoks 31 Des 2026; "
+                  "IDX Daily Statistics 30 Des 2025; Kontan 11 Jan 2026; Panduan Indeks COMPOSITE (idx.co.id); hitungan sendiri",
+        "hashtag": ["#ihsg", "#saham"] + HASHTAG,
+        "angka_pasti": True,  # angka indeks resmi BEI
+    }
+
+
 def _bungkus(f):
     def g(rng):
         b = f(rng)
@@ -1452,5 +1532,6 @@ _DASAR = {"volatility_drag": volatility_drag, "investor_rugi": investor_rugi, "b
            "sering_menang": sering_menang, "per_puncak": per_puncak, "laba_buyback": laba_buyback, "obligasi_turun": obligasi_turun,
            "rights_issue": rights_issue, "asing_jual": asing_jual, "pajak_marketplace": pajak_marketplace, "juara_judol": juara_judol, "arisan_terakhir": arisan_terakhir,
           "jatuh_80": jatuh_80, "bunga_lps": bunga_lps,
-          "naik_gaji_ter": naik_gaji_ter, "pajak_undian": pajak_undian, "tarif_transjakarta": tarif_transjakarta, "pnbp_tambang": pnbp_tambang}
+          "naik_gaji_ter": naik_gaji_ter, "pajak_undian": pajak_undian, "tarif_transjakarta": tarif_transjakarta, "pnbp_tambang": pnbp_tambang,
+          "dua_saham_ihsg": dua_saham_ihsg}
 PEMBUAT = {k: _bungkus(v) for k, v in _DASAR.items()}
