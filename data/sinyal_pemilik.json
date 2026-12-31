@@ -265,11 +265,16 @@
    "visual": "tangga",
    "kategori": "simulasi",
    "media_id": "18124013993012645"
+  },
+  "2026-12-31-p1": {
+   "tanggal": "2026-12-31",
+   "topik": "pnbp_tambang",
+   "visual": "sinema3d",
+   "kategori": "simulasi",
+   "media_id": "17937116454427781"
   }
  },
- "curiga": {
-  "2026-12-31-p1": 1
- },
+ "curiga": {},
  "balasan_dihapus": [
   {
    "reply_id": "18116046791352036",
