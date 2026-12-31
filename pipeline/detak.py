@@ -66,6 +66,9 @@ ANTREAN = [
     # riset harian 30 Des 2026: hadiah Rp20 juta, undian 25% (Rp5.000.000) lawan lomba 5% (Rp1.000.000), PP 132/2000 dan PER-11/PJ/2015.
     # Lulus meja 7,73 (juri 8/7/6), paham 8/10. Cocok musim doorprize tahun baru; tidak terikat tanggal. Bentuk 3D baru `iris`.
     ("x6", "pajak_undian", {"visual": "sinema3d"}),
+    # riset harian 1 Jan 2027: rapor IHSG 2026 (-40,42%), DSSA+BREN 17% penurunan, 10 saham 47,40% (Bareksa, CNBC Indonesia). Lulus meja 8,75 (juri 8/8/6),
+    # paham 8/10. Subjenis baru daging_indeks. Tayang awal Januari selagi rapor tahunan masih dibicarakan.
+    ("x7", "dua_saham_ihsg", {"visual": "sinema3d"}),
 ]
 # draf untuk direvisi pemilik (tidak diposting): workflow uji-reel suara Gemini, hasil di prerelease uji-*
 UJI = [("2026-12-13", 15, 30, {"topik": "berita_makro", "suara": "asli", "voxel": "0",
