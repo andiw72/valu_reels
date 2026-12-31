@@ -32,11 +32,12 @@
  },
  "daging_aturan": {
   "basis": 12,
-  "n": 3,
-  "views_median": 1407,
-  "tonton_median": 0.362,
-  "durasi_median": 52.8,
-  "kalimat": 12
+  "n": 4,
+  "views_median": 1389.0,
+  "tonton_median": 0.367,
+  "durasi_median": 50.3,
+  "kalimat": 13,
+  "catatan": "reel ramai lebih panjang (56 vs 43 dtk); terbaik jebakan_dividen 1934 views pada 60 dtk."
  },
  "daging_data_pasar": {
   "basis": 12,

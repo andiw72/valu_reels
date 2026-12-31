@@ -26,12 +26,12 @@ Prioritas perbaikan: tampilan, hook, pembawaan
 - kategori: 'simulasi' 3 reel berturut-turut
 
 ## QC dan skor vs views (Spearman, n=55)
-- lufs: 0.12
+- lufs: 0.13
 - durasi: 0.03
 - avg_watch: 0.56
 - hook: 0.3
-- pembawaan: 0.39
-- materi: 0.33
+- pembawaan: 0.4
+- materi: 0.34
 - tampilan: 0.44
 - kalimat: 0.39
 - alur: 0.4
