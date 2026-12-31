@@ -44,7 +44,7 @@
   "lufs": 0.11,
   "asr": null,
   "durasi": 0.02,
-  "avg_watch": 0.56,
+  "avg_watch": 0.57,
   "hook": 0.3,
   "pembawaan": 0.41,
   "materi": 0.34,
@@ -55,7 +55,9 @@
  "n_korelasi": 53,
  "variasi": [
   "struktur: 'kerangka' dipakai 12/14 reel terakhir",
+  "struktur: 'kerangka' 3 reel berturut-turut",
   "visual: 'sinema3d' dipakai 11/14 reel terakhir",
+  "visual: 'sinema3d' 3 reel berturut-turut",
   "kategori: 'simulasi' dipakai 10/14 reel terakhir"
  ]
 }
