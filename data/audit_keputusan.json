@@ -7,7 +7,6 @@
   "Pertahankan format penjelasan berbasis data matematis yang kontraintuitif seperti ini untuk menjaga retensi penonton."
  ],
  "backlog_visual_audio": [
-  "Gunakan visualisasi data progresif yang konsisten untuk memperjelas konsep matematika keuangan yang kompleks.",
   "Gunakan latar musik yang bernada netral atau sedikit serius untuk topik kerugian matematika investasi.",
   "Pastikan teks transparan di latar belakang tidak mengganggu kejelasan teks utama.",
   "Pastikan visual angka perbandingan utama (seperti selisih 97%) dibuat lebih kontras dan menonjol agar langsung terbaca.",
@@ -16,7 +15,8 @@
   "Pastikan ukuran teks penjelas dan rumus memiliki kontras yang tinggi dan ukuran yang terbaca di layar ponsel.",
   "Optimalkan pembagian ruang vertikal 9:16 agar tidak meninggalkan area kosong besar di antara grafik dan teks subtitle.",
   "Pastikan semua elemen kartu dan teks utama berada di dalam area aman (safe zone) agar tidak terpotong.",
-  "Hindari transisi yang membuat dua kartu data bertumpuk, jaga kontras subteks, dan pastikan semua poin di layar ikut dibahas di narasi."
+  "Hindari transisi yang membuat dua kartu data bertumpuk, jaga kontras subteks, dan pastikan semua poin di layar ikut dibahas di narasi.",
+  "Pastikan teks di dalam layar sinkron dengan kalimat narasi saat itu serta cek batas atas frame agar komponen antarmuka tidak terpotong."
  ],
  "larang": {
   "struktur": [
@@ -35,9 +35,9 @@
  "skor_rata": {
   "hook": 4,
   "pembawaan": 4.15,
-  "materi": 4.25,
-  "tampilan": 3.55,
-  "kalimat": 4.2,
+  "materi": 4.2,
+  "tampilan": 3.6,
+  "kalimat": 4.15,
   "alur": 4.2
  },
  "korelasi_views": {

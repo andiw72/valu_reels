@@ -10,7 +10,7 @@ Reel dinilai: 44, median views akun 1274.
 - daging_data_pasar: tidak ada data baru (n 1), maks kalimat 12
 - daging_gaji: tidak ada data baru (n 1), maks kalimat 12
 - daging_matematika: tidak ada data baru (n 4), maks kalimat 11
-- daging_pajak: n 3, views median 1296, ditonton 41%, durasi 60.0 dtk, maks kalimat 11 -> 11
+- daging_pajak: tidak ada data baru (n 3), maks kalimat 11
 - instrumen_volatil: tidak ada data baru (n 1), maks kalimat 11
 - kenyataan_pahit: tidak ada data baru (n 1), maks kalimat 13
 - makro_dampak: tidak ada data baru (n 6), maks kalimat 8
@@ -45,7 +45,7 @@ Median views 30 reel terakhir: 1204.
 ## Meledak (>= 3x median)
 - 2026-12-20-d3 pajak_dividen 19.84x | pemicu penasaran | struktur mitos_fakta | hook: Dividen saham kena pajak 10%.
 - 2026-12-25-a harga_wajar 11.55x | pemicu - | struktur kerangka | hook: Kamu tahu saham BMRI sekarang Rp3.950?
-- 2026-12-30-a harga_wajar 3.91x | pemicu - | struktur kerangka | hook: Saham ADRO sekarang Rp2.370.
+- 2026-12-30-a harga_wajar 3.99x | pemicu - | struktur kerangka | hook: Saham ADRO sekarang Rp2.370.
 ## Sepi (<= 0,5x median)
 - 2026-12-18-d5 desember_ihsg 0.0x | pemicu - | struktur - | hook: IHSG naik 7 kali di Desember.
 - 2026-12-18-d7 trading_ai 0.0x | pemicu - | struktur - | hook: Coba bayangkan bot untung ribuan dolar.

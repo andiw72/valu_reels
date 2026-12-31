@@ -1,6 +1,6 @@
 # Audit ideal reel (pipeline/audit.py)
 
-Reel teraudit: 64. Skor rata-rata 20 terakhir (1-5): hook 4, pembawaan 4.15, materi 4.25, tampilan 3.55, kalimat 4.2, alur 4.2
+Reel teraudit: 65. Skor rata-rata 20 terakhir (1-5): hook 4, pembawaan 4.15, materi 4.2, tampilan 3.6, kalimat 4.15, alur 4.2
 Prioritas perbaikan: tampilan, hook, pembawaan
 
 ## Keputusan yang dipasang otomatis
@@ -8,7 +8,6 @@ Prioritas perbaikan: tampilan, hook, pembawaan
 - Dijeda dari pilihan: {"struktur": ["kerangka"], "visual": ["sinema3d", "clay"]}
 
 ## Backlog visual/audio (dikerjakan riset harian)
-- Gunakan visualisasi data progresif yang konsisten untuk memperjelas konsep matematika keuangan yang kompleks.
 - Gunakan latar musik yang bernada netral atau sedikit serius untuk topik kerugian matematika investasi.
 - Pastikan teks transparan di latar belakang tidak mengganggu kejelasan teks utama.
 - Pastikan visual angka perbandingan utama (seperti selisih 97%) dibuat lebih kontras dan menonjol agar langsung terbaca.
@@ -18,6 +17,7 @@ Prioritas perbaikan: tampilan, hook, pembawaan
 - Optimalkan pembagian ruang vertikal 9:16 agar tidak meninggalkan area kosong besar di antara grafik dan teks subtitle.
 - Pastikan semua elemen kartu dan teks utama berada di dalam area aman (safe zone) agar tidak terpotong.
 - Hindari transisi yang membuat dua kartu data bertumpuk, jaga kontras subteks, dan pastikan semua poin di layar ikut dibahas di narasi.
+- Pastikan teks di dalam layar sinkron dengan kalimat narasi saat itu serta cek batas atas frame agar komponen antarmuka tidak terpotong.
 
 ## Variasi
 - struktur: 'kerangka' dipakai 11/14 reel terakhir
@@ -37,6 +37,20 @@ Prioritas perbaikan: tampilan, hook, pembawaan
 - alur: 0.41
 
 ## Temuan per reel (terbaru dulu)
+### 2026-12-31-a trading_halt [tangga] hook:2 pembawaan:3 materi:2 tampilan:3 kalimat:2 alur:3
+- hook: Menggunakan tanggal masa depan (16 Oktober 2026) dengan nada lampau ('mendadak beku') membuat penonton bingung apakah ini berita hoaks atau fiksi alih-alih memicu rasa penasaran.
+- hook: Frame awal hanya menampilkan teks 'TOMBOL DARURAT' dan bola 0% yang statis tanpa visual bahaya yang nyata.
+- pembawaan: Visual tangga dan bola turun hampir tidak bervariasi di 9 frame, membuat durasi 43 detik terasa monoton dan lambat.
+- materi: Angka circuit breaker bursa tidak akurat terhadap aturan BEI (regulasi riil memakai batas 5% untuk halt, bukan 8%).
+- materi: Klaim transaksi berhenti pukul 08:58 tidak logis karena sesi reguler BEI belum aktif (pembukaan reguler pukul 09:00).
+- tampilan: Frame 3 memperlihatkan teks '30 MENIT', '-6,1%', dan bola grafis saling bertumpuk sehingga visual tampak berantakan.
+- tampilan: Pemenggalan subtitle di bagian bawah terlalu pendek dan menggantung (misal hanya kata 'terus' atau 'Bahkan').
+- kalimat: Kata 'tombol itu' pada kalimat kedua muncul tiba-tiba tanpa rujukan subjek yang jelas di kalimat pembuka.
+- kalimat: Frasa 'Makanya hari itu' memperlakukan simulasi tanggal 2026 seolah-olah rekaman peristiwa sejarah nyata.
+- alur: Fondasi premis simulasi yang kabur di awal melemahkan penjelasan tahapan rem bursa yang sebenarnya sudah berurutan runtut.
+- kalimat: Transaksi saham mendadak beku pada 16 Oktober 2026.
+- kalimat: Pada 16 Oktober 2026, tombol itu aktif otomatis karena pasar anjlok.
+- kalimat: Makanya hari itu transaksi mendadak berhenti pukul 08:58.
 ### 2026-12-30-x6 pajak_undian [sinema3d] hook:5 pembawaan:5 materi:5 tampilan:5 kalimat:5 alur:5
 ### 2026-12-30-a harga_wajar [sinema3d] hook:3 pembawaan:3 materi:3 tampilan:2 kalimat:3 alur:3
 - hook: Kalimat pembuka 'Saham ADRO sekarang Rp2.370. Tapi pantasnya berapa?' terlalu datar dan generik, belum memunculkan ketegangan atau anomali yang bikin penonton berhenti menggulir.
@@ -140,7 +154,3 @@ Prioritas perbaikan: tampilan, hook, pembawaan
 - kalimat: Karena pemilik minta 15%, harganya pantas di Rp4.457.
 - kalimat: Hasilnya sekitar Rp5.131 per saham setelah dikurangi modal kredit.
 - kalimat: Kabar terbarunya, Bank Mandiri masuk daftar pembagi dividen akhir tahun.
-### 2026-12-24-x1 investor_rugi [sinema3d] hook:5 pembawaan:5 materi:5 tampilan:4 kalimat:5 alur:5
-- tampilan: Pada frame pertama, terdapat teks latar belakang tabel angka yang agak bertumpuk dengan teks utama "Reksa dana ini", sedikit mengganggu kenyamanan baca sekilas.
-- heuristik: terlalu padat angka (3): Bayangkan kamu punya **Rp10.000.000**, naik 80%, untungnya **Rp8.000.000**.
-- heuristik: terlalu padat angka (3): Karena percaya diri, kamu tambah **Rp100.000.000**. Lalu turun 48%, hilang sekitar **Rp57.000.000**.
