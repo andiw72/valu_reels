@@ -1400,11 +1400,11 @@ def pnbp_tambang(rng):
         "naskah_tetap": {
             "alur": "tabrakan",
             "adegan": [
-                ["Mulai minggu ini, perusahaan **tambang** bisa ditagih setoran tambahan negara.",
-                 "Kirain dihitung dari untung asli, ternyata bisa dari **untung yang nggak pernah ada**."],
+                ["Pemerintah baru aja bikin aturan baru buat perusahaan **tambang**.",
+                 "Mereka bisa ditagih setoran tambahan, bahkan dari **untung yang nggak pernah ada**."],
                 ["Bayangin kamu jualan gorengan, laris, tapi modalnya gede dan untungnya **tipis**.",
                  "Terus ada aturan, modal yang diakui paling banyak **separuh** dari hasil jualan."],
-                ["Sisa modalmu dianggap untung, padahal duitnya udah habis buat beli minyak sama tepung.",
+                ["Sisa modalmu dianggap untung, padahal duitnya udah habis buat belanja tepung sama cabe.",
                  "Kamu ditagih dari hitungan itu, jadi untung aslimu bisa **habis**."],
                 ["Makanya saham tambang kayak **AADI** dan **PTBA** langsung rontok.",
                  "Padahal daftar yang kena belum keluar, dan Menteri ESDM ngaku **belum baca** aturannya."],
