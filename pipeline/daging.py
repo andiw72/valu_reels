@@ -1367,20 +1367,20 @@ def pnbp_tambang(rng):
     - Simulasi Stockbit 9M26 (29 Des): tambahan setoran / laba bersih AADI 77% (semua COGS) sampai 16% (hanya biaya tambang); PTBA 156% sampai 16%.
       Hanya berlaku bila ditetapkan; daftar resmi belum ada.
     - MIND ID (BUMN) memegang 65,93% PTBA per 30 Jun 2026 (EmitenNews; Kontan 23 Feb 2026).
-    Contoh Rp100 = ilustrasi sendiri. Tidak menilai pemerintah; pertanyaan penutup netral dua sisi."""
+    Versi 2 (pemilik 31 Des 2026 15:12): buka dari kebijakannya, bukan AADI; angka di narasi dan layar dibuang supaya mudah dipahami.
+    Contoh Rp100 = ilustrasi sendiri, dipakai menentukan tinggi balok saja. Tidak menilai pemerintah; pertanyaan penutup netral dua sisi."""
     jual, biaya, setor = 100, 70, 15
     asli = jual - biaya - setor; lebih = biaya - jual * 50 // 100; versi = asli + lebih; tagih = (setor + versi) * 60 // 100 - setor
     assert (asli, lebih, versi, tagih) == (15, 20, 35, 15)
-    dagang = [{"label": "Laku", "nilai": jual, "teks": f"Rp{jual} ribu", "warna": "biru"},
-              {"label": "Modal dan setoran", "nilai": biaya + setor, "teks": f"Rp{biaya + setor} ribu", "warna": "merah"},
-              {"label": "Untung", "nilai": asli, "teks": f"Rp{asli} ribu", "warna": "hijau", "sorot": True}]
-    habis = [{"label": "Untung asli", "nilai": asli, "teks": f"Rp{asli} ribu", "warna": "hijau"},
-             {"label": "Tambahan setoran", "nilai": tagih, "teks": f"Rp{tagih} ribu", "warna": "merah", "sorot": True}]
-    aadi = [{"label": "AADI, paling ringan", "nilai": 16, "teks": "16%", "warna": "emas"},
-            {"label": "AADI, paling berat", "nilai": 77, "teks": "77%", "warna": "merah", "sorot": True}]
+    dagang = [{"label": "Hasil jualan", "nilai": jual, "teks": "laris", "warna": "biru"},
+              {"label": "Modal dan setoran", "nilai": biaya + setor, "teks": "gede", "warna": "merah"},
+              {"label": "Untung", "nilai": asli, "teks": "tipis", "warna": "hijau", "sorot": True}]
+    buku = [{"label": "Untung asli", "nilai": asli, "teks": "tipis", "warna": "hijau"},
+            {"label": "Untung di hitungan", "nilai": versi, "teks": "gede", "warna": "merah", "sorot": True}]
     return {
-        "topik": "pnbp_tambang", "judul": "Aturan 60% tambang: ditagih dari untung yang nggak pernah ada",
-        "fakta": {"aadi_turun": "saham AADI turun 7% (6,89%) pada 29 Desember 2026, sehari setelah aturan diundangkan; media dan analis menyebut aturan ini pemicunya",
+        "topik": "pnbp_tambang", "judul": "Aturan baru tambang: ditagih dari untung yang nggak pernah ada",
+        "fakta": {"saham": "saham tambang termasuk AADI dan PTBA turun tajam pada 29 Desember 2026, sehari setelah aturan diundangkan",
+                  "aadi_turun": "saham AADI turun 7% (6,89%) pada 29 Desember 2026, sehari setelah aturan diundangkan; media dan analis menyebut aturan ini pemicunya",
                   "aturan": "PMK 95/2026 berlaku 28 Desember 2026: setoran tambang ke negara minimal 60% dari total manfaat, yaitu setoran ditambah laba bersih versi aturan",
                   "batas_biaya": "biaya tambang hanya diakui paling tinggi 50% dari penjualan, sisanya ditambahkan ke untung",
                   "contoh": f"ilustrasi jualan gorengan: laku Rp{jual} ribu, modal Rp{biaya} ribu, setoran Rp{setor} ribu, untung asli Rp{asli} ribu; modal diakui Rp50 ribu, jadi Rp{lebih} ribu dianggap untung dan untung versi aturan Rp{versi} ribu",
@@ -1400,36 +1400,32 @@ def pnbp_tambang(rng):
         "naskah_tetap": {
             "alur": "tabrakan",
             "adegan": [
-                ["Saham AADI anjlok **7%** sehari gara-gara satu aturan baru.",
-                 "Menteri ESDM aja ngaku **belum baca**, padahal isinya bisa bikin untung tambang habis."],
-                ["Kebanyakan orang ngira negara cuma minta jatah dari untung, padahal **untungnya dihitung ulang** dulu.",
-                 "Contohnya jualan gorengan, laku **Rp100 ribu**, modal **Rp70 ribu**, setor **Rp15 ribu**, untung **Rp15 ribu**."],
-                ["Di aturan ini, modal yang diakui cuma **Rp50 ribu**, sisanya dianggap **untung**.",
-                 "Jatah negara dihitung dari situ, jadi kamu ditagih **Rp15 ribu** lagi, dan untungmu **habis**."],
-                ["Di tambang juga begitu, hitungan satu sekuritas, laba AADI bisa kepotong **16%** sampai **77%**.",
-                 "Selebar itu karena belum jelas modal apa saja yang diakui."],
-                ["**PTBA** malah bisa nombok di hitungan terberat, padahal mayoritas sahamnya punya **negara**.",
-                 "Kas negara nambah buat rakyat, tapi sebagian cuma **pindah kantong**."],
-                ["Daftar perusahaan yang kena memang belum keluar.",
-                 "Tapi kalau untungnya habis, siapa yang mau buka tambang baru dan nambah **pekerja**?"],
-                ["Kirim ke temanmu yang pegang saham tambang, menurut kalian ini **adil** atau **kebablasan**?"]],
-            "caption": "Modal Rp70 ribu, yang diakui cuma Rp50 ribu. Sisanya dianggap untung ⛏️\n"
-                       "AADI dan PTBA ikut deg-degan, padahal daftar perusahaan yang kena belum keluar.\n"
+                ["Mulai minggu ini, perusahaan **tambang** bisa ditagih setoran tambahan negara.",
+                 "Kirain dihitung dari untung asli, ternyata bisa dari **untung yang nggak pernah ada**."],
+                ["Bayangin kamu jualan gorengan, laris, tapi modalnya gede dan untungnya **tipis**.",
+                 "Terus ada aturan, modal yang diakui paling banyak **separuh** dari hasil jualan."],
+                ["Sisa modalmu dianggap untung, padahal duitnya udah habis buat beli minyak sama tepung.",
+                 "Kamu ditagih dari hitungan itu, jadi untung aslimu bisa **habis**."],
+                ["Makanya saham tambang kayak **AADI** dan **PTBA** langsung rontok.",
+                 "Padahal daftar yang kena belum keluar, dan Menteri ESDM ngaku **belum baca** aturannya."],
+                ["Buat rakyat ada bagusnya, kas negara bisa **nambah**.",
+                 "Tapi kalau tambangnya nggak untung, siapa yang mau buka **lapangan kerja** baru?"],
+                ["Kirim ke temanmu yang kerja di tambang, menurut kalian ini **adil** atau **kebablasan**?"]],
+            "caption": "Jualan laris, modal gede, untung tipis. Eh, sebagian modalnya nggak diakui ⛏️\n"
+                       "Kira-kira begitu cara hitung aturan baru buat perusahaan tambang.\n"
                        "Hasil tambang memang harus balik ke rakyat. Tapi cara hitungnya, menurutmu adil atau kebablasan?\n\n#tambang #aadi #ptba #valuid",
-            "judul_cover": "AADI anjlok 7%, aturannya **belum dibaca**"},
+            "judul_cover": "Tambang ditagih dari **untung yang nggak ada**"},
         "adegan": [
-            {"tpl": "hook", "data": {"kicker": "saham AADI sehari", "big": "-7%", "sub": "gara-gara satu aturan"}, "n": 2, "warna": "merah",
-             "s3d": {"suasana": "bursa", "bentuk": "runtuh"}, "arah": "AADI turun 7% karena aturan yang Menteri ESDM mengaku belum baca."},
+            {"tpl": "hook", "data": {"kicker": "aturan baru tambang", "big": "ditagih lagi", "sub": "dari untung yang nggak ada"}, "n": 2, "warna": "merah",
+             "s3d": {"suasana": "pilar", "bentuk": "gerbang"}, "arah": "Aturan baru: tambang bisa ditagih setoran tambahan, dihitung dari untung di atas kertas."},
             {"tpl": "banding", "data": {"judul": "jualan gorengan", "rows": dagang}, "n": 2, "warna": "emas",
-             "s3d": {"suasana": "ruang", "bentuk": "potong"}, "arah": "Laku Rp100 ribu, modal dan setoran Rp85 ribu, untung Rp15 ribu."},
-            {"tpl": "banding", "data": {"judul": "tagihan sebesar untungnya", "rows": habis}, "n": 2, "warna": "merah",
-             "s3d": {"suasana": "pilar", "bentuk": "timbangan"}, "arah": "Modal diakui Rp50 ribu, tagihan tambahan Rp15 ribu, untung habis."},
-            {"tpl": "banding", "data": {"judul": "laba yang bisa kepotong", "rows": aadi}, "n": 2, "warna": "emas",
-             "s3d": {"suasana": "kilang", "bentuk": "tabung"}, "arah": "Itu cara hitung aturan tambang; AADI 16% sampai 77%."},
-            {"tpl": "hook", "data": {"kicker": "PTBA mayoritas punya negara", "big": "pindah kantong", "sub": "negara nagih perusahaannya sendiri"}, "n": 2, "warna": "emas",
-             "s3d": {"suasana": "brankas"}, "arah": "PTBA bisa nombok di hitungan terberat, padahal milik negara."},
-            {"tpl": "hook", "data": {"kicker": "kas negara nambah", "big": "pekerjanya?", "sub": "siapa mau buka tambang baru"}, "n": 2, "warna": "hijau",
-             "s3d": {"suasana": "kota"}, "arah": "Kas negara bertambah untuk rakyat; taruhannya tambang baru dan lapangan kerja."},
+             "s3d": {"suasana": "ruang", "bentuk": "potong"}, "arah": "Laris, modal gede, untung tipis; modal diakui paling banyak separuh hasil jualan."},
+            {"tpl": "banding", "data": {"judul": "untung siapa yang ditagih?", "rows": buku}, "n": 2, "warna": "merah",
+             "s3d": {"suasana": "arsip", "bentuk": "menara"}, "arah": "Sisa modal dianggap untung, tagihannya bisa menghabiskan untung asli."},
+            {"tpl": "hook", "data": {"kicker": "AADI, PTBA", "big": "rontok", "sub": "daftar yang kena belum keluar"}, "n": 2, "warna": "merah",
+             "s3d": {"suasana": "bursa", "bentuk": "runtuh"}, "arah": "Saham tambang turun walau daftar belum keluar dan menteri mengaku belum baca."},
+            {"tpl": "hook", "data": {"kicker": "kas negara nambah", "big": "pekerjanya?", "sub": "siapa mau buka lapangan kerja"}, "n": 2, "warna": "hijau",
+             "s3d": {"suasana": "kota", "bentuk": "pendulum"}, "arah": "Rakyat: kas negara bertambah. Pekerja: lapangan kerja baru jadi taruhan."},
             _cta("Menurutmu adil atau kebablasan?", "adil / kebablasan"),
         ],
         "sumber": "PMK 95/2026; Investing.com 29 Des 2026 (AADI -6,89%); Kontan 29 Des 2026; Katadata 29 Des 2026; IDN Times 30 Des 2026; CNBC Indonesia 29 Des 2026; Suara.com dan Warta Ekonomi 30 Des 2026; "
