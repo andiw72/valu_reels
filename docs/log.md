@@ -823,3 +823,21 @@ Data `data/diagnosa.md` (16 Des 21:57 WIB) + `data/riwayat.jsonl`:
 - v2: buka dari aturannya, contoh gorengan tanpa nominal (laris, gede, tipis), emiten baru disebut setelah mekanismenya. 11 kalimat, 47,7 dtk (v1 68 dtk).
 - Penonton uji 7/10, inti dan sebab tertangkap, tanpa salah makna. Juri naskah 5,45 (pembuka dinilai kurang memancing); tetap dipakai karena permintaan pemilik.
 - Unggah Release gagal setelah render lolos QA: `terbit.rilis` kini mencoba sampai 4 kali, dan workflow `pulihkan-rilis` memulihkan hasil tanpa render ulang.
+
+## 1 Jan 2027 — riset harian: `dua_saham_ihsg` (subjenis baru daging_indeks), stok antrean dipulihkan
+- Data akun (Windsor.ai, IG 24-31 Des 2026, 13 reel): teramai harga_wajar BMRI 14.629 views (153 simpan) dan ADRO 4.870 (77 simpan); lainnya 773-2.237.
+  Tersepi pnbp_tambang p2 773 views. Pola sama dengan data lama: bedah harga wajar menang jauh di views dan simpan. Kuota harga wajar tidak diubah
+  (pemilik 20 Des mengurangi porsi emiten); dicatat sebagai dasar subjenis yang membongkar isi pasar, bukan emiten.
+- Audit 31 Des (trading_halt) menyebut ambang halt 5% dan kejadian 16 Okt 2026 tidak nyata: keliru. Ambang 8% berlaku dan IHSG -11,57% pada 16 Okt 2026
+  tercatat CNBC Indonesia 31 Des 2026. Keluhan hook (tanggal terdengar fiksi) tetap valid untuk revisi topik itu.
+- Riset: IHSG 8.646,94 ke 5.151,49, -40,42%, hilang 3.495,45 poin (Okezone/RTI, Bareksa 30 Des; CNBC Indonesia 31 Des 2026). DSSA -301,09 dan BREN -294,64 poin,
+  sekitar 17% (CNBC Indonesia, Bareksa, chatnews.id); 10 penekan 1.656,65 poin = 47,40% (Bareksa, demokratis.co.id). IDX High Dividend 20 -17,43% (Bareksa,
+  Katadata Databoks). Metodologi IHSG capped free float market cap, cap 9% (Panduan Indeks COMPOSITE idx.co.id). Akhir 2025 BREN kapitalisasi terbesar 8,19%,
+  DSSA ketiga 4,91% (IDX Daily Statistics 30 Des 2025; Kontan).
+- Topik `dua_saham_ihsg` (alur mundur, bentuk iris/potong/menara/timbangan, tanpa `rebah` yang jenuh), subjenis baru `daging_indeks` (aturan.py: INDEKS, ATURAN,
+  PEMBAWAAN, JUDUL_2D). uji-naskah: v1 6,68 (temuan, dikirim); v2 meja 8,68 lulus tetapi penonton uji 7/10 dengan 3 kalimat membingungkan; v3 penonton 9/10 tetapi
+  juri 5,5 (jawaban langsung habis, kalimat angka); v4 LULUS meja 8,75 (juri 8/8/6) dan paham 8/10. Masuk `detak.ANTREAN` sebagai x7 (stok lulus sebelumnya 0).
+- QC: py_compile ok, pytest 14 lulus, naskah.periksa bersih; uji-reel suara=uji run 53030478518 QA tanpa kesalahan (49,7 dtk, flicker 0,
+  klik 0, -14 LUFS); 7 frame dicek: angka dan label terbaca, tidak bertabrakan. Bentuk: lensa, iris, potong, menara, tabung.
+- Catatan juri: naskah v4 yang sama dinilai 8,75 di uji-naskah dan 4,55 di uji-reel (ayunan > 4 poin). Aturan 2 per hari tetap memakai calon terbaik,
+  tetapi bila meja menulis ulang saat produksi, cek naskah tayang x7. Usulan run berikut: rata-rata dua penilaian juri sebelum memutuskan revisi.
