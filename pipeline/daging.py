@@ -1480,17 +1480,17 @@ def dua_saham_ihsg(rng):
         "naskah_tetap": {
             "alur": "mundur",
             "adegan": [
-                ["IHSG tutup 2026 turun **40%**, hilang **3.495 poin**.",
-                 "Kedengarannya semua saham ambruk bareng, padahal nggak gitu."],
-                ["Kita mundur satu langkah: poin itu hilang dari mana?",
-                 "Dua saham saja, **DSSA** dan **BREN**, menyumbang **596 poin**, sekitar **seperenam**."],
-                ["Sebelum itu, tambah delapan saham lagi: sepuluh saham menyumbang **hampir separuh**.",
-                 "Sisa **511 saham** lainnya cuma berbagi separuh sisanya."],
-                ["Pemicunya ada di cara IHSG dihitung: bobot tiap saham sebesar **nilai sahamnya** di pasar.",
+                ["Portofoliomu merah, terus kamu mikir: wajar, IHSG aja minus **40%**.",
+                 "Padahal seperenam turunnya IHSG cuma datang dari **dua saham**."],
+                ["Pemicunya kelihatan kalau dihitung: IHSG setahun hilang **3.495 poin**.",
+                 "**DSSA** dan **BREN** saja menyumbang **596 poin** dari situ."],
+                ["Tambah delapan saham lagi, sepuluh saham itu menyumbang **hampir separuh**.",
+                 "**511 saham** lainnya cuma berbagi separuh sisanya."],
+                ["Awalnya ada di cara IHSG dihitung: bobot tiap saham sebesar **nilai sahamnya** di pasar.",
                  "Akhir 2025 **BREN** terbesar di bursa dan **DSSA** nomor tiga, lalu harga keduanya jatuh dalam."],
                 ["Makanya indeks **20 saham** yang rajin bagi dividen cuma turun **17,43%**.",
-                 "Angka **40%** itu terutama cerita saham raksasa, bukan nasib semua portofolio."],
-                ["Portofoliomu tahun ini lebih dalam atau lebih dangkal dari IHSG?"]],
+                 "Minus **40%** itu terutama cerita saham raksasa, bukan ukuran portofoliomu."],
+                ["Punya teman yang bilang 'pantes rugi, IHSG aja minus 40%'? Kirim ini ke dia."]],
             "caption": "IHSG 2026 turun 40%, tapi seperenamnya cuma dari dua saham 👀\n"
                        "Sepuluh saham nyumbang hampir separuh. Sisanya dibagi 511 saham lain.\n"
                        "Portofoliomu tahun ini lebih dalam atau lebih dangkal dari IHSG?\n\n#ihsg #saham #bursaefekindonesia #investasi #valuid",
@@ -1506,7 +1506,7 @@ def dua_saham_ihsg(rng):
              "s3d": {"suasana": "pilar", "bentuk": "menara"}, "arah": "Bobot sebesar nilai saham: BREN 8,19% nilai bursa, DSSA 4,91%."},
             {"tpl": "banding", "data": {"judul": "turun sepanjang 2026", "rows": indeks}, "n": 2, "warna": "hijau",
              "s3d": {"suasana": "brankas", "bentuk": "timbangan"}, "arah": "IHSG -40,42% lawan indeks 20 saham rajin dividen -17,43%."},
-            _cta("Portofoliomu lebih dalam atau lebih dangkal dari IHSG?", "dalam / dangkal"),
+            _cta("Punya teman yang bilang pantes rugi, IHSG aja minus 40%?", "kirim ke temanmu"),
         ],
         "sumber": "Okezone/RTI 30 Des 2026; Bareksa 30 Des 2026 (IDX Daily Statistics); CNBC Indonesia Research 31 Des 2026; Katadata Databoks 31 Des 2026; "
                   "IDX Daily Statistics 30 Des 2025; Kontan 11 Jan 2026; Panduan Indeks COMPOSITE (idx.co.id); hitungan sendiri",
