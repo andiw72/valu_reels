@@ -15,6 +15,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
@@ -31,9 +32,17 @@ def sh(*a, **kw):
 
 def rilis(od, meta):
     tag = "reel-" + meta["id"]
-    subprocess.run(["gh", "release", "delete", tag, "-y", "--cleanup-tag", "-R", REPO], capture_output=True)
-    sh("gh", "release", "create", tag, "-R", REPO, "--title", f"{meta['id']} {meta['topik']}", "--notes-file", os.path.join(od, "caption.txt"),
-       os.path.join(od, "video.mp4"), os.path.join(od, "cover.jpg"), os.path.join(od, "caption.txt"), os.path.join(od, "meta.json"))
+    for coba in range(4):  # 31 Des 2026: satu kegagalan unggah membuang render 20 menit
+        subprocess.run(["gh", "release", "delete", tag, "-y", "--cleanup-tag", "-R", REPO], capture_output=True)
+        try:
+            sh("gh", "release", "create", tag, "-R", REPO, "--title", f"{meta['id']} {meta['topik']}", "--notes-file", os.path.join(od, "caption.txt"),
+               os.path.join(od, "video.mp4"), os.path.join(od, "cover.jpg"), os.path.join(od, "caption.txt"), os.path.join(od, "meta.json"))
+            break
+        except subprocess.CalledProcessError as e:
+            print(f"rilis gagal ({coba + 1}):", (e.stderr or "")[:300], flush=True)
+            if coba == 3:
+                raise
+            time.sleep(15 * (coba + 1))
     return f"https://github.com/{REPO}/releases/tag/{tag}"
 
 
