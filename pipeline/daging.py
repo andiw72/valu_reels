@@ -1598,7 +1598,7 @@ def garis_miskin(rng):
     assert (belanja // 4, belanja // 5, round(garis / 30 / 1000), belanja // 4 > garis > belanja // 5) == (675000, 540000, 22, True)
     dua = [{"label": "Keluarga 4 orang", "nilai": 675, "teks": "Rp675 rb", "warna": "hijau"},
            {"label": "Keluarga 5 orang", "nilai": 540, "teks": "Rp540 rb", "warna": "merah", "sorot": True}]
-    rumah = [{"label": "Garis satu rumah tangga miskin", "nilai": 3091866, "teks": "Rp3,09 juta", "warna": "emas"},
+    rumah = [{"label": "Satu rumah, sebulan", "nilai": 3091866, "teks": "Rp3,09 juta", "warna": "emas"},
              {"label": "Jatah satu orang", "nilai": 669235, "teks": "Rp669 rb", "warna": "biru", "sorot": True}]
     return {
         "topik": "garis_miskin", "judul": "Rp22 ribu sehari tidak miskin? Itu jatah satu orang",
@@ -1608,6 +1608,7 @@ def garis_miskin(rng):
                   "rumah_tangga": "rumah tangga miskin rata-rata berisi 4,62 orang, jadi garisnya sekitar Rp3,09 juta (Rp3.091.866) sebulan per rumah tangga",
                   "contoh": "contoh hitungan: dua keluarga sama-sama belanja Rp2,7 juta sebulan; isi 4 orang = Rp675 ribu per orang, di atas garis; "
                             "isi 5 orang = Rp540 ribu per orang, di bawah garis",
+                  "bps_baca": "BPS menyatakan garis kemiskinan lebih tepat dibaca per rumah tangga karena belanja dilakukan bersama (sewa, listrik, beras)",
                   "sebab": "garisnya per orang, jadi tambah satu anggota membagi belanja yang sama ke lebih banyak kepala"},
         "penjelasan": {
             "inti": "Garis kemiskinan BPS dihitung per orang, jadi keluarga dengan belanja sama bisa dihitung miskin atau tidak hanya karena jumlah anggotanya.",
@@ -1618,14 +1619,15 @@ def garis_miskin(rng):
         "naskah_tetap": {
             "alur": "dua_orang",
             "adegan": [
-                ["Misalnya ada dua keluarga, belanjanya sama-sama **Rp2,7 juta** sebulan.",
-                 "Yang satu dihitung **miskin**, yang satu **nggak**, padahal uangnya sama persis."],
-                ["Soalnya garis kemiskinan BPS itu dihitung **per orang**, sekitar **Rp669 ribu** sebulan.",
-                 "Dibagi 30 hari, jadinya sekitar **Rp22 ribu** sehari, angka yang sering bikin orang kaget."],
-                ["Keluarga pertama isinya **empat** orang, tiap orang kebagian **Rp675 ribu**, pas di atas garis.",
-                 "Keluarga kedua isinya **lima** orang, tiap orang cuma **Rp540 ribu**, jadi **di bawah** garis."],
-                ["Yang dibagi itu belanja keluarga ke **semua kepala**, termasuk anak kecil dan orang tua.",
-                 "Rumah tangga miskin rata-rata isinya **4,62** orang, jadi garisnya sekitar **Rp3,09 juta** sebulan per rumah."],
+                ["Pernah lihat klaim ini: hidup **Rp22 ribu** sehari dianggap **nggak miskin**?",
+                 "Angkanya memang dari BPS, tapi hampir semua orang salah baca siapa yang dapat Rp22 ribu itu."],
+                ["Coba dua keluarga yang belanjanya sama-sama **Rp2,7 juta** sebulan.",
+                 "Yang satu tercatat **miskin**, yang satu **nggak**, padahal uangnya sama persis."],
+                ["Kuncinya, garis itu bukan untuk satu keluarga, tapi **per kepala**, sekitar **Rp669 ribu** sebulan.",
+                 "Keluarga isi **empat** orang, tiap kepala dapat **Rp675 ribu**, pas di atas garis.",
+                 "Keluarga isi **lima** orang, tiap kepala cuma **Rp540 ribu**, jadi **di bawah** garis."],
+                ["Dan kepala itu termasuk anak kecil dan orang tua yang nggak belanja sendiri.",
+                 "Makanya BPS bilang garis ini lebih tepat dibaca per rumah, sekitar **Rp3,09 juta** sebulan untuk rata-rata **4,62** orang."],
                 ["Jadi Rp22 ribu sehari itu jatah **satu orang**, bukan satu keluarga.",
                  "Dan satu anggota tambahan bisa memindahkan keluarga ke **bawah garis**, walau belanjanya **nggak berubah**."],
                 ["Kalikan Rp669 ribu dengan jumlah orang di rumahmu, garisnya jadi berapa? **Tulis di komen**."]],
@@ -1634,16 +1636,16 @@ def garis_miskin(rng):
                        "Di rumahmu, garisnya jadi berapa?\n\n#garismiskin #bps #keuangankeluarga #valuid",
             "judul_cover": "Rp22 ribu sehari? **Itu per orang**"},
         "adegan": [
-            {"tpl": "hook", "data": {"kicker": "belanja sama Rp2,7 juta", "big": "beda status", "sub": "satu miskin, satu tidak"}, "n": 2, "warna": "merah",
-             "s3d": {"suasana": "ruang", "bentuk": "pendulum"}, "arah": "Dua keluarga, belanja sama, status berbeda."},
-            {"tpl": "hook", "data": {"kicker": "garis kemiskinan BPS, per orang", "big": "Rp669 rb", "sub": "sebulan, sekitar Rp22 ribu sehari"}, "n": 2, "warna": "emas",
-             "s3d": {"suasana": "arsip"}, "arah": "Garisnya per orang per bulan; itulah asal Rp22 ribu sehari."},
-            {"tpl": "banding", "data": {"judul": "Rp2,7 juta dibagi per orang", "rows": dua}, "n": 2, "warna": "merah",
-             "s3d": {"suasana": "ruang", "bentuk": "timbangan"}, "arah": "Empat orang Rp675 ribu di atas garis, lima orang Rp540 ribu di bawah."},
+            {"tpl": "hook", "data": {"kicker": "klaim yang ramai", "big": "Rp22 rb sehari", "sub": "dianggap tidak miskin?"}, "n": 2, "warna": "merah",
+             "s3d": {"suasana": "ruang", "bentuk": "retakan"}, "arah": "Klaim Rp22 ribu sehari tidak miskin; angkanya benar, bacanya salah."},
+            {"tpl": "hook", "data": {"kicker": "belanja sama Rp2,7 juta", "big": "beda status", "sub": "satu miskin, satu tidak"}, "n": 2, "warna": "emas",
+             "s3d": {"suasana": "kota", "bentuk": "pendulum"}, "arah": "Dua keluarga, belanja sama, status berbeda."},
+            {"tpl": "banding", "data": {"judul": "Rp2,7 juta dibagi per kepala", "rows": dua}, "n": 3, "warna": "merah",
+             "s3d": {"suasana": "ruang", "bentuk": "timbangan"}, "arah": "Garis Rp669 ribu per kepala; empat orang Rp675 ribu di atas, lima orang Rp540 ribu di bawah."},
             {"tpl": "banding", "data": {"judul": "garis satu rumah tangga miskin", "rows": rumah, "bagi": 4.62}, "n": 2, "warna": "emas",
              "s3d": {"suasana": "gudang", "bentuk": "bagi"}, "arah": "Rp3,09 juta sebulan dibagi 4,62 orang, jatah tiap orang Rp669 ribu."},
             {"tpl": "hook", "data": {"kicker": "Rp22 ribu sehari", "big": "jatah 1 orang", "sub": "bukan satu keluarga"}, "n": 2, "warna": "hijau",
-             "s3d": {"suasana": "kota"}, "arah": "Rp22 ribu sehari itu jatah satu orang; anggota tambahan bisa memindahkan keluarga ke bawah garis."},
+             "s3d": {"suasana": "arsip"}, "arah": "Rp22 ribu sehari itu jatah satu orang; anggota tambahan bisa memindahkan keluarga ke bawah garis."},
             _cta("Di rumahmu, garisnya jadi berapa?", "Rp2 juta / Rp3 juta"),
         ],
         "sumber": "BPS siaran pers 5 Agu 2026 dan Profil Kemiskinan di Indonesia Maret 2026 (Tabel 5); BPS Penghitungan dan Analisis Kemiskinan Makro 2026; "

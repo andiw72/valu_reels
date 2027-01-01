@@ -25,7 +25,7 @@ SUASANA = {
 URUT_WAKTU = r"tahun|bulan|awal|akhir|naik|turun|setelah|sesudah|sebelum|lalu|kini|sekarang|modal|20\d\d"
 TURUN = r"turun|rugi|hilang|jatuh|anjlok|berkurang|minus|tekor|potong|jebak|pajak|susut|lemah|merosot"
 NAIK = r"naik|untung|tumbuh|laba|melonjak|rekor|menguat|cuan"
-PENUH = {"menara", "iris", "pasir", "potong", "garis", "timbangan", "kereta", "undakan", "rebah", "tabung", "gunung", "seratus"}
+PENUH = {"menara", "iris", "bagi", "pasir", "potong", "garis", "timbangan", "kereta", "undakan", "rebah", "tabung", "gunung", "seratus"}
 # Pembuka: kata di naskah menentukan bentuk yang MASUK AKAL, riwayat tayang menentukan mana yang dipakai (26 Des 2026; dulu panah di 5 dari 6 reel).
 PEMBUKA = {
     "panah": TURUN + "|" + NAIK,
@@ -116,6 +116,8 @@ def rencana(bahan, narasi, seed, riwayat=None):
                 calon = ["potong"]
             elif n == 2 and d.get("satuan") == "menit":
                 calon = ["pasir"]  # menit kerja per harga, dua jam pasir (31 Des 2026)
+            elif n == 2 and d.get("bagi"):
+                calon = ["bagi"]  # satu jumlah dibagi ke beberapa orang, pecahan boleh (2 Jan 2027)
             elif n == 2 and d.get("utuh"):
                 calon = ["iris"]  # dua potongan dari jumlah yang sama besar (30 Des 2026)
             elif n == 2:
@@ -163,6 +165,9 @@ def peristiwa(v, bahan, timing):
             t1 = _buka(c, 1, n); out += [(i, 0.35, "dum"), (i, t1 + 0.05, "retak"), (i, t1 + 1.58, "dum")]
         elif x["bentuk"] == "iris":
             out += [(i, _buka(c, q, n) + 0.2, "retak") for q in range(n)] + [(i, _buka(c, q, n) + 1.3, "tuk") for q in range(n)]
+        elif x["bentuk"] == "bagi" and n == 2:  # pisau per batas, lalu potongan mendarat (sama dengan data3d.tsx)
+            t1 = _buka(c, 1, n); k = float(((bahan["adegan"][i].get("data") or {}).get("bagi")) or 2); m = -int(-k // 1)
+            out += [(i, t1 + 0.1 + 0.09 * j, "retak") for j in range(min(m - 1, 4))] + [(i, t1 + 1.0, "tuk"), (i, t1 + 1.0 + 0.07 * (m - 1), "tuk")]
         elif x["bentuk"] == "pasir":  # pasir mulai mengalir lalu habis (sama dengan data3d.tsx)
             out += [(i, _buka(c, q, n) + 0.4, "tuk") for q in range(n)]
         elif x["bentuk"] == "timbangan":

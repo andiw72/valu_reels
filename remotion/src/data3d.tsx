@@ -14,6 +14,7 @@ import {Cap, FONT, VW, Z, fit, prog, revealAt} from './kit';
 export type DSuasana = 'ruang' | 'brankas' | 'bursa' | 'kota' | 'pilar' | 'kilang' | 'pelabuhan' | 'arsip' | 'gudang' | 'langit';
 export type DBentuk = 'menara' | 'potong' | 'garis' | 'timbangan' | 'panah' | 'runtuh' | 'lempeng' | 'panel' | 'kereta' | 'dua_arah' | 'undakan'
   | 'iris' // dua balok sama besar dipotong beda tebal (30 Des 2026)
+  | 'bagi' // satu lempeng dibagi jumlah orang, pecahan boleh (2 Jan 2027)
   | 'pasir' // dua jam pasir: menit kerja per harga, dulu dan sekarang (31 Des 2026)
   | 'jam_pasir' | 'retakan' | 'gerbang' | 'domino' | 'pusaran' | 'pendulum' | 'lensa' | 'gelembung' // pembuka (26 Des 2026)
   | 'rebah' | 'tabung' | 'gunung' // data (26 Des 2026)
@@ -199,6 +200,24 @@ const bangun = (a: DAdegan, d: any, caps: Cap[], t: number, dur: number): Hasil 
         {pisau > 0 && pisau < 1 && <mesh position={[xs[i] - sx * 0.6 + sx * 1.2 * pisau, sisa, 0.02]}><boxGeometry args={[0.5, 0.012, 1]} /><meshStandardMaterial color="#E8EEF6" metalness={1} roughness={0.12} emissive="#FFF3D6" emissiveIntensity={0.5} /></mesh>}
         {t > ta + 0.15 && t < ta + 0.6 && <mesh position={[xs[i], sisa + 0.004, 0.1]} scale={[1.6 * prog(t, ta + 0.15, ta + 0.3), 1, 1]}><boxGeometry args={[1, 0.016, 0.9]} /><meshBasicMaterial color="#FFF3D6" transparent opacity={1 - prog(t, ta + 0.3, ta + 0.6)} /></mesh>}</group>; });
     return {isi: <group>{isi}{sorot && <pointLight position={sorot} intensity={2.6} distance={2.6} color="#FF6A4A" />}</group>, label: L};
+  }
+  if (a.bentuk === 'bagi' && n === 2) { // riset harian 2 Jan 2027: satu lempeng (baris 0, jumlah bersama) dibagi d.bagi bagian sama lebar (boleh pecahan), tiap potongan
+    // jatah satu (baris 1). Pisau turun di tiap batas, lempeng mengendap sedikit, potongan melompat berpisah lalu mendarat; potongan sisa pecahan abu-abu.
+    const k = Math.max(1.01, Number(d?.bagi) || R[0].nilai / Math.max(1e-9, R[1].nilai)); const m = Math.ceil(k - 1e-6); const W = 2.3, T = 0.34, D = 0.72, gap = Math.min(0.16, 0.9 / m);
+    const muncul = pantul(t, 0.1); const t1 = revealAt(caps, 1, n); const endap = prog(t, t1 + 0.3, t1 + 0.5) * (1 - prog(t, t1 + 0.5, t1 + 0.62)); const y0 = 0.32;
+    const kepala = R[0], satu = R[1]; let sorot: V3 | null = null;
+    const isi = Array.from({length: m}, (_, j) => { const f = Math.min(1, k - j); const w = (W * f) / k; const x0 = -W / 2 + (W * j) / k + w / 2;
+      const a0 = t1 + 0.5 + 0.07 * j; const lompat = prog(t, a0, a0 + 0.5, Easing.inOut(Easing.sin)); const geser = prog(t, a0, a0 + 0.5, Easing.out(Easing.back(1.4)));
+      const x = x0 + (j - (m - 1) / 2) * gap * geser; const y = y0 + T / 2 + 0.28 * Math.sin(Math.PI * lompat) - 0.04 * endap; const goyang = lompat >= 1 ? 0.05 * Math.exp(-5 * (t - a0 - 0.5)) * Math.sin(14 * (t - a0 - 0.5)) : 0;
+      const pisah = t > t1 + 0.5; const c = !pisah ? wr(kepala.warna || 'emas') : f < 0.999 ? '#7C8AA0' : wr(satu.warna || 'biru');
+      if (j === 0 && pisah) sorot = [x, y + 0.5, 0.9];
+      return <group key={j} position={[x, y * muncul, 0]} rotation={[0, 0, goyang]} scale={[1, 1 - 0.18 * endap, 1]}><Kotak p={[0, 0, 0]} s={[w - (pisah ? 0.012 : 0), T * muncul, D]} c={c} r={0.35} m={0.25} e={pisah && j === 0 ? 0.28 : 0.08} /></group>; });
+    const pisau = Array.from({length: m - 1}, (_, j) => { const tj = t1 + 0.05 + 0.09 * j; const q = prog(t, tj, tj + 0.18, Easing.in(Easing.quad)); if (t < tj || t > tj + 0.45) return null;
+      const x = -W / 2 + (W * (j + 1)) / k; return <group key={`p${j}`}><mesh position={[x, y0 + T + 0.5 - 0.5 * q, 0]}><boxGeometry args={[0.014, 0.5, D + 0.1]} /><meshStandardMaterial color="#E8EEF6" metalness={1} roughness={0.12} emissive="#FFF3D6" emissiveIntensity={0.5} transparent opacity={1 - prog(t, tj + 0.25, tj + 0.45)} /></mesh>
+        <mesh position={[x, y0 + T / 2, D / 2 + 0.01]}><boxGeometry args={[0.02, T * q, 0.01]} /><meshBasicMaterial color="#FFF3D6" transparent opacity={1 - prog(t, tj + 0.2, tj + 0.45)} /></mesh></group>; });
+    L.push({p: [0, y0 + T + 0.3, 0], teks: kepala.teks, sub: kepala.label, c: wr(kepala.warna || 'emas'), o: prog(t, 0.3, 0.6) * (1 - prog(t, t1 + 0.35, t1 + 0.6)), besar: true});
+    const x1 = -W / 2 + W / k / 2 - ((m - 1) / 2) * gap; if (t > t1 + 0.9) L.push({p: [x1, y0 + T + 0.55, 0], teks: satu.teks, sub: satu.label, c: wr(satu.warna || 'biru'), o: prog(t, t1 + 0.9, t1 + 1.2), lebar: 380});
+    return {isi: <group>{isi}{pisau}<Kotak p={[0, y0 / 2, -0.05]} s={[W + 0.5, y0, D + 0.3]} c="#4A3626" r={0.7} m={0.05} />{sorot && <pointLight position={sorot} intensity={2.6} distance={2.6} color="#FFC070" />}</group>, label: L};
   }
   if (a.bentuk === 'pasir' && n === 2) { // riset harian 31 Des 2026: dua jam pasir berkapasitas sama (d.penuh menit), pasir setinggi nilai/penuh turun ke bawah saat barisnya diucapkan
     const penuh = Math.max(Number(d?.penuh) || 60, max); const xs = [-0.66, 0.66]; const muncul = pantul(t, 0.1); const HB = 0.78, RB = 0.4, LH = 0.04, y0 = 0.09, leher = y0 + HB; let sorot: V3 | null = null;
@@ -411,7 +430,7 @@ export const Data3DLayer: React.FC<{v: DSpec; scenes: {tpl: string; data: any; c
     return <AbsoluteFill key={i} style={{opacity: o}}><AdeganD a={a} d={scenes[i]?.data} caps={(scenes[i]?.caps ?? []) as Cap[]} t={Math.max(0, tl)} dur={durs[i]} i={i} /></AbsoluteFill>; })}</AbsoluteFill>);
 
 /** true = data sudah digambar sebagai benda 3D, panel tidak perlu */
-export const DATA3D_PENUH = new Set<DBentuk>(['menara', 'iris', 'pasir', 'potong', 'garis', 'timbangan', 'kereta', 'undakan', 'rebah', 'tabung', 'gunung', 'seratus']);
+export const DATA3D_PENUH = new Set<DBentuk>(['menara', 'iris', 'bagi', 'pasir', 'potong', 'garis', 'timbangan', 'kereta', 'undakan', 'rebah', 'tabung', 'gunung', 'seratus']);
 
 /** Poin daftar sebagai lempeng kaca yang berdiri di ruang, bukan daftar centang. */
 export const Lempeng: React.FC<{d: any; caps: Cap[]; t: number; accent: string}> = ({d, caps, t, accent}) => { const I = (d.items ?? []) as any[]; const n = I.length; const rh = Math.min(200, 640 / Math.max(1, n)); return <AbsoluteFill style={{perspective: 1500}}>
