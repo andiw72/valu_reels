@@ -1529,13 +1529,13 @@ def truk_odol(rng):
     assert (ton // lebih, ton // patuh, 2 ** 4, round(orang / 1e4) * 10) == (12, 20, 16, 150)
     jalan = [{"label": "Muatan sesuai aturan", "nilai": 20, "teks": "20 kali jalan", "warna": "biru"},
              {"label": "Muatan berlebihan", "nilai": 12, "teks": "12 kali jalan", "warna": "merah", "sorot": True}]
-    rusak = [{"label": "Beban roda normal", "nilai": 1, "teks": "rusaknya 1 kali", "warna": "hijau"},
-             {"label": "Beban roda dua kali lipat", "nilai": 16, "teks": "rusaknya 16 kali", "warna": "merah", "sorot": True}]
+    rusak = [{"label": "Beban roda normal", "nilai": 1, "teks": "1 kali", "warna": "hijau"},
+             {"label": "Beban roda dua kali lipat", "nilai": 16, "teks": "16 kali", "warna": "merah", "sorot": True}]
     return {
         "topik": "truk_odol", "judul": "Truk kelebihan muatan dilarang: ongkosnya selama ini kamu yang bayar",
         "fakta": {"aturan": "mulai 1 Januari 2027 truk kelebihan muatan dan kelebihan ukuran (ODOL) dilarang dan ditindak di seluruh Indonesia",
                   "contoh": "contoh hitungan pengusaha truk: barang 300 ton butuh 20 kali jalan dengan muatan sesuai aturan, cukup 12 kali jalan dengan muatan berlebihan",
-                  "rusak": "daya rusak jalan mengikuti pangkat empat beban roda: beban 2 kali lipat (dua kali lipat) merusak jalan sekitar 16 kali lipat, bukan dua kali",
+                  "rusak": "daya rusak jalan mengikuti pangkat empat beban roda: beban 2 kali lipat (dua kali lipat) merusak jalan sekitar 16 kali lipat (16 kali lebih cepat), bukan dua kali",
                   "biaya_jalan": "kerusakan jalan akibat truk kelebihan muatan ditaksir Rp43 triliun setahun, ditanggung uang negara",
                   "per_orang": "dibagi rata ke sekitar 287 juta penduduk, sekitar Rp150 ribu per orang setahun",
                   "harga": "pemerintah memperkirakan biaya logistik naik sementara 4,58% dan harga barang ikut naik sedikit, tambahan inflasi bulanan 0,01% sampai 0,16%",
@@ -1551,14 +1551,14 @@ def truk_odol(rng):
             "adegan": [
                 ["Mulai tahun baru ini, truk **kelebihan muatan** dilarang jalan di seluruh Indonesia.",
                  "Kedengarannya urusan sopir, padahal selama ini **kamu** ikut bayar muatannya."],
-                ["Truk sengaja diisi berlebihan biar ongkosnya irit.",
+                ["Selama ini truk sengaja diisi berlebihan, biar ongkos kirimnya **irit**.",
                  "Barang yang mestinya butuh **20 kali** jalan, beres dalam **12 kali**."],
-                ["Masalahnya di jalan: beban roda naik dua kali lipat, rusaknya **bukan dua kali**.",
-                 "Menurut hitungan teknik jalan, rusaknya sekitar **16 kali** lipat."],
-                ["Kerusakannya ditaksir **Rp43 triliun** setahun, dan yang nambal uang negara.",
-                 "Kalau dibagi rata, tiap orang nanggung sekitar **Rp150 ribu**, termasuk kamu yang nggak punya truk."],
-                ["Sekarang muatannya dipangkas, truk jalan lebih sering, harga barang bisa ikut **naik** sedikit.",
-                 "Ongkosnya dari dulu ada, cuma **pindah** dari jalan berlubang ke harga di toko."],
+                ["Tapi aspal itu nggak kuat nahan beban lebih.",
+                 "Kalau beban rodanya dua kali lipat, jalannya rusak sekitar **16 kali** lebih cepat."],
+                ["Kerusakannya ditaksir **Rp43 triliun** setahun, ditambal pakai **uang negara**, bukan uang pemilik barang.",
+                 "Dibagi rata, kamu nanggung sekitar **Rp150 ribu** setahun, walau nggak punya truk."],
+                ["Setelah dilarang, truk harus bolak-balik, ongkos kirim **naik**, dan harga barang bisa ikut naik sedikit.",
+                 "Jadi ongkos yang dulu kamu bayar lewat jalan rusak, sekarang **pindah** ke harga barang."],
                 ["Kirim ke temanmu yang tiap hari lewat jalan rusak, dia pilih **harga naik dikit** atau **jalan bolong**?"]],
             "caption": "Truk kelebihan muatan resmi dilarang mulai tahun baru 🚚\n"
                        "Harga barang bisa naik dikit. Tapi selama ini kita juga udah bayar, lewat jalan yang bolong lagi bolong lagi.\n"
