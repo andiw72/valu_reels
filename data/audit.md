@@ -35,7 +35,7 @@ Prioritas perbaikan: tampilan, hook, kalimat
 - materi: 0.34
 - tampilan: 0.42
 - kalimat: 0.38
-- alur: 0.38
+- alur: 0.39
 
 ## Temuan per reel (terbaru dulu)
 ### 2027-01-01-a harga_wajar [sinema3d] hook:3 pembawaan:4 materi:4 tampilan:2 kalimat:3 alur:3
