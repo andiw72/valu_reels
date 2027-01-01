@@ -1566,7 +1566,7 @@ def truk_odol(rng):
             "judul_cover": "Truk kelebihan muatan, **kamu yang bayar**"},
         "adegan": [
             {"tpl": "hook", "data": {"kicker": "mulai 1 Januari 2027", "big": "dilarang", "sub": "truk kelebihan muatan"}, "n": 2, "warna": "merah",
-             "s3d": {"suasana": "pelabuhan"}, "arah": "Aturan tahun baru: truk kelebihan muatan dilarang; ternyata semua orang ikut bayar muatannya."},
+             "s3d": {"suasana": "pelabuhan", "bentuk": "truk", "arah": -1}, "arah": "Aturan tahun baru: truk kelebihan muatan dilarang; ternyata semua orang ikut bayar muatannya."},
             {"tpl": "banding", "data": {"judul": "mengangkut barang yang sama", "rows": jalan}, "n": 2, "warna": "emas",
              "s3d": {"suasana": "gudang", "bentuk": "tabung"}, "arah": "Barang yang sama: 20 kali jalan bila patuh, 12 kali bila kelebihan muatan."},
             {"tpl": "banding", "data": {"judul": "kerusakan jalan", "rows": rusak}, "n": 2, "warna": "merah",
@@ -1574,7 +1574,7 @@ def truk_odol(rng):
             {"tpl": "hook", "data": {"kicker": "jalan rusak setahun", "big": "Rp43 triliun", "sub": "sekitar Rp150 ribu per orang"}, "n": 2, "warna": "merah",
              "s3d": {"suasana": "pilar", "bentuk": "pusaran", "arah": -1}, "arah": "Kerusakan ditaksir Rp43 triliun setahun, sekitar Rp150 ribu per orang."},
             {"tpl": "hook", "data": {"kicker": "ongkosnya pindah", "big": "ke harga barang", "sub": "dulu di jalan berlubang"}, "n": 2, "warna": "emas",
-             "s3d": {"suasana": "gudang", "bentuk": "domino"}, "arah": "Muatan dipangkas, truk lebih sering jalan, harga bisa naik sedikit; ongkosnya hanya pindah tempat."},
+             "s3d": {"suasana": "gudang", "bentuk": "truk", "arah": 1}, "arah": "Muatan dipangkas, truk lebih sering jalan, harga bisa naik sedikit; ongkosnya hanya pindah tempat."},
             _cta("Pilih harga naik dikit, atau jalan bolong terus?", "harga / jalan"),
         ],
         "sumber": "CNN Indonesia 1 Jan 2027; detikFinance 28-29 Des 2026 (kajian lintas lembaga); Tempo Nov 2026; Samudrafakta 1 Jan 2027 (simulasi asosiasi pengusaha truk); "

@@ -848,3 +848,7 @@ Data `data/diagnosa.md` (16 Des 21:57 WIB) + `data/riwayat.jsonl`:
 - uji-naskah: v1 meja 8,55 lulus tetapi penonton uji salah menangkap sebab; v2 penonton 9/10, inti dan sebab tertangkap, juri v2 gagal karena JSON cacat.
 - `meja.juri` sekarang bertanya ulang sampai 3 kali bila JSON juri cacat.
 - ID `2027-01-01-t1`, diproduksi tanpa posting, tayang 18:45 WIB lewat `detak.TERBIT` (reel ketiga hari itu). Cadangan produksi 15:05 lewat `detak_lama.EKSTRA`.
+- Render pertama lolos QA (52,2 dtk) tetapi reel soal truk tidak menampilkan truk dan domino muncul dua kali. Bentuk baru `truk` di data3d.tsx: arah -1 muatan menumpuk,
+  aspal retak lalu amblas, satu peti jatuh; arah 1 muatan dua baris, memutar dua kali, lalu tiap peti diberi label harga. Khusus topik ini (`segar.KHUSUS`).
+  Waktu kejadian sama dengan domino, jadi suara lama tetap pas. Render ulang lewat `data/ubah_spec/2027-01-01-t1.json` (kunci `panggung`).
+- Juri saat produksi 5,95 (pembuka dan temuan belum terpenuhi), di uji pertama 8,55 untuk pembuka yang sama. Pembuka dipertahankan: pemilik 31 Des meminta langsung ke kebijakannya.

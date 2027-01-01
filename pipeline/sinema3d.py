@@ -177,7 +177,7 @@ def peristiwa(v, bahan, timing):
             t = c[1]["at"] if len(c) > 1 else timing[i]["dur"] * 0.5; out += [(i, t, "retak")] + ([(i, t + 0.6, "tuk")] if x["bentuk"] == "retakan" else [])
         elif x["bentuk"] == "gerbang":
             t = c[1]["at"] if len(c) > 1 else timing[i]["dur"] * 0.5; out += [(i, t - 0.3, "tuk"), (i, t + 0.95, "dum")]
-        elif x["bentuk"] == "domino":
+        elif x["bentuk"] in ("domino", "truk"):  # truk memakai waktu kejadian yang sama
             t = c[1]["at"] if len(c) > 1 else timing[i]["dur"] * 0.5; out += [(i, t + q * 0.12 + 0.3, "tuk") for q in range(0, 7, 2)] + [(i, t + 1.2, "dum")]
         elif x["bentuk"] == "dua_arah" and len(c) > 1:
             out += [(i, c[1]["at"] + 0.68, "dum")]

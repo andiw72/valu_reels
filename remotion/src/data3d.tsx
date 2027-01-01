@@ -18,6 +18,7 @@ export type DBentuk = 'menara' | 'potong' | 'garis' | 'timbangan' | 'panah' | 'r
   | 'jam_pasir' | 'retakan' | 'gerbang' | 'domino' | 'pusaran' | 'pendulum' | 'lensa' | 'gelembung' // pembuka (26 Des 2026)
   | 'rebah' | 'tabung' | 'gunung' // data (26 Des 2026)
   | 'lingkaran' // 12 orang melingkar, uang berpindah (arisan, 27 Des 2026)
+  | 'truk' // truk kelebihan muatan: arah -1 jalan retak lalu amblas, arah 1 muatan dipangkas dan bolak-balik (1 Jan 2027, khusus truk_odol)
   | 'seratus'; // dari tiap 100 orang, berapa (27 Des 2026)
 export type DBahan = 'balok' | 'uang' | 'emas' | 'drum' | 'kaca';
 export type DAdegan = {suasana: DSuasana; bentuk: DBentuk; bahan: DBahan; arah?: 1 | -1; kamera?: number};
@@ -157,6 +158,21 @@ const kolom = (n: number) => ({cw: LEBAR / n, w: Math.min(0.62, (LEBAR / n) * 0.
 type Lab = {p: V3; teks: string; sub?: string; c: string; o: number; besar?: boolean; lebar?: number};
 type Hasil = {isi: React.ReactNode; label: Lab[]};
 
+// truk bak dilihat dari samping, menghadap +x, panjang ~2 unit. `baris` tumpukan muatan; `label` = berapa kotak (dari kiri atas) yang sudah berlabel harga
+const PETI = ['#C79C6A', '#B98B57', '#D6AE7C', '#A67845'];
+const Truk: React.FC<{baris: number; c: string; putar: number; goyang: number; harga?: (q: number) => number; tanpa?: number}> = ({baris, c, putar, goyang, harga, tanpa}) => <group>
+  <Kotak p={[-0.06, 0.3, 0]} s={[1.92, 0.07, 0.42]} c="#2A2F38" r={0.5} m={0.7} />
+  <Kotak p={[0.72, 0.64, 0]} s={[0.44, 0.62, 0.58]} c={c} r={0.28} m={0.35} e={0.08} />
+  <Kotak p={[0.77, 0.76, 0]} s={[0.25, 0.22, 0.592]} c="#1B2A3C" r={0.06} m={0.5} e={0.1} /><Kotak p={[0.94, 0.76, 0]} s={[0.012, 0.24, 0.48]} c="#1B2A3C" r={0.06} m={0.5} e={0.1} />
+  <Kotak p={[0.95, 0.4, 0]} s={[0.05, 0.12, 0.58]} c="#C9D2E0" r={0.3} m={0.9} />{[-0.2, 0.2].map((z) => <mesh key={z} position={[0.955, 0.5, z]}><sphereGeometry args={[0.05, 14, 14]} /><meshBasicMaterial color="#FFF2C4" /></mesh>)}
+  <Kotak p={[-0.25, 0.38, 0]} s={[1.46, 0.08, 0.58]} c="#4A5568" r={0.4} m={0.7} />
+  {[-0.98, 0.48].map((x) => <Kotak key={x} p={[x, 0.55, 0]} s={[0.05, 0.3, 0.58]} c={c} r={0.35} m={0.4} />)}
+  {Array.from({length: baris * 4}, (_, q) => { if (q === tanpa) return null; const r = Math.floor(q / 4), k = q % 4; const g = goyang * r * r * 0.012; const h = harga ? harga(q) : 0;
+    return <group key={q} position={[-0.78 + k * 0.35 + g + (acak(q) - 0.5) * 0.02, 0.56 + r * 0.265, (acak(q + 4) - 0.5) * 0.04]} rotation={[0, (acak(q + 2) - 0.5) * 0.08, -g * 0.5]}><Kotak p={[0, 0, 0]} s={[0.335, 0.255, 0.5]} c={PETI[q % 4]} r={0.85} m={0} e={0.04 + 0.16 * h} /><Kotak p={[0, 0, 0]} s={[0.06, 0.259, 0.506]} c="#EAD9B8" r={0.8} m={0} bayang={false} />
+      {h > 0.01 && <group position={[0.07, -0.01, 0.262]} scale={[h, h, h]} rotation={[0, 0, -0.14]}><Kotak p={[0, 0, 0]} s={[0.15, 0.11, 0.016]} c="#E5372B" r={0.4} m={0} e={0.5} bayang={false} /><Kotak p={[0.012, 0, 0.01]} s={[0.08, 0.02, 0.008]} c="#FFFFFF" r={0.5} m={0} e={0.7} bayang={false} /></group>}</group>; })}
+  {[0.68, -0.42, -0.74].map((x) => [-0.25, 0.25].map((z) => <group key={`${x}${z}`} position={[x, 0.16, z]} rotation={[0, 0, -putar]}><mesh rotation={[Math.PI / 2, 0, 0]} castShadow><cylinderGeometry args={[0.16, 0.16, 0.12, 28]} /><Mat c="#15181D" r={0.9} m={0} /></mesh><mesh rotation={[Math.PI / 2, 0, 0]}><cylinderGeometry args={[0.085, 0.085, 0.13, 20]} /><Mat c="#AEB7C4" r={0.3} m={0.9} /></mesh><Kotak p={[0, 0, 0]} s={[0.15, 0.03, 0.136]} c="#5D6B82" r={0.4} m={0.8} bayang={false} /></group>))}
+</group>;
+
 const barisan = (d: any) => ((d?.rows ?? []) as any[]).filter((r) => r && r.teks != null);
 
 const bangun = (a: DAdegan, d: any, caps: Cap[], t: number, dur: number): Hasil => {
@@ -275,6 +291,19 @@ const bangun = (a: DAdegan, d: any, caps: Cap[], t: number, dur: number): Hasil 
     return {isi: <group><Kotak p={[0, 0.98, -0.32]} s={[1.72, 1.9, 0.02]} c="#FFE7B0" r={1} m={0} e={0.4 + 1.3 * b} bayang={false} />{[-1, 1].map((s) => <Kotak key={s} p={[s * 0.98, 1.0, -0.05]} s={[0.22, 2.0, 0.5]} c="#7D8796" r={0.4} m={0.7} />)}<Kotak p={[0, 2.06, -0.05]} s={[2.2, 0.22, 0.5]} c="#7D8796" r={0.4} m={0.7} />
       {[-1, 1].map((s) => <group key={s} position={[s * 0.87, 0.98, 0.05]} rotation={[0, s * 1.35 * b, 0]}><Kotak p={[-s * 0.435, 0, 0]} s={[0.86, 1.88, 0.1]} c="#4A5568" r={0.35} m={0.8} />{[-0.62, 0, 0.62].map((y) => <Kotak key={y} p={[-s * 0.435, y, 0.06]} s={[0.72, 0.44, 0.03]} c="#5D6B82" r={0.35} m={0.8} />)}<mesh position={[-s * 0.76, 0, 0.12]}><sphereGeometry args={[0.055, 18, 18]} /><Mat c="#F0C04A" r={0.2} m={1} e={0.2} /></mesh></group>)}
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.012, 0.75]} scale={[1, 1, 1]}><planeGeometry args={[1.7 * b + 0.02, 1.9]} /><meshBasicMaterial color="#FFDFA0" transparent opacity={0.3 * b} depthWrite={false} /></mesh><pointLight position={[0, 1.1, 0.5]} intensity={6 * sinar * b} distance={4.5} color="#FFD98A" /></group>, label: L};
+  }
+  if (a.bentuk === 'truk' && a.arah !== 1) { // muatan berlebih: aspal retak beruntun lalu amblas di bawah roda belakang (waktu sama dengan bunyi domino)
+    const q = t - tk; const x0 = interpolate(t, [0, 1.5], [-1.9, 0], {...J, easing: Easing.out(Easing.cubic)}); const am = prog(q, 0.95, 1.25, Easing.in(Easing.quad)); const gt = q > 1.2 && q < 1.7 ? 0.02 * Math.sin(q * 70) * (1 - (q - 1.2) / 0.5) : 0;
+    const jt = Math.max(0, q - 1.25); const by = Math.max(0.21, 1.7 + 0.5 * jt - 4.2 * jt * jt); const T = 0.1;
+    return {isi: <group position={[0, gt, 0]}>{Array.from({length: 11}, (_, i) => { const x = -2.5 + i * 0.5; const dekat = Math.max(0, 1 - Math.abs(x + 0.55) / 0.75); const m = am * dekat; return <group key={i} position={[x, T / 2 - 0.085 * m, 0]} rotation={[0, 0, m * (x < -0.55 ? -0.2 : 0.2)]}><Kotak p={[0, 0, 0.1]} s={[q > 0.3 ? 0.493 : 0.502, T, 1.5]} c="#4B5058" r={0.95} m={0} />{i % 2 === 0 && <Kotak p={[0, T / 2 + 0.003, 0.62]} s={[0.3, 0.006, 0.05]} c="#F4E9CF" r={0.8} m={0} bayang={false} />}</group>; })}
+      {q > 0.2 && Array.from({length: 9}, (_, i) => { let x = -0.55, z = 0.3, s = (i / 9) * Math.PI * 2 + 0.4 * acak(i); return [0, 1, 2, 3].map((j) => { const p = prog(q, 0.25 + j * 0.24, 0.45 + j * 0.24); const w = 0.16 + 0.16 * acak(i * 3 + j); s += (acak(i * 5 + j) - 0.5) * 0.9; const xa = x, za = z; x += Math.cos(s) * w * 1.5; z += Math.sin(s) * w * 0.7; if (p <= 0 || z > 0.84 || z < -0.6) return null; const dx = (x - xa) * p, dz = (z - za) * p; return <mesh key={`${i}-${j}`} position={[xa + dx / 2, T + 0.008, za + dz / 2]} rotation={[0, Math.atan2(-dz, dx), 0]}><boxGeometry args={[Math.hypot(dx, dz) + 0.01, 0.01, 0.034 - j * 0.006]} /><meshBasicMaterial color="#0B0D10" /></mesh>; }); })}
+      {q > 1.1 && Array.from({length: 16}, (_, i) => { const r = q - 1.1; const y = Math.max(T + 0.02, T + (1 + acak(i)) * r - 3 * r * r); const r2 = Math.min(r, 0.7); return <Kotak key={`b${i}`} p={[-0.55 + (acak(i + 7) - 0.5) * 2.6 * r2, y, 0.45 + r2 * 0.7 * acak(i + 2)]} s={[0.04 + 0.05 * acak(i), 0.04, 0.05]} rot={[r2 * 6, i, r2 * 4]} c="#5B616A" r={0.95} m={0} />; })}
+      <group position={[x0, T - 0.05 * am, 0.12]} rotation={[0, 0, 0.085 * am]}><Truk baris={5} c="#E5372B" putar={x0 / 0.16} goyang={(1 - prog(t, 1.2, 2.4)) * Math.sin(t * 7) + 0.35 * Math.sin(t * 2.3) - 3.2 * am} tanpa={q > 1.25 ? 16 : undefined} /></group>
+      {q > 1.25 && <Kotak p={[-0.95 - 0.75 * Math.min(jt, 0.62), by, 0.2 + 0.5 * Math.min(jt, 0.62)]} s={[0.335, 0.255, 0.5]} rot={[0, 0.3 * Math.min(jt, 0.62), by <= 0.22 ? 1.571 : 2.5 * jt]} c={PETI[0]} r={0.85} m={0} />}</group>, label: L};
+  }
+  if (a.bentuk === 'truk') { // muatan dipangkas: memutar dua kali, lalu tiap peti diberi label harga
+    const q = t - tk; const e = Easing.inOut(Easing.sin)(Math.min(1, Math.max(0, t / Math.max(0.5, tk - 0.1)))); const f = Math.PI / 2 + Math.PI * 4 * (1 - e); const px = 0.95 * Math.cos(f), pz = 1.15 * Math.sin(f) - 0.75; const dx = 0.95 * Math.sin(f), dz = -1.15 * Math.cos(f);
+    return {isi: <group><mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.004, -0.75]} scale={[0.95, 1.15, 1]} receiveShadow><ringGeometry args={[0.72, 1.28, 72]} /><meshStandardMaterial color="#4B5058" roughness={0.95} /></mesh><group position={[px, 0, pz]} rotation={[0, Math.atan2(-dz, dx), 0]} scale={0.86}><Truk baris={2} c="#12B76A" putar={-f * 7} goyang={0.3 * Math.sin(t * 6) * (1 - e)} harga={(i) => pantul(q, 0.28 + 0.12 * ((i % 4) + (i > 3 ? 0 : 4)))} /></group></group>, label: L};
   }
   if (a.bentuk === 'domino') { // sebab kecil menjatuhkan yang besar
     const N = 8; return {isi: <group>{Array.from({length: N}, (_, i) => { const h = 0.34 + i * 0.13, w = 0.09, x = -1.45 + i * 0.29 + i * i * 0.008; const m = prog(t, tk + i * 0.12, tk + i * 0.12 + 0.36, Easing.in(Easing.quad)); const s = (i === N - 1 ? 1.571 : 1.27) * m; const pp = pantul(t, 0.03 * i); return <group key={i} position={[x + w / 2, 0.01, 0]} rotation={[0, 0, -s]} scale={[1, pp, 1]}><Kotak p={[-w / 2, h / 2, 0]} s={[w, h, 0.3 + i * 0.05]} c={i === N - 1 ? cb : i ? '#E8EDF5' : '#F0A020'} r={0.25} m={0.2} e={i === N - 1 ? 0.35 : 0.05} /></group>; })}</group>, label: L};
