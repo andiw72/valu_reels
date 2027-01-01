@@ -6,7 +6,7 @@ Reel dinilai: 45, median views akun 1273.
 - angka_viral: tidak ada data baru (n 1), maks kalimat 13
 - aturan_bursa: tidak ada data baru (n 2), maks kalimat 11
 - bedah_tunggal: tidak ada data baru (n 10), maks kalimat None
-- daging_aturan: n 4, views median 1389, ditonton 37%, durasi 50.3 dtk, maks kalimat 12 -> 13 (reel ramai lebih panjang (56 vs 43 dtk); terbaik jebakan_dividen 1934 views pada 60 dtk.)
+- daging_aturan: tidak ada data baru (n 4), maks kalimat 13
 - daging_data_pasar: tidak ada data baru (n 1), maks kalimat 12
 - daging_gaji: tidak ada data baru (n 1), maks kalimat 12
 - daging_matematika: tidak ada data baru (n 4), maks kalimat 11
@@ -41,11 +41,11 @@ Reel dengan catatan SFX: 22.
 - belum cukup data (minimal 3 reel per kata cari).
 
 # Audit outlier (skill ig-audit)
-Median views 30 reel terakhir: 1204.
+Median views 30 reel terakhir: 1242.
 ## Meledak (>= 3x median)
-- 2026-12-20-d3 pajak_dividen 19.84x | pemicu penasaran | struktur mitos_fakta | hook: Dividen saham kena pajak 10%.
-- 2026-12-25-a harga_wajar 11.55x | pemicu - | struktur kerangka | hook: Kamu tahu saham BMRI sekarang Rp3.950?
-- 2026-12-30-a harga_wajar 4.07x | pemicu - | struktur kerangka | hook: Saham ADRO sekarang Rp2.370.
+- 2026-12-20-d3 pajak_dividen 19.23x | pemicu penasaran | struktur mitos_fakta | hook: Dividen saham kena pajak 10%.
+- 2026-12-25-a harga_wajar 11.2x | pemicu - | struktur kerangka | hook: Kamu tahu saham BMRI sekarang Rp3.950?
+- 2026-12-30-a harga_wajar 3.98x | pemicu - | struktur kerangka | hook: Saham ADRO sekarang Rp2.370.
 ## Sepi (<= 0,5x median)
 - 2026-12-18-d5 desember_ihsg 0.0x | pemicu - | struktur - | hook: IHSG naik 7 kali di Desember.
 - 2026-12-18-d7 trading_ai 0.0x | pemicu - | struktur - | hook: Coba bayangkan bot untung ribuan dolar.

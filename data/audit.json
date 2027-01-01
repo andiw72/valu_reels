@@ -1,9 +1,9 @@
 {
- "median": 1204.5,
+ "median": 1242.5,
  "meledak": [
   {
    "id": "2026-12-20-d3",
-   "kali": 19.84,
+   "kali": 19.23,
    "topik": "pajak_dividen",
    "hook": "Dividen saham kena pajak 10%.",
    "variasi": {
@@ -28,7 +28,7 @@
   },
   {
    "id": "2026-12-25-a",
-   "kali": 11.55,
+   "kali": 11.2,
    "topik": "harga_wajar",
    "hook": "Kamu tahu saham BMRI sekarang Rp3.950?",
    "variasi": {
@@ -51,7 +51,7 @@
   },
   {
    "id": "2026-12-30-a",
-   "kali": 4.07,
+   "kali": 3.98,
    "topik": "harga_wajar",
    "hook": "Saham ADRO sekarang Rp2.370.",
    "variasi": {

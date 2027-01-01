@@ -21,8 +21,10 @@ Prioritas perbaikan: tampilan, hook, pembawaan
 
 ## Variasi
 - struktur: 'kerangka' dipakai 11/14 reel terakhir
-- visual: 'sinema3d' dipakai 10/14 reel terakhir
-- kategori: 'simulasi' dipakai 11/14 reel terakhir
+- struktur: 'kerangka' 3 reel berturut-turut
+- visual: 'sinema3d' dipakai 11/14 reel terakhir
+- visual: 'sinema3d' 3 reel berturut-turut
+- kategori: 'simulasi' dipakai 12/14 reel terakhir
 - kategori: 'simulasi' 3 reel berturut-turut
 
 ## QC dan skor vs views (Spearman, n=55)
@@ -33,7 +35,7 @@ Prioritas perbaikan: tampilan, hook, pembawaan
 - pembawaan: 0.4
 - materi: 0.34
 - tampilan: 0.44
-- kalimat: 0.39
+- kalimat: 0.4
 - alur: 0.4
 
 ## Temuan per reel (terbaru dulu)
