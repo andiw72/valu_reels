@@ -1599,8 +1599,8 @@ def garis_miskin(rng):
            "Bengkulu": 3059085, "Lampung": 3285152}  # UMP 2027 (Kemnaker lewat Bakom RI; Katadata 9 Des 2026, Liputan6 10 Des 2026); Lampung batas atas
     assert sum(v < 3091866 for v in ump.values()) == 7 and round(ump["Jawa Tengah"] / 4.62 / 1000) == 575
     assert (belanja // 4, belanja // 5, round(garis / 30 / 1000), belanja // 4 > garis > belanja // 5) == (675000, 540000, 22, True)
-    dua = [{"label": "Keluarga 4 orang", "nilai": 675, "teks": "Rp675 rb", "warna": "hijau"},
-           {"label": "Keluarga 5 orang", "nilai": 540, "teks": "Rp540 rb", "warna": "merah", "sorot": True}]
+    dua = [{"label": "4 orang, per kepala", "nilai": 675, "teks": "Rp675 rb", "warna": "hijau"},
+           {"label": "Tambah 1 bayi", "nilai": 540, "teks": "Rp540 rb", "warna": "merah", "sorot": True}]
     rumah = [{"label": "Satu rumah, sebulan", "nilai": 3091866, "teks": "Rp3,09 juta", "warna": "emas"},
              {"label": "Jatah satu orang", "nilai": 669235, "teks": "Rp669 rb", "warna": "biru", "sorot": True}]
     return {
@@ -1613,7 +1613,7 @@ def garis_miskin(rng):
                             "isi 5 orang (misalnya karena bayi baru lahir) = Rp540 ribu per orang, di bawah garis",
                   "bps_baca": "BPS menyatakan garis kemiskinan lebih tepat dibaca per rumah tangga karena belanja dilakukan bersama (sewa, listrik, beras)",
                   "ump": "garis nasional satu rumah tangga miskin (Rp3,09 juta) lebih tinggi dari UMP 2027 di tujuh provinsi: NTT Rp2.602.441, Jawa Tengah Rp2.655.454, "
-                         "DI Yogyakarta Rp2.725.000, Jawa Timur Rp2.730.000, NTB Rp2.921.059, Jawa Barat Rp3.000.000, Bengkulu Rp3.059.085",
+                         "DI Yogyakarta Rp2.725.000, Jawa Timur Rp2.730.000, NTB Rp2.921.059, Jawa Barat Rp3.000.000, Bengkulu Rp3.059.085; di Pulau Jawa empat dari enam provinsi (Jabar, Jateng, DIY, Jatim), hanya DKI Jakarta dan Banten di atasnya",
                   "ump_per_kepala": "contoh: UMP Jawa Tengah Rp2.655.454 dibagi 4,62 orang sekitar Rp575 ribu per kepala, di bawah garis nasional Rp669 ribu; garis tiap provinsi berbeda",
                   "sebab": "garisnya per orang, jadi tambah satu anggota membagi belanja yang sama ke lebih banyak kepala"},
         "penjelasan": {
@@ -1625,16 +1625,16 @@ def garis_miskin(rng):
         "naskah_tetap": {
             "alur": "dua_orang",
             "adegan": [
-                ["Hidup **Rp22 ribu** sehari dianggap **nggak miskin**, katanya itu garis kemiskinan BPS.",
-                 "Kedengarannya kecil banget, tapi ada satu hal yang jarang dihitung orang."],
-                ["Angka itu jatah **satu orang**, sekitar **Rp669 ribu** sebulan.",
-                 "Bayi pun dihitung satu kepala penuh, jadi garisnya ikut dikali jumlah orang di rumah."],
-                ["Dua keluarga sama-sama belanja **Rp2,7 juta** sebulan, yang isi empat orang di atas garis, yang isi lima di bawah.",
-                 "Empat orang, tiap kepala dapat **Rp675 ribu**, lima orang cuma **Rp540 ribu**."],
-                ["Rumah tangga miskin rata-rata isinya 4 sampai 5 orang, jadi garis satu rumahnya sekitar **Rp3,09 juta** sebulan.",
-                 "Nah, angka itu lebih tinggi dari UMP 2027 di **tujuh provinsi**, termasuk **Jawa Tengah** dan **Jawa Timur**."],
-                ["Jadi satu gaji UMP di sana yang menanggung keluarga seukuran itu, dibagi per kepala, belum sampai garis nasional."],
-                ["Kalikan Rp669 ribu dengan jumlah orang di rumahmu, garisnya jadi berapa? **Tulis di komen**."]],
+                ["Kamu pasti pernah lihat ejekan ini: hidup **Rp22 ribu** sehari kok dianggap **nggak miskin**.",
+                 "Aku hitung ulang, dan ternyata yang keliru bukan angkanya, tapi cara kita membacanya."],
+                ["Rp22 ribu itu jatah **satu orang**, dan di rumah, bayi pun dihitung satu orang penuh.",
+                 "Rumah tangga miskin rata-rata isinya 4 sampai 5 orang, jadi garisnya ikut dikali segitu."],
+                ["Misalnya keluarga empat orang belanja **Rp2,7 juta** sebulan, masih di atas garis.",
+                 "Tambah satu bayi, jatah tiap kepala turun dari **Rp675 ribu** ke **Rp540 ribu**, dan keluarga itu langsung tercatat **miskin**."],
+                ["Dikali isi rumah tadi, garis satu rumah tangga jadi sekitar **Rp3,09 juta** sebulan.",
+                 "Angka itu lebih tinggi dari UMP 2027 di **tujuh provinsi**, termasuk **Jawa Tengah** dan **Jawa Timur**."],
+                ["Jadi Rp22 ribu yang diejek itu, dikali satu rumah, justru lebih besar dari gaji minimum di sebagian besar **Pulau Jawa**."],
+                ["Kirim ke teman yang pernah ngetawain angka Rp22 ribu, di rumahnya garisnya jadi berapa? **Tulis di komen**."]],
             "caption": "Rp22 ribu sehari dibilang nggak miskin? Angkanya bener, tapi itu jatah SATU orang 👀\n"
                        "Dikali isi satu rumah, garisnya Rp3,09 juta. Itu lebih tinggi dari UMP 2027 di tujuh provinsi.\n"
                        "Di rumahmu, garisnya jadi berapa?\n\n#garismiskin #bps #keuangankeluarga #valuid",
@@ -1642,7 +1642,7 @@ def garis_miskin(rng):
         "adegan": [
             {"tpl": "hook", "data": {"kicker": "klaim yang ramai", "big": "Rp22 rb sehari", "sub": "dianggap tidak miskin?"}, "n": 2, "warna": "merah",
              "s3d": {"suasana": "ruang", "bentuk": "retakan"}, "arah": "Klaim Rp22 ribu sehari tidak miskin; angkanya benar, bacanya salah."},
-            {"tpl": "hook", "data": {"kicker": "Rp669 ribu sebulan", "big": "per kepala", "sub": "bayi pun dihitung satu"}, "n": 2, "warna": "emas",
+            {"tpl": "hook", "data": {"kicker": "Rp669 ribu sebulan", "big": "per kepala", "sub": "bayi pun dihitung satu orang"}, "n": 2, "warna": "emas",
              "s3d": {"suasana": "kota", "bentuk": "pendulum"}, "arah": "Rp22 ribu itu jatah satu orang; tiap anggota, bayi pun, satu kepala."},
             {"tpl": "banding", "data": {"judul": "Rp2,7 juta dibagi per kepala", "rows": dua}, "n": 2, "warna": "merah",
              "s3d": {"suasana": "ruang", "bentuk": "timbangan"}, "arah": "Garis Rp669 ribu per kepala; empat orang Rp675 ribu di atas, lima orang Rp540 ribu di bawah."},
