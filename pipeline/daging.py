@@ -1514,6 +1514,76 @@ def dua_saham_ihsg(rng):
     }
 
 
+def truk_odol(rng):
+    """Zero ODOL berlaku 1 Januari 2027: truk kelebihan muatan dilarang; ongkos yang tadinya tersembunyi di jalan rusak pindah ke harga barang.
+    Permintaan pemilik 1 Jan 2027 ("post berikutnya bawa isu pergantian tahun"). Fakta dicek 1 Jan 2027:
+    - Berlaku serentak 1 Januari 2027 (CNN Indonesia 1 Jan 2027; detikFinance 28-29 Des 2026). Penindakan di tol, non-tol, pelabuhan (Samudrafakta 1 Jan 2027).
+    - Kerusakan jalan akibat ODOL Rp43,45 triliun per tahun (kajian lintas lembaga, detikFinance 29 Des 2026; Tempo Nov 2026 Rp43,47 triliun; Kementerian PU Rp43 triliun).
+      Angka taksiran, bukan anggaran yang pasti keluar: naskah memakai kata "ditaksir".
+    - Simulasi Asosiasi Pengusaha Truk: 300 ton, muatan 25 ton = 12 rit, 15 ton = 20 rit; ongkos per ton Rp200.000 jadi Rp333.333 bila tarif per rit tetap (Samudrafakta).
+    - Perkiraan pemerintah: biaya logistik naik sementara 4,58%, inflasi bulanan tambahan 0,01-0,16% (detikFinance; Liputan6). Maka naskah: "naik sedikit".
+    - Daya rusak jalan mengikuti pangkat 4 beban sumbu (Jurnal Teknik Sipil ITB 2025, VDF4; sebagian memakai pangkat 5; opini Bisnis.com menyebut 3-4): "sekitar 16 kali".
+    - Penduduk 287,19 juta, proyeksi BPS pertengahan 2026 (GNFI; GoodStats). Hitungan sendiri: Rp43,45 triliun / 287,19 juta = sekitar Rp151 ribu, dibulatkan Rp150 ribu.
+    Netral dua sisi: tidak menyalahkan sopir, tidak menilai pemerintah."""
+    ton, lebih, patuh, orang = 300, 25, 15, 43.45e12 / 287.19e6
+    assert (ton // lebih, ton // patuh, 2 ** 4, round(orang / 1e4) * 10) == (12, 20, 16, 150)
+    jalan = [{"label": "Muatan sesuai aturan", "nilai": 20, "teks": "20 kali jalan", "warna": "biru"},
+             {"label": "Muatan berlebihan", "nilai": 12, "teks": "12 kali jalan", "warna": "merah", "sorot": True}]
+    rusak = [{"label": "Beban roda normal", "nilai": 1, "teks": "rusaknya 1 kali", "warna": "hijau"},
+             {"label": "Beban roda dua kali lipat", "nilai": 16, "teks": "rusaknya 16 kali", "warna": "merah", "sorot": True}]
+    return {
+        "topik": "truk_odol", "judul": "Truk kelebihan muatan dilarang: ongkosnya selama ini kamu yang bayar",
+        "fakta": {"aturan": "mulai 1 Januari 2027 truk kelebihan muatan dan kelebihan ukuran (ODOL) dilarang dan ditindak di seluruh Indonesia",
+                  "contoh": "contoh hitungan pengusaha truk: barang 300 ton butuh 20 kali jalan dengan muatan sesuai aturan, cukup 12 kali jalan dengan muatan berlebihan",
+                  "rusak": "daya rusak jalan mengikuti pangkat empat beban roda: beban 2 kali lipat (dua kali lipat) merusak jalan sekitar 16 kali lipat, bukan dua kali",
+                  "biaya_jalan": "kerusakan jalan akibat truk kelebihan muatan ditaksir Rp43 triliun setahun, ditanggung uang negara",
+                  "per_orang": "dibagi rata ke sekitar 287 juta penduduk, sekitar Rp150 ribu per orang setahun",
+                  "harga": "pemerintah memperkirakan biaya logistik naik sementara 4,58% dan harga barang ikut naik sedikit, tambahan inflasi bulanan 0,01% sampai 0,16%",
+                  "sebab": "muatan dipangkas, truk harus jalan lebih sering, jadi ongkos angkut per barang naik; sebaliknya jalan tidak cepat rusak"},
+        "penjelasan": {
+            "inti": "Ongkos angkut yang irit karena truk kelebihan muatan selama ini dibayar semua orang lewat biaya jalan rusak; setelah dilarang, ongkos itu pindah ke harga barang.",
+            "dugaan": "Larangan truk kelebihan muatan cuma urusan sopir, atau cuma bikin harga barang naik.",
+            "contoh": "Barang yang mestinya butuh 20 kali jalan beres dalam 12 kali. Ongkosnya irit, tapi jalan rusak ditaksir Rp43 triliun setahun, sekitar Rp150 ribu per orang.",
+            "sebab": "Beban roda dua kali lipat merusak jalan sekitar 16 kali lipat, dan yang memperbaiki jalan uang negara, bukan pemilik barang.",
+            "arti": "Harga barang bisa naik sedikit, tetapi ongkosnya bukan baru: dulu tersembunyi di jalan rusak, sekarang terlihat di harga."},
+        "naskah_tetap": {
+            "alur": "sisi_lain",
+            "adegan": [
+                ["Mulai tahun baru ini, truk **kelebihan muatan** dilarang jalan di seluruh Indonesia.",
+                 "Kedengarannya urusan sopir, padahal selama ini **kamu** ikut bayar muatannya."],
+                ["Truk sengaja diisi berlebihan biar ongkosnya irit.",
+                 "Barang yang mestinya butuh **20 kali** jalan, beres dalam **12 kali**."],
+                ["Masalahnya di jalan: beban roda naik dua kali lipat, rusaknya **bukan dua kali**.",
+                 "Menurut hitungan teknik jalan, rusaknya sekitar **16 kali** lipat."],
+                ["Kerusakannya ditaksir **Rp43 triliun** setahun, dan yang nambal uang negara.",
+                 "Kalau dibagi rata, tiap orang nanggung sekitar **Rp150 ribu**, termasuk kamu yang nggak punya truk."],
+                ["Sekarang muatannya dipangkas, truk jalan lebih sering, harga barang bisa ikut **naik** sedikit.",
+                 "Ongkosnya dari dulu ada, cuma **pindah** dari jalan berlubang ke harga di toko."],
+                ["Kirim ke temanmu yang tiap hari lewat jalan rusak, dia pilih **harga naik dikit** atau **jalan bolong**?"]],
+            "caption": "Truk kelebihan muatan resmi dilarang mulai tahun baru 🚚\n"
+                       "Harga barang bisa naik dikit. Tapi selama ini kita juga udah bayar, lewat jalan yang bolong lagi bolong lagi.\n"
+                       "Kamu pilih mana, harga naik dikit atau jalan rusak terus?\n\n#odol #truk #hargabarang #2027 #valuid",
+            "judul_cover": "Truk kelebihan muatan, **kamu yang bayar**"},
+        "adegan": [
+            {"tpl": "hook", "data": {"kicker": "mulai 1 Januari 2027", "big": "dilarang", "sub": "truk kelebihan muatan"}, "n": 2, "warna": "merah",
+             "s3d": {"suasana": "pelabuhan"}, "arah": "Aturan tahun baru: truk kelebihan muatan dilarang; ternyata semua orang ikut bayar muatannya."},
+            {"tpl": "banding", "data": {"judul": "mengangkut barang yang sama", "rows": jalan}, "n": 2, "warna": "emas",
+             "s3d": {"suasana": "gudang", "bentuk": "tabung"}, "arah": "Barang yang sama: 20 kali jalan bila patuh, 12 kali bila kelebihan muatan."},
+            {"tpl": "banding", "data": {"judul": "kerusakan jalan", "rows": rusak}, "n": 2, "warna": "merah",
+             "s3d": {"suasana": "kota", "bentuk": "menara"}, "arah": "Beban roda dua kali lipat, rusaknya sekitar 16 kali lipat."},
+            {"tpl": "hook", "data": {"kicker": "jalan rusak setahun", "big": "Rp43 triliun", "sub": "sekitar Rp150 ribu per orang"}, "n": 2, "warna": "merah",
+             "s3d": {"suasana": "pilar", "bentuk": "pusaran", "arah": -1}, "arah": "Kerusakan ditaksir Rp43 triliun setahun, sekitar Rp150 ribu per orang."},
+            {"tpl": "hook", "data": {"kicker": "ongkosnya pindah", "big": "ke harga barang", "sub": "dulu di jalan berlubang"}, "n": 2, "warna": "emas",
+             "s3d": {"suasana": "gudang", "bentuk": "domino"}, "arah": "Muatan dipangkas, truk lebih sering jalan, harga bisa naik sedikit; ongkosnya hanya pindah tempat."},
+            _cta("Pilih harga naik dikit, atau jalan bolong terus?", "harga / jalan"),
+        ],
+        "sumber": "CNN Indonesia 1 Jan 2027; detikFinance 28-29 Des 2026 (kajian lintas lembaga); Tempo Nov 2026; Samudrafakta 1 Jan 2027 (simulasi asosiasi pengusaha truk); "
+                  "Liputan6 29 Des 2026; Jurnal Teknik Sipil ITB 2025 (VDF pangkat 4); proyeksi penduduk BPS 2026; hitungan sendiri",
+        "hashtag": ["#odol", "#truk", "#hargabarang"] + HASHTAG,
+        "angka_pasti": True, "tanpa_tokoh": True,
+    }
+
+
 def _bungkus(f):
     def g(rng):
         b = f(rng)
@@ -1532,5 +1602,5 @@ _DASAR = {"volatility_drag": volatility_drag, "investor_rugi": investor_rugi, "b
            "rights_issue": rights_issue, "asing_jual": asing_jual, "pajak_marketplace": pajak_marketplace, "juara_judol": juara_judol, "arisan_terakhir": arisan_terakhir,
           "jatuh_80": jatuh_80, "bunga_lps": bunga_lps,
           "naik_gaji_ter": naik_gaji_ter, "pajak_undian": pajak_undian, "tarif_transjakarta": tarif_transjakarta, "pnbp_tambang": pnbp_tambang,
-          "dua_saham_ihsg": dua_saham_ihsg}
+          "dua_saham_ihsg": dua_saham_ihsg, "truk_odol": truk_odol}
 PEMBUAT = {k: _bungkus(v) for k, v in _DASAR.items()}

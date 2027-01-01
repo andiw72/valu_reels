@@ -34,7 +34,7 @@ DAGING_PAJAK = {"pajak_dividen", "pajak_jual_rugi", "pajak_reksadana", "pajak_kr
 ATURAN_SEBAB = {"ara_arb_2027"}
 # 27 Des 2026 (pemilik: kategori lebih banyak). Tiga kategori baru, topiknya ditulis riset harian di daging.py.
 ANGKA_VIRAL = {"juara_judol"}   # infografik atau klaim yang sedang ramai, dihitung ulang dengan pembanding yang adil
-DI_BALIK_HARGA = set()          # dari Rp yang kamu bayar, siapa dapat berapa (kopi, tiket, ongkir, beras, paket data)
+DI_BALIK_HARGA = {"truk_odol"}  # dari Rp yang kamu bayar, siapa dapat berapa (kopi, tiket, ongkir, beras, paket data)
 DULU_SEKARANG = {"tarif_transjakarta"}          # uang yang sama di tahun berbeda, dengan data resmi (gaji, harga, kurs, suku bunga)
 # riset harian 29 Des 2026: subjenis daging_gaji (mekanisme potongan di slip gaji: PPh 21 TER, iuran), topik tulisan tangan di daging.py
 GAJI = {"naik_gaji_ter"}
