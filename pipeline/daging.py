@@ -1625,7 +1625,7 @@ def garis_miskin(rng):
         "naskah_tetap": {
             "alur": "dua_orang",
             "adegan": [
-                ["Kamu pasti pernah lihat ejekan ini: hidup **Rp22 ribu** sehari kok dianggap **nggak miskin**.",
+                ["Pernah lihat ejekan ini: hidup **Rp22 ribu** sehari dianggap **nggak miskin**?",
                  "Aku hitung ulang, dan ternyata yang keliru bukan angkanya, tapi cara kita membacanya."],
                 ["Rp22 ribu itu jatah **satu orang**, dan di rumah, bayi pun dihitung satu orang penuh.",
                  "Rumah tangga miskin rata-rata isinya 4 sampai 5 orang, jadi garisnya ikut dikali segitu."],
@@ -1633,7 +1633,7 @@ def garis_miskin(rng):
                  "Tambah satu bayi, jatah tiap kepala turun dari **Rp675 ribu** ke **Rp540 ribu**, dan keluarga itu langsung tercatat **miskin**."],
                 ["Dikali isi rumah tadi, garis satu rumah tangga jadi sekitar **Rp3,09 juta** sebulan.",
                  "Angka itu lebih tinggi dari UMP 2027 di **tujuh provinsi**, termasuk **Jawa Tengah** dan **Jawa Timur**."],
-                ["Jadi Rp22 ribu yang diejek itu, dikali satu rumah, justru lebih besar dari gaji minimum di sebagian besar **Pulau Jawa**."],
+                ["Jadi Rp22 ribu yang diejek itu, sekeluarga, lebih besar dari UMP sebagian besar **Pulau Jawa**."],
                 ["Kirim ke teman yang pernah ngetawain angka Rp22 ribu, di rumahnya garisnya jadi berapa? **Tulis di komen**."]],
             "caption": "Rp22 ribu sehari dibilang nggak miskin? Angkanya bener, tapi itu jatah SATU orang 👀\n"
                        "Dikali isi satu rumah, garisnya Rp3,09 juta. Itu lebih tinggi dari UMP 2027 di tujuh provinsi.\n"
