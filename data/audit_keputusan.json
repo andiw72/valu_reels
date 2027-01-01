@@ -6,16 +6,16 @@
   "Gunakan hook berupa fakta kontraintuitif atau pertanyaan provokatif yang langsung menantang asumsi umum di 3 detik pertama."
  ],
  "backlog_visual_audio": [
-  "Pastikan ukuran teks penjelas dan rumus memiliki kontras yang tinggi dan ukuran yang terbaca di layar ponsel.",
   "Optimalkan pembagian ruang vertikal 9:16 agar tidak meninggalkan area kosong besar di antara grafik dan teks subtitle.",
+  "Pastikan seluruh teks penjelas memiliki kontras yang tinggi terhadap latar belakang dan tidak diletakkan di area bawah yang berisiko tertutup antarmuka aplikasi.",
   "Pastikan semua elemen kartu dan teks utama berada di dalam area aman (safe zone) agar tidak terpotong.",
   "Hindari transisi yang membuat dua kartu data bertumpuk, jaga kontras subteks, dan pastikan semua poin di layar ikut dibahas di narasi.",
   "Pastikan teks di dalam layar sinkron dengan kalimat narasi saat itu serta cek batas atas frame agar komponen antarmuka tidak terpotong.",
   "Pastikan teks sorotan utama pada kartu data memiliki kontras maksimal agar langsung terbaca dalam sekali tonton.",
   "Selalu lakukan pengecekan akhir pada layout teks untuk memastikan tidak ada elemen teks yang bertumpuk atau keluar dari area aman.",
   "Pastikan jarak teks subtitle memiliki ruang yang cukup dari tepi bawah layar untuk kenyamanan membaca.",
-  "Pastikan teks utama tidak bertumpuk dengan elemen latar belakang yang padat angka agar kontras tetap tinggi.",
-  "Jaga kontras teks terang di atas latar 3D gelap dan hindari transisi pudar yang membuat judul adegan baru bertumpuk dengan kartu adegan sebelumnya."
+  "Jaga kontras teks terang di atas latar 3D gelap dan hindari transisi pudar yang membuat judul adegan baru bertumpuk dengan kartu adegan sebelumnya.",
+  "Pastikan arah ikon, istilah pada kartu grafis, dan kemunculan poin layar sinkron tepat waktu dengan kata kunci narasi."
  ],
  "larang": {
   "struktur": [
@@ -23,8 +23,7 @@
   ],
   "visual": [
    "sinema3d",
-   "clay",
-   "sinema3d"
+   "clay"
   ]
  },
  "prioritas": [
@@ -41,18 +40,18 @@
   "alur": 4.15
  },
  "korelasi_views": {
-  "lufs": 0.11,
+  "lufs": 0.13,
   "asr": null,
   "durasi": 0.06,
-  "avg_watch": 0.56,
-  "hook": 0.29,
-  "pembawaan": 0.4,
-  "materi": 0.34,
-  "tampilan": 0.42,
-  "kalimat": 0.38,
-  "alur": 0.39
+  "avg_watch": 0.57,
+  "hook": 0.3,
+  "pembawaan": 0.41,
+  "materi": 0.35,
+  "tampilan": 0.43,
+  "kalimat": 0.39,
+  "alur": 0.4
  },
- "n_korelasi": 57,
+ "n_korelasi": 58,
  "variasi": [
   "struktur: 'kerangka' dipakai 11/14 reel terakhir",
   "struktur: 'kerangka' 3 reel berturut-turut",

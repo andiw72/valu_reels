@@ -1,23 +1,23 @@
 # Audit ideal reel (pipeline/audit.py)
 
-Reel teraudit: 69. Skor rata-rata 20 terakhir (1-5): hook 3.95, pembawaan 4.25, materi 4.15, tampilan 3.55, kalimat 4.1, alur 4.15
+Reel teraudit: 70. Skor rata-rata 20 terakhir (1-5): hook 3.95, pembawaan 4.25, materi 4.15, tampilan 3.55, kalimat 4.1, alur 4.15
 Prioritas perbaikan: tampilan, hook, kalimat
 
 ## Keputusan yang dipasang otomatis
 - Pelajaran naskah (masuk prompt): Gunakan perbandingan analogi sehari-hari yang sangat dekat dengan penonton pada 3 detik pertama untuk mempercepat pemahaman.; Gunakan tanggal atau skenario nyata masa lalu untuk membangun urgensi yang instan pada 3 detik pertama.; Pertahankan format penjelasan berbasis data matematis yang kontraintuitif seperti ini untuk menjaga retensi penonton.; Gunakan hook berupa fakta kontraintuitif atau pertanyaan provokatif yang langsung menantang asumsi umum di 3 detik pertama.
-- Dijeda dari pilihan: {"struktur": ["kerangka"], "visual": ["sinema3d", "clay", "sinema3d"]}
+- Dijeda dari pilihan: {"struktur": ["kerangka"], "visual": ["sinema3d", "clay"]}
 
 ## Backlog visual/audio (dikerjakan riset harian)
-- Pastikan ukuran teks penjelas dan rumus memiliki kontras yang tinggi dan ukuran yang terbaca di layar ponsel.
 - Optimalkan pembagian ruang vertikal 9:16 agar tidak meninggalkan area kosong besar di antara grafik dan teks subtitle.
+- Pastikan seluruh teks penjelas memiliki kontras yang tinggi terhadap latar belakang dan tidak diletakkan di area bawah yang berisiko tertutup antarmuka aplikasi.
 - Pastikan semua elemen kartu dan teks utama berada di dalam area aman (safe zone) agar tidak terpotong.
 - Hindari transisi yang membuat dua kartu data bertumpuk, jaga kontras subteks, dan pastikan semua poin di layar ikut dibahas di narasi.
 - Pastikan teks di dalam layar sinkron dengan kalimat narasi saat itu serta cek batas atas frame agar komponen antarmuka tidak terpotong.
 - Pastikan teks sorotan utama pada kartu data memiliki kontras maksimal agar langsung terbaca dalam sekali tonton.
 - Selalu lakukan pengecekan akhir pada layout teks untuk memastikan tidak ada elemen teks yang bertumpuk atau keluar dari area aman.
 - Pastikan jarak teks subtitle memiliki ruang yang cukup dari tepi bawah layar untuk kenyamanan membaca.
-- Pastikan teks utama tidak bertumpuk dengan elemen latar belakang yang padat angka agar kontras tetap tinggi.
 - Jaga kontras teks terang di atas latar 3D gelap dan hindari transisi pudar yang membuat judul adegan baru bertumpuk dengan kartu adegan sebelumnya.
+- Pastikan arah ikon, istilah pada kartu grafis, dan kemunculan poin layar sinkron tepat waktu dengan kata kunci narasi.
 
 ## Variasi
 - struktur: 'kerangka' dipakai 11/14 reel terakhir
@@ -26,18 +26,22 @@ Prioritas perbaikan: tampilan, hook, kalimat
 - visual: 'sinema3d' 3 reel berturut-turut
 - kategori: 'simulasi' dipakai 11/14 reel terakhir
 
-## QC dan skor vs views (Spearman, n=57)
-- lufs: 0.11
+## QC dan skor vs views (Spearman, n=58)
+- lufs: 0.13
 - durasi: 0.06
-- avg_watch: 0.56
-- hook: 0.29
-- pembawaan: 0.4
-- materi: 0.34
-- tampilan: 0.42
-- kalimat: 0.38
-- alur: 0.39
+- avg_watch: 0.57
+- hook: 0.3
+- pembawaan: 0.41
+- materi: 0.35
+- tampilan: 0.43
+- kalimat: 0.39
+- alur: 0.4
 
 ## Temuan per reel (terbaru dulu)
+### 2027-01-01-t1 truk_odol [sinema3d] hook:5 pembawaan:5 materi:5 tampilan:4 kalimat:5 alur:5
+- tampilan: Pada frame 3, teks judul 'mengangkut barang yang sama' berada terlalu dekat dengan tepi atas sehingga rawan tertutup bilah status atau ikon atas Reels.
+- tampilan: Pada frame 4 dan 5, grafik pembanding 'kerusakan jalan' memakai tumpukan uang kertas untuk bar '1 kali' sedangkan bar '16 kali' memakai balok merah polos, sehingga simbol visualnya kurang konsisten.
+- heuristik: terlalu panjang (17 kata): Kirim ke temanmu yang tiap hari lewat jalan rusak, dia pilih **harga naik dikit** atau **jalan bolong**?
 ### 2027-01-01-a harga_wajar [sinema3d] hook:3 pembawaan:4 materi:4 tampilan:2 kalimat:3 alur:3
 - hook: Kalimat 'Harga saham BULL sekarang Rp210, tapi pantasnya berapa?' terlalu klise untuk format bedah emiten dan belum memuat ketegangan/kontradiksi yang kuat.
 - pembawaan: Musik tegang kurang selaras dengan segmen awal yang dominan paparan teknis rumus matematika modal.
@@ -140,7 +144,3 @@ Prioritas perbaikan: tampilan, hook, kalimat
 ### 2026-12-27-x3 pajak_marketplace [sinema3d] hook:5 pembawaan:5 materi:5 tampilan:4 kalimat:5 alur:5
 - tampilan: Terdapat sedikit penumpukan elemen teks dan kartu di beberapa frame tengah yang agak padat dibaca secara cepat.
 - heuristik: terlalu panjang (19 kata): Tiap awal tahun pajak harus dikirim lagi, jadi surat yang dikirim tahun 2026 tidak berlaku lagi mulai **Januari 2027**.
-### 2026-12-26-x2 asing_jual [sinema3d] hook:5 pembawaan:5 materi:5 tampilan:4 kalimat:5 alur:5
-- tampilan: Ada sedikit penumpukan teks di frame awal saat kalimat 'pembelinya investor lokal' muncul di atas teks lain.
-- tampilan: Teks di bagian bawah pada beberapa frame terlihat terlalu dekat dengan batas aman layar.
-- heuristik: terlalu padat angka (3): Dari tiap **Rp100** yang dijual, **Rp93** dibeli lagi oleh asing, sisanya **Rp7** oleh investor lokal.
