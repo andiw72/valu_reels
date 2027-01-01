@@ -63,7 +63,13 @@ Kalimat ajakan komentar di akhir tidak perlu dinilai.
 JSON: {{"jawab": {{{", ".join(f'"{k}": {{"ya": true/false, "bukti": "kutipan"}}' for k in TANYA)}}},
 "kirim_ke": "siapa dan kenapa", "ceritakan": "satu kalimat yang akan kamu ceritakan ke teman setelah menonton",
 "buang": [nomor kalimat yang bisa dihapus tanpa mengurangi apa pun], "perbaikan": ["maksimal 4 perintah konkret, sebut nomor kalimatnya"]}}"""
-    d = _j((tanya or gemini.tanya)(p, as_json=True, temperature=0.2)[1]); ya = {}
+    for coba in range(3):  # JSON juri sesekali cacat (1 Jan 2027, uji truk_odol gagal karenanya): tanya ulang, jangan jatuhkan seluruh produksi
+        try:
+            d = _j((tanya or gemini.tanya)(p, as_json=True, temperature=0.2)[1]); break
+        except ValueError:
+            if coba == 2:
+                raise
+    ya = {}
     for k in TANYA:
         x = d["jawab"].get(k) or {}; b = str(x.get("bukti") or "").lower().strip(" .?!'\"")
         # bukti yang tidak ada di naskah = jawaban tidak dihitung; "menahan" dan "lisan" menilai keseluruhan, tidak wajib dikutip
