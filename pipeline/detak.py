@@ -80,7 +80,8 @@ UJI = [("2026-12-13", 15, 30, {"topik": "berita_makro", "suara": "asli", "voxel"
 PRIORITAS = {"2026-12-12": ["c", "e", "k", "l"]}  # slot rutin menunggu reel prioritas hari itu
 # terbitkan reel yang sudah diproduksi tanpa posting: (tanggal, jam, menit, id reel)
 # 2026-12-12-e (Wapres) TIDAK diterbitkan: suaranya Chirp, pemilik 12 Des 17:56 hanya mau suara Gemini.
-TERBIT = [("2026-12-28", 18, 40, "2026-12-27-c1"),   # permintaan pemilik 27 Des 2026 23:20: posting contoh jatuh_80 (reel kedua hari itu)
+TERBIT = [("2027-01-01", 18, 45, "2027-01-01-t1"),   # permintaan pemilik 1 Jan 2027 11:24: post berikutnya isu pergantian tahun (truk_odol)
+          ("2026-12-28", 18, 40, "2026-12-27-c1"),   # permintaan pemilik 27 Des 2026 23:20: posting contoh jatuh_80 (reel kedua hari itu)
           ("2026-12-20", 18, 15, "2026-12-17-r1")]  # repost r1 versi render ulang; ikut mode GAS 20 Des
 # 2026-12-12-l (SIMP suara Chirp) TIDAK diterbitkan: pemilik 20:09 hanya mau suara Orus
 

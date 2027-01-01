@@ -24,6 +24,8 @@ EKSTRA = [("2026-12-11", 15, 10, "c", "harga_waktu"),
           # e diproduksi tanpa posting lalu diterbitkan 17:15 (TERBIT) supaya tidak berdekatan dengan c (jangkauan saling makan).
           ("2026-12-12", 15, 0, "c", "rupiah_2027"),
           ("2026-12-12", 15, 2, "e", "wapres_lhkpn", {"posting": "false"}),
+          # permintaan pemilik 1 Jan 2027: isu pergantian tahun; hanya jalan bila produksi manual siang gagal (mis. kuota TTS), tayang lewat TERBIT 18:45
+          ("2027-01-01", 15, 5, "t1", "truk_odol", {"posting": "false", "visual": "sinema3d"}),
           ]
 
 # Antrean pemilik (12 Des 2026 20:15), berurutan, semua standar sinematik + suara Orus. Diproduksi satu per satu tanpa posting

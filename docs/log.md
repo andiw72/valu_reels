@@ -841,3 +841,10 @@ Data `data/diagnosa.md` (16 Des 21:57 WIB) + `data/riwayat.jsonl`:
   klik 0, -14 LUFS); 7 frame dicek: angka dan label terbaca, tidak bertabrakan. Bentuk: lensa, iris, potong, menara, tabung.
 - Catatan juri: naskah v4 yang sama dinilai 8,75 di uji-naskah dan 4,55 di uji-reel (ayunan > 4 poin). Aturan 2 per hari tetap memakai calon terbaik,
   tetapi bila meja menulis ulang saat produksi, cek naskah tayang x7. Usulan run berikut: rata-rata dua penilaian juri sebelum memutuskan revisi.
+
+## 1 Jan 2027 siang — reel isu pergantian tahun atas permintaan pemilik (`truk_odol`)
+- Rapor IHSG 2026 sudah tayang pagi (x7), jadi dipilih aturan yang berlaku hari itu: truk kelebihan muatan dilarang (Zero ODOL). Topik pertama subjenis `di_balik_harga`.
+- Sudut: ongkos angkut irit selama ini dibayar semua orang lewat jalan rusak (taksiran Rp43 triliun setahun, sekitar Rp150 ribu per orang, hitungan sendiri), sekarang pindah ke harga barang.
+- uji-naskah: v1 meja 8,55 lulus tetapi penonton uji salah menangkap sebab; v2 penonton 9/10, inti dan sebab tertangkap, juri v2 gagal karena JSON cacat.
+- `meja.juri` sekarang bertanya ulang sampai 3 kali bila JSON juri cacat.
+- ID `2027-01-01-t1`, diproduksi tanpa posting, tayang 18:45 WIB lewat `detak.TERBIT` (reel ketiga hari itu). Cadangan produksi 15:05 lewat `detak_lama.EKSTRA`.
