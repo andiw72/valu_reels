@@ -6,7 +6,6 @@
   "Pertahankan format penjelasan berbasis data matematis yang kontraintuitif seperti ini untuk menjaga retensi penonton."
  ],
  "backlog_visual_audio": [
-  "Atur hierarki tata letak agar kartu informasi atau teks pop-up tidak menutupi wajah atau badan karakter utama.",
   "Pastikan elemen grafik infografis tidak menutupi karakter atau terlalu dekat dengan batas tepi layar.",
   "Pastikan ukuran teks penjelas dan rumus memiliki kontras yang tinggi dan ukuran yang terbaca di layar ponsel.",
   "Optimalkan pembagian ruang vertikal 9:16 agar tidak meninggalkan area kosong besar di antara grafik dan teks subtitle.",
@@ -15,7 +14,8 @@
   "Pastikan teks di dalam layar sinkron dengan kalimat narasi saat itu serta cek batas atas frame agar komponen antarmuka tidak terpotong.",
   "Pastikan teks sorotan utama pada kartu data memiliki kontras maksimal agar langsung terbaca dalam sekali tonton.",
   "Selalu lakukan pengecekan akhir pada layout teks untuk memastikan tidak ada elemen teks yang bertumpuk atau keluar dari area aman.",
-  "Pastikan jarak teks subtitle memiliki ruang yang cukup dari tepi bawah layar untuk kenyamanan membaca."
+  "Pastikan jarak teks subtitle memiliki ruang yang cukup dari tepi bawah layar untuk kenyamanan membaca.",
+  "Pastikan teks utama tidak bertumpuk dengan elemen latar belakang yang padat angka agar kontras tetap tinggi."
  ],
  "larang": {
   "struktur": [
@@ -29,29 +29,29 @@
  "prioritas": [
   "tampilan",
   "hook",
-  "pembawaan"
+  "kalimat"
  ],
  "skor_rata": {
-  "hook": 4.05,
-  "pembawaan": 4.2,
+  "hook": 4,
+  "pembawaan": 4.25,
   "materi": 4.2,
-  "tampilan": 3.55,
+  "tampilan": 3.65,
   "kalimat": 4.2,
   "alur": 4.25
  },
  "korelasi_views": {
-  "lufs": 0.13,
+  "lufs": 0.14,
   "asr": null,
   "durasi": 0.03,
   "avg_watch": 0.56,
   "hook": 0.3,
   "pembawaan": 0.4,
   "materi": 0.34,
-  "tampilan": 0.44,
+  "tampilan": 0.45,
   "kalimat": 0.4,
   "alur": 0.4
  },
- "n_korelasi": 55,
+ "n_korelasi": 56,
  "variasi": [
   "struktur: 'kerangka' dipakai 11/14 reel terakhir",
   "struktur: 'kerangka' 3 reel berturut-turut",

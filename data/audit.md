@@ -1,14 +1,13 @@
 # Audit ideal reel (pipeline/audit.py)
 
-Reel teraudit: 67. Skor rata-rata 20 terakhir (1-5): hook 4.05, pembawaan 4.2, materi 4.2, tampilan 3.55, kalimat 4.2, alur 4.25
-Prioritas perbaikan: tampilan, hook, pembawaan
+Reel teraudit: 68. Skor rata-rata 20 terakhir (1-5): hook 4, pembawaan 4.25, materi 4.2, tampilan 3.65, kalimat 4.2, alur 4.25
+Prioritas perbaikan: tampilan, hook, kalimat
 
 ## Keputusan yang dipasang otomatis
 - Pelajaran naskah (masuk prompt): Gunakan hook berupa fakta mengejutkan atau pertanyaan provokatif yang menantang asumsi umum, bukan sekadar masalah keuangan dasar.; Gunakan perbandingan analogi sehari-hari yang sangat dekat dengan penonton pada 3 detik pertama untuk mempercepat pemahaman.; Gunakan tanggal atau skenario nyata masa lalu untuk membangun urgensi yang instan pada 3 detik pertama.; Pertahankan format penjelasan berbasis data matematis yang kontraintuitif seperti ini untuk menjaga retensi penonton.
 - Dijeda dari pilihan: {"struktur": ["kerangka"], "visual": ["sinema3d", "clay"]}
 
 ## Backlog visual/audio (dikerjakan riset harian)
-- Atur hierarki tata letak agar kartu informasi atau teks pop-up tidak menutupi wajah atau badan karakter utama.
 - Pastikan elemen grafik infografis tidak menutupi karakter atau terlalu dekat dengan batas tepi layar.
 - Pastikan ukuran teks penjelas dan rumus memiliki kontras yang tinggi dan ukuran yang terbaca di layar ponsel.
 - Optimalkan pembagian ruang vertikal 9:16 agar tidak meninggalkan area kosong besar di antara grafik dan teks subtitle.
@@ -18,6 +17,7 @@ Prioritas perbaikan: tampilan, hook, pembawaan
 - Pastikan teks sorotan utama pada kartu data memiliki kontras maksimal agar langsung terbaca dalam sekali tonton.
 - Selalu lakukan pengecekan akhir pada layout teks untuk memastikan tidak ada elemen teks yang bertumpuk atau keluar dari area aman.
 - Pastikan jarak teks subtitle memiliki ruang yang cukup dari tepi bawah layar untuk kenyamanan membaca.
+- Pastikan teks utama tidak bertumpuk dengan elemen latar belakang yang padat angka agar kontras tetap tinggi.
 
 ## Variasi
 - struktur: 'kerangka' dipakai 11/14 reel terakhir
@@ -26,18 +26,26 @@ Prioritas perbaikan: tampilan, hook, pembawaan
 - visual: 'sinema3d' 3 reel berturut-turut
 - kategori: 'simulasi' dipakai 11/14 reel terakhir
 
-## QC dan skor vs views (Spearman, n=55)
-- lufs: 0.13
+## QC dan skor vs views (Spearman, n=56)
+- lufs: 0.14
 - durasi: 0.03
 - avg_watch: 0.56
 - hook: 0.3
 - pembawaan: 0.4
 - materi: 0.34
-- tampilan: 0.44
+- tampilan: 0.45
 - kalimat: 0.4
 - alur: 0.4
 
 ## Temuan per reel (terbaru dulu)
+### 2027-01-01-x7 dua_saham_ihsg [sinema3d] hook:4 pembawaan:5 materi:5 tampilan:4 kalimat:4 alur:5
+- hook: Kalimat pertama ('Portofoliomu merah, terus kamu mikir: wajar, IHSG aja minus 40%.') masih berupa setup, sehingga taruhan rasa penasarannya baru muncul di kalimat kedua.
+- tampilan: Pada frame 5, teks '1.839 poin' dan '1.657 poin' tampak memudar dengan kontras sangat rendah di atas objek latar baru saat transisi ke adegan 'nilai di bursa, akhir 2025'.
+- tampilan: Pada frame 8, teks layar sudah menampilkan kata '17,43%.', tetapi grafik silinder pembanding di sebelah kanan masih kosong dan label '20 saham rajin dividen -17,43%' baru terisi pada frame 9.
+- kalimat: Kalimat 'Tambah delapan saham lagi, sepuluh saham itu menyumbang hampir separuh.' menghilangkan objek yang dirujuk ('penurunan IHSG') sehingga penonton harus menyambungkan sendiri dari adegan sebelumnya.
+- kalimat: Frasa '20 saham rajin bagi dividen' terasa sedikit terpotong tanpa kata penghubung 'yang'.
+- kalimat: Tambah delapan saham lagi, sepuluh saham itu menyumbang **hampir separuh**.
+- kalimat: Indeks yang isinya beda, misalnya **20 saham** rajin bagi dividen, cuma turun **17,43%**.
 ### 2026-12-31-p2 pnbp_tambang [sinema3d] hook:4 pembawaan:5 materi:5 tampilan:4 kalimat:5 alur:5
 - hook: Kalimat pertama cukup kuat, namun frame awal pintu tertutup kurang langsung memicu rasa penasaran visual yang kuat.
 - tampilan: Ada beberapa teks di bagian atas (seperti pada frame 3 dan 6) yang posisinya terlalu dekat dengan batas aman atas.
@@ -141,19 +149,3 @@ Prioritas perbaikan: tampilan, hook, pembawaan
 - kalimat: Besok batasnya dihitung dari harga kemarin yang sudah turun, jadi turunnya bertumpuk.
 - kalimat: Batas ini melindungi atau malah bikin terjebak? Tulis di komen.
 - heuristik: terlalu padat angka (4): Mulai **1 Januari 2027**, sehari paling jauh turun **7%**, jadi **Rp930**.
-### 2026-12-26-a berita_makro [rekaman] hook:2 pembawaan:3 materi:2 tampilan:3 kalimat:3 alur:2
-- hook: Kalimat pertama 'Kamu tahu harga Solar masih Rp6.800 per liter?' menanyakan fakta umum yang sudah diketahui penonton sehingga tidak memicu rasa penasaran.
-- hook: Frame pembuka hanya menampilkan kartu harga dan panah merah tanpa ada taruhan atau konflik finansial yang menghentikan guliran.
-- pembawaan: Suara berkarakter ringan berbenturan dengan pilihan musik tegang serta visual gudang gelap dan panah merah besar.
-- pembawaan: Ikon panah merah mengarah ke bawah dipakai baik saat membahas subsidi penahan harga maupun saat membahas mahalnya Pertamax Rp16.000.
-- materi: Tiga adegan awal hanya mendaftar harga dasar Solar, Pertalite, dan Pertamax tanpa wawasan baru atau fakta berlawanan intuisi untuk audiens paham investasi.
-- materi: Hubungan antara BI-Rate 6% dan tekanan biaya energi tidak dijelaskan mekanismenya, begitu pula dampak fiskal atau beban biaya akibat selisih harga.
-- tampilan: Kata 'per' pada takarir 'Rp18.400 per' di frame ke-6 berwarna abu-abu gelap dengan kontras rendah terhadap latar gelap.
-- tampilan: Layar frame ke-6 baru menampilkan poin '1 BI-Rate 6%' saat narasi sudah menyebut 'Rp18.400', dan frame ke-8 menulis 'Operator' sementara narasi menyebut 'Pemerintah'.
-- kalimat: Frasa 'makin menekan biaya energi' pada konteks BI-Rate membingungkan karena 'menekan biaya' lazimnya berarti menurunkan biaya, bukan membebani.
-- kalimat: Rujukan 'selisih harga ini' di adegan kelima kabur karena sebelumnya membahas pembengkakan biaya operasional sekaligus harga energi dunia.
-- alur: Transisi dari daftar harga BBM (adegan 1-3) ke kurs dan BI-Rate (adegan 4) terasa melompat tanpa jembatan sebab-akibat yang mulus.
-- alur: Penutup 'Bagaimana kamu mengatur anggaran BBM bulan ini, tulis di komen?' hanya memancing interaksi generik tanpa menjawab taruhan makro atau menutup alur secara utuh.
-- kalimat: Kenaikan **BI-Rate** ke 6% juga makin menekan biaya energi.
-- kalimat: Harga energi dunia yang tinggi memicu **selisih** harga ini.
-- kalimat: Bagaimana kamu mengatur anggaran BBM bulan ini, tulis di **komen**?
