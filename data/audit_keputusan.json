@@ -1,12 +1,11 @@
 {
  "pelajaran": [
-  "Gunakan hook berupa fakta mengejutkan atau pertanyaan provokatif yang menantang asumsi umum, bukan sekadar masalah keuangan dasar.",
   "Gunakan perbandingan analogi sehari-hari yang sangat dekat dengan penonton pada 3 detik pertama untuk mempercepat pemahaman.",
   "Gunakan tanggal atau skenario nyata masa lalu untuk membangun urgensi yang instan pada 3 detik pertama.",
-  "Pertahankan format penjelasan berbasis data matematis yang kontraintuitif seperti ini untuk menjaga retensi penonton."
+  "Pertahankan format penjelasan berbasis data matematis yang kontraintuitif seperti ini untuk menjaga retensi penonton.",
+  "Gunakan hook berupa fakta kontraintuitif atau pertanyaan provokatif yang langsung menantang asumsi umum di 3 detik pertama."
  ],
  "backlog_visual_audio": [
-  "Pastikan elemen grafik infografis tidak menutupi karakter atau terlalu dekat dengan batas tepi layar.",
   "Pastikan ukuran teks penjelas dan rumus memiliki kontras yang tinggi dan ukuran yang terbaca di layar ponsel.",
   "Optimalkan pembagian ruang vertikal 9:16 agar tidak meninggalkan area kosong besar di antara grafik dan teks subtitle.",
   "Pastikan semua elemen kartu dan teks utama berada di dalam area aman (safe zone) agar tidak terpotong.",
@@ -15,7 +14,8 @@
   "Pastikan teks sorotan utama pada kartu data memiliki kontras maksimal agar langsung terbaca dalam sekali tonton.",
   "Selalu lakukan pengecekan akhir pada layout teks untuk memastikan tidak ada elemen teks yang bertumpuk atau keluar dari area aman.",
   "Pastikan jarak teks subtitle memiliki ruang yang cukup dari tepi bawah layar untuk kenyamanan membaca.",
-  "Pastikan teks utama tidak bertumpuk dengan elemen latar belakang yang padat angka agar kontras tetap tinggi."
+  "Pastikan teks utama tidak bertumpuk dengan elemen latar belakang yang padat angka agar kontras tetap tinggi.",
+  "Jaga kontras teks terang di atas latar 3D gelap dan hindari transisi pudar yang membuat judul adegan baru bertumpuk dengan kartu adegan sebelumnya."
  ],
  "larang": {
   "struktur": [
@@ -23,7 +23,8 @@
   ],
   "visual": [
    "sinema3d",
-   "clay"
+   "clay",
+   "sinema3d"
   ]
  },
  "prioritas": [
@@ -32,26 +33,26 @@
   "kalimat"
  ],
  "skor_rata": {
-  "hook": 4,
+  "hook": 3.95,
   "pembawaan": 4.25,
-  "materi": 4.2,
-  "tampilan": 3.65,
-  "kalimat": 4.2,
-  "alur": 4.25
+  "materi": 4.15,
+  "tampilan": 3.55,
+  "kalimat": 4.1,
+  "alur": 4.15
  },
  "korelasi_views": {
-  "lufs": 0.14,
+  "lufs": 0.11,
   "asr": null,
-  "durasi": 0.03,
+  "durasi": 0.06,
   "avg_watch": 0.56,
-  "hook": 0.3,
+  "hook": 0.29,
   "pembawaan": 0.4,
   "materi": 0.34,
-  "tampilan": 0.45,
-  "kalimat": 0.4,
-  "alur": 0.4
+  "tampilan": 0.42,
+  "kalimat": 0.38,
+  "alur": 0.38
  },
- "n_korelasi": 56,
+ "n_korelasi": 57,
  "variasi": [
   "struktur: 'kerangka' dipakai 11/14 reel terakhir",
   "struktur: 'kerangka' 3 reel berturut-turut",

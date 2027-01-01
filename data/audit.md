@@ -1,14 +1,13 @@
 # Audit ideal reel (pipeline/audit.py)
 
-Reel teraudit: 68. Skor rata-rata 20 terakhir (1-5): hook 4, pembawaan 4.25, materi 4.2, tampilan 3.65, kalimat 4.2, alur 4.25
+Reel teraudit: 69. Skor rata-rata 20 terakhir (1-5): hook 3.95, pembawaan 4.25, materi 4.15, tampilan 3.55, kalimat 4.1, alur 4.15
 Prioritas perbaikan: tampilan, hook, kalimat
 
 ## Keputusan yang dipasang otomatis
-- Pelajaran naskah (masuk prompt): Gunakan hook berupa fakta mengejutkan atau pertanyaan provokatif yang menantang asumsi umum, bukan sekadar masalah keuangan dasar.; Gunakan perbandingan analogi sehari-hari yang sangat dekat dengan penonton pada 3 detik pertama untuk mempercepat pemahaman.; Gunakan tanggal atau skenario nyata masa lalu untuk membangun urgensi yang instan pada 3 detik pertama.; Pertahankan format penjelasan berbasis data matematis yang kontraintuitif seperti ini untuk menjaga retensi penonton.
-- Dijeda dari pilihan: {"struktur": ["kerangka"], "visual": ["sinema3d", "clay"]}
+- Pelajaran naskah (masuk prompt): Gunakan perbandingan analogi sehari-hari yang sangat dekat dengan penonton pada 3 detik pertama untuk mempercepat pemahaman.; Gunakan tanggal atau skenario nyata masa lalu untuk membangun urgensi yang instan pada 3 detik pertama.; Pertahankan format penjelasan berbasis data matematis yang kontraintuitif seperti ini untuk menjaga retensi penonton.; Gunakan hook berupa fakta kontraintuitif atau pertanyaan provokatif yang langsung menantang asumsi umum di 3 detik pertama.
+- Dijeda dari pilihan: {"struktur": ["kerangka"], "visual": ["sinema3d", "clay", "sinema3d"]}
 
 ## Backlog visual/audio (dikerjakan riset harian)
-- Pastikan elemen grafik infografis tidak menutupi karakter atau terlalu dekat dengan batas tepi layar.
 - Pastikan ukuran teks penjelas dan rumus memiliki kontras yang tinggi dan ukuran yang terbaca di layar ponsel.
 - Optimalkan pembagian ruang vertikal 9:16 agar tidak meninggalkan area kosong besar di antara grafik dan teks subtitle.
 - Pastikan semua elemen kartu dan teks utama berada di dalam area aman (safe zone) agar tidak terpotong.
@@ -18,6 +17,7 @@ Prioritas perbaikan: tampilan, hook, kalimat
 - Selalu lakukan pengecekan akhir pada layout teks untuk memastikan tidak ada elemen teks yang bertumpuk atau keluar dari area aman.
 - Pastikan jarak teks subtitle memiliki ruang yang cukup dari tepi bawah layar untuk kenyamanan membaca.
 - Pastikan teks utama tidak bertumpuk dengan elemen latar belakang yang padat angka agar kontras tetap tinggi.
+- Jaga kontras teks terang di atas latar 3D gelap dan hindari transisi pudar yang membuat judul adegan baru bertumpuk dengan kartu adegan sebelumnya.
 
 ## Variasi
 - struktur: 'kerangka' dipakai 11/14 reel terakhir
@@ -26,18 +26,30 @@ Prioritas perbaikan: tampilan, hook, kalimat
 - visual: 'sinema3d' 3 reel berturut-turut
 - kategori: 'simulasi' dipakai 11/14 reel terakhir
 
-## QC dan skor vs views (Spearman, n=56)
-- lufs: 0.14
-- durasi: 0.03
+## QC dan skor vs views (Spearman, n=57)
+- lufs: 0.11
+- durasi: 0.06
 - avg_watch: 0.56
-- hook: 0.3
+- hook: 0.29
 - pembawaan: 0.4
 - materi: 0.34
-- tampilan: 0.45
-- kalimat: 0.4
-- alur: 0.4
+- tampilan: 0.42
+- kalimat: 0.38
+- alur: 0.38
 
 ## Temuan per reel (terbaru dulu)
+### 2027-01-01-a harga_wajar [sinema3d] hook:3 pembawaan:4 materi:4 tampilan:2 kalimat:3 alur:3
+- hook: Kalimat 'Harga saham BULL sekarang Rp210, tapi pantasnya berapa?' terlalu klise untuk format bedah emiten dan belum memuat ketegangan/kontradiksi yang kuat.
+- pembawaan: Musik tegang kurang selaras dengan segmen awal yang dominan paparan teknis rumus matematika modal.
+- materi: Angka 'investor meminta 15%' muncul tiba-tiba tanpa landasan logika yang jelas bagi penonton.
+- tampilan: Frame 8 mengalami tumpang tindih teks parah (kartu 'BULL akuisisi perusahaan UEA' bertumpuk langsung dengan teks 'jadi, BULL sekarang 6% di bawah harga wajar').
+- tampilan: Diagram corong pada frame 5 tidak memiliki label nilai yang seimbang antara harga pasar dan harga wajarnya.
+- kalimat: Frasa 'Karena investor meminta 15%' memunculkan asumsi gantung tanpa konteks cost of equity/ekspektasi return.
+- kalimat: Kalimat 'Padahal laba sekarang sedang di puncak, yaitu 2,74 kali lipat dari kondisi normal' terlalu padat angka komparasi dalam satu napas.
+- alur: Visual kartu '6% di bawah harga wajar' baru muncul di frame 8 dan 9, padahal naskah tersebut sudah selesai dibahas di adegan 4 sebelum bahasan akuisisi.
+- kalimat: Karena investor meminta 15%, harganya pantas di Rp248.
+- kalimat: Padahal laba sekarang sedang di puncak, yaitu 2,74 kali lipat dari kondisi normal.
+- CACAT TAMPILAN BERAT
 ### 2027-01-01-x7 dua_saham_ihsg [sinema3d] hook:4 pembawaan:5 materi:5 tampilan:4 kalimat:4 alur:5
 - hook: Kalimat pertama ('Portofoliomu merah, terus kamu mikir: wajar, IHSG aja minus 40%.') masih berupa setup, sehingga taruhan rasa penasarannya baru muncul di kalimat kedua.
 - tampilan: Pada frame 5, teks '1.839 poin' dan '1.657 poin' tampak memudar dengan kontras sangat rendah di atas objek latar baru saat transisi ke adegan 'nilai di bursa, akhir 2025'.
@@ -132,20 +144,3 @@ Prioritas perbaikan: tampilan, hook, kalimat
 - tampilan: Ada sedikit penumpukan teks di frame awal saat kalimat 'pembelinya investor lokal' muncul di atas teks lain.
 - tampilan: Teks di bagian bawah pada beberapa frame terlihat terlalu dekat dengan batas aman layar.
 - heuristik: terlalu padat angka (3): Dari tiap **Rp100** yang dijual, **Rp93** dibeli lagi oleh asing, sisanya **Rp7** oleh investor lokal.
-### 2026-12-25-a1 ara_arb_2027 [sinema3d] hook:3 pembawaan:2 materi:3 tampilan:3 kalimat:4 alur:3
-- hook: Frame 1 dan kalimat "Menurutmu, hari ini harganya bisa jatuh sampai mana?" terasa terlalu datar bagi penonton yang sudah paham investasi karena belum memunculkan paradoks aturan 2027 atau risiko terjebak.
-- hook: Taruhan di 3 detik pertama lemah karena belum menyinggung sisi menyakitkan dari kepanikan pasar seperti tidak bisa keluar dari posisi.
-- pembawaan: Musik "ceria" dan nada "hangat" bertabrakan dengan topik kepanikan jual, rugi lebih dari 30%, dan visual panah merah turun.
-- pembawaan: Metafora visual timbangan emas di frame 3-4 memberi kesan keseimbangan, bukan batas lantai harga atau penolakan sistem.
-- materi: Fakta berlawanan intuisi tentang asimetri aturan 2027 (turun maksimal 7% tapi naik boleh 25%) yang ada di caption justru tidak dibahas di naskah.
-- materi: Bagi penonton paham dasar investasi, informasi bahwa ARB berturut-turut membuat rugi majemuk dan harus antre jual terasa masih terlalu mendasar.
-- tampilan: Area sepertiga bawah di hampir seluruh 9 frame tampak gelap dan kosong di sekitar takarir yang hanya muncul satu-dua kata.
-- tampilan: Frame 3 dan 4 memakai adegan timbangan statis yang kurang menggambarkan mekanisme "ditolak sistem" pada kalimatnya.
-- kalimat: Kalimat pada adegan 3 mengulang kata "turun" dan "turunnya" secara berdekatan sehingga terasa kurang ringkas.
-- kalimat: Label grafik pada frame 6-7 langsung membulatkan angka ke "-20%" dan "-30%" tanpa tanda perkiraan meski narasi menyebut "hampir 20%" dan "lebih dari 30%".
-- alur: Urutan adegan 3 dan 4 agak terbalik secara sebab-akibat: mekanisme antrean penjual (adegan 4) seharusnya menjelaskan mengapa penurunan berlanjut ke hari ke-3 dan ke-5 (adegan 3).
-- alur: Durasi 51,88 detik terlalu panjang untuk satu konsep sederhana, dan penutup langsung melempar tanya ke komentar tanpa merangkum jawaban atas pertanyaan hook di awal.
-- kalimat: Menurutmu, hari ini harganya bisa jatuh sampai mana?
-- kalimat: Besok batasnya dihitung dari harga kemarin yang sudah turun, jadi turunnya bertumpuk.
-- kalimat: Batas ini melindungi atau malah bikin terjebak? Tulis di komen.
-- heuristik: terlalu padat angka (4): Mulai **1 Januari 2027**, sehari paling jauh turun **7%**, jadi **Rp930**.

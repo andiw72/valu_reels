@@ -25,10 +25,10 @@
  },
  "bedah_tunggal": {
   "basis": null,
-  "n": 10,
-  "views_median": 1945.5,
-  "tonton_median": 0.282,
-  "durasi_median": 87.6
+  "n": 11,
+  "views_median": 1881,
+  "tonton_median": 0.261,
+  "durasi_median": 86.7
  },
  "daging_aturan": {
   "basis": 12,
