@@ -852,3 +852,18 @@ Data `data/diagnosa.md` (16 Des 21:57 WIB) + `data/riwayat.jsonl`:
   aspal retak lalu amblas, satu peti jatuh; arah 1 muatan dua baris, memutar dua kali, lalu tiap peti diberi label harga. Khusus topik ini (`segar.KHUSUS`).
   Waktu kejadian sama dengan domino, jadi suara lama tetap pas. Render ulang lewat `data/ubah_spec/2027-01-01-t1.json` (kunci `panggung`).
 - Juri saat produksi 5,95 (pembuka dan temuan belum terpenuhi), di uji pertama 8,55 untuk pembuka yang sama. Pembuka dipertahankan: pemilik 31 Des meminta langsung ke kebijakannya.
+
+## 2 Jan 2027 — riset harian: bentuk 3D `bagi`, topik `garis_miskin` (belum lulus meja)
+- Data akun (Windsor.ai, IG 26 Des-1 Jan, 14 reel): teramai harga_wajar ADRO 5.228 views (90 simpan, 27 dtk ditonton rata-rata); lainnya 1.129-2.244. Tersepi jatuh_80 1.129.
+  Pola sama dengan sebelumnya (bedah harga wajar menang di views dan simpan); tidak ada perubahan kuota. segar.py: jenuh ruang pembuka `bursa`, bentuk `pusaran`, visual sinema3d.
+- Inovasi Sabtu (gaya visual/animasi): bentuk 3D `bagi` di data3d.tsx + sinema3d.py (satu lempeng dipotong pisau jadi `data.bagi` bagian, pecahan abu-abu, potongan
+  melompat dan bergoyang saat mendarat; retak per pisau, tuk saat mendarat). Dipilih otomatis untuk banding 2 baris ber-`bagi`. Menjawab jenuh `pusaran`.
+- Topik `garis_miskin` (angka_viral, daftar ANGKA_VIRAL): ejekan "Rp22 ribu sehari tidak miskin" = garis BPS per kepala Rp669.235 (Maret 2026); rumah tangga miskin
+  rata-rata 4,62 orang, Rp3.091.866 sebulan (BPS siaran pers 5 Agu 2026, Profil Kemiskinan Maret 2026 Tabel 5; ANTARA, CNBC, Bisnis, Kompas 5 Agu 2026); di atas UMP 2027
+  tujuh provinsi, NTT Rp2.602.441 sampai Bengkulu Rp3.059.085 (Kemnaker lewat Bakom RI; Katadata 9 Des, Liputan6 10 Des, Kompas 11 Des 2026). Hitungan sendiri dengan assert.
+- uji-naskah lima versi, tidak ada yang lulus: v1 4,93 (paham 10/10), v2 6,93 (paham 8/10), v3 5,68, v4 3,8 (juri 4/5/1), v5 6,33 (paham 6/10, satu salah makna).
+  Syarat yang terus gagal: `temuan` dan `menahan` (juri menilai "per kepala" sudah diketahui penonton sasaran pemegang aplikasi saham). TIDAK masuk detak.ANTREAN.
+  Naskah tersimpan v5. Run berikut: kembali ke kerangka v2 (paham terbaik) dengan temuan UMP di akhir, atau ganti sudut ke garis provinsi lawan UMP provinsi yang sama.
+- QC: py_compile ok, pytest 14 lulus, tsc ok, still lokal 6 frame `bagi` (Chromium Playwright); uji-reel suara=uji run 53190151538 (naskah v2) QA tanpa kesalahan
+  (65,8 dtk dengan suara uji, flicker 0, klik 0, -14 LUFS); 7 frame video dicek: lempeng terbelah 4 + pecahan, label tidak bertabrakan.
+- Stok antrean lulus tetap 0 (x7 sudah tayang). Aturan lama berjalan dari rotasi, tetapi run berikutnya wajib mendahulukan satu topik daging yang lulus meja.
