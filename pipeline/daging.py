@@ -1595,6 +1595,9 @@ def garis_miskin(rng):
     Hitungan sendiri (contoh): belanja Rp2,7 juta sebulan: 4 orang Rp675.000 per orang (di atas garis), 5 orang Rp540.000 (di bawah).
     Rp669.235 / 30 hari = Rp22.308, "sekitar Rp22 ribu". Netral: tidak menilai keluarga besar, tidak menilai pemerintah."""
     garis, belanja = 669235, 2_700_000
+    ump = {"NTT": 2602441, "Jawa Tengah": 2655454, "DI Yogyakarta": 2725000, "Jawa Timur": 2730000, "NTB": 2921059, "Jawa Barat": 3000000,
+           "Bengkulu": 3059085, "Lampung": 3285152}  # UMP 2027 (Kemnaker lewat Bakom RI; Katadata 9 Des 2026, Liputan6 10 Des 2026); Lampung batas atas
+    assert sum(v < 3091866 for v in ump.values()) == 7 and round(ump["Jawa Tengah"] / 4.62 / 1000) == 575
     assert (belanja // 4, belanja // 5, round(garis / 30 / 1000), belanja // 4 > garis > belanja // 5) == (675000, 540000, 22, True)
     dua = [{"label": "Keluarga 4 orang", "nilai": 675, "teks": "Rp675 rb", "warna": "hijau"},
            {"label": "Keluarga 5 orang", "nilai": 540, "teks": "Rp540 rb", "warna": "merah", "sorot": True}]
@@ -1609,9 +1612,12 @@ def garis_miskin(rng):
                   "contoh": "contoh hitungan: dua keluarga sama-sama belanja Rp2,7 juta sebulan; isi 4 orang = Rp675 ribu per orang, di atas garis; "
                             "isi 5 orang (misalnya karena bayi baru lahir) = Rp540 ribu per orang, di bawah garis",
                   "bps_baca": "BPS menyatakan garis kemiskinan lebih tepat dibaca per rumah tangga karena belanja dilakukan bersama (sewa, listrik, beras)",
+                  "ump": "garis nasional satu rumah tangga miskin (Rp3,09 juta) lebih tinggi dari UMP 2027 di tujuh provinsi: NTT Rp2.602.441, Jawa Tengah Rp2.655.454, "
+                         "DI Yogyakarta Rp2.725.000, Jawa Timur Rp2.730.000, NTB Rp2.921.059, Jawa Barat Rp3.000.000, Bengkulu Rp3.059.085",
+                  "ump_per_kepala": "contoh: UMP Jawa Tengah Rp2.655.454 dibagi 4,62 orang sekitar Rp575 ribu per kepala, di bawah garis nasional Rp669 ribu; garis tiap provinsi berbeda",
                   "sebab": "garisnya per orang, jadi tambah satu anggota membagi belanja yang sama ke lebih banyak kepala"},
         "penjelasan": {
-            "inti": "Garis kemiskinan BPS dihitung per orang, jadi keluarga dengan belanja sama bisa dihitung miskin atau tidak hanya karena jumlah anggotanya.",
+            "inti": "Rp22 ribu sehari itu garis kemiskinan per orang; dikali isi rumah tangga miskin rata-rata jadi Rp3,09 juta sebulan, lebih tinggi dari UMP 2027 di tujuh provinsi.",
             "dugaan": "Rp22 ribu sehari itu batas miskin untuk satu keluarga, jadi garisnya tidak masuk akal.",
             "contoh": "Dua keluarga sama-sama belanja Rp2,7 juta sebulan. Isi empat orang: Rp675 ribu per orang, di atas garis Rp669 ribu. Isi lima orang: Rp540 ribu, di bawah garis.",
             "sebab": "Belanja keluarga dibagi ke semua kepala, termasuk anak kecil dan orang tua; satu anggota tambahan menurunkan jatah tiap orang.",
@@ -1619,32 +1625,31 @@ def garis_miskin(rng):
         "naskah_tetap": {
             "alur": "dua_orang",
             "adegan": [
-                ["Pernah lihat klaim ini: hidup **Rp22 ribu** sehari dianggap **nggak miskin**?",
-                 "Angkanya memang dari BPS, tapi hampir semua orang salah baca siapa yang dapat Rp22 ribu itu."],
-                ["Coba dua keluarga yang belanjanya sama-sama **Rp2,7 juta** sebulan.",
-                 "Bedanya cuma satu: keluarga kedua baru punya **bayi**, jadi isinya **lima** orang, bukan empat.",
-                 "Di data BPS, keluarga kedua langsung tercatat **miskin**, padahal uangnya sama persis."],
-                ["Soalnya garis BPS dihitung **per kepala**, sekitar **Rp669 ribu** sebulan, itu asal angka Rp22 ribu sehari.",
-                 "Empat orang, tiap kepala dapat **Rp675 ribu**, di atas garis, lima orang cuma **Rp540 ribu**, di bawah."],
-                ["Bayi yang belum bisa belanja pun dihitung **satu kepala** penuh.",
-                 "Rumah tangga miskin rata-rata isinya **4 sampai 5** orang, jadi garis satu rumahnya sekitar **Rp3,09 juta** sebulan."],
-                ["Jadi yang bikin keluarga tercatat miskin bukan cuma uangnya, tapi **berapa kepala** yang ditanggung uang itu."],
+                ["Hidup **Rp22 ribu** sehari dianggap **nggak miskin**, katanya itu garis kemiskinan BPS.",
+                 "Kedengarannya kecil banget, tapi ada satu hal yang jarang dihitung orang."],
+                ["Angka itu jatah **satu orang**, sekitar **Rp669 ribu** sebulan.",
+                 "Bayi pun dihitung satu kepala penuh, jadi garisnya ikut dikali jumlah orang di rumah."],
+                ["Dua keluarga sama-sama belanja **Rp2,7 juta** sebulan, yang isi empat orang di atas garis, yang isi lima di bawah.",
+                 "Empat orang, tiap kepala dapat **Rp675 ribu**, lima orang cuma **Rp540 ribu**."],
+                ["Rumah tangga miskin rata-rata isinya 4 sampai 5 orang, jadi garis satu rumahnya sekitar **Rp3,09 juta** sebulan.",
+                 "Nah, angka itu lebih tinggi dari UMP 2027 di **tujuh provinsi**, termasuk **Jawa Tengah** dan **Jawa Timur**."],
+                ["Jadi satu gaji UMP di sana yang menanggung keluarga seukuran itu, dibagi per kepala, belum sampai garis nasional."],
                 ["Kalikan Rp669 ribu dengan jumlah orang di rumahmu, garisnya jadi berapa? **Tulis di komen**."]],
             "caption": "Rp22 ribu sehari dibilang nggak miskin? Angkanya bener, tapi itu jatah SATU orang 👀\n"
-                       "Dua keluarga belanjanya sama persis, yang satu miskin yang satu nggak. Bedanya cuma jumlah orang di rumah.\n"
+                       "Dikali isi satu rumah, garisnya Rp3,09 juta. Itu lebih tinggi dari UMP 2027 di tujuh provinsi.\n"
                        "Di rumahmu, garisnya jadi berapa?\n\n#garismiskin #bps #keuangankeluarga #valuid",
             "judul_cover": "Rp22 ribu sehari? **Itu per orang**"},
         "adegan": [
             {"tpl": "hook", "data": {"kicker": "klaim yang ramai", "big": "Rp22 rb sehari", "sub": "dianggap tidak miskin?"}, "n": 2, "warna": "merah",
              "s3d": {"suasana": "ruang", "bentuk": "retakan"}, "arah": "Klaim Rp22 ribu sehari tidak miskin; angkanya benar, bacanya salah."},
-            {"tpl": "hook", "data": {"kicker": "belanja sama Rp2,7 juta", "big": "beda status", "sub": "bedanya satu bayi"}, "n": 3, "warna": "emas",
-             "s3d": {"suasana": "kota", "bentuk": "pendulum"}, "arah": "Dua keluarga belanja sama; yang kedua baru punya bayi dan tercatat miskin."},
+            {"tpl": "hook", "data": {"kicker": "Rp669 ribu sebulan", "big": "per kepala", "sub": "bayi pun dihitung satu"}, "n": 2, "warna": "emas",
+             "s3d": {"suasana": "kota", "bentuk": "pendulum"}, "arah": "Rp22 ribu itu jatah satu orang; tiap anggota, bayi pun, satu kepala."},
             {"tpl": "banding", "data": {"judul": "Rp2,7 juta dibagi per kepala", "rows": dua}, "n": 2, "warna": "merah",
              "s3d": {"suasana": "ruang", "bentuk": "timbangan"}, "arah": "Garis Rp669 ribu per kepala; empat orang Rp675 ribu di atas, lima orang Rp540 ribu di bawah."},
             {"tpl": "banding", "data": {"judul": "garis satu rumah tangga miskin", "rows": rumah, "bagi": 4.62}, "n": 2, "warna": "emas",
              "s3d": {"suasana": "gudang", "bentuk": "bagi"}, "arah": "Rp3,09 juta sebulan dibagi 4,62 kepala, tiap kepala Rp669 ribu."},
-            {"tpl": "hook", "data": {"kicker": "yang menentukan", "big": "jumlah kepala", "sub": "bukan cuma uangnya"}, "n": 1, "warna": "hijau",
-             "s3d": {"suasana": "arsip"}, "arah": "Status miskin ditentukan juga oleh berapa kepala yang ditanggung."},
+            {"tpl": "hook", "data": {"kicker": "satu gaji UMP, satu keluarga", "big": "di bawah garis", "sub": "dibagi per kepala"}, "n": 1, "warna": "hijau",
+             "s3d": {"suasana": "arsip"}, "arah": "Gaji UMP di tujuh provinsi itu, dibagi keluarga rata-rata, belum sampai garis nasional."},
             _cta("Di rumahmu, garisnya jadi berapa?", "Rp2 juta / Rp3 juta"),
         ],
         "sumber": "BPS siaran pers 5 Agu 2026 dan Profil Kemiskinan di Indonesia Maret 2026 (Tabel 5); BPS Penghitungan dan Analisis Kemiskinan Makro 2026; "
