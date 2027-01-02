@@ -22,7 +22,7 @@ Prioritas perbaikan: tampilan, hook, kalimat
 ## Variasi
 - struktur: 'kerangka' dipakai 11/14 reel terakhir
 - visual: 'sinema3d' dipakai 11/14 reel terakhir
-- kategori: 'simulasi' dipakai 11/14 reel terakhir
+- kategori: 'simulasi' dipakai 10/14 reel terakhir
 
 ## QC dan skor vs views (Spearman, n=58)
 - lufs: 0.13
