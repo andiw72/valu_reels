@@ -31,7 +31,7 @@ Reel dinilai: 48, median views akun 1332.
 - musik: terbaik - (n {'tegang': 10, 'minimal': 7, 'tenang': 6})
 - aksen: terbaik - (n {'#29E3FF': 4, '#9B8CFF': 7, '#F2B544': 3, '#22C38E': 6})
 - tata: terbaik - (n {'2': 10, '1': 8, '0': 7})
-- pola: terbaik - (n {'1': 8, '0': 9, '2': 8})
+- pola: terbaik 0 (n {'1': 8, '0': 9, '2': 8})
 - kartu: terbaik - (n {'0': 14, '1': 11})
 - potong: terbaik - (n {'1': 14, '0': 11})
 - lapis: terbaik - (n {'tanpa': 13, 'cuplikan': 5})
