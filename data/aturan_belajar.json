@@ -80,6 +80,14 @@
   "durasi_median": 60.0,
   "kalimat": 11
  },
+ "di_balik_harga": {
+  "basis": 12,
+  "n": 1,
+  "views_median": 1650,
+  "tonton_median": 0.483,
+  "durasi_median": 52.2,
+  "kalimat": 12
+ },
  "instrumen_volatil": {
   "basis": 11,
   "n": 1,
