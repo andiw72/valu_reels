@@ -30,7 +30,7 @@ Prioritas perbaikan: tampilan, hook, kalimat
 - avg_watch: 0.57
 - hook: 0.31
 - pembawaan: 0.42
-- materi: 0.35
+- materi: 0.36
 - tampilan: 0.43
 - kalimat: 0.39
 - alur: 0.4
