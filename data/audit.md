@@ -1,6 +1,6 @@
 # Audit ideal reel (pipeline/audit.py)
 
-Reel teraudit: 70. Skor rata-rata 20 terakhir (1-5): hook 3.95, pembawaan 4.25, materi 4.15, tampilan 3.55, kalimat 4.1, alur 4.15
+Reel teraudit: 71. Skor rata-rata 20 terakhir (1-5): hook 3.95, pembawaan 4.2, materi 4.1, tampilan 3.55, kalimat 4.1, alur 4.15
 Prioritas perbaikan: tampilan, hook, kalimat
 
 ## Keputusan yang dipasang otomatis
@@ -8,7 +8,6 @@ Prioritas perbaikan: tampilan, hook, kalimat
 - Dijeda dari pilihan: {"struktur": ["kerangka"], "visual": ["sinema3d", "clay"]}
 
 ## Backlog visual/audio (dikerjakan riset harian)
-- Optimalkan pembagian ruang vertikal 9:16 agar tidak meninggalkan area kosong besar di antara grafik dan teks subtitle.
 - Pastikan seluruh teks penjelas memiliki kontras yang tinggi terhadap latar belakang dan tidak diletakkan di area bawah yang berisiko tertutup antarmuka aplikasi.
 - Pastikan semua elemen kartu dan teks utama berada di dalam area aman (safe zone) agar tidak terpotong.
 - Hindari transisi yang membuat dua kartu data bertumpuk, jaga kontras subteks, dan pastikan semua poin di layar ikut dibahas di narasi.
@@ -18,24 +17,43 @@ Prioritas perbaikan: tampilan, hook, kalimat
 - Pastikan jarak teks subtitle memiliki ruang yang cukup dari tepi bawah layar untuk kenyamanan membaca.
 - Jaga kontras teks terang di atas latar 3D gelap dan hindari transisi pudar yang membuat judul adegan baru bertumpuk dengan kartu adegan sebelumnya.
 - Pastikan arah ikon, istilah pada kartu grafis, dan kemunculan poin layar sinkron tepat waktu dengan kata kunci narasi.
+- Sesuaikan musik dan nada suara dengan tensi cerita; hindari musik ceria untuk topik kerugian, kepanikan pasar, atau jebakan likuiditas.
 
 ## Variasi
 - struktur: 'kerangka' dipakai 11/14 reel terakhir
 - visual: 'sinema3d' dipakai 11/14 reel terakhir
 - kategori: 'simulasi' dipakai 10/14 reel terakhir
 
-## QC dan skor vs views (Spearman, n=58)
-- lufs: 0.13
-- durasi: 0.06
-- avg_watch: 0.57
+## QC dan skor vs views (Spearman, n=59)
+- lufs: 0.09
+- durasi: 0.07
+- avg_watch: 0.58
 - hook: 0.31
-- pembawaan: 0.42
-- materi: 0.36
-- tampilan: 0.43
+- pembawaan: 0.43
+- materi: 0.37
+- tampilan: 0.42
 - kalimat: 0.4
-- alur: 0.4
+- alur: 0.41
 
 ## Temuan per reel (terbaru dulu)
+### 2027-01-02-a gocap_hilang [tangga] hook:3 pembawaan:3 materi:2 tampilan:3 kalimat:3 alur:3
+- hook: Kalimat pembuka berupa narasi sejarah pasif ('Saham Rp50 dulu...'), kurang menyengat atau memicu rasa terancam di detik awal.
+- hook: Frame pertama statis hanya menampilkan bola di angka Rp50 tanpa kontras visual yang memancing rasa penasaran.
+- pembawaan: Visual tangga neon merah diulang-ulang tanpa variasi tata letak sehingga terasa monoton untuk durasi 44 detik.
+- pembawaan: Tempo terasa lamban karena adegan visual berpindah sangat minim dari adegan satu ke adegan berikutnya.
+- materi: Penyebutan tahun '28 September 2026' keliru faktual karena batas saham Rp1 (Papan Pemantauan Khusus) sudah diterapkan jauh sebelumnya.
+- materi: Mencampuradukkan fraksi harga minimum (tick size) dengan batasan fluktuasi harian ('naik atau turun per hari').
+- tampilan: Angka besar transparan di latar belakang ('Rp50', 'Rp1') memiliki kontras sangat rendah terhadap latar gelap dan sulit terbaca.
+- tampilan: Frame 8 kehilangan teks subtitle di bagian bawah layar saat transisi pergantian kalimat.
+- kalimat: Penyebutan 'Mulai 28 September 2026' membingungkan penonton karena menempatkan aturan yang sudah resmi berjalan sebagai masa depan.
+- kalimat: Frasa 'bergeser Rp1 naik atau turun per hari' rancu antara fraksi kelipatan harga dengan batas gerak harian (auto-rejection).
+- alur: Pacing narasi terlalu bertele-tele untuk naskah yang poin intinya bisa dijelaskan dalam 25 detik.
+- alur: Penutup langsung memotong ke CTA berbagi tanpa rangkuman konklusif atas risiko kepemilikan saham receh.
+- kalimat: Mulai 28 September 2026, batas itu dibongkar sampai ke Rp1.
+- kalimat: Di bawah Rp10, saham bergeser Rp1 naik atau turun per hari.
+- heuristik: terlalu padat angka (3): Mulai **28 September 2026**, batas itu **dibongkar** sampai ke **Rp1**.
+- heuristik: terlalu padat angka (3): Kalau kamu pegang saham **Rp2** lalu turun **Rp1**, modalmu langsung **hilang** **50%** dalam sehari.
+- heuristik: terlalu padat angka (3): Potongan **Rp1** yang sama di angka **Rp10** cuma makan **10%** saja.
 ### 2027-01-01-t1 truk_odol [sinema3d] hook:5 pembawaan:5 materi:5 tampilan:4 kalimat:5 alur:5
 - tampilan: Pada frame 3, teks judul 'mengangkut barang yang sama' berada terlalu dekat dengan tepi atas sehingga rawan tertutup bilah status atau ikon atas Reels.
 - tampilan: Pada frame 4 dan 5, grafik pembanding 'kerusakan jalan' memakai tumpukan uang kertas untuk bar '1 kali' sedangkan bar '16 kali' memakai balok merah polos, sehingga simbol visualnya kurang konsisten.
@@ -139,6 +157,3 @@ Prioritas perbaikan: tampilan, hook, kalimat
 ### 2026-12-27-a gocap_hilang [tangga] hook:5 pembawaan:5 materi:5 tampilan:5 kalimat:5 alur:5
 - heuristik: terlalu padat angka (3): Kalau kamu punya saham **Rp2**, turun **Rp1** langsung amblas **50%** sehari.
 - heuristik: terlalu padat angka (3): Modal minimal **1 lot** sekarang cuma **Rp100**, dulu **Rp5.000**.
-### 2026-12-27-x3 pajak_marketplace [sinema3d] hook:5 pembawaan:5 materi:5 tampilan:4 kalimat:5 alur:5
-- tampilan: Terdapat sedikit penumpukan elemen teks dan kartu di beberapa frame tengah yang agak padat dibaca secara cepat.
-- heuristik: terlalu panjang (19 kata): Tiap awal tahun pajak harus dikirim lagi, jadi surat yang dikirim tahun 2026 tidak berlaku lagi mulai **Januari 2027**.

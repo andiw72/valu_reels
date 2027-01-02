@@ -6,7 +6,6 @@
   "Gunakan hook berupa fakta kontraintuitif atau pertanyaan provokatif yang langsung menantang asumsi umum di 3 detik pertama."
  ],
  "backlog_visual_audio": [
-  "Optimalkan pembagian ruang vertikal 9:16 agar tidak meninggalkan area kosong besar di antara grafik dan teks subtitle.",
   "Pastikan seluruh teks penjelas memiliki kontras yang tinggi terhadap latar belakang dan tidak diletakkan di area bawah yang berisiko tertutup antarmuka aplikasi.",
   "Pastikan semua elemen kartu dan teks utama berada di dalam area aman (safe zone) agar tidak terpotong.",
   "Hindari transisi yang membuat dua kartu data bertumpuk, jaga kontras subteks, dan pastikan semua poin di layar ikut dibahas di narasi.",
@@ -15,7 +14,8 @@
   "Selalu lakukan pengecekan akhir pada layout teks untuk memastikan tidak ada elemen teks yang bertumpuk atau keluar dari area aman.",
   "Pastikan jarak teks subtitle memiliki ruang yang cukup dari tepi bawah layar untuk kenyamanan membaca.",
   "Jaga kontras teks terang di atas latar 3D gelap dan hindari transisi pudar yang membuat judul adegan baru bertumpuk dengan kartu adegan sebelumnya.",
-  "Pastikan arah ikon, istilah pada kartu grafis, dan kemunculan poin layar sinkron tepat waktu dengan kata kunci narasi."
+  "Pastikan arah ikon, istilah pada kartu grafis, dan kemunculan poin layar sinkron tepat waktu dengan kata kunci narasi.",
+  "Sesuaikan musik dan nada suara dengan tensi cerita; hindari musik ceria untuk topik kerugian, kepanikan pasar, atau jebakan likuiditas."
  ],
  "larang": {
   "struktur": [
@@ -33,25 +33,25 @@
  ],
  "skor_rata": {
   "hook": 3.95,
-  "pembawaan": 4.25,
-  "materi": 4.15,
+  "pembawaan": 4.2,
+  "materi": 4.1,
   "tampilan": 3.55,
   "kalimat": 4.1,
   "alur": 4.15
  },
  "korelasi_views": {
-  "lufs": 0.13,
+  "lufs": 0.09,
   "asr": null,
-  "durasi": 0.06,
-  "avg_watch": 0.57,
+  "durasi": 0.07,
+  "avg_watch": 0.58,
   "hook": 0.31,
-  "pembawaan": 0.42,
-  "materi": 0.36,
-  "tampilan": 0.43,
+  "pembawaan": 0.43,
+  "materi": 0.37,
+  "tampilan": 0.42,
   "kalimat": 0.4,
-  "alur": 0.4
+  "alur": 0.41
  },
- "n_korelasi": 58,
+ "n_korelasi": 59,
  "variasi": [
   "struktur: 'kerangka' dipakai 11/14 reel terakhir",
   "visual: 'sinema3d' dipakai 11/14 reel terakhir",
