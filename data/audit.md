@@ -32,7 +32,7 @@ Prioritas perbaikan: tampilan, hook, kalimat
 - pembawaan: 0.42
 - materi: 0.36
 - tampilan: 0.43
-- kalimat: 0.39
+- kalimat: 0.4
 - alur: 0.4
 
 ## Temuan per reel (terbaru dulu)
