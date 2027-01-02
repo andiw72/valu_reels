@@ -272,11 +272,16 @@
    "visual": "sinema3d",
    "kategori": "simulasi",
    "media_id": "17937116454427781"
+  },
+  "2027-01-02-a": {
+   "tanggal": "2027-01-02",
+   "topik": "gocap_hilang",
+   "visual": "tangga",
+   "kategori": "aturan_main",
+   "media_id": "18111740315367295"
   }
  },
- "curiga": {
-  "2027-01-02-a": 1
- },
+ "curiga": {},
  "balasan_dihapus": [
   {
    "reply_id": "18116046791352036",
